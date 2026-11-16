@@ -4,7 +4,10 @@
     "totalModels": 35,
     "totalOriginalMB": 279.08,
     "totalCompressedMB": 207.79,
-    "overallCompressionRatio": "25.5%"
+    "overallCompressionRatio": "25.5%",
+    "calibratedWithRealDimensions": true,
+    "calibratedAt": "2026-11-16T07:47:45.294Z",
+    "metersPerUnit": 1
   },
   "placeholderSlot": {
     "enabled": true,
@@ -23,29 +26,29 @@
       "triangles": 27898,
       "fileSizeOriginal": 18267680,
       "fileSizeCompressed": 16565944,
-      "scale": 0.0043,
+      "scale": 0.007437,
       "rotation": [
         0,
         0,
         0
       ],
       "pivot": [
-        0,
-        -436.281,
-        116.86
+        0.097,
+        -436.411,
+        116.952
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 7.8,
+      "targetLength": 13.5,
       "realDimensions": {
         "length": 13.5,
         "width": 3.1,
         "height": 3.8
       },
       "modelDimensions": {
-        "dx": 420.31,
-        "dy": 876.47,
-        "dz": 1814.16
+        "dx": 3.13,
+        "dy": 6.53,
+        "dz": 13.5
       },
       "nodeMap": {
         "landingGear": [],
@@ -73,29 +76,29 @@
       "triangles": 51906,
       "fileSizeOriginal": 8352724,
       "fileSizeCompressed": 3078760,
-      "scale": 1.652308,
+      "scale": 0.234543,
       "rotation": [
         0,
-        -1.5707963267948966,
+        0,
         0
       ],
       "pivot": [
-        0,
-        0.006,
-        -0.312
+        0.001,
+        -27.109,
+        -0.181
       ],
-      "groundOffset": 0.35,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 12,
+      "targetLength": 54.1,
       "realDimensions": {
         "length": 54.1,
         "width": 55.7,
         "height": 13.1
       },
       "modelDimensions": {
-        "dx": 7.26,
-        "dy": 6.9,
-        "dz": 1.66
+        "dx": 55.7,
+        "dy": 12.77,
+        "dz": 52.95
       },
       "nodeMap": {
         "landingGear": [],
@@ -120,29 +123,29 @@
       "triangles": 126317,
       "fileSizeOriginal": 17009904,
       "fileSizeCompressed": 11698392,
-      "scale": 0.008065,
+      "scale": 0.028481,
       "rotation": [
         0,
         0,
         0
       ],
       "pivot": [
-        0,
-        0.016,
-        -208.895
+        0.006,
+        -208.834,
+        -0.099
       ],
-      "groundOffset": 0.35,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 12,
+      "targetLength": 42.4,
       "realDimensions": {
         "length": 42.4,
-        "width": 34.3,
-        "height": 11.1
+        "width": 34.28,
+        "height": 11.05
       },
       "modelDimensions": {
-        "dx": 1198.67,
-        "dy": 1487.83,
-        "dz": 326.12
+        "dx": 34.17,
+        "dy": 9.31,
+        "dz": 42.4
       },
       "nodeMap": {
         "landingGear": [],
@@ -167,29 +170,29 @@
       "triangles": 83283,
       "fileSizeOriginal": 16355520,
       "fileSizeCompressed": 13940256,
-      "scale": 0.158322,
+      "scale": 1.206302,
       "rotation": [
         0,
-        0,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        0,
-        -3.939,
-        -3.366
+        0.529,
+        -2.002,
+        0
       ],
-      "groundOffset": 0.35,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 12,
+      "targetLength": 46.2,
       "realDimensions": {
         "length": 46.2,
-        "width": 50.1,
+        "width": 51.1,
         "height": 12.1
       },
       "modelDimensions": {
-        "dx": 75.79,
-        "dy": 33.26,
-        "dz": 36
+        "dx": 51.1,
+        "dy": 14.61,
+        "dz": 48.22
       },
       "nodeMap": {
         "landingGear": [],
@@ -214,29 +217,29 @@
       "triangles": 4240,
       "fileSizeOriginal": 1753884,
       "fileSizeCompressed": 1161224,
-      "scale": 0.001144,
+      "scale": 0.087354,
       "rotation": [
         0,
         -1.5707963267948966,
         0
       ],
       "pivot": [
-        -110.831,
-        0,
-        -122.078
+        0.001,
+        -5.956,
+        -5.378
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 14.1,
       "realDimensions": {
         "length": 14.1,
-        "width": 7.2,
-        "height": 4.1
+        "width": 7.15,
+        "height": 4.12
       },
       "modelDimensions": {
-        "dx": 3323.09,
-        "dy": 1511.34,
-        "dz": 875.18
+        "dx": 6.42,
+        "dy": 3.72,
+        "dz": 14.1
       },
       "nodeMap": {
         "landingGear": [],
@@ -261,29 +264,29 @@
       "triangles": 45501,
       "fileSizeOriginal": 15143016,
       "fileSizeCompressed": 13183528,
-      "scale": 0.008582,
+      "scale": 0.03771,
       "rotation": [
         0,
         0,
         0
       ],
       "pivot": [
-        0.001,
-        76.474,
-        -11.425
+        0.2,
+        -55.57,
+        75.198
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 16.7,
       "realDimensions": {
         "length": 16.7,
-        "width": 14,
-        "height": 4.8
+        "width": 13.97,
+        "height": 4.82
       },
       "modelDimensions": {
-        "dx": 197.61,
-        "dy": 442.76,
-        "dz": 113.61
+        "dx": 7.46,
+        "dy": 4.29,
+        "dz": 16.7
       },
       "nodeMap": {
         "landingGear": [],
@@ -308,29 +311,29 @@
       "triangles": 33981,
       "fileSizeOriginal": 6261084,
       "fileSizeCompressed": 3813936,
-      "scale": 0.021503,
+      "scale": 0.097801,
       "rotation": [
         0,
-        -1.5707963267948966,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        -33.979,
-        0,
-        4.403
+        -0.014,
+        -4.438,
+        33.979
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 17.3,
       "realDimensions": {
         "length": 17.3,
         "width": 11.4,
         "height": 4.7
       },
       "modelDimensions": {
-        "dx": 176.72,
-        "dy": 113.58,
-        "dz": 48.22
+        "dx": 11.13,
+        "dy": 4.73,
+        "dz": 17.3
       },
       "nodeMap": {
         "landingGear": [],
@@ -355,29 +358,29 @@
       "triangles": 14589,
       "fileSizeOriginal": 3526500,
       "fileSizeCompressed": 2949304,
-      "scale": 0.159997,
+      "scale": 0.897175,
       "rotation": [
         0,
         0,
         0
       ],
       "pivot": [
-        0,
-        -0.303,
-        -0.952
+        -0.012,
+        -2.274,
+        -0.646
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 21.9,
       "realDimensions": {
         "length": 21.9,
         "width": 14.7,
         "height": 5.9
       },
       "modelDimensions": {
-        "dx": 14.7,
-        "dy": 23.75,
-        "dz": 7
+        "dx": 13.85,
+        "dy": 9.82,
+        "dz": 21.9
       },
       "nodeMap": {
         "landingGear": [
@@ -423,29 +426,29 @@
       "triangles": 31416,
       "fileSizeOriginal": 6368052,
       "fileSizeCompressed": 4050424,
-      "scale": 0.01737,
+      "scale": 0.10001,
       "rotation": [
         0,
-        -1.5707963267948966,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        -28.732,
-        0,
-        6.389
+        0.024,
+        -6.427,
+        28.732
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 21.9,
       "realDimensions": {
         "length": 21.9,
         "width": 15.3,
         "height": 5.9
       },
       "modelDimensions": {
-        "dx": 218.76,
-        "dy": 147.85,
-        "dz": 61.44
+        "dx": 14.8,
+        "dy": 6.16,
+        "dz": 21.9
       },
       "nodeMap": {
         "landingGear": [],
@@ -470,29 +473,29 @@
       "triangles": 31929,
       "fileSizeOriginal": 23050640,
       "fileSizeCompressed": 20652832,
-      "scale": 0.019398,
+      "scale": 0.102505,
       "rotation": [
         0,
-        -1.5707963267948966,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        -10.989,
-        0,
-        -1.368
+        -0.013,
+        1.345,
+        10.989
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 20.1,
       "realDimensions": {
         "length": 20.1,
         "width": 14.1,
         "height": 4.6
       },
       "modelDimensions": {
-        "dx": 195.9,
-        "dy": 141.7,
-        "dz": 45.67
+        "dx": 14.55,
+        "dy": 4.7,
+        "dz": 20.1
       },
       "nodeMap": {
         "landingGear": [],
@@ -517,29 +520,29 @@
       "triangles": 14009,
       "fileSizeOriginal": 8085052,
       "fileSizeCompressed": 7373328,
-      "scale": 0.00136,
+      "scale": 0.004736,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
-        -27583.098,
-        -8378.188,
-        -8641.306
+        -9675.304,
+        -8438.534,
+        -679.942
       ],
       "groundOffset": 0,
-      "waterlineOffset": 1.2,
-      "targetLength": 75,
+      "waterlineOffset": 10.8,
+      "targetLength": 261.5,
       "realDimensions": {
         "length": 261.5,
         "width": 64.4,
         "height": 60
       },
       "modelDimensions": {
-        "dx": 55166.2,
-        "dy": 16756.38,
-        "dz": 17282.61
+        "dx": 82.04,
+        "dy": 79.62,
+        "dz": 261.5
       },
       "nodeMap": {
         "landingGear": [],
@@ -564,7 +567,7 @@
       "triangles": 66056,
       "fileSizeOriginal": 6909440,
       "fileSizeCompressed": 3937128,
-      "scale": 299.580952,
+      "scale": 1450.398504,
       "rotation": [
         0,
         0,
@@ -572,21 +575,21 @@
       ],
       "pivot": [
         0,
-        -0.152,
-        -0.022
+        -0.022,
+        0.152
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0.8,
-      "targetLength": 52,
+      "waterlineOffset": 10.62,
+      "targetLength": 252,
       "realDimensions": {
         "length": 252,
         "width": 28.5,
         "height": 59
       },
       "modelDimensions": {
-        "dx": 0.02,
-        "dy": 0.17,
-        "dz": 0.04
+        "dx": 31.24,
+        "dy": 62.77,
+        "dz": 252
       },
       "nodeMap": {
         "landingGear": [],
@@ -611,29 +614,29 @@
       "triangles": 48925,
       "fileSizeOriginal": 5902288,
       "fileSizeCompressed": 3988112,
-      "scale": 28.954095,
+      "scale": 141.080633,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
-        -0.207,
-        -1.473,
-        -0.133
+        0,
+        -0.132,
+        -0.152
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0.45,
-      "targetLength": 32,
+      "waterlineOffset": 7.56,
+      "targetLength": 156,
       "realDimensions": {
         "length": 156,
         "width": 17.3,
         "height": 42
       },
       "modelDimensions": {
-        "dx": 0.16,
-        "dy": 1.11,
-        "dz": 0.27
+        "dx": 22.99,
+        "dy": 37.48,
+        "dz": 156
       },
       "nodeMap": {
         "landingGear": [],
@@ -658,7 +661,7 @@
       "triangles": 23385,
       "fileSizeOriginal": 2201720,
       "fileSizeCompressed": 982264,
-      "scale": 6.155771,
+      "scale": 32.132507,
       "rotation": [
         0,
         0,
@@ -666,21 +669,21 @@
       ],
       "pivot": [
         0.007,
-        0.035,
-        -0.667
+        -0.667,
+        -0.035
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0.35,
-      "targetLength": 20,
+      "waterlineOffset": 4.5,
+      "targetLength": 104.5,
       "realDimensions": {
         "length": 104.5,
         "width": 13,
         "height": 25
       },
       "modelDimensions": {
-        "dx": 0.42,
-        "dy": 3.25,
-        "dz": 1.03
+        "dx": 13.57,
+        "dy": 33.2,
+        "dz": 104.5
       },
       "nodeMap": {
         "landingGear": [],
@@ -705,29 +708,29 @@
       "triangles": 43481,
       "fileSizeOriginal": 14190976,
       "fileSizeCompressed": 12022984,
-      "scale": 0.018923,
+      "scale": 0.026844,
       "rotation": [
         0,
         0,
         0
       ],
       "pivot": [
-        27.075,
-        42.44,
-        -34.049
+        28.336,
+        -34.063,
+        -41.623
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 6.8,
+      "targetLength": 6.75,
       "realDimensions": {
         "length": 6.75,
         "width": 3.25,
         "height": 2.7
       },
       "modelDimensions": {
-        "dx": 189.53,
-        "dy": 359.35,
-        "dz": 120.5
+        "dx": 3.7,
+        "dy": 2.23,
+        "dz": 6.75
       },
       "nodeMap": {
         "landingGear": [],
@@ -752,29 +755,29 @@
       "triangles": 42334,
       "fileSizeOriginal": 14115340,
       "fileSizeCompressed": 11994120,
-      "scale": 0.023998,
+      "scale": 0.023798,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
-        0,
-        4.512,
-        -29.746
+        -0.013,
+        -29.732,
+        4.512
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 6.8,
+      "targetLength": 6.75,
       "realDimensions": {
         "length": 6.75,
         "width": 3.25,
         "height": 2.64
       },
       "modelDimensions": {
-        "dx": 135.38,
-        "dy": 283.36,
-        "dz": 111.9
+        "dx": 3.23,
+        "dy": 2.67,
+        "dz": 6.75
       },
       "nodeMap": {
         "landingGear": [],
@@ -799,29 +802,29 @@
       "triangles": 42580,
       "fileSizeOriginal": 14230384,
       "fileSizeCompressed": 12096504,
-      "scale": 0.024695,
+      "scale": 0.02449,
       "rotation": [
         0,
         0,
         0
       ],
       "pivot": [
-        0,
-        0.503,
-        -30.332
+        0.013,
+        -30.302,
+        -0.503
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 6.8,
+      "targetLength": 6.75,
       "realDimensions": {
         "length": 6.75,
         "width": 3.32,
         "height": 2.71
       },
       "modelDimensions": {
-        "dx": 135.38,
-        "dy": 275.36,
-        "dz": 113.07
+        "dx": 3.32,
+        "dy": 2.77,
+        "dz": 6.75
       },
       "nodeMap": {
         "landingGear": [],
@@ -846,29 +849,29 @@
       "triangles": 13649,
       "fileSizeOriginal": 2715820,
       "fileSizeCompressed": 1988088,
-      "scale": 0.345636,
+      "scale": 0.442867,
       "rotation": [
-        -1.5707963267948966,
-        -1.5707963267948966,
+        0,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        2.423,
-        0,
-        -5.489
+        -0.002,
+        -5.488,
+        -2.424
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 7.8,
+      "targetLength": 10,
       "realDimensions": {
         "length": 10,
         "width": 2.8,
         "height": 3.6
       },
       "modelDimensions": {
-        "dx": 22.57,
-        "dy": 10.24,
-        "dz": 11.07
+        "dx": 4.54,
+        "dy": 4.91,
+        "dz": 10
       },
       "nodeMap": {
         "landingGear": [],
@@ -895,29 +898,29 @@
       "triangles": 16616,
       "fileSizeOriginal": 2962928,
       "fileSizeCompressed": 2165560,
-      "scale": 0.214354,
+      "scale": 1.006975,
       "rotation": [
         0,
-        -1.5707963267948966,
+        3.141592653589793,
         0
       ],
       "pivot": [
         0,
-        -2.513,
-        -3.062
+        -2.772,
+        -3.052
       ],
-      "groundOffset": 0.35,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 12,
+      "targetLength": 48.5,
       "realDimensions": {
         "length": 48.5,
         "width": 56.4,
         "height": 12.4
       },
       "modelDimensions": {
-        "dx": 55.98,
-        "dy": 11.98,
-        "dz": 48.78
+        "dx": 56.4,
+        "dy": 11.55,
+        "dz": 49.14
       },
       "nodeMap": {
         "landingGear": [],
@@ -944,7 +947,7 @@
       "triangles": 10079,
       "fileSizeOriginal": 760072,
       "fileSizeCompressed": 300048,
-      "scale": 0.269779,
+      "scale": 0.979275,
       "rotation": [
         0,
         0,
@@ -952,21 +955,21 @@
       ],
       "pivot": [
         0,
-        0.46,
-        0.173
+        -6.047,
+        6.385
       ],
-      "groundOffset": 0.35,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 12,
+      "targetLength": 44.5,
       "realDimensions": {
         "length": 44.5,
         "width": 41.8,
         "height": 10.4
       },
       "modelDimensions": {
-        "dx": 40.78,
-        "dy": 5.71,
-        "dz": 44.48
+        "dx": 39.95,
+        "dy": 8.87,
+        "dz": 44.5
       },
       "nodeMap": {
         "landingGear": [],
@@ -991,29 +994,29 @@
       "triangles": 61507,
       "fileSizeOriginal": 6028872,
       "fileSizeCompressed": 4384248,
-      "scale": 0.022913,
+      "scale": 3.224647,
       "rotation": [
         0,
-        0,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        11.783,
         0,
-        22.995
+        0.444,
+        -0.364
       ],
-      "groundOffset": 0.35,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 12,
+      "targetLength": 20.9,
       "realDimensions": {
-        "length": 21,
+        "length": 20.9,
         "width": 52.4,
-        "height": 5.2
+        "height": 5.18
       },
       "modelDimensions": {
-        "dx": 214.86,
-        "dy": 523.72,
-        "dz": 112.96
+        "dx": 52.4,
+        "dy": 9.69,
+        "dz": 21.53
       },
       "nodeMap": {
         "landingGear": [],
@@ -1038,29 +1041,29 @@
       "triangles": 48262,
       "fileSizeOriginal": 7609072,
       "fileSizeCompressed": 4120760,
-      "scale": 0.019837,
+      "scale": 0.10013,
       "rotation": [
         0,
-        -1.5707963267948966,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        -4.82,
-        0,
-        6.773
+        -0.001,
+        -6.796,
+        4.82
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 19.2,
       "realDimensions": {
         "length": 19.2,
         "width": 11.7,
         "height": 5
       },
       "modelDimensions": {
-        "dx": 191.56,
-        "dy": 117.72,
-        "dz": 54.63
+        "dx": 11.81,
+        "dy": 5.48,
+        "dz": 19.2
       },
       "nodeMap": {
         "landingGear": [],
@@ -1087,29 +1090,29 @@
       "triangles": 15067,
       "fileSizeOriginal": 1337452,
       "fileSizeCompressed": 524152,
-      "scale": 0.113592,
+      "scale": 0.388034,
       "rotation": [
         0,
-        0,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        0,
-        -1.595,
-        -6.711
+        -2.967,
+        -4.719,
+        0.004
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 14.5,
       "realDimensions": {
-        "length": 14.4,
+        "length": 14.5,
         "width": 8.1,
         "height": 4
       },
       "modelDimensions": {
-        "dx": 18.03,
-        "dy": 9.4,
-        "dz": 33.45
+        "dx": 12.59,
+        "dy": 3.65,
+        "dz": 14.5
       },
       "nodeMap": {
         "landingGear": [],
@@ -1134,29 +1137,29 @@
       "triangles": 3528,
       "fileSizeOriginal": 3886036,
       "fileSizeCompressed": 2972064,
-      "scale": 0.000897,
+      "scale": 0.08871,
       "rotation": [
         0,
-        -1.5707963267948966,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        10.831,
-        0,
-        -135.737
+        -0.013,
+        -7.033,
+        -0.559
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 19.4,
       "realDimensions": {
         "length": 19.4,
-        "width": 13,
+        "width": 13.1,
         "height": 5.6
       },
       "modelDimensions": {
-        "dx": 4234.36,
-        "dy": 2852.06,
-        "dz": 1246.58
+        "dx": 13.08,
+        "dy": 5.72,
+        "dz": 19.4
       },
       "nodeMap": {
         "landingGear": [],
@@ -1181,29 +1184,29 @@
       "triangles": 4504,
       "fileSizeOriginal": 4575756,
       "fileSizeCompressed": 4130920,
-      "scale": 0.253753,
+      "scale": 1.641034,
       "rotation": [
-        1.5707963267948966,
         0,
+        3.141592653589793,
         0
       ],
       "pivot": [
-        0,
-        -1.318,
-        -1.069
+        -0.003,
+        -10.828,
+        -0.806
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 15,
       "realDimensions": {
         "length": 15,
         "width": 10,
         "height": 4.9
       },
       "modelDimensions": {
-        "dx": 9.56,
-        "dy": 14.98,
-        "dz": 4.63
+        "dx": 9.59,
+        "dy": 4.65,
+        "dz": 15
       },
       "nodeMap": {
         "landingGear": [],
@@ -1228,29 +1231,29 @@
       "triangles": 4270,
       "fileSizeOriginal": 4786024,
       "fileSizeCompressed": 3686496,
-      "scale": 0.000984,
+      "scale": 0.092204,
       "rotation": [
         0,
-        -1.5707963267948966,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        -66.237,
-        0.126,
-        -114.893
+        0.008,
+        -5.516,
+        3.178
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 17.1,
       "realDimensions": {
         "length": 17.1,
-        "width": 12.3,
+        "width": 11.4,
         "height": 4.7
       },
       "modelDimensions": {
-        "dx": 3862.14,
-        "dy": 2903.76,
-        "dz": 1064.58
+        "dx": 12.86,
+        "dy": 4.72,
+        "dz": 17.1
       },
       "nodeMap": {
         "landingGear": [],
@@ -1275,7 +1278,7 @@
       "triangles": 106393,
       "fileSizeOriginal": 13549236,
       "fileSizeCompressed": 7416216,
-      "scale": 0.201005,
+      "scale": 0.999133,
       "rotation": [
         0,
         0,
@@ -1283,21 +1286,21 @@
       ],
       "pivot": [
         0,
-        -1.245,
-        0.812
+        -1.112,
+        0.815
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 18.9,
       "realDimensions": {
         "length": 18.9,
         "width": 13.6,
         "height": 5.1
       },
       "modelDimensions": {
-        "dx": 13.66,
-        "dy": 5.12,
-        "dz": 18.91
+        "dx": 13.65,
+        "dy": 5.39,
+        "dz": 18.9
       },
       "nodeMap": {
         "landingGear": [
@@ -1330,29 +1333,29 @@
       "triangles": 12168,
       "fileSizeOriginal": 1543568,
       "fileSizeCompressed": 1027392,
-      "scale": 0.137638,
+      "scale": 0.849028,
       "rotation": [
         0,
         -1.5707963267948966,
         0
       ],
       "pivot": [
-        -0.05,
-        -6.509,
-        -3.624
+        0,
+        -0.488,
+        -0.136
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.15,
       "waterlineOffset": 0,
-      "targetLength": 3.8,
+      "targetLength": 15.7,
       "realDimensions": {
         "length": 15.7,
         "width": 10.7,
         "height": 4.4
       },
       "modelDimensions": {
-        "dx": 12.9,
-        "dy": 27.61,
-        "dz": 25.99
+        "dx": 11.14,
+        "dy": 5.08,
+        "dz": 15.7
       },
       "nodeMap": {
         "landingGear": [
@@ -1387,29 +1390,29 @@
       "triangles": 502356,
       "fileSizeOriginal": 16480788,
       "fileSizeCompressed": 17351192,
-      "scale": 0.00563,
+      "scale": 0.024958,
       "rotation": [
         0,
-        -1.5707963267948966,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        -6361.251,
-        -469.307,
-        -1001.146
+        469.103,
+        -1002.114,
+        6361.251
       ],
       "groundOffset": 0,
-      "waterlineOffset": 1.2,
-      "targetLength": 75,
+      "waterlineOffset": 13.14,
+      "targetLength": 332.8,
       "realDimensions": {
         "length": 332.8,
         "width": 76.8,
         "height": 73
       },
       "modelDimensions": {
-        "dx": 13321.6,
-        "dy": 3600.68,
-        "dz": 2910.27
+        "dx": 90.18,
+        "dy": 73,
+        "dz": 332.8
       },
       "nodeMap": {
         "landingGear": [],
@@ -1434,29 +1437,29 @@
       "triangles": 18220,
       "fileSizeOriginal": 1947032,
       "fileSizeCompressed": 1020168,
-      "scale": 6.235054,
+      "scale": 33.301021,
       "rotation": [
-        -1.5707963267948966,
-        -1.5707963267948966,
+        0,
+        1.5707963267948966,
         0
       ],
       "pivot": [
-        0.277,
-        -0.022,
-        -0.599
+        0.022,
+        -0.6,
+        -0.277
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0.4,
-      "targetLength": 26,
+      "waterlineOffset": 6.3,
+      "targetLength": 139,
       "realDimensions": {
         "length": 139,
         "width": 16.7,
         "height": 35
       },
       "modelDimensions": {
-        "dx": 4.17,
-        "dy": 0.51,
-        "dz": 1.13
+        "dx": 17.03,
+        "dy": 37.65,
+        "dz": 139
       },
       "nodeMap": {
         "landingGear": [],
@@ -1481,29 +1484,29 @@
       "triangles": 248206,
       "fileSizeOriginal": 23601208,
       "fileSizeCompressed": 11364672,
-      "scale": 0.480005,
+      "scale": 151.650055,
       "rotation": [
         0,
         0,
         0
       ],
       "pivot": [
-        1.046,
-        0,
-        -6.826
+        0.026,
+        -0.174,
+        0
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0.45,
-      "targetLength": 32,
+      "waterlineOffset": 10.08,
+      "targetLength": 257,
       "realDimensions": {
-        "length": 110,
-        "width": 11,
-        "height": 28
+        "length": 257,
+        "width": 32,
+        "height": 56
       },
       "modelDimensions": {
-        "dx": 8.8,
-        "dy": 66.67,
-        "dz": 18.37
+        "dx": 34.03,
+        "dy": 70.91,
+        "dz": 257
       },
       "nodeMap": {
         "landingGear": [
@@ -1533,29 +1536,29 @@
       "triangles": 67742,
       "fileSizeOriginal": 9030068,
       "fileSizeCompressed": 5374232,
-      "scale": 0.191937,
+      "scale": 0.988983,
       "rotation": [
         0,
         0,
         0
       ],
       "pivot": [
-        0,
-        -5.316,
-        -13.192
+        0.002,
+        -13.184,
+        5.323
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0.4,
-      "targetLength": 26,
+      "waterlineOffset": 6.3,
+      "targetLength": 134,
       "realDimensions": {
         "length": 134,
         "width": 16,
         "height": 35
       },
       "modelDimensions": {
-        "dx": 17.74,
-        "dy": 135.46,
-        "dz": 34.25
+        "dx": 17.56,
+        "dy": 33.93,
+        "dz": 134
       },
       "nodeMap": {
         "landingGear": [],
@@ -1580,29 +1583,29 @@
       "triangles": 55147,
       "fileSizeOriginal": 6531532,
       "fileSizeCompressed": 4172072,
-      "scale": 0.014785,
+      "scale": 0.023468,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
-        0,
-        83.78,
-        0
+        -0.034,
+        -83.734,
+        -0.019
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 6.8,
+      "targetLength": 7.5,
       "realDimensions": {
         "length": 7.5,
         "width": 3.5,
         "height": 2.9
       },
       "modelDimensions": {
-        "dx": 154.17,
-        "dy": 167.32,
-        "dz": 459.92
+        "dx": 2.52,
+        "dy": 2.73,
+        "dz": 7.5
       },
       "nodeMap": {
         "landingGear": [],
@@ -1627,10 +1630,10 @@
       "triangles": 11249,
       "fileSizeOriginal": 1878276,
       "fileSizeCompressed": 1274968,
-      "scale": 2.72,
+      "scale": 4.464428,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
@@ -1640,16 +1643,16 @@
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 6.8,
+      "targetLength": 7.4,
       "realDimensions": {
         "length": 7.4,
         "width": 3.44,
         "height": 2.48
       },
       "modelDimensions": {
-        "dx": 0.75,
-        "dy": 2.5,
-        "dz": 0.83
+        "dx": 2.22,
+        "dy": 2.47,
+        "dz": 7.4
       },
       "nodeMap": {
         "landingGear": [],
@@ -1674,10 +1677,10 @@
       "triangles": 10488,
       "fileSizeOriginal": 1686108,
       "fileSizeCompressed": 1119480,
-      "scale": 2.72,
+      "scale": 4.624301,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
@@ -1687,16 +1690,16 @@
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 6.8,
+      "targetLength": 7.6,
       "realDimensions": {
         "length": 7.6,
         "width": 3.8,
         "height": 3.2
       },
       "modelDimensions": {
-        "dx": 0.84,
-        "dy": 2.5,
-        "dz": 0.96
+        "dx": 2.56,
+        "dy": 2.93,
+        "dz": 7.6
       },
       "nodeMap": {
         "landingGear": [],
@@ -1718,7 +1721,7 @@
       "force": "land",
       "category": "tank",
       "runtimePath": "/models/runtime/USA/USA-Tanks/m1a2_abrams.glb",
-      "scale": 0.55,
+      "scale": 1,
       "rotation": [
         0,
         0,
@@ -1731,9 +1734,9 @@
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 9.7,
+      "targetLength": 9.8,
       "realDimensions": {
-        "length": 9.7,
+        "length": 9.8,
         "width": 3.66,
         "height": 2.44
       },
@@ -1748,7 +1751,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 3.66,
+        "dy": 2.44,
+        "dz": 9.8
+      }
     },
     "m1128_stryker": {
       "id": "m1128_stryker",
@@ -1758,7 +1766,7 @@
       "force": "land",
       "category": "tank",
       "runtimePath": "/models/runtime/USA/USA-Tanks/m1128_stryker.glb",
-      "scale": 0.55,
+      "scale": 1,
       "rotation": [
         0,
         0,
@@ -1771,7 +1779,7 @@
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 7,
+      "targetLength": 6.95,
       "realDimensions": {
         "length": 6.95,
         "width": 2.72,
@@ -1788,7 +1796,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 2.72,
+        "dy": 2.64,
+        "dz": 6.95
+      }
     },
     "leopard_2a7v": {
       "id": "leopard_2a7v",
@@ -1798,22 +1811,22 @@
       "force": "land",
       "category": "tank",
       "runtimePath": "/models/runtime/USA/USA-Tanks/leopard_2a7v.glb",
-      "scale": 0.55,
+      "scale": 1.480832,
       "rotation": [
         0,
         0,
-        0
+        1.5707963267948966
       ],
       "pivot": [
-        0,
-        0.5,
-        0
+        0.817,
+        -0.012,
+        -0.749
       ],
       "groundOffset": 0.08,
-      "waterlineOffset": 0.0,
+      "waterlineOffset": 0,
       "targetLength": 9.7,
       "realDimensions": {
-        "length": 9.67,
+        "length": 9.7,
         "width": 3.75,
         "height": 2.5
       },
@@ -1828,7 +1841,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": false
+      "isPlaceholder": false,
+      "modelDimensions": {
+        "dx": 4.55,
+        "dy": 3.27,
+        "dz": 9.7
+      }
     },
     "a-10": {
       "id": "a-10",
@@ -1838,7 +1856,7 @@
       "force": "air",
       "category": "fighter",
       "runtimePath": "/models/runtime/USA/USA-Fighters/a-10.glb",
-      "scale": 0.22,
+      "scale": 1,
       "rotation": [
         0,
         -1.5707963267948966,
@@ -1849,13 +1867,13 @@
         0,
         0
       ],
-      "groundOffset": 0.12,
+      "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 16.2,
+      "targetLength": 16.3,
       "realDimensions": {
-        "length": 16.26,
-        "width": 17.53,
-        "height": 4.47
+        "length": 16.3,
+        "width": 17.5,
+        "height": 4.5
       },
       "nodeMap": {
         "landingGear": [],
@@ -1868,7 +1886,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 17.5,
+        "dy": 4.5,
+        "dz": 16.3
+      }
     },
     "arleigh_burke_destroyer": {
       "id": "arleigh_burke_destroyer",
@@ -1891,7 +1914,7 @@
       ],
       "groundOffset": 0,
       "waterlineOffset": 0.45,
-      "targetLength": 15,
+      "targetLength": 155,
       "realDimensions": {
         "length": 155,
         "width": 20,
@@ -1908,7 +1931,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 20,
+        "dy": 45,
+        "dz": 155
+      }
     },
     "avenger_shorad": {
       "id": "avenger_shorad",
@@ -1918,7 +1946,7 @@
       "force": "air_defense",
       "category": "sam",
       "runtimePath": "/models/runtime/USA/USA-AntiAirs/avenger_shorad.glb",
-      "scale": 0.45,
+      "scale": 1,
       "rotation": [
         0,
         0,
@@ -1948,7 +1976,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 2.18,
+        "dy": 2.64,
+        "dz": 4.95
+      }
     },
     "t-90m": {
       "id": "t-90m",
@@ -1958,7 +1991,7 @@
       "force": "land",
       "category": "tank",
       "runtimePath": "/models/runtime/Russia/Russia-Tanks/t-90m.glb",
-      "scale": 0.55,
+      "scale": 1,
       "rotation": [
         0,
         0,
@@ -1971,9 +2004,9 @@
       ],
       "groundOffset": 0.08,
       "waterlineOffset": 0,
-      "targetLength": 9.53,
+      "targetLength": 9.5,
       "realDimensions": {
-        "length": 9.53,
+        "length": 9.5,
         "width": 3.78,
         "height": 2.22
       },
@@ -1988,7 +2021,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 3.78,
+        "dy": 2.22,
+        "dz": 9.5
+      }
     },
     "t-14_armata": {
       "id": "t-14_armata",
@@ -1998,7 +2036,7 @@
       "force": "land",
       "category": "tank",
       "runtimePath": "/models/runtime/Russia/Russia-Tanks/t-14_armata.glb",
-      "scale": 0.55,
+      "scale": 1,
       "rotation": [
         0,
         0,
@@ -2028,7 +2066,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 3.5,
+        "dy": 3.3,
+        "dz": 10.8
+      }
     },
     "admiral_gorshkov_frigate": {
       "id": "admiral_gorshkov_frigate",
@@ -2051,7 +2094,7 @@
       ],
       "groundOffset": 0,
       "waterlineOffset": 0.45,
-      "targetLength": 13.5,
+      "targetLength": 135,
       "realDimensions": {
         "length": 135,
         "width": 16,
@@ -2068,7 +2111,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 16,
+        "dy": 35,
+        "dz": 135
+      }
     },
     "slava_class_cruiser": {
       "id": "slava_class_cruiser",
@@ -2091,9 +2139,9 @@
       ],
       "groundOffset": 0,
       "waterlineOffset": 0.45,
-      "targetLength": 18,
+      "targetLength": 186,
       "realDimensions": {
-        "length": 186.4,
+        "length": 186,
         "width": 20.8,
         "height": 42
       },
@@ -2108,7 +2156,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 20.8,
+        "dy": 42,
+        "dz": 186
+      }
     },
     "pantsir_s1": {
       "id": "pantsir_s1",
@@ -2118,7 +2171,7 @@
       "force": "air_defense",
       "category": "sam",
       "runtimePath": "/models/runtime/Russia/Russia-AntiAirs/pantsir_s1.glb",
-      "scale": 0.45,
+      "scale": 1,
       "rotation": [
         0,
         0,
@@ -2148,7 +2201,12 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": true,
+      "modelDimensions": {
+        "dx": 2.5,
+        "dy": 3.8,
+        "dz": 8.5
+      }
     }
   }
 }

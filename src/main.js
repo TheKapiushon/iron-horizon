@@ -31,6 +31,7 @@ if (isModelLab) {
   import('./render/modelLab.js').then(({ initModelLab }) => {
     const lab = initModelLab(container);
     window.__ironHorizon = {
+      THREE,
       modelLoader,
       modelAnimationManager: ModelAnimationManager,
       modelConfig: MODEL_CONFIG,

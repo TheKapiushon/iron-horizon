@@ -35,11 +35,11 @@ export class ModelLab {
 
     this.modelRegistry = new Map(); // id -> { group, boxHelper, sprite, config, status, size, tris }
     this.classRows = {
-      fighter: { name: 'Fighters & Strike Aircraft', z: 0, spacing: 14, color: '#38bdf8' },
-      bomber: { name: 'Strategic Bombers', z: 45, spacing: 32, color: '#fbbf24' },
-      tank: { name: 'Armored Vehicles & Tanks', z: 95, spacing: 14, color: '#4ade80' },
-      sam: { name: 'Air Defense & SAM Systems', z: 140, spacing: 18, color: '#f472b6' },
-      ship: { name: 'Naval Surface Fleet & Carriers', z: 235, spacing: 75, color: '#818cf8' }
+      fighter: { name: 'Fighters & Strike Aircraft', z: 0, spacing: 22, color: '#38bdf8' },
+      bomber: { name: 'Strategic Bombers', z: 65, spacing: 70, color: '#fbbf24' },
+      tank: { name: 'Armored Vehicles & Tanks', z: 130, spacing: 16, color: '#4ade80' },
+      sam: { name: 'Air Defense & SAM Systems', z: 180, spacing: 22, color: '#f472b6' },
+      ship: { name: 'Naval Surface Fleet & Carriers', z: 320, spacing: 180, color: '#818cf8' }
     };
 
     this.stats = { total: 0, loaded: 0, failed: 0 };
@@ -313,8 +313,107 @@ export class ModelLab {
     });
 
     await Promise.all(catPromises);
+
+    // Build the True Scale Comparison Trio (Fighter vs Bomber vs Ship)
+    await this.setupScaleComparisonTrio();
+
     this.isAllLoaded = true;
     this.updateStatsUI();
+  }
+
+  async setupScaleComparisonTrio() {
+    const trioGroup = new THREE.Group();
+    trioGroup.name = 'scaleComparisonTrio';
+
+    // 1. Label on the floor
+    const labelSprite = this.createCategoryFloorLabel('True Scale: Fighter (15.7m) vs Bomber (54.1m) vs Warship (252m)', '#a855f7');
+    labelSprite.position.set(40, 2.0, -85);
+    labelSprite.scale.set(18.0, 3.2, 1.0);
+    trioGroup.add(labelSprite);
+
+    // 2. 10m reference ruler
+    const ruler = this.create10MeterRulerBar('10m Reference');
+    ruler.position.set(-60, 0.05, -85);
+    trioGroup.add(ruler);
+
+    // 3. F-35B Fighter (X = -50, Z = -60)
+    const fighterInstance = modelLoader.createInstance('f-35', 'player') || modelLoader.createInstance('f-35b', 'player');
+    if (fighterInstance) {
+      const g = new THREE.Group();
+      g.position.set(-50, 0, -60);
+      g.add(fighterInstance);
+      const b = new THREE.Box3().setFromObject(fighterInstance);
+      fighterInstance.position.y -= b.min.y;
+      const bHelper = new THREE.BoxHelper(fighterInstance, 0x38bdf8);
+      g.add(bHelper);
+      const card = this.createTrioCard('F-35B Lightning II', 'FIGHTER // Length: 15.7m, Span: 10.7m', '#38bdf8');
+      card.position.set(0, (b.max.y - b.min.y) + 3.0, 0);
+      g.add(card);
+      trioGroup.add(g);
+    }
+
+    // 4. Tu-160 / B-52 Strategic Bomber (X = 0, Z = -60)
+    const bomberInstance = modelLoader.createInstance('tu-160', 'player') || modelLoader.createInstance('b-52', 'player');
+    if (bomberInstance) {
+      const g = new THREE.Group();
+      g.position.set(0, 0, -60);
+      g.add(bomberInstance);
+      const b = new THREE.Box3().setFromObject(bomberInstance);
+      bomberInstance.position.y -= b.min.y;
+      const bHelper = new THREE.BoxHelper(bomberInstance, 0xfbbf24);
+      g.add(bHelper);
+      const card = this.createTrioCard('Tu-160 Blackjack', 'BOMBER // Length: 54.1m, Span: 55.7m (>3x Fighter)', '#fbbf24');
+      card.position.set(0, (b.max.y - b.min.y) + 4.0, 0);
+      g.add(card);
+      trioGroup.add(g);
+    }
+
+    // 5. Kirov Cruiser (X = 140, Z = -60)
+    const shipInstance = modelLoader.createInstance('kirov-class_cruiser', 'player');
+    if (shipInstance) {
+      const g = new THREE.Group();
+      g.position.set(140, 0, -60);
+      g.add(shipInstance);
+      const b = new THREE.Box3().setFromObject(shipInstance);
+      shipInstance.position.y -= (b.min.y + 6.0); // Waterline
+      const bHelper = new THREE.BoxHelper(shipInstance, 0x818cf8);
+      g.add(bHelper);
+      const card = this.createTrioCard('Kirov-class Battlecruiser', 'WARSHIP // Length: 252.0m, Beam: 28.5m (>16x Fighter)', '#818cf8');
+      card.position.set(0, (b.max.y - b.min.y) + 5.0, 0);
+      g.add(card);
+      trioGroup.add(g);
+    }
+
+    this.modelsGroup.add(trioGroup);
+  }
+
+  createTrioCard(title, subtitle, colorHex) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 140;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'rgba(11, 17, 28, 0.94)';
+    if (ctx.roundRect) ctx.roundRect(8, 8, 496, 124, 14);
+    else ctx.fillRect(8, 8, 496, 124);
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = colorHex;
+    ctx.stroke();
+
+    ctx.font = 'bold 26px "Segoe UI", Arial, monospace';
+    ctx.fillStyle = colorHex;
+    ctx.textAlign = 'center';
+    ctx.fillText(title, 256, 48);
+
+    ctx.font = '19px "Segoe UI", Arial, sans-serif';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(subtitle, 256, 92);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true, fog: false });
+    const sprite = new THREE.Sprite(spriteMat);
+    sprite.scale.set(7.5, 2.0, 1.0);
+    return sprite;
   }
 
   async placeModelInLab(id, config, posX, posZ, cat) {
@@ -387,14 +486,13 @@ export class ModelLab {
     box.setFromObject(modelInstance);
     box.getSize(size);
 
-    // Ground contact adjustment: ensure base touches Y=0
+    // Ground contact adjustment: ensure base touches Y=0, or waterline for ships
     const minY = box.min.y;
-    if (minY < 0) {
-      modelInstance.position.y -= minY;
-      // Recompute box after shift
-      box.setFromObject(modelInstance);
-      box.getSize(size);
-    }
+    const isShip = (cat === 'ship');
+    const waterlineOffset = isShip ? (config.waterlineOffset || 0) : 0;
+    modelInstance.position.y -= (minY + waterlineOffset);
+    box.setFromObject(modelInstance);
+    box.getSize(size);
 
     // Bounding Box Helper (Cyan if LOADED, Red if FAILED)
     const boxHelper = new THREE.BoxHelper(modelInstance, status === 'LOADED' ? 0x00e5ff : 0xff3344);
@@ -535,6 +633,7 @@ export class ModelLab {
           <button class="lab-nav-btn" data-cat="tank" style="cursor: pointer; background: #1e293b; color: #4ade80; border: 1px solid #16a34a; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 13px;">🛡️ Tanks</button>
           <button class="lab-nav-btn" data-cat="sam" style="cursor: pointer; background: #1e293b; color: #f472b6; border: 1px solid #db2777; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 13px;">🎯 SAMs</button>
           <button class="lab-nav-btn" data-cat="ship" style="cursor: pointer; background: #1e293b; color: #818cf8; border: 1px solid #4f46e5; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 13px;">⚓ Navy Fleet</button>
+          <button class="lab-nav-btn" data-cat="scale_trio" style="cursor: pointer; background: #6d28d9; color: #ffffff; border: 1px solid #8b5cf6; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px;">⚖️ True Scale Trio</button>
           <a href="/" style="text-decoration: none; background: #dc2626; color: #ffffff; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">⬅ Return to Battle</a>
         </div>
       </div>
@@ -631,6 +730,13 @@ export class ModelLab {
   }
 
   focusCategory(cat) {
+    if (cat === 'scale_trio') {
+      const targetPos = new THREE.Vector3(45, 18, -60);
+      const camPos = new THREE.Vector3(45, 85, -220);
+      this.smoothMoveCamera(camPos, targetPos);
+      return;
+    }
+
     const rowDef = this.classRows[cat];
     if (!rowDef) return;
 

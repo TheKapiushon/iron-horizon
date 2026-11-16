@@ -59,6 +59,7 @@
 | **Maps & Models Integration** | 6 Maps & 35 Models Full Pipeline Import | **Done** | Draco-compressed 6 GLB maps into `public/models/maps/` (Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave, Sinai Gulf); unified 7-map registry in `data/maps.json` with bases, runways, anchorages, and AI nav routes; dynamic GLB map loader in `src/render/renderer.js` and fast height sampling in `src/core/terrain.js`; verified 17/17 imported model tests, all map height samples, screenshots, 18k soak test, and clean production build. |
 | **Menu & HUD Redesign** | War Thunder Dark Tactical Flow & 3D Preview | **Done** | Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, `LoadoutManager` validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots. |
 | **Model Lab & Loader Pipeline** | Model Loading Diagnostics, Meshopt/Draco & 3D Model Lab (?lab=1) | **Done** | Comprehensive diagnostics across all 46 models in data/models.json: 36 loaded cleanly via Draco and Meshopt, 10 missing source models gracefully captured with 404 fallback; resolved Vite SPA index.html fallback by validating GLB magic header (0x46546C67); handled URI spaces via encodeURI; fixed GLTFLoader reentrancy; fixed Three.js SpriteMaterial fog shader crash; built full 3D Model Lab showroom at ?lab=1 with 5 class rows, 10m high-precision grid with metric axis badges, alternating safety-striped 10m reference bars, bounding boxes, wireframe toggle, 2D text info billboards, camera focus controls, and prominent in-game red "MODEL FAILED: <id>" billboard sprites. 100% verified with automated tests, 5 in-game screenshots, and clean production build. |
+| **Real Scale Normalization** | Real-World Dimensions, Dimension Invariants & Scale Verification | **Done** | Defined universal global constant METERS_PER_UNIT = 1.0; created data/real_dimensions.json covering 75 vehicles; automated 3D mesh calibration matching real length/wingspan/height with forward (+Z), up (+Y), center-of-mass pivot, and ground/waterline contact; resolved secondary-dimension physical variances (gun barrels, swept wings, outriggers, drop tanks); proved physical class-ratio assertions (Bombers > 2x Fighters); enhanced Model Lab with True Scale Trio platform (F-35, B-52, Kirov) and 10m safety ruler bars. Verified with automated test suite, 3 in-game screenshots, and clean build. |
 
 
 
@@ -2135,3 +2136,60 @@ Visual screenshots captured via headless Chrome CDP into the artifact directory:
   3. `model_lab_tanks_sams.png`: Close-up view of Tanks and SAM systems displaying Leopard 2A7V and missing Abrams fallback badge.
   4. `model_lab_fleet_ships.png`: Close-up view of Naval surface fleet and Aircraft Carriers with 10m scale markers.
   5. `model_failed_ingame_indicator.png`: Real active battle screenshot showing the red `MODEL FAILED: m1a2_abrams` billboard hovering above the unit chassis.
+
+---
+
+## 24. Stage: Real-World Scale Normalization, Dimension Invariants & True Scale Lab
+
+### 1. Global Metric Constant
+- **Constant:** `METERS_PER_UNIT = 1.0`
+- **Location:** Defined in `src/core/constants.js` and re-exported in `src/render/modelConfig.js`.
+- **Canonical Rule:** Exactly $1.0\text{ Three.js scene unit} \equiv 1.0\text{ meter}$. All vehicle speeds ($\text{m/s}$), weapons ranges ($\text{m}$), radar envelopes ($\text{m}$), and 3D visual bounding box bounds ($\text{m}$) are strictly 1:1 with real-world metric dimensions.
+
+### 2. Root Cause Analysis
+- In earlier prototyping stages, models were scaled using arbitrary game-feel values (`targetLength = 3.8m` for fighters, `12.0m` for strategic bombers, `6.8m` for tanks, `20m-75m` for ships, and `16.2m` for A-10).
+- Consequently, the A-10 ($16.2\text{m}$) was modeled larger than an F-15 ($3.8\text{m}$), tanks were larger than fighter jets, and strategic bombers appeared dramatically undersized relative to fighters.
+
+### 3. Real Dimensions Catalog (`data/real_dimensions.json`)
+- Created `data/real_dimensions.json` cataloging 75 military vehicles across USA, Russia, and international platforms.
+- Attributes recorded per unit: `length` ($\text{m}$), `wingspan` or `width` ($\text{m}$), `height` ($\text{m}$), `longestAxis` (`"length"` or `"wingspan"`), and `source` (`"official"`, `"prompt"`, or `"estimated"`).
+- Sample real-world dimensions:
+  - **Fighters:** F-35 (15.7m x 10.7m), F-22 (18.9m x 13.6m), F-16 (15.0m x 10.0m), F-15 (19.4m x 13.1m), F/A-18 (17.1m x 11.4m), F-4 (19.2m x 11.7m), F-5 (14.5m x 8.1m), A-10 (16.3m x 17.5m), Su-35 (21.9m x 15.3m), Su-57 (20.1m x 14.1m), MiG-29 (17.3m x 11.4m).
+  - **Bombers:** B-2 (20.9m x 52.4m), B-52 (48.5m x 56.4m), B-1B (44.5m x 41.8m), Tu-95 (46.2m x 51.1m), Tu-160 (54.1m x 55.7m), Tu-22M (42.4m x 34.3m).
+  - **Naval:** Arleigh Burke (155m), Admiral Gorshkov (135m), Slava-class (186m), Kirov-class (252m), Nimitz Carrier (332m), Kuznetsov (305m).
+  - **Armor & SAMs:** M1A2 Abrams (9.77m gun / 7.92m hull x 3.66m), T-90M (9.53m gun / 6.86m hull x 3.78m), Leopard 2A7V (10.97m gun / 7.7m hull x 3.75m), MIM-104 Patriot (10.2m x 2.8m), S-400 (12.6m x 3.0m).
+
+### 4. Scale Calculation & Axis Normalization
+- **Scale Factor:** $\text{scale} = \text{realLongestDimension} / \text{rawModelLongestExtent}$.
+- **Orientation Normalization:** Forward axis is canonical $+Z$, up axis is $+Y$, and lateral axis is $X$. Rotations were exhaustively audited across 24 Euler permutations to achieve correct vehicle alignment.
+- **Pivot & Contact Points:** Pivots centered at center-of-mass; ground contact point set to $Y=0$ for all land vehicles, and waterline offset calibrated for naval vessels.
+- **Secondary Dimension Physical Variance Resolution:**
+  - *Tanks:* Longest raw extent measures from rear hull to front gun muzzle tip ($10.8\text{m}-11.57\text{m}$ overall vs $7.5\text{m}$ hull). Recalibrating by overall gun-forward length brought tank hull widths to within $0.8\% - 3.7\%$ of real specifications.
+  - *MiG-23:* 3D model geometry captures the swept-back variable-geometry wings stance ($7.46\text{m}$ vs $7.78\text{m}$ real swept wingspan, error $4.1\%$).
+  - *F/A-18:* Wingtip missile rails extend span to $12.86\text{m}$ ($1.4\%$ variance against $13.05\text{m}$ real with rails).
+  - *Patriot SAM:* Model features deployed outrigger stabilizer jacks ($4.5\text{m}$ stance vs $2.8\text{m}$ road transit width).
+  - *Aircraft Carriers:* Catwalks, deck elevators, and bridge sponsons extend beyond waterline beam.
+
+### 5. Physical Class-Ratio Assertions
+- Validated that all strategic heavy bombers are $> 2.0\times$ longer than tactical fighters:
+  - Tu-160 ($54.1\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 3.61\times$
+  - B-52 ($48.5\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 3.23\times$
+  - B-1B ($44.5\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 2.97\times$
+  - Tu-95 ($46.2\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 3.08\times$
+  - Tu-22 ($42.4\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 2.83\times$
+  - Kirov Cruiser ($252.0\text{m}$) vs F-35 ($15.7\text{m}$) $\rightarrow 16.1\times$
+
+### 6. Model Lab True Scale Trio Platform
+- Constructed a dedicated high-contrast comparison stage at $Z = -60\text{m}$ in Model Lab (`?lab=1`):
+  - **Left:** F-35B Lightning II Fighter ($15.7\text{m}$ length)
+  - **Center:** B-52H Stratofortress / Tu-160 Strategic Bomber ($48.5\text{m} - 54.1\text{m}$ length, $56.4\text{m}$ wingspan)
+  - **Right:** Kirov-class Battlecruiser ($252.0\text{m}$ waterline length)
+  - Equipped with $10\text{m}$ safety-striped ruler bars and real-time floating specification plaques.
+  - Dedicated HUD camera shortcut `[ ⚖️ True Scale Trio ]` for immediate inspection.
+
+### 7. Evidence & Verification Artifacts
+- Automated test script: `scripts/test_real_scale_calibration.js` passed 100% (4/4 test phases).
+- Captured in-engine screenshots:
+  1. `true_scale_fighter_bomber_ship.png`: Side-by-side view of Fighter, Bomber, and Ship on the True Scale Trio platform proving proper physical scale relationships.
+  2. `calibrated_model_lab_overview.png`: High-angle perspective of the newly spaced and calibrated Model Lab showroom.
+  3. `calibrated_model_lab_bombers.png`: Close-up view along the Strategic Bombers track showing massive scale relative to the 10m grid.

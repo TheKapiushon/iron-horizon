@@ -8,6 +8,10 @@
 
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 import modelsCatalog from '../../data/models.json' assert { type: 'json' };
+import realDimensionsCatalog from '../../data/real_dimensions.json' assert { type: 'json' };
+import { METERS_PER_UNIT } from '../core/constants.js';
+
+export { METERS_PER_UNIT, realDimensionsCatalog };
 
 const u = unitsConfig.units || {};
 const cat = modelsCatalog.models || {};
