@@ -1,0 +1,959 @@
+/**
+ * TacticalMap - War Thunder Style 2D Top-Down Tactical Map & Cruise Missile Command
+ * 
+ * ARCHITECTURE RULE:
+ * - Pure ES module UI/Canvas component.
+ * - Bilingual localization (EN / FA RTL).
+ * - Multi-target designation across enemy units & base structures.
+ * - Range checking, ammo validation, and coordinated cruise missile strike salvo.
+ */
+
+import { i18n } from './i18n.js';
+import { soundManager } from './audio.js';
+import { Projectile } from '../core/projectile.js';
+
+export class TacticalMap {
+  constructor({ wrapper = null, onLaunchSalvo = null } = {}) {
+    this.wrapper = wrapper || (typeof document !== 'undefined' ? document.body : null);
+    this.onLaunchSalvo = onLaunchSalvo;
+
+    this.visible = false;
+    this.gameState = null;
+    this.playerUnit = null;
+
+    this.selectedTargets = []; // Array<{ id, type: 'unit'|'structure', name, nameFa, position: {x,y,z}, distance, inRange }>
+    this.maxCruiseRange = 180.0; // BGM-109 Tomahawk range in meters
+
+    this.mouseCanvasPos = { x: -1, y: -1 };
+    this.hoveredTarget = null;
+    this.pulsePhase = 0;
+    this.animationFrameId = null;
+
+    if (typeof document !== 'undefined' && this.wrapper) {
+      this._createDOM();
+      this._bindEvents();
+    }
+  }
+
+  _createDOM() {
+    let modal = this.wrapper.querySelector('#screen-tactical-map-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'screen-tactical-map-modal';
+      modal.className = 'tactical-map-modal hidden';
+      this.wrapper.appendChild(modal);
+    }
+    this.modalEl = modal;
+
+    this.modalEl.innerHTML = `
+      <style>
+        .tactical-map-modal {
+          position: fixed;
+          inset: 0;
+          z-index: 150;
+          background: rgba(5, 10, 16, 0.88);
+          backdrop-filter: blur(8px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          user-select: none;
+          font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
+          color: #e0f2fe;
+        }
+        .tactical-map-modal.hidden {
+          display: none !important;
+        }
+        .tactical-map-card {
+          width: 960px;
+          max-width: 96vw;
+          height: 680px;
+          max-height: 94vh;
+          background: linear-gradient(135deg, rgba(10, 20, 32, 0.95), rgba(6, 12, 20, 0.98));
+          border: 1px solid rgba(0, 255, 204, 0.4);
+          box-shadow: 0 0 35px rgba(0, 255, 204, 0.25), inset 0 0 20px rgba(0, 255, 204, 0.05);
+          border-radius: 8px;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+        .tactical-map-header {
+          padding: 14px 22px;
+          border-bottom: 1px solid rgba(0, 255, 204, 0.25);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background: rgba(0, 255, 204, 0.04);
+        }
+        .tac-header-left {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .tac-badge {
+          font-size: 11px;
+          letter-spacing: 2px;
+          font-weight: 700;
+          color: #00ffcc;
+          text-transform: uppercase;
+        }
+        .tac-title {
+          margin: 0;
+          font-size: 20px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          color: #ffffff;
+        }
+        .tac-subtitle {
+          margin: 0;
+          font-size: 12px;
+          color: #94a3b8;
+        }
+        .tac-close-btn {
+          background: rgba(239, 68, 68, 0.15);
+          border: 1px solid rgba(239, 68, 68, 0.5);
+          color: #fca5a5;
+          padding: 6px 14px;
+          font-weight: 700;
+          font-size: 12px;
+          border-radius: 4px;
+          cursor: pointer;
+          letter-spacing: 1px;
+          transition: all 0.2s;
+        }
+        .tac-close-btn:hover {
+          background: rgba(239, 68, 68, 0.35);
+          color: #ffffff;
+        }
+        .tactical-map-body {
+          flex: 1;
+          display: flex;
+          min-height: 0;
+        }
+        .tac-map-view {
+          flex: 1;
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #02060b;
+          border-right: 1px solid rgba(0, 255, 204, 0.2);
+          overflow: hidden;
+        }
+        #tactical-strike-canvas {
+          display: block;
+          max-width: 100%;
+          max-height: 100%;
+          cursor: crosshair;
+        }
+        .tac-compass-n {
+          position: absolute;
+          top: 8px;
+          left: 50%;
+          transform: translateX(-50%);
+          font-weight: 800;
+          font-size: 13px;
+          color: #00ffcc;
+        }
+        .tac-map-legend {
+          position: absolute;
+          bottom: 10px;
+          left: 12px;
+          background: rgba(6, 12, 20, 0.85);
+          border: 1px solid rgba(0, 255, 204, 0.25);
+          padding: 6px 12px;
+          border-radius: 4px;
+          display: flex;
+          gap: 14px;
+          font-size: 11px;
+          letter-spacing: 0.5px;
+        }
+        .tac-legend-dot {
+          display: inline-block;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          margin-right: 5px;
+          vertical-align: middle;
+        }
+        .dot-ship { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+        .dot-target { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+        .dot-range { background: #10b981; }
+
+        /* Right Telemetry & Salvo Panel */
+        .tac-side-panel {
+          width: 340px;
+          padding: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          background: rgba(10, 18, 28, 0.6);
+          overflow-y: auto;
+        }
+        .tac-panel-section {
+          background: rgba(15, 25, 40, 0.7);
+          border: 1px solid rgba(0, 255, 204, 0.2);
+          border-radius: 6px;
+          padding: 12px;
+        }
+        .tac-section-title {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          color: #00ffcc;
+          text-transform: uppercase;
+          margin-bottom: 8px;
+          display: flex;
+          justify-content: space-between;
+        }
+        .tac-stat-row {
+          display: flex;
+          justify-content: space-between;
+          font-size: 13px;
+          margin-bottom: 4px;
+        }
+        .tac-stat-label { color: #94a3b8; }
+        .tac-stat-val { color: #ffffff; font-weight: 700; }
+
+        /* Target Cards Container */
+        .tac-targets-list {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          max-height: 180px;
+          overflow-y: auto;
+        }
+        .tac-target-card {
+          background: rgba(20, 32, 48, 0.8);
+          border: 1px solid rgba(0, 255, 204, 0.3);
+          border-radius: 4px;
+          padding: 6px 10px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: 12px;
+        }
+        .tac-target-card.out-of-range {
+          border-color: rgba(239, 68, 68, 0.5);
+          background: rgba(40, 15, 20, 0.7);
+        }
+        .tac-tgt-num {
+          background: #00ffcc;
+          color: #05141e;
+          font-weight: 800;
+          font-size: 10px;
+          padding: 2px 6px;
+          border-radius: 3px;
+          margin-right: 6px;
+        }
+        .tac-target-card.out-of-range .tac-tgt-num {
+          background: #ef4444;
+          color: #ffffff;
+        }
+        .tac-tgt-info {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+        }
+        .tac-tgt-name {
+          font-weight: 700;
+          color: #ffffff;
+        }
+        .tac-tgt-dist {
+          font-size: 11px;
+          color: #00ffcc;
+        }
+        .tac-target-card.out-of-range .tac-tgt-dist {
+          color: #f87171;
+        }
+        .tac-tgt-del {
+          cursor: pointer;
+          color: #94a3b8;
+          font-size: 14px;
+          font-weight: 700;
+          padding: 2px 6px;
+        }
+        .tac-tgt-del:hover {
+          color: #ef4444;
+        }
+
+        /* Validity Badge */
+        .tac-validity-box {
+          padding: 10px;
+          border-radius: 6px;
+          text-align: center;
+          font-weight: 800;
+          font-size: 12px;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+        }
+        .validity-ready {
+          background: rgba(16, 185, 129, 0.18);
+          border: 1px solid #10b981;
+          color: #34d399;
+          box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+        }
+        .validity-out-range {
+          background: rgba(239, 68, 68, 0.18);
+          border: 1px solid #ef4444;
+          color: #f87171;
+          box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
+        }
+        .validity-reloading {
+          background: rgba(245, 158, 11, 0.18);
+          border: 1px solid #f59e0b;
+          color: #fbbf24;
+        }
+        .validity-no-ammo {
+          background: rgba(239, 68, 68, 0.18);
+          border: 1px solid #ef4444;
+          color: #fca5a5;
+        }
+        .validity-select {
+          background: rgba(56, 189, 248, 0.12);
+          border: 1px solid #38bdf8;
+          color: #7dd3fc;
+        }
+
+        /* Launch Button */
+        .tac-launch-btn {
+          background: linear-gradient(135deg, #00ffcc, #059669);
+          border: none;
+          color: #021a14;
+          padding: 14px;
+          font-size: 14px;
+          font-weight: 800;
+          letter-spacing: 2px;
+          border-radius: 6px;
+          cursor: pointer;
+          box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+          transition: all 0.2s;
+          text-transform: uppercase;
+        }
+        .tac-launch-btn:hover:not(:disabled) {
+          transform: translateY(-1px);
+          box-shadow: 0 0 30px rgba(0, 255, 204, 0.7);
+        }
+        .tac-launch-btn:disabled {
+          background: #334155;
+          color: #64748b;
+          cursor: not-allowed;
+          box-shadow: none;
+        }
+      </style>
+
+      <div class="tactical-map-card">
+        <div class="tactical-map-header">
+          <div class="tac-header-left">
+            <span class="tac-badge">WAR THUNDER TACTICAL MAP • CRUISE MISSILE COMMAND</span>
+            <h2 class="tac-title" data-i18n="tacticalMapTitle">CRUISE MISSILE STRIKE COORDINATION</h2>
+            <p class="tac-subtitle" data-i18n="tacticalMapSubtitle">Designate ground targets and hostile naval units within range on the tactical grid</p>
+          </div>
+          <button class="tac-close-btn" id="tac-btn-close">CLOSE [TAB / ESC]</button>
+        </div>
+
+        <div class="tactical-map-body">
+          <div class="tac-map-view">
+            <span class="tac-compass-n">N</span>
+            <canvas id="tactical-strike-canvas" width="600" height="600"></canvas>
+            <div class="tac-map-legend">
+              <div><span class="tac-legend-dot dot-ship"></span> <span data-i18n="friendlyVessel">Friendly Ship</span></div>
+              <div><span class="tac-legend-dot dot-target"></span> <span data-i18n="strikeTarget">Strike Target</span></div>
+              <div><span class="tac-legend-dot dot-range"></span> <span data-i18n="cruiseRange">Tomahawk Range (180m)</span></div>
+            </div>
+          </div>
+
+          <div class="tac-side-panel">
+            <!-- Weapon Status Section -->
+            <div class="tac-panel-section">
+              <div class="tac-section-title"><span data-i18n="weaponSystem">WEAPON SYSTEM</span> <span id="tac-missile-id">BGM-109</span></div>
+              <div class="tac-stat-row"><span class="tac-stat-label">MISSILE TYPE:</span> <span class="tac-stat-val">Tomahawk Cruise</span></div>
+              <div class="tac-stat-row"><span class="tac-stat-label">MAX RANGE:</span> <span class="tac-stat-val">180 m</span></div>
+              <div class="tac-stat-row"><span class="tac-stat-label">SALVO READY:</span> <span class="tac-stat-val" id="tac-ready-ammo">4 / 4</span></div>
+              <div class="tac-stat-row"><span class="tac-stat-label">RESERVE AMMO:</span> <span class="tac-stat-val" id="tac-reserve-ammo">8</span></div>
+            </div>
+
+            <!-- Designated Targets Section -->
+            <div class="tac-panel-section" style="flex: 1; display: flex; flex-direction: column;">
+              <div class="tac-section-title">
+                <span data-i18n="designatedTargets">ASSIGNED TARGETS</span>
+                <span id="tac-target-count">(0)</span>
+              </div>
+              <div class="tac-targets-list" id="tac-targets-container">
+                <div style="color: #64748b; font-size: 12px; font-style: italic; text-align: center; padding: 20px 0;">
+                  Click enemy bases, structures, or vessels on the map to assign cruise missile strike corridors.
+                </div>
+              </div>
+            </div>
+
+            <!-- Launch Validity Badge -->
+            <div class="tac-validity-box validity-select" id="tac-validity-badge">
+              SELECT TARGET(S) ON MAP
+            </div>
+
+            <!-- Launch Action Button -->
+            <button class="tac-launch-btn" id="tac-btn-launch" disabled>
+              LAUNCH SALVO (SPACE / LMB)
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    this.canvas = this.modalEl.querySelector('#tactical-strike-canvas');
+    this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+    this.targetsContainer = this.modalEl.querySelector('#tac-targets-container');
+    this.validityBadge = this.modalEl.querySelector('#tac-validity-badge');
+    this.btnLaunch = this.modalEl.querySelector('#tac-btn-launch');
+    this.btnClose = this.modalEl.querySelector('#tac-btn-close');
+  }
+
+  _bindEvents() {
+    if (this.btnClose) {
+      this.btnClose.addEventListener('click', () => {
+        soundManager.playClick();
+        this.close();
+      });
+    }
+
+    if (this.btnLaunch) {
+      this.btnLaunch.addEventListener('click', () => {
+        this.launchSalvo();
+      });
+    }
+
+    if (this.canvas) {
+      this.canvas.addEventListener('mousemove', (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        const scaleX = this.canvas.width / rect.width;
+        const scaleY = this.canvas.height / rect.height;
+        this.mouseCanvasPos = {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+        this._updateHoverState();
+      });
+
+      this.canvas.addEventListener('mouseleave', () => {
+        this.mouseCanvasPos = { x: -1, y: -1 };
+        this.hoveredTarget = null;
+      });
+
+      this.canvas.addEventListener('click', (e) => {
+        if (this.hoveredTarget) {
+          this.toggleTarget(this.hoveredTarget);
+        }
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (this.visible && (e.code === 'Tab' || e.code === 'Escape')) {
+        e.preventDefault();
+        this.close();
+      } else if (this.visible && (e.code === 'Space' || e.code === 'Enter')) {
+        if (!e.repeat && this._isSalvoValid().isValid) {
+          e.preventDefault();
+          this.launchSalvo();
+        }
+      }
+    });
+  }
+
+  isOpen() {
+    return this.visible;
+  }
+
+  open(gameState, playerUnit) {
+    this.gameState = gameState;
+    this.playerUnit = playerUnit;
+    this.visible = true;
+    if (this.modalEl) {
+      this.modalEl.classList.remove('hidden');
+    }
+
+    this.updateTargetDistances();
+    this.renderTargetsList();
+    this.updateWeaponStatus();
+    this._startRenderLoop();
+
+    soundManager.playSelect();
+  }
+
+  close() {
+    this.visible = false;
+    if (this.modalEl) {
+      this.modalEl.classList.add('hidden');
+    }
+    if (this.animationFrameId && typeof cancelAnimationFrame !== 'undefined') {
+      cancelAnimationFrame(this.animationFrameId);
+      this.animationFrameId = null;
+    }
+  }
+
+  toggle(gameState, playerUnit) {
+    if (this.visible) {
+      this.close();
+    } else {
+      this.open(gameState, playerUnit);
+    }
+  }
+
+  getCruiseMissileWeapon() {
+    if (!this.playerUnit || !this.playerUnit.weapons) return null;
+    return this.playerUnit.weapons.find(w => w.id === 'ship_cruise_missile' || w.id === 'bomber_guided_heavy_bomb') ||
+           this.playerUnit.weapons.find(w => w.category?.includes('cruise') || w.category?.includes('guided bomb')) ||
+           null;
+  }
+
+  updateWeaponStatus() {
+    const wpn = this.getCruiseMissileWeapon();
+    const readyEl = this.modalEl ? this.modalEl.querySelector('#tac-ready-ammo') : null;
+    const resEl = this.modalEl ? this.modalEl.querySelector('#tac-reserve-ammo') : null;
+    const idEl = this.modalEl ? this.modalEl.querySelector('#tac-missile-id') : null;
+
+    if (wpn) {
+      if (readyEl) readyEl.textContent = `${wpn.currentAmmo} / ${wpn.magazineSize || 4}`;
+      if (resEl) resEl.textContent = `${wpn.reserveAmmo || 0}`;
+      if (idEl) idEl.textContent = wpn.displayName || 'BGM-109 Tomahawk';
+      this.maxCruiseRange = wpn.range || 180.0;
+    }
+    this.updateValidity();
+  }
+
+  updateTargetDistances() {
+    if (!this.playerUnit) return;
+    const pPos = this.playerUnit.position;
+
+    for (const tgt of this.selectedTargets) {
+      const dx = tgt.position.x - pPos.x;
+      const dz = tgt.position.z - pPos.z;
+      tgt.distance = Math.round(Math.hypot(dx, dz));
+      tgt.inRange = (tgt.distance <= this.maxCruiseRange);
+    }
+  }
+
+  toggleTarget(target) {
+    const idx = this.selectedTargets.findIndex(t => t.id === target.id);
+    if (idx >= 0) {
+      this.selectedTargets.splice(idx, 1);
+      soundManager.playClick();
+    } else {
+      this.selectedTargets.push(target);
+      soundManager.playRadarLock();
+    }
+    this.updateTargetDistances();
+    this.renderTargetsList();
+    this.updateValidity();
+  }
+
+  removeTarget(targetId) {
+    const idx = this.selectedTargets.findIndex(t => t.id === targetId);
+    if (idx >= 0) {
+      this.selectedTargets.splice(idx, 1);
+      soundManager.playClick();
+      this.renderTargetsList();
+      this.updateValidity();
+    }
+  }
+
+  clearTargets() {
+    this.selectedTargets = [];
+    this.renderTargetsList();
+    this.updateValidity();
+  }
+
+  _isSalvoValid() {
+    const wpn = this.getCruiseMissileWeapon();
+    if (!wpn) return { isValid: false, reason: 'NO_WEAPON' };
+    if (this.selectedTargets.length === 0) return { isValid: false, reason: 'NO_TARGETS' };
+    if (wpn.currentAmmo <= 0) return { isValid: false, reason: 'NO_AMMO' };
+    if (!wpn.isReady && !wpn.isReady()) return { isValid: false, reason: 'RELOADING', reloadTime: wpn.reloadTimer || 0 };
+
+    const hasOutOfRange = this.selectedTargets.some(t => !t.inRange);
+    if (hasOutOfRange) return { isValid: false, reason: 'OUT_OF_RANGE' };
+
+    return { isValid: true, reason: 'READY' };
+  }
+
+  updateValidity() {
+    const check = this._isSalvoValid();
+    const countEl = this.modalEl ? this.modalEl.querySelector('#tac-target-count') : null;
+    if (countEl) countEl.textContent = `(${this.selectedTargets.length})`;
+
+    if (!this.validityBadge || !this.btnLaunch) return;
+
+    if (check.reason === 'NO_TARGETS') {
+      this.validityBadge.className = 'tac-validity-box validity-select';
+      this.validityBadge.textContent = 'SELECT TARGET(S) ON MAP';
+      this.btnLaunch.disabled = true;
+    } else if (check.reason === 'OUT_OF_RANGE') {
+      this.validityBadge.className = 'tac-validity-box validity-out-range';
+      this.validityBadge.textContent = `TARGET OUT OF RANGE (> ${this.maxCruiseRange}m)`;
+      this.btnLaunch.disabled = true;
+    } else if (check.reason === 'RELOADING') {
+      this.validityBadge.className = 'tac-validity-box validity-reloading';
+      this.validityBadge.textContent = 'VLS CANISTERS RELOADING...';
+      this.btnLaunch.disabled = true;
+    } else if (check.reason === 'NO_AMMO') {
+      this.validityBadge.className = 'tac-validity-box validity-no-ammo';
+      this.validityBadge.textContent = 'NO CRUISE MISSILES REMAINING';
+      this.btnLaunch.disabled = true;
+    } else if (check.isValid) {
+      this.validityBadge.className = 'tac-validity-box validity-ready';
+      this.validityBadge.textContent = `STRIKE READY • PRESS FIRE (${this.selectedTargets.length} TARGETS)`;
+      this.btnLaunch.disabled = false;
+    }
+  }
+
+  renderTargetsList() {
+    if (!this.targetsContainer) return;
+    this.targetsContainer.innerHTML = '';
+
+    if (this.selectedTargets.length === 0) {
+      this.targetsContainer.innerHTML = `
+        <div style="color: #64748b; font-size: 12px; font-style: italic; text-align: center; padding: 20px 0;">
+          Click enemy bases, structures, or vessels on the map to assign cruise missile strike corridors.
+        </div>
+      `;
+      return;
+    }
+
+    this.selectedTargets.forEach((tgt, i) => {
+      const card = document.createElement('div');
+      card.className = `tac-target-card ${tgt.inRange ? '' : 'out-of-range'}`;
+
+      const locName = (i18n.lang === 'fa' && tgt.nameFa) ? tgt.nameFa : tgt.name;
+      const statusText = tgt.inRange ? `${tgt.distance}m [IN RANGE]` : `${tgt.distance}m [OUT OF RANGE]`;
+
+      card.innerHTML = `
+        <span class="tac-tgt-num">[${i + 1}]</span>
+        <div class="tac-tgt-info">
+          <span class="tac-tgt-name">${locName}</span>
+          <span class="tac-tgt-dist">${statusText}</span>
+        </div>
+        <span class="tac-tgt-del" title="Remove target">&times;</span>
+      `;
+
+      card.querySelector('.tac-tgt-del').addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.removeTarget(tgt.id);
+      });
+
+      this.targetsContainer.appendChild(card);
+    });
+  }
+
+  launchSalvo() {
+    const check = this._isSalvoValid();
+    if (!check.isValid) return;
+
+    const wpn = this.getCruiseMissileWeapon();
+    if (!wpn || !this.playerUnit || !this.gameState) return;
+
+    const numMissilesToFire = Math.min(wpn.currentAmmo, this.selectedTargets.length);
+    if (numMissilesToFire <= 0) return;
+
+    soundManager.playMissileLaunch();
+
+    for (let i = 0; i < numMissilesToFire; i++) {
+      const tgt = this.selectedTargets[i % this.selectedTargets.length];
+      wpn.discharge();
+
+      // Launch position from ship launch points
+      const lPoints = this.playerUnit.launchPoints || [];
+      const activeLp = lPoints.length > 0 ? lPoints[i % lPoints.length] : { offset: { x: 0, y: 2.2, z: 8.0 } };
+      const startPos = this.playerUnit.transformLocalOffsetToWorld ?
+                       this.playerUnit.transformLocalOffsetToWorld(activeLp.offset) :
+                       { x: this.playerUnit.position.x, y: this.playerUnit.position.y + 2.2, z: this.playerUnit.position.z };
+
+      const proj = new Projectile({
+        sourceUnitId: this.playerUnit.id,
+        sourceType: this.playerUnit.type,
+        targetUnitId: (tgt.type === 'unit') ? tgt.id : null,
+        targetStructureId: (tgt.type === 'structure') ? tgt.id : null,
+        team: this.playerUnit.team,
+        startPosition: startPos,
+        targetPosition: { ...tgt.position },
+        speed: wpn.speed || 85,
+        damage: wpn.damage || 180,
+        projectileType: 'missile',
+        category: 'land-attack cruise missile',
+        fuseType: 'impact',
+        seekerCone: 75,
+        isCruiseMissile: true,
+        cruiseAltitude: 12.0,
+        gravity: 0,
+        velocity: { x: 0, y: 32.0, z: 0 }, // VLS vertical boost
+        blastRadius: wpn.blastRadius || 10.0,
+        guidance: 'inertial+terminal',
+        turnRate: 1.4,
+        vfxKey: 'vfx_missile_cruise',
+        sfxKey: 'sfx_missile_launch'
+      });
+
+      this.gameState.addProjectile(proj);
+    }
+
+    if (this.onLaunchSalvo) {
+      this.onLaunchSalvo({
+        targets: [...this.selectedTargets],
+        count: numMissilesToFire
+      });
+    }
+
+    this.updateWeaponStatus();
+    this.close();
+  }
+
+  _startRenderLoop() {
+    if (typeof requestAnimationFrame === 'undefined' || !this.canvas) return;
+    const render = () => {
+      if (!this.visible) return;
+      this.pulsePhase += 0.05;
+      this._drawTacticalMap();
+      this.animationFrameId = requestAnimationFrame(render);
+    };
+    render();
+  }
+
+  _updateHoverState() {
+    if (!this.gameState || !this.canvas) return;
+    const mapData = this.gameState.getTacticalMapData();
+    if (!mapData) return;
+
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    const bounds = mapData.bounds || { minX: -1400, maxX: 1400, minZ: -1350, maxZ: 1350 };
+    const maxExtent = Math.max(Math.abs(bounds.minX), Math.abs(bounds.maxX), Math.abs(bounds.minZ), Math.abs(bounds.maxZ)) * 1.15;
+
+    const worldToCanvas = (wx, wz) => ({
+      x: w * 0.5 + (wx / maxExtent) * (w * 0.44),
+      y: h * 0.5 + (wz / maxExtent) * (h * 0.44)
+    });
+
+    let foundTarget = null;
+
+    // 1. Check enemy structures
+    const structures = mapData.structures || [];
+    for (const st of structures) {
+      if (st.team !== 'player' && !st.isDestroyed) {
+        const c = worldToCanvas(st.position.x, st.position.z);
+        const d = Math.hypot(this.mouseCanvasPos.x - c.x, this.mouseCanvasPos.y - c.y);
+        if (d <= 14) {
+          foundTarget = {
+            id: st.id,
+            type: 'structure',
+            name: st.name,
+            nameFa: st.nameFa,
+            position: { ...st.position }
+          };
+          break;
+        }
+      }
+    }
+
+    // 2. Check enemy units
+    if (!foundTarget) {
+      const units = mapData.units || [];
+      for (const u of units) {
+        if (u.team !== 'player' && u.health > 0) {
+          const c = worldToCanvas(u.position.x, u.position.z);
+          const d = Math.hypot(this.mouseCanvasPos.x - c.x, this.mouseCanvasPos.y - c.y);
+          if (d <= 14) {
+            foundTarget = {
+              id: u.id,
+              type: 'unit',
+              name: `Enemy ${u.type.toUpperCase()}`,
+              nameFa: `واحد متخاصم ${u.type}`,
+              position: { x: u.position.x, y: 0, z: u.position.z }
+            };
+            break;
+          }
+        }
+      }
+    }
+
+    this.hoveredTarget = foundTarget;
+    this.canvas.style.cursor = foundTarget ? 'pointer' : 'crosshair';
+  }
+
+  _drawTacticalMap() {
+    const ctx = this.ctx;
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. CRT Radar Grid Background
+    const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 40, w * 0.5, h * 0.5, w * 0.52);
+    bgGrad.addColorStop(0, '#0a1420');
+    bgGrad.addColorStop(0.7, '#050c14');
+    bgGrad.addColorStop(1, '#020509');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    const mapData = this.gameState ? this.gameState.getTacticalMapData() : null;
+    if (!mapData) return;
+
+    const bounds = mapData.bounds || { minX: -1400, maxX: 1400, minZ: -1350, maxZ: 1350 };
+    const maxExtent = Math.max(Math.abs(bounds.minX), Math.abs(bounds.maxX), Math.abs(bounds.minZ), Math.abs(bounds.maxZ)) * 1.15;
+
+    const worldToCanvas = (wx, wz) => ({
+      x: w * 0.5 + (wx / maxExtent) * (w * 0.44),
+      y: h * 0.5 + (wz / maxExtent) * (h * 0.44)
+    });
+
+    const metersToPixels = (m) => (m / maxExtent) * (w * 0.44);
+
+    // 2. Coordinate Grid Lines
+    ctx.strokeStyle = 'rgba(0, 255, 204, 0.08)';
+    ctx.lineWidth = 1;
+    const cols = 8;
+    for (let i = 1; i < cols; i++) {
+      const gx = (w / cols) * i;
+      ctx.beginPath();
+      ctx.moveTo(gx, 0); ctx.lineTo(gx, h);
+      ctx.stroke();
+
+      const gy = (h / cols) * i;
+      ctx.beginPath();
+      ctx.moveTo(0, gy); ctx.lineTo(w, gy);
+      ctx.stroke();
+    }
+
+    // 3. Draw Sinai Gulf / Ocean Contours
+    ctx.fillStyle = 'rgba(14, 116, 144, 0.12)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.5, w * 0.42, h * 0.40, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 4. Player Ship Position & Cruise Missile Range Ring
+    if (this.playerUnit) {
+      const pCanvas = worldToCanvas(this.playerUnit.position.x, this.playerUnit.position.z);
+      const rangePx = metersToPixels(this.maxCruiseRange);
+
+      // Max Range Circle (Green dashed)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.arc(pCanvas.x, pCanvas.y, rangePx, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Soft range fill
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.03)';
+      ctx.fill();
+      ctx.restore();
+
+      // Player Ship Icon
+      ctx.save();
+      ctx.translate(pCanvas.x, pCanvas.y);
+      ctx.rotate(this.playerUnit.heading || 0);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -9);
+      ctx.lineTo(5, 7);
+      ctx.lineTo(0, 4);
+      ctx.lineTo(-5, 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Ship Label
+      ctx.font = '700 11px Rajdhani, sans-serif';
+      ctx.fillStyle = '#38bdf8';
+      ctx.textAlign = 'center';
+      ctx.fillText('YOU (WARSHIP)', pCanvas.x, pCanvas.y + 16);
+    }
+
+    // 5. Enemy Structures
+    const structures = mapData.structures || [];
+    for (const st of structures) {
+      if (st.isDestroyed) continue;
+      const sc = worldToCanvas(st.position.x, st.position.z);
+      const isPlayer = (st.team === 'player');
+      const isSelected = this.selectedTargets.some(t => t.id === st.id);
+
+      ctx.save();
+      if (isSelected) {
+        // Selection Reticle
+        ctx.strokeStyle = '#00ffcc';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(sc.x - 10, sc.y - 10, 20, 20);
+
+        // Sequence badge
+        const sIdx = this.selectedTargets.findIndex(t => t.id === st.id) + 1;
+        ctx.fillStyle = '#00ffcc';
+        ctx.fillRect(sc.x + 8, sc.y - 14, 16, 12);
+        ctx.fillStyle = '#021a14';
+        ctx.font = '800 10px Rajdhani, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(sIdx), sc.x + 16, sc.y - 5);
+      }
+
+      ctx.fillStyle = isPlayer ? '#38bdf8' : '#ef4444';
+      ctx.strokeStyle = isPlayer ? '#7dd3fc' : '#f87171';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(sc.x, sc.y, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = '600 10px Rajdhani, sans-serif';
+      ctx.fillStyle = isPlayer ? '#93c5fd' : '#fca5a5';
+      ctx.textAlign = 'center';
+      const locStName = (i18n.lang === 'fa' && st.nameFa) ? st.nameFa : st.name;
+      ctx.fillText(locStName, sc.x, sc.y + 14);
+      ctx.restore();
+    }
+
+    // 6. Units
+    const units = mapData.units || [];
+    for (const u of units) {
+      if (u.id === this.playerUnit?.id) continue;
+      const uc = worldToCanvas(u.position.x, u.position.z);
+      const isPlayer = (u.team === 'player');
+      const isSelected = this.selectedTargets.some(t => t.id === u.id);
+
+      ctx.save();
+      if (isSelected) {
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(uc.x - 9, uc.y - 9, 18, 18);
+
+        const sIdx = this.selectedTargets.findIndex(t => t.id === u.id) + 1;
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(uc.x + 8, uc.y - 14, 16, 12);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 10px Rajdhani, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(sIdx), uc.x + 16, uc.y - 5);
+      }
+
+      ctx.fillStyle = isPlayer ? '#38bdf8' : '#f87171';
+      ctx.beginPath();
+      ctx.arc(uc.x, uc.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 7. Hover Indicator
+    if (this.hoveredTarget) {
+      const hc = worldToCanvas(this.hoveredTarget.position.x, this.hoveredTarget.position.z);
+      ctx.save();
+      ctx.strokeStyle = '#00ffcc';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(hc.x, hc.y, 12 + Math.sin(this.pulsePhase * 4) * 2, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+}

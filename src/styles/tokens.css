@@ -1,0 +1,96 @@
+/**
+ * Iron Horizon - Central Design Tokens (Military Tactical Theme)
+ * Dark, harsh, adult military aesthetic: near-black charcoal, desaturated olive,
+ * cold steel gray, tactical green phosphor, and single warning amber/red accent.
+ */
+
+:root {
+  /* =========================================================================
+     1. Surfaces & Backgrounds (Near-black / Charcoal / Deep Void)
+     ========================================================================= */
+  --bg-void: #040608;
+  --bg-panel: rgba(10, 14, 18, 0.94);
+  --bg-panel-solid: #0a0e12;
+  --bg-panel-dark: rgba(6, 9, 12, 0.96);
+  --bg-surface: #10161d;
+  --bg-surface-elevated: #161e27;
+  --bg-surface-hover: rgba(35, 47, 59, 0.65);
+  --bg-surface-active: rgba(45, 60, 75, 0.75);
+
+  /* Subtle tactical grid background pattern */
+  --grid-pattern: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+
+  /* =========================================================================
+     2. Military Materials (Desaturated Olive & Cold Steel Gray)
+     ========================================================================= */
+  --military-olive: #454d3d;
+  --military-olive-bright: #626d57;
+  --military-olive-dim: #23291f;
+  --military-olive-surface: rgba(69, 77, 61, 0.25);
+
+  --military-steel-100: #e2e8f0;
+  --military-steel-200: #cbd5e1;
+  --military-steel-300: #94a3b8;
+  --military-steel-400: #64748b;
+  --military-steel-500: #475569;
+  --military-steel-600: #334155;
+  --military-steel-700: #1e293b;
+  --military-steel-800: #0f172a;
+
+  /* Thin 1px technical borders */
+  --military-border: rgba(100, 116, 139, 0.35);
+  --military-border-dim: rgba(71, 85, 105, 0.25);
+  --military-border-bright: rgba(148, 163, 184, 0.65);
+  --military-border-focus: rgba(229, 169, 60, 0.75);
+
+  /* =========================================================================
+     3. Functional Accents: Tactical Phosphor Green & Amber / Muted Red
+     ========================================================================= */
+  /* Tactical Phosphor Green (Friendly, Nominal, Radar) */
+  --tac-green: #3dd68c;
+  --tac-green-bright: #4ade80;
+  --tac-green-dim: rgba(61, 214, 140, 0.16);
+  --tac-green-border: rgba(61, 214, 140, 0.45);
+  --tac-green-glow: 0 0 10px rgba(61, 214, 140, 0.35);
+
+  /* Warning Amber (Caution, Hostile Secondary, Threat Aim) */
+  --accent-amber: #e5a93c;
+  --accent-amber-bright: #f59e0b;
+  --accent-amber-dim: rgba(229, 169, 60, 0.16);
+  --accent-amber-border: rgba(229, 169, 60, 0.55);
+  --accent-amber-glow: 0 0 12px rgba(229, 169, 60, 0.4);
+
+  /* Muted Combat Red (Critical, Hostile Primary, Destroyed) */
+  --accent-red-muted: #b93b3b;
+  --accent-red-bright: #dc3545;
+  --accent-red-dim: rgba(185, 59, 59, 0.2);
+  --accent-red-border: rgba(185, 59, 59, 0.55);
+
+  /* =========================================================================
+     4. Typography
+     ========================================================================= */
+  --font-display: 'Chakra Petch', 'Segoe UI', -apple-system, sans-serif;
+  --font-mono: 'Share Tech Mono', 'Consolas', 'Courier New', monospace;
+  --font-persian: 'Vazirmatn', system-ui, sans-serif;
+  --font-body: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Letter Spacing */
+  --letter-spacing-wide: 0.22em;
+  --letter-spacing-ultra: 0.32em;
+  --letter-spacing-mono: 0.08em;
+
+  /* =========================================================================
+     5. Angular Cut-Corner Chamfers (clip-path polygons)
+     ========================================================================= */
+  --cut-corner-sm: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  --cut-corner-md: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --cut-corner-lg: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  --cut-corner-btn: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  --cut-corner-badge: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+
+  /* Shadows */
+  --shadow-tactical: 0 12px 36px rgba(0, 0, 0, 0.85);
+  --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.7);
+}

@@ -1,0 +1,3730 @@
+{
+  "defaultMap": "desert_outpost",
+  "maps": [
+    {
+      "id": "procedural_island",
+      "name": "Iron Atoll",
+      "nameFa": "جزیره آهن (آب‌سنگ استوایی)",
+      "previewImage": "/images/map_previews/procedural_island.png",
+      "assetSize": "0.00 MB",
+      "loadTimeEst": "~2ms",
+      "description": "Tropical volcanic atoll surrounded by open ocean",
+      "descriptionFa": "آب‌سنگ آتشفشانی استوایی احاطه‌شده توسط اقیانوس بی‌کران",
+      "type": "procedural",
+      "terrainGenerator": "perlin_island",
+      "scale": 1,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "originOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "seaLevel": 0,
+      "size": {
+        "width": 200,
+        "height": 22,
+        "depth": 200
+      },
+      "playableBounds": {
+        "type": "circle",
+        "radius": 140,
+        "warningRadius": 115,
+        "minX": -140,
+        "maxX": 140,
+        "minZ": -140,
+        "maxZ": 140,
+        "flightCeiling": 95
+      },
+      "spawnPoints": {
+        "player": {
+          "land": {
+            "x": 10,
+            "y": 5,
+            "z": 5,
+            "heading": 0
+          },
+          "sea": {
+            "x": -85,
+            "y": 0,
+            "z": -40,
+            "heading": 1.2
+          },
+          "air": {
+            "x": 0,
+            "y": 35,
+            "z": 0,
+            "heading": 0
+          }
+        },
+        "enemy": {
+          "land": {
+            "x": 45,
+            "y": 7,
+            "z": -35,
+            "heading": 3.14
+          },
+          "sea": {
+            "x": 80,
+            "y": 0,
+            "z": 65,
+            "heading": -1.8
+          },
+          "air": {
+            "x": 60,
+            "y": 38,
+            "z": -50,
+            "heading": 3.14
+          }
+        }
+      },
+      "bases": {
+        "player": {
+          "airfield": {
+            "id": "base_island_player_airfield",
+            "type": "airfield",
+            "name": "Atoll Airfield Strip",
+            "nameFa": "باند فرودگاه آب‌سنگ آتول",
+            "team": "player",
+            "position": {
+              "x": 0,
+              "y": 5.2,
+              "z": 0
+            },
+            "runway": {
+              "id": "spawn_island_player_runway",
+              "name": "Atoll Runway 01",
+              "nameFa": "باند پرواز شماره ۱",
+              "start": {
+                "x": -25,
+                "y": 5.2,
+                "z": 0
+              },
+              "end": {
+                "x": 25,
+                "y": 5.2,
+                "z": 0
+              },
+              "heading": 1.5708,
+              "width": 14,
+              "length": 50,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_island_player_air",
+              "name": "Air Ingress West",
+              "nameFa": "ورود هوایی غرب",
+              "position": {
+                "x": -45,
+                "y": 40,
+                "z": 0
+              },
+              "heading": 1.5708,
+              "speed": 28,
+              "altitude": 40,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_isl_p_radar",
+                "name": "Early Warning Radar Tower",
+                "nameFa": "دکل رادار هشدار زودهنگام",
+                "type": "radar",
+                "position": {
+                  "x": -15,
+                  "y": 6,
+                  "z": 12
+                },
+                "hp": 250,
+                "maxHp": 250,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_isl_p_depot",
+                "name": "Fuel Storage Bunkers",
+                "nameFa": "مخازن سوخت جزیره",
+                "type": "depot",
+                "position": {
+                  "x": 15,
+                  "y": 5.5,
+                  "z": 12
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_island_player_ground",
+            "type": "ground_base",
+            "name": "Island Defense Garrison",
+            "nameFa": "پادگان دفاعی جزیره",
+            "team": "player",
+            "position": {
+              "x": 10,
+              "y": 5,
+              "z": 15
+            },
+            "spawnPoint": {
+              "id": "spawn_island_player_ground",
+              "name": "Island Ground Staging Point",
+              "nameFa": "پایگاه زرهی جزیره",
+              "position": {
+                "x": 10,
+                "y": 5,
+                "z": 15
+              },
+              "radius": 15,
+              "heading": 0,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_isl_p_hq",
+                "name": "Command Post Bunker",
+                "nameFa": "سنگر فرماندهی مقر اصلی",
+                "type": "bunker",
+                "position": {
+                  "x": 8,
+                  "y": 5.5,
+                  "z": 22
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_island_player_naval",
+            "type": "naval_port",
+            "name": "Western Lagoon Pier",
+            "nameFa": "اسکله لاگون غربی",
+            "team": "player",
+            "position": {
+              "x": -85,
+              "y": 0,
+              "z": -40
+            },
+            "spawnPoint": {
+              "id": "spawn_island_player_naval",
+              "name": "Western Deepwater Anchorage",
+              "nameFa": "لنگرگاه غربی ناوچه",
+              "position": {
+                "x": -85,
+                "y": 0,
+                "z": -40
+              },
+              "radius": 20,
+              "heading": 1.2,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_isl_p_pier",
+                "name": "Lagoon Dock Pier",
+                "nameFa": "اسکله بارگیری دریایی",
+                "type": "pier",
+                "position": {
+                  "x": -72,
+                  "y": 1.5,
+                  "z": -35
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        },
+        "enemy": {
+          "airfield": {
+            "id": "base_island_enemy_airfield",
+            "type": "airfield",
+            "name": "Eastern Red Airfield",
+            "nameFa": "باند هوایی شرقی دشمن",
+            "team": "enemy",
+            "position": {
+              "x": 40,
+              "y": 6.8,
+              "z": -40
+            },
+            "runway": {
+              "id": "spawn_island_enemy_runway",
+              "name": "Runway East",
+              "nameFa": "باند پرواز شرقی",
+              "start": {
+                "x": 60,
+                "y": 6.8,
+                "z": -40
+              },
+              "end": {
+                "x": 20,
+                "y": 6.8,
+                "z": -40
+              },
+              "heading": -1.5708,
+              "width": 14,
+              "length": 50,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_island_enemy_air",
+              "name": "Air Ingress East",
+              "nameFa": "ورود هوایی شرق",
+              "position": {
+                "x": 75,
+                "y": 42,
+                "z": -40
+              },
+              "heading": -1.5708,
+              "speed": 28,
+              "altitude": 42,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_isl_e_radar",
+                "name": "Hostile Island Radar",
+                "nameFa": "رادار جزیره‌ای متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 45,
+                  "y": 7.5,
+                  "z": -52
+                },
+                "hp": 250,
+                "maxHp": 250,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_island_enemy_ground",
+            "type": "ground_base",
+            "name": "Hostile Ridge Garrison",
+            "nameFa": "مقر تپه‌ای متخاصم",
+            "team": "enemy",
+            "position": {
+              "x": 45,
+              "y": 7,
+              "z": -25
+            },
+            "spawnPoint": {
+              "id": "spawn_island_enemy_ground",
+              "name": "Hostile Staging Ground",
+              "nameFa": "منطقه استقرار زرهی دشمن",
+              "position": {
+                "x": 45,
+                "y": 7,
+                "z": -25
+              },
+              "radius": 15,
+              "heading": 3.14,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_isl_e_hq",
+                "name": "Hostile Bunker HQ",
+                "nameFa": "سنگر فرماندهی متخاصم",
+                "type": "bunker",
+                "position": {
+                  "x": 50,
+                  "y": 7.5,
+                  "z": -18
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_island_enemy_naval",
+            "type": "naval_port",
+            "name": "Eastern Reef Harbor",
+            "nameFa": "بندر صخره‌ای شرقی متخاصم",
+            "team": "enemy",
+            "position": {
+              "x": 80,
+              "y": 0,
+              "z": 65
+            },
+            "spawnPoint": {
+              "id": "spawn_island_enemy_naval",
+              "name": "Eastern Deepwater Anchorage",
+              "nameFa": "لنگرگاه شرقی متخاصم",
+              "position": {
+                "x": 80,
+                "y": 0,
+                "z": 65
+              },
+              "radius": 20,
+              "heading": -1.8,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_isl_e_pier",
+                "name": "Hostile Harbor Pier",
+                "nameFa": "اسکله بندری متخاصم",
+                "type": "pier",
+                "position": {
+                  "x": 72,
+                  "y": 1.5,
+                  "z": 55
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        }
+      },
+      "weatherPreset": "clear",
+      "defaultTimeOfDay": "noon",
+      "aiNav": {
+        "navNodes": [
+          {
+            "id": "node_center",
+            "x": 0,
+            "z": 0,
+            "type": "chokepoint",
+            "priority": 1
+          },
+          {
+            "id": "node_p_flank",
+            "x": -49,
+            "z": 35,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_e_flank",
+            "x": 49,
+            "z": -35,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_north_bay",
+            "x": 0,
+            "z": -70,
+            "type": "naval_transit",
+            "priority": 0.8
+          },
+          {
+            "id": "node_south_bay",
+            "x": 0,
+            "z": 70,
+            "type": "naval_transit",
+            "priority": 0.8
+          }
+        ],
+        "combatHotspots": [
+          {
+            "x": 0,
+            "z": 0,
+            "radius": 120,
+            "label": "Central Strategic Sector"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desert_outpost",
+      "name": "Sinai Gulf",
+      "nameFa": "خلیج سینا (پایگاه صحرایی)",
+      "previewImage": "/images/map_previews/desert_outpost.png",
+      "assetSize": "3.35 MB",
+      "loadTimeEst": "~180ms",
+      "description": "Vast desert peninsula with mountain passes and navigable gulf",
+      "descriptionFa": "شبه‌جزیره صخره‌ای با تنگه‌های کوهستانی و خلیج عمیق دریایی",
+      "type": "glb",
+      "glbPath": "/models/desert_map.glb",
+      "collisionMeshName": "DesertMap.obj.cleaner.materialmerger.gles",
+      "scale": 40,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "originOffset": {
+        "x": 106.82,
+        "y": 0,
+        "z": -72.72
+      },
+      "seaLevel": 0,
+      "size": {
+        "width": 2433.2,
+        "height": 163.2,
+        "depth": 2182.4
+      },
+      "modelDimensions": {
+        "raw": {
+          "x": 60.83,
+          "y": 4.08,
+          "z": 54.56
+        },
+        "scaled": {
+          "x": 2433.2,
+          "y": 163.2,
+          "z": 2182.4
+        }
+      },
+      "playableBounds": {
+        "type": "rectangle",
+        "radius": 1500,
+        "warningRadius": 1300,
+        "minX": -1400,
+        "maxX": 1400,
+        "minZ": -1350,
+        "maxZ": 1350,
+        "flightCeiling": 320
+      },
+      "navigableWaterMinDepth": 4,
+      "maxTankSlope": 0.55,
+      "spawnPoints": {
+        "player": {
+          "land": {
+            "x": -350,
+            "y": 41.4,
+            "z": 50,
+            "heading": 1.4
+          },
+          "sea": {
+            "x": 300,
+            "y": 0,
+            "z": 500,
+            "heading": -0.8
+          },
+          "air": {
+            "x": -350,
+            "y": 85,
+            "z": 50,
+            "heading": 1.4
+          }
+        },
+        "enemy": {
+          "land": {
+            "x": 250,
+            "y": 30.8,
+            "z": -100,
+            "heading": -1.7
+          },
+          "sea": {
+            "x": 600,
+            "y": 0,
+            "z": 450,
+            "heading": 2.2
+          },
+          "air": {
+            "x": 250,
+            "y": 85,
+            "z": -100,
+            "heading": -1.7
+          }
+        }
+      },
+      "bases": {
+        "player": {
+          "airfield": {
+            "id": "base_sinai_player_airfield",
+            "type": "airfield",
+            "name": "Sinai Forward Airfield Alpha",
+            "nameFa": "پایگاه هوایی پیشرو آلفا (سینا)",
+            "team": "player",
+            "position": {
+              "x": -420,
+              "y": 42,
+              "z": 120
+            },
+            "runway": {
+              "id": "spawn_sinai_player_runway",
+              "name": "Runway 09L (Takeoff)",
+              "nameFa": "باند پرواز ۰۹ چپ (برخاست)",
+              "start": {
+                "x": -520,
+                "y": 42,
+                "z": 120
+              },
+              "end": {
+                "x": -320,
+                "y": 42,
+                "z": 120
+              },
+              "heading": 1.5708,
+              "width": 24,
+              "length": 200,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_sinai_player_air",
+              "name": "Air Ingress Alpha (In-Flight)",
+              "nameFa": "ورود هوایی آلفا (در حال پرواز)",
+              "position": {
+                "x": -560,
+                "y": 90,
+                "z": 120
+              },
+              "heading": 1.5708,
+              "speed": 30,
+              "altitude": 90,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sinai_p_radar",
+                "name": "Early Warning Radar Tower",
+                "nameFa": "دکل رادار هشدار زودهنگام",
+                "type": "radar",
+                "position": {
+                  "x": -450,
+                  "y": 44,
+                  "z": 160
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_p_sam",
+                "name": "Airfield Point-Defense SAM",
+                "nameFa": "سامانه پدافند موشکی دفاع پایگاه",
+                "type": "sam",
+                "position": {
+                  "x": -390,
+                  "y": 43,
+                  "z": 80
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_p_fuel",
+                "name": "Aviation Fuel Storage Tank",
+                "nameFa": "مخزن سوخت هوانوردی",
+                "type": "depot",
+                "position": {
+                  "x": -480,
+                  "y": 42.5,
+                  "z": 150
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_p_hangar",
+                "name": "Primary Maintenance Hangar",
+                "nameFa": "آشیانه اصلی تعمیر و نگهداری جنگنده",
+                "type": "hangar",
+                "position": {
+                  "x": -360,
+                  "y": 42,
+                  "z": 155
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_sinai_player_ground",
+            "type": "ground_base",
+            "name": "Forward Army Operating Base Bravo",
+            "nameFa": "پایگاه زرهی عملیاتی براوو",
+            "team": "player",
+            "position": {
+              "x": -300,
+              "y": 41.5,
+              "z": -20
+            },
+            "spawnPoint": {
+              "id": "spawn_sinai_player_ground",
+              "name": "Armor Staging Ground Zone",
+              "nameFa": "مقر استقرار زرهی و دفاع ساحلی",
+              "position": {
+                "x": -300,
+                "y": 41.5,
+                "z": -20
+              },
+              "radius": 35,
+              "heading": 1.4,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sinai_p_hq",
+                "name": "Tactical Operations Command Post",
+                "nameFa": "مقر فرماندهی عملیات تاکتیکی",
+                "type": "bunker",
+                "position": {
+                  "x": -315,
+                  "y": 42,
+                  "z": -45
+                },
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
+                "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_p_gdepot",
+                "name": "Munitions & Repair Depot",
+                "nameFa": "انبار مهمات و تعمیرگاه زرهی",
+                "type": "depot",
+                "position": {
+                  "x": -275,
+                  "y": 41,
+                  "z": -10
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 70,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_sinai_player_naval",
+            "type": "naval_port",
+            "name": "Sinai Gulf Naval Base & Anchorage",
+            "nameFa": "لنگرگاه و پایگاه دریایی خلیج سینا",
+            "team": "player",
+            "position": {
+              "x": 280,
+              "y": 0,
+              "z": 520
+            },
+            "spawnPoint": {
+              "id": "spawn_sinai_player_naval",
+              "name": "Naval Deepwater Anchorage",
+              "nameFa": "لنگرگاه ناوگان آب‌های عمیق",
+              "position": {
+                "x": 280,
+                "y": 0,
+                "z": 520
+              },
+              "radius": 45,
+              "heading": -0.8,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sinai_p_nradar",
+                "name": "Coastal Surveillance Radar",
+                "nameFa": "سایت رادار نظارت ساحلی و سطحی",
+                "type": "radar",
+                "position": {
+                  "x": 230,
+                  "y": 8,
+                  "z": 490
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_p_pier",
+                "name": "Naval Refueling Berth Pier",
+                "nameFa": "اسکله سوخت‌رسانی و تسلیح ناوگان",
+                "type": "pier",
+                "position": {
+                  "x": 250,
+                  "y": 2,
+                  "z": 510
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        },
+        "enemy": {
+          "airfield": {
+            "id": "base_sinai_enemy_airfield",
+            "type": "airfield",
+            "name": "Sinai Red Star Airbase",
+            "nameFa": "پایگاه هوایی رد استار (دشمن)",
+            "team": "enemy",
+            "position": {
+              "x": 350,
+              "y": 31,
+              "z": -150
+            },
+            "runway": {
+              "id": "spawn_sinai_enemy_runway",
+              "name": "Runway 27R (Takeoff)",
+              "nameFa": "باند پرواز ۲۷ راست (برخاست)",
+              "start": {
+                "x": 450,
+                "y": 31,
+                "z": -150
+              },
+              "end": {
+                "x": 250,
+                "y": 31,
+                "z": -150
+              },
+              "heading": -1.5708,
+              "width": 24,
+              "length": 200,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_sinai_enemy_air",
+              "name": "Air Ingress Red (In-Flight)",
+              "nameFa": "ورود هوایی رد (در حال پرواز)",
+              "position": {
+                "x": 490,
+                "y": 90,
+                "z": -150
+              },
+              "heading": -1.5708,
+              "speed": 30,
+              "altitude": 90,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sinai_e_radar",
+                "name": "Hostile Early Warning Radar",
+                "nameFa": "رادار پیش‌اخطار متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 380,
+                  "y": 33,
+                  "z": -190
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_e_sam",
+                "name": "Airbase Defense SAM Battery",
+                "nameFa": "سامانه پدافند موشکی پایگاه هوایی متخاصم",
+                "type": "sam",
+                "position": {
+                  "x": 320,
+                  "y": 32,
+                  "z": -110
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_e_fuel",
+                "name": "Hostile Jet Fuel Depot",
+                "nameFa": "مخازن سوخت جت متخاصم",
+                "type": "depot",
+                "position": {
+                  "x": 410,
+                  "y": 31.5,
+                  "z": -180
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_e_hangar",
+                "name": "Hostile Main Hangar",
+                "nameFa": "آشیانه اصلی هواپیماهای متخاصم",
+                "type": "hangar",
+                "position": {
+                  "x": 290,
+                  "y": 31,
+                  "z": -185
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_sinai_enemy_ground",
+            "type": "ground_base",
+            "name": "Hostile Outpost Garrison",
+            "nameFa": "پادگان و سنگر خط‌مقدم متخاصم",
+            "team": "enemy",
+            "position": {
+              "x": 220,
+              "y": 31,
+              "z": -50
+            },
+            "spawnPoint": {
+              "id": "spawn_sinai_enemy_ground",
+              "name": "Hostile Armor Staging Zone",
+              "nameFa": "منطقه استقرار زرهی متخاصم",
+              "position": {
+                "x": 220,
+                "y": 31,
+                "z": -50
+              },
+              "radius": 35,
+              "heading": -1.7,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sinai_e_hq",
+                "name": "Hostile Command Post Bunker",
+                "nameFa": "سنگر فرماندهی متخاصم",
+                "type": "bunker",
+                "position": {
+                  "x": 235,
+                  "y": 32,
+                  "z": -25
+                },
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
+                "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_e_gdepot",
+                "name": "Hostile Munitions Storage",
+                "nameFa": "انبار تسلیحات زرهی متخاصم",
+                "type": "depot",
+                "position": {
+                  "x": 195,
+                  "y": 30.5,
+                  "z": -65
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 70,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_sinai_enemy_naval",
+            "type": "naval_port",
+            "name": "Hostile Gulf Naval Anchorage",
+            "nameFa": "لنگرگاه ناوگان متخاصم در خلیج",
+            "team": "enemy",
+            "position": {
+              "x": 620,
+              "y": 0,
+              "z": 460
+            },
+            "spawnPoint": {
+              "id": "spawn_sinai_enemy_naval",
+              "name": "Hostile Deepwater Anchorage",
+              "nameFa": "لنگرگاه ناوچه متخاصم",
+              "position": {
+                "x": 620,
+                "y": 0,
+                "z": 460
+              },
+              "radius": 45,
+              "heading": 2.2,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sinai_e_nradar",
+                "name": "Hostile Coastal Radar",
+                "nameFa": "رادار ساحلی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 570,
+                  "y": 7,
+                  "z": 430
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sinai_e_pier",
+                "name": "Hostile Harbor Fuel Berth",
+                "nameFa": "اسکله سوخت‌رسانی بندری متخاصم",
+                "type": "pier",
+                "position": {
+                  "x": 590,
+                  "y": 2,
+                  "z": 450
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        }
+      },
+      "weatherPreset": "clear",
+      "defaultTimeOfDay": "noon",
+      "aiNav": {
+        "navNodes": [
+          {
+            "id": "node_center",
+            "x": 0,
+            "z": 0,
+            "type": "chokepoint",
+            "priority": 1
+          },
+          {
+            "id": "node_p_flank",
+            "x": -420,
+            "z": 300,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_e_flank",
+            "x": 420,
+            "z": -300,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_north_bay",
+            "x": 0,
+            "z": -600,
+            "type": "naval_transit",
+            "priority": 0.8
+          },
+          {
+            "id": "node_south_bay",
+            "x": 0,
+            "z": 600,
+            "type": "naval_transit",
+            "priority": 0.8
+          }
+        ],
+        "combatHotspots": [
+          {
+            "x": 0,
+            "z": 0,
+            "radius": 120,
+            "label": "Central Strategic Sector"
+          }
+        ]
+      }
+    },
+    {
+      "id": "industrial_airbase",
+      "name": "Industrial Airbase",
+      "nameFa": "پایگاه هوایی و منطقه صنعتی",
+      "previewImage": "/images/map_previews/industrial_airbase.png",
+      "assetSize": "31.94 MB",
+      "loadTimeEst": "~18ms",
+      "description": "Tactical theatre with dynamic terrain and structured bases.",
+      "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
+      "type": "glb",
+      "glbPath": "/models/maps/industrial_airbase.glb",
+      "scale": 0.45,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "originOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "seaLevel": -25,
+      "navigableWaterMinDepth": 4,
+      "maxTankSlope": 0.55,
+      "size": {
+        "width": 1700,
+        "height": 180,
+        "depth": 1700
+      },
+      "playableBounds": {
+        "type": "circle",
+        "radius": 850,
+        "warningRadius": 748,
+        "minX": -850,
+        "maxX": 850,
+        "minZ": -850,
+        "maxZ": 850,
+        "flightCeiling": 220
+      },
+      "spawnPoints": {
+        "player": {
+          "land": {
+            "x": -382.5,
+            "y": 12,
+            "z": -212.5,
+            "heading": 0.8
+          },
+          "sea": {
+            "x": -595,
+            "y": -25,
+            "z": -425,
+            "heading": 0.5
+          },
+          "air": {
+            "x": -510,
+            "y": 65,
+            "z": -340,
+            "heading": 0.8
+          }
+        },
+        "enemy": {
+          "land": {
+            "x": 382.5,
+            "y": 12,
+            "z": 212.5,
+            "heading": -2.3
+          },
+          "sea": {
+            "x": 595,
+            "y": -25,
+            "z": 425,
+            "heading": -2.6
+          },
+          "air": {
+            "x": 510,
+            "y": 65,
+            "z": 340,
+            "heading": -2.3
+          }
+        }
+      },
+      "bases": {
+        "player": {
+          "airfield": {
+            "id": "base_industrial_airbase_p_airfield",
+            "type": "airfield",
+            "name": "Industrial Airbase Blue Airbase",
+            "nameFa": "پایگاه هوایی آبی پایگاه هوایی و منطقه صنعتی",
+            "team": "player",
+            "position": {
+              "x": -382.5,
+              "y": 12.2,
+              "z": -212.5
+            },
+            "runway": {
+              "id": "spawn_industrial_airbase_p_runway",
+              "name": "Runway 09L",
+              "nameFa": "باند پرواز شماره ۱",
+              "start": {
+                "x": -417.5,
+                "y": 12.2,
+                "z": -212.5
+              },
+              "end": {
+                "x": -347.5,
+                "y": 12.2,
+                "z": -212.5
+              },
+              "heading": 1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_industrial_airbase_p_air",
+              "name": "Air Ingress West",
+              "nameFa": "ورود هوایی غرب",
+              "position": {
+                "x": -510,
+                "y": 65,
+                "z": -340
+              },
+              "heading": 0.8,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_industrial_airbase_p_radar",
+                "name": "Airbase Radar Tower",
+                "nameFa": "دکل رادار پایگاه هوایی",
+                "type": "radar",
+                "position": {
+                  "x": -402.5,
+                  "y": 8,
+                  "z": -194.5
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_industrial_airbase_p_fuel",
+                "name": "Fuel Depot Storage",
+                "nameFa": "مخازن سوخت پایگاه",
+                "type": "depot",
+                "position": {
+                  "x": -362.5,
+                  "y": 7,
+                  "z": -194.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 70,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_industrial_airbase_p_ground",
+            "type": "ground_base",
+            "name": "Industrial Airbase Blue Garrison",
+            "nameFa": "پادگان زرهی آبی پایگاه هوایی و منطقه صنعتی",
+            "team": "player",
+            "position": {
+              "x": -297.5,
+              "y": 12,
+              "z": -127.5
+            },
+            "spawnPoint": {
+              "id": "spawn_industrial_airbase_p_ground",
+              "name": "Ground Staging Depot",
+              "nameFa": "مقر استقرار زرهی آبی",
+              "position": {
+                "x": -297.5,
+                "y": 12,
+                "z": -127.5
+              },
+              "radius": 20,
+              "heading": 0.8,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_industrial_airbase_p_hq",
+                "name": "Forward Command Bunker",
+                "nameFa": "سنگر فرماندهی پیشرو",
+                "type": "bunker",
+                "position": {
+                  "x": -289.5,
+                  "y": 6,
+                  "z": -117.5
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_industrial_airbase_p_naval",
+            "type": "naval_port",
+            "name": "Industrial Airbase Blue Anchorage",
+            "nameFa": "لنگرگاه دریایی آبی",
+            "team": "player",
+            "position": {
+              "x": -595,
+              "y": -25,
+              "z": -425
+            },
+            "spawnPoint": {
+              "id": "spawn_industrial_airbase_p_naval",
+              "name": "Deepwater Anchorage",
+              "nameFa": "لنگرگاه ناوگان آبی",
+              "position": {
+                "x": -595,
+                "y": -25,
+                "z": -425
+              },
+              "radius": 35,
+              "heading": 0.5,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_industrial_airbase_p_pier",
+                "name": "Naval Quay",
+                "nameFa": "اسکله بارگیری ناو جنگی",
+                "type": "pier",
+                "position": {
+                  "x": -552.5,
+                  "y": -23.5,
+                  "z": -382.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        },
+        "enemy": {
+          "airfield": {
+            "id": "base_industrial_airbase_e_airfield",
+            "type": "airfield",
+            "name": "Industrial Airbase Red Airbase",
+            "nameFa": "پایگاه هوایی قرمز پایگاه هوایی و منطقه صنعتی",
+            "team": "enemy",
+            "position": {
+              "x": 382.5,
+              "y": 12.2,
+              "z": 212.5
+            },
+            "runway": {
+              "id": "spawn_industrial_airbase_e_runway",
+              "name": "Runway 27R",
+              "nameFa": "باند پرواز شماره ۲",
+              "start": {
+                "x": 417.5,
+                "y": 12.2,
+                "z": 212.5
+              },
+              "end": {
+                "x": 347.5,
+                "y": 12.2,
+                "z": 212.5
+              },
+              "heading": -1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_industrial_airbase_e_air",
+              "name": "Air Ingress East",
+              "nameFa": "ورود هوایی شرق",
+              "position": {
+                "x": 510,
+                "y": 65,
+                "z": 340
+              },
+              "heading": -2.3,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_industrial_airbase_e_radar",
+                "name": "Hostile Airbase Radar",
+                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 402.5,
+                  "y": 8,
+                  "z": 194.5
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_industrial_airbase_e_ground",
+            "type": "ground_base",
+            "name": "Industrial Airbase Red Garrison",
+            "nameFa": "پادگان زرهی قرمز پایگاه هوایی و منطقه صنعتی",
+            "team": "enemy",
+            "position": {
+              "x": 297.5,
+              "y": 12,
+              "z": 127.5
+            },
+            "spawnPoint": {
+              "id": "spawn_industrial_airbase_e_ground",
+              "name": "Hostile Staging Depot",
+              "nameFa": "مقر استقرار زرهی قرمز",
+              "position": {
+                "x": 297.5,
+                "y": 12,
+                "z": 127.5
+              },
+              "radius": 20,
+              "heading": -2.3,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_industrial_airbase_e_hq",
+                "name": "Hostile Command Bunker",
+                "nameFa": "سنگر فرماندهی متخاصم",
+                "type": "bunker",
+                "position": {
+                  "x": 289.5,
+                  "y": 6,
+                  "z": 117.5
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_industrial_airbase_e_naval",
+            "type": "naval_port",
+            "name": "Industrial Airbase Red Anchorage",
+            "nameFa": "لنگرگاه دریایی قرمز",
+            "team": "enemy",
+            "position": {
+              "x": 595,
+              "y": -25,
+              "z": 425
+            },
+            "spawnPoint": {
+              "id": "spawn_industrial_airbase_e_naval",
+              "name": "Hostile Naval Anchorage",
+              "nameFa": "لنگرگاه ناوگان قرمز",
+              "position": {
+                "x": 595,
+                "y": -25,
+                "z": 425
+              },
+              "radius": 35,
+              "heading": -2.6,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_industrial_airbase_e_pier",
+                "name": "Hostile Naval Pier",
+                "nameFa": "اسکله بارگیری متخاصم",
+                "type": "pier",
+                "position": {
+                  "x": 552.5,
+                  "y": -23.5,
+                  "z": 382.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        }
+      },
+      "aiNav": {
+        "navNodes": [
+          {
+            "id": "node_center",
+            "x": 0,
+            "z": 0,
+            "type": "chokepoint",
+            "priority": 1
+          },
+          {
+            "id": "node_p_flank",
+            "x": -255,
+            "z": 255,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_e_flank",
+            "x": 255,
+            "z": -255,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_north_bay",
+            "x": 0,
+            "z": -425,
+            "type": "naval_transit",
+            "priority": 0.8
+          },
+          {
+            "id": "node_south_bay",
+            "x": 0,
+            "z": 425,
+            "type": "naval_transit",
+            "priority": 0.8
+          }
+        ],
+        "combatHotspots": [
+          {
+            "x": 0,
+            "z": 0,
+            "radius": 120,
+            "label": "Central Strategic Sector"
+          }
+        ]
+      },
+      "weatherPreset": "overcast",
+      "defaultTimeOfDay": "noon"
+    },
+    {
+      "id": "fortress_island",
+      "name": "Fortress Island",
+      "nameFa": "جزیره دژ مستحکم (سنگر دریایی)",
+      "previewImage": "/images/map_previews/fortress_island.png",
+      "assetSize": "18.25 MB",
+      "loadTimeEst": "~18ms",
+      "description": "Tactical theatre with dynamic terrain and structured bases.",
+      "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
+      "type": "glb",
+      "glbPath": "/models/maps/fortress_island.glb",
+      "scale": 0.16,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "originOffset": {
+        "x": -750,
+        "y": 0,
+        "z": -800
+      },
+      "seaLevel": 0,
+      "navigableWaterMinDepth": 4,
+      "maxTankSlope": 0.55,
+      "size": {
+        "width": 1900,
+        "height": 180,
+        "depth": 1900
+      },
+      "playableBounds": {
+        "type": "circle",
+        "radius": 950,
+        "warningRadius": 836,
+        "minX": -950,
+        "maxX": 950,
+        "minZ": -950,
+        "maxZ": 950,
+        "flightCeiling": 220
+      },
+      "spawnPoints": {
+        "player": {
+          "land": {
+            "x": -427.5,
+            "y": 5,
+            "z": -237.5,
+            "heading": 0.8
+          },
+          "sea": {
+            "x": -665,
+            "y": 0,
+            "z": -475,
+            "heading": 0.5
+          },
+          "air": {
+            "x": -570,
+            "y": 65,
+            "z": -380,
+            "heading": 0.8
+          }
+        },
+        "enemy": {
+          "land": {
+            "x": 427.5,
+            "y": 5,
+            "z": 237.5,
+            "heading": -2.3
+          },
+          "sea": {
+            "x": 665,
+            "y": 0,
+            "z": 475,
+            "heading": -2.6
+          },
+          "air": {
+            "x": 570,
+            "y": 65,
+            "z": 380,
+            "heading": -2.3
+          }
+        }
+      },
+      "bases": {
+        "player": {
+          "airfield": {
+            "id": "base_fortress_island_p_airfield",
+            "type": "airfield",
+            "name": "Fortress Island Blue Airbase",
+            "nameFa": "پایگاه هوایی آبی جزیره دژ مستحکم (سنگر دریایی)",
+            "team": "player",
+            "position": {
+              "x": -427.5,
+              "y": 5.2,
+              "z": -237.5
+            },
+            "runway": {
+              "id": "spawn_fortress_island_p_runway",
+              "name": "Runway 09L",
+              "nameFa": "باند پرواز شماره ۱",
+              "start": {
+                "x": -462.5,
+                "y": 5.2,
+                "z": -237.5
+              },
+              "end": {
+                "x": -392.5,
+                "y": 5.2,
+                "z": -237.5
+              },
+              "heading": 1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_fortress_island_p_air",
+              "name": "Air Ingress West",
+              "nameFa": "ورود هوایی غرب",
+              "position": {
+                "x": -570,
+                "y": 65,
+                "z": -380
+              },
+              "heading": 0.8,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_fortress_island_p_radar",
+                "name": "Airbase Radar Tower",
+                "nameFa": "دکل رادار پایگاه هوایی",
+                "type": "radar",
+                "position": {
+                  "x": -447.5,
+                  "y": 8,
+                  "z": -219.5
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_fortress_island_p_fuel",
+                "name": "Fuel Depot Storage",
+                "nameFa": "مخازن سوخت پایگاه",
+                "type": "depot",
+                "position": {
+                  "x": -407.5,
+                  "y": 7,
+                  "z": -219.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 70,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_fortress_island_p_ground",
+            "type": "ground_base",
+            "name": "Fortress Island Blue Garrison",
+            "nameFa": "پادگان زرهی آبی جزیره دژ مستحکم (سنگر دریایی)",
+            "team": "player",
+            "position": {
+              "x": -332.5,
+              "y": 5,
+              "z": -142.5
+            },
+            "spawnPoint": {
+              "id": "spawn_fortress_island_p_ground",
+              "name": "Ground Staging Depot",
+              "nameFa": "مقر استقرار زرهی آبی",
+              "position": {
+                "x": -332.5,
+                "y": 5,
+                "z": -142.5
+              },
+              "radius": 20,
+              "heading": 0.8,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_fortress_island_p_hq",
+                "name": "Forward Command Bunker",
+                "nameFa": "سنگر فرماندهی پیشرو",
+                "type": "bunker",
+                "position": {
+                  "x": -324.5,
+                  "y": 6,
+                  "z": -132.5
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_fortress_island_p_naval",
+            "type": "naval_port",
+            "name": "Fortress Island Blue Anchorage",
+            "nameFa": "لنگرگاه دریایی آبی",
+            "team": "player",
+            "position": {
+              "x": -665,
+              "y": 0,
+              "z": -475
+            },
+            "spawnPoint": {
+              "id": "spawn_fortress_island_p_naval",
+              "name": "Deepwater Anchorage",
+              "nameFa": "لنگرگاه ناوگان آبی",
+              "position": {
+                "x": -665,
+                "y": 0,
+                "z": -475
+              },
+              "radius": 35,
+              "heading": 0.5,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_fortress_island_p_pier",
+                "name": "Naval Quay",
+                "nameFa": "اسکله بارگیری ناو جنگی",
+                "type": "pier",
+                "position": {
+                  "x": -617.5,
+                  "y": 1.5,
+                  "z": -427.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        },
+        "enemy": {
+          "airfield": {
+            "id": "base_fortress_island_e_airfield",
+            "type": "airfield",
+            "name": "Fortress Island Red Airbase",
+            "nameFa": "پایگاه هوایی قرمز جزیره دژ مستحکم (سنگر دریایی)",
+            "team": "enemy",
+            "position": {
+              "x": 427.5,
+              "y": 5.2,
+              "z": 237.5
+            },
+            "runway": {
+              "id": "spawn_fortress_island_e_runway",
+              "name": "Runway 27R",
+              "nameFa": "باند پرواز شماره ۲",
+              "start": {
+                "x": 462.5,
+                "y": 5.2,
+                "z": 237.5
+              },
+              "end": {
+                "x": 392.5,
+                "y": 5.2,
+                "z": 237.5
+              },
+              "heading": -1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_fortress_island_e_air",
+              "name": "Air Ingress East",
+              "nameFa": "ورود هوایی شرق",
+              "position": {
+                "x": 570,
+                "y": 65,
+                "z": 380
+              },
+              "heading": -2.3,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_fortress_island_e_radar",
+                "name": "Hostile Airbase Radar",
+                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 447.5,
+                  "y": 8,
+                  "z": 219.5
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_fortress_island_e_ground",
+            "type": "ground_base",
+            "name": "Fortress Island Red Garrison",
+            "nameFa": "پادگان زرهی قرمز جزیره دژ مستحکم (سنگر دریایی)",
+            "team": "enemy",
+            "position": {
+              "x": 332.5,
+              "y": 5,
+              "z": 142.5
+            },
+            "spawnPoint": {
+              "id": "spawn_fortress_island_e_ground",
+              "name": "Hostile Staging Depot",
+              "nameFa": "مقر استقرار زرهی قرمز",
+              "position": {
+                "x": 332.5,
+                "y": 5,
+                "z": 142.5
+              },
+              "radius": 20,
+              "heading": -2.3,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_fortress_island_e_hq",
+                "name": "Hostile Command Bunker",
+                "nameFa": "سنگر فرماندهی متخاصم",
+                "type": "bunker",
+                "position": {
+                  "x": 324.5,
+                  "y": 6,
+                  "z": 132.5
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_fortress_island_e_naval",
+            "type": "naval_port",
+            "name": "Fortress Island Red Anchorage",
+            "nameFa": "لنگرگاه دریایی قرمز",
+            "team": "enemy",
+            "position": {
+              "x": 665,
+              "y": 0,
+              "z": 475
+            },
+            "spawnPoint": {
+              "id": "spawn_fortress_island_e_naval",
+              "name": "Hostile Naval Anchorage",
+              "nameFa": "لنگرگاه ناوگان قرمز",
+              "position": {
+                "x": 665,
+                "y": 0,
+                "z": 475
+              },
+              "radius": 35,
+              "heading": -2.6,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_fortress_island_e_pier",
+                "name": "Hostile Naval Pier",
+                "nameFa": "اسکله بارگیری متخاصم",
+                "type": "pier",
+                "position": {
+                  "x": 617.5,
+                  "y": 1.5,
+                  "z": 427.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        }
+      },
+      "aiNav": {
+        "navNodes": [
+          {
+            "id": "node_center",
+            "x": 0,
+            "z": 0,
+            "type": "chokepoint",
+            "priority": 1
+          },
+          {
+            "id": "node_p_flank",
+            "x": -285,
+            "z": 285,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_e_flank",
+            "x": 285,
+            "z": -285,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_north_bay",
+            "x": 0,
+            "z": -475,
+            "type": "naval_transit",
+            "priority": 0.8
+          },
+          {
+            "id": "node_south_bay",
+            "x": 0,
+            "z": 475,
+            "type": "naval_transit",
+            "priority": 0.8
+          }
+        ],
+        "combatHotspots": [
+          {
+            "x": 0,
+            "z": 0,
+            "radius": 120,
+            "label": "Central Strategic Sector"
+          }
+        ]
+      },
+      "weatherPreset": "storm",
+      "defaultTimeOfDay": "dusk"
+    },
+    {
+      "id": "golden_city",
+      "name": "Golden City Waterfront",
+      "nameFa": "شهر طلایی (کلان‌شهر ساحلی)",
+      "previewImage": "/images/map_previews/golden_city.png",
+      "assetSize": "10.08 MB",
+      "loadTimeEst": "~18ms",
+      "description": "Tactical theatre with dynamic terrain and structured bases.",
+      "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
+      "type": "glb",
+      "glbPath": "/models/maps/golden_city.glb",
+      "scale": 1.6,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "originOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "seaLevel": 0,
+      "navigableWaterMinDepth": 4,
+      "maxTankSlope": 0.55,
+      "size": {
+        "width": 1800,
+        "height": 180,
+        "depth": 1800
+      },
+      "playableBounds": {
+        "type": "circle",
+        "radius": 900,
+        "warningRadius": 792,
+        "minX": -900,
+        "maxX": 900,
+        "minZ": -900,
+        "maxZ": 900,
+        "flightCeiling": 220
+      },
+      "spawnPoints": {
+        "player": {
+          "land": {
+            "x": -405,
+            "y": 5,
+            "z": -225,
+            "heading": 0.8
+          },
+          "sea": {
+            "x": -630,
+            "y": 0,
+            "z": -450,
+            "heading": 0.5
+          },
+          "air": {
+            "x": -540,
+            "y": 65,
+            "z": -360,
+            "heading": 0.8
+          }
+        },
+        "enemy": {
+          "land": {
+            "x": 405,
+            "y": 5,
+            "z": 225,
+            "heading": -2.3
+          },
+          "sea": {
+            "x": 630,
+            "y": 0,
+            "z": 450,
+            "heading": -2.6
+          },
+          "air": {
+            "x": 540,
+            "y": 65,
+            "z": 360,
+            "heading": -2.3
+          }
+        }
+      },
+      "bases": {
+        "player": {
+          "airfield": {
+            "id": "base_golden_city_p_airfield",
+            "type": "airfield",
+            "name": "Golden City Waterfront Blue Airbase",
+            "nameFa": "پایگاه هوایی آبی شهر طلایی (کلان‌شهر ساحلی)",
+            "team": "player",
+            "position": {
+              "x": -405,
+              "y": 5.2,
+              "z": -225
+            },
+            "runway": {
+              "id": "spawn_golden_city_p_runway",
+              "name": "Runway 09L",
+              "nameFa": "باند پرواز شماره ۱",
+              "start": {
+                "x": -440,
+                "y": 5.2,
+                "z": -225
+              },
+              "end": {
+                "x": -370,
+                "y": 5.2,
+                "z": -225
+              },
+              "heading": 1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_golden_city_p_air",
+              "name": "Air Ingress West",
+              "nameFa": "ورود هوایی غرب",
+              "position": {
+                "x": -540,
+                "y": 65,
+                "z": -360
+              },
+              "heading": 0.8,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_golden_city_p_radar",
+                "name": "Airbase Radar Tower",
+                "nameFa": "دکل رادار پایگاه هوایی",
+                "type": "radar",
+                "position": {
+                  "x": -425,
+                  "y": 8,
+                  "z": -207
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_golden_city_p_fuel",
+                "name": "Fuel Depot Storage",
+                "nameFa": "مخازن سوخت پایگاه",
+                "type": "depot",
+                "position": {
+                  "x": -385,
+                  "y": 7,
+                  "z": -207
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 70,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_golden_city_p_ground",
+            "type": "ground_base",
+            "name": "Golden City Waterfront Blue Garrison",
+            "nameFa": "پادگان زرهی آبی شهر طلایی (کلان‌شهر ساحلی)",
+            "team": "player",
+            "position": {
+              "x": -315,
+              "y": 5,
+              "z": -135
+            },
+            "spawnPoint": {
+              "id": "spawn_golden_city_p_ground",
+              "name": "Ground Staging Depot",
+              "nameFa": "مقر استقرار زرهی آبی",
+              "position": {
+                "x": -315,
+                "y": 5,
+                "z": -135
+              },
+              "radius": 20,
+              "heading": 0.8,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_golden_city_p_hq",
+                "name": "Forward Command Bunker",
+                "nameFa": "سنگر فرماندهی پیشرو",
+                "type": "bunker",
+                "position": {
+                  "x": -307,
+                  "y": 6,
+                  "z": -125
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_golden_city_p_naval",
+            "type": "naval_port",
+            "name": "Golden City Waterfront Blue Anchorage",
+            "nameFa": "لنگرگاه دریایی آبی",
+            "team": "player",
+            "position": {
+              "x": -630,
+              "y": 0,
+              "z": -450
+            },
+            "spawnPoint": {
+              "id": "spawn_golden_city_p_naval",
+              "name": "Deepwater Anchorage",
+              "nameFa": "لنگرگاه ناوگان آبی",
+              "position": {
+                "x": -630,
+                "y": 0,
+                "z": -450
+              },
+              "radius": 35,
+              "heading": 0.5,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_golden_city_p_pier",
+                "name": "Naval Quay",
+                "nameFa": "اسکله بارگیری ناو جنگی",
+                "type": "pier",
+                "position": {
+                  "x": -585,
+                  "y": 1.5,
+                  "z": -405
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        },
+        "enemy": {
+          "airfield": {
+            "id": "base_golden_city_e_airfield",
+            "type": "airfield",
+            "name": "Golden City Waterfront Red Airbase",
+            "nameFa": "پایگاه هوایی قرمز شهر طلایی (کلان‌شهر ساحلی)",
+            "team": "enemy",
+            "position": {
+              "x": 405,
+              "y": 5.2,
+              "z": 225
+            },
+            "runway": {
+              "id": "spawn_golden_city_e_runway",
+              "name": "Runway 27R",
+              "nameFa": "باند پرواز شماره ۲",
+              "start": {
+                "x": 440,
+                "y": 5.2,
+                "z": 225
+              },
+              "end": {
+                "x": 370,
+                "y": 5.2,
+                "z": 225
+              },
+              "heading": -1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_golden_city_e_air",
+              "name": "Air Ingress East",
+              "nameFa": "ورود هوایی شرق",
+              "position": {
+                "x": 540,
+                "y": 65,
+                "z": 360
+              },
+              "heading": -2.3,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_golden_city_e_radar",
+                "name": "Hostile Airbase Radar",
+                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 425,
+                  "y": 8,
+                  "z": 207
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_golden_city_e_ground",
+            "type": "ground_base",
+            "name": "Golden City Waterfront Red Garrison",
+            "nameFa": "پادگان زرهی قرمز شهر طلایی (کلان‌شهر ساحلی)",
+            "team": "enemy",
+            "position": {
+              "x": 315,
+              "y": 5,
+              "z": 135
+            },
+            "spawnPoint": {
+              "id": "spawn_golden_city_e_ground",
+              "name": "Hostile Staging Depot",
+              "nameFa": "مقر استقرار زرهی قرمز",
+              "position": {
+                "x": 315,
+                "y": 5,
+                "z": 135
+              },
+              "radius": 20,
+              "heading": -2.3,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_golden_city_e_hq",
+                "name": "Hostile Command Bunker",
+                "nameFa": "سنگر فرماندهی متخاصم",
+                "type": "bunker",
+                "position": {
+                  "x": 307,
+                  "y": 6,
+                  "z": 125
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_golden_city_e_naval",
+            "type": "naval_port",
+            "name": "Golden City Waterfront Red Anchorage",
+            "nameFa": "لنگرگاه دریایی قرمز",
+            "team": "enemy",
+            "position": {
+              "x": 630,
+              "y": 0,
+              "z": 450
+            },
+            "spawnPoint": {
+              "id": "spawn_golden_city_e_naval",
+              "name": "Hostile Naval Anchorage",
+              "nameFa": "لنگرگاه ناوگان قرمز",
+              "position": {
+                "x": 630,
+                "y": 0,
+                "z": 450
+              },
+              "radius": 35,
+              "heading": -2.6,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_golden_city_e_pier",
+                "name": "Hostile Naval Pier",
+                "nameFa": "اسکله بارگیری متخاصم",
+                "type": "pier",
+                "position": {
+                  "x": 585,
+                  "y": 1.5,
+                  "z": 405
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        }
+      },
+      "aiNav": {
+        "navNodes": [
+          {
+            "id": "node_center",
+            "x": 0,
+            "z": 0,
+            "type": "chokepoint",
+            "priority": 1
+          },
+          {
+            "id": "node_p_flank",
+            "x": -270,
+            "z": 270,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_e_flank",
+            "x": 270,
+            "z": -270,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_north_bay",
+            "x": 0,
+            "z": -450,
+            "type": "naval_transit",
+            "priority": 0.8
+          },
+          {
+            "id": "node_south_bay",
+            "x": 0,
+            "z": 450,
+            "type": "naval_transit",
+            "priority": 0.8
+          }
+        ],
+        "combatHotspots": [
+          {
+            "x": 0,
+            "z": 0,
+            "radius": 120,
+            "label": "Central Strategic Sector"
+          }
+        ]
+      },
+      "weatherPreset": "clear",
+      "defaultTimeOfDay": "noon"
+    },
+    {
+      "id": "sector_78",
+      "name": "Sector 78 Outpost",
+      "nameFa": "پایگاه نظامی بخش ۷۸",
+      "previewImage": "/images/map_previews/sector_78.png",
+      "assetSize": "15.99 MB",
+      "loadTimeEst": "~18ms",
+      "description": "Tactical theatre with dynamic terrain and structured bases.",
+      "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
+      "type": "glb",
+      "glbPath": "/models/maps/sector_78.glb",
+      "scale": 1.5,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "originOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "seaLevel": -30,
+      "navigableWaterMinDepth": 4,
+      "maxTankSlope": 0.55,
+      "size": {
+        "width": 1700,
+        "height": 180,
+        "depth": 1700
+      },
+      "playableBounds": {
+        "type": "circle",
+        "radius": 850,
+        "warningRadius": 748,
+        "minX": -850,
+        "maxX": 850,
+        "minZ": -850,
+        "maxZ": 850,
+        "flightCeiling": 220
+      },
+      "spawnPoints": {
+        "player": {
+          "land": {
+            "x": -382.5,
+            "y": 12,
+            "z": -212.5,
+            "heading": 0.8
+          },
+          "sea": {
+            "x": -595,
+            "y": -30,
+            "z": -425,
+            "heading": 0.5
+          },
+          "air": {
+            "x": -510,
+            "y": 65,
+            "z": -340,
+            "heading": 0.8
+          }
+        },
+        "enemy": {
+          "land": {
+            "x": 382.5,
+            "y": 12,
+            "z": 212.5,
+            "heading": -2.3
+          },
+          "sea": {
+            "x": 595,
+            "y": -30,
+            "z": 425,
+            "heading": -2.6
+          },
+          "air": {
+            "x": 510,
+            "y": 65,
+            "z": 340,
+            "heading": -2.3
+          }
+        }
+      },
+      "bases": {
+        "player": {
+          "airfield": {
+            "id": "base_sector_78_p_airfield",
+            "type": "airfield",
+            "name": "Sector 78 Outpost Blue Airbase",
+            "nameFa": "پایگاه هوایی آبی پایگاه نظامی بخش ۷۸",
+            "team": "player",
+            "position": {
+              "x": -382.5,
+              "y": 12.2,
+              "z": -212.5
+            },
+            "runway": {
+              "id": "spawn_sector_78_p_runway",
+              "name": "Runway 09L",
+              "nameFa": "باند پرواز شماره ۱",
+              "start": {
+                "x": -417.5,
+                "y": 12.2,
+                "z": -212.5
+              },
+              "end": {
+                "x": -347.5,
+                "y": 12.2,
+                "z": -212.5
+              },
+              "heading": 1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_sector_78_p_air",
+              "name": "Air Ingress West",
+              "nameFa": "ورود هوایی غرب",
+              "position": {
+                "x": -510,
+                "y": 65,
+                "z": -340
+              },
+              "heading": 0.8,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sector_78_p_radar",
+                "name": "Airbase Radar Tower",
+                "nameFa": "دکل رادار پایگاه هوایی",
+                "type": "radar",
+                "position": {
+                  "x": -402.5,
+                  "y": 8,
+                  "z": -194.5
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sector_78_p_fuel",
+                "name": "Fuel Depot Storage",
+                "nameFa": "مخازن سوخت پایگاه",
+                "type": "depot",
+                "position": {
+                  "x": -362.5,
+                  "y": 7,
+                  "z": -194.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 70,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_sector_78_p_ground",
+            "type": "ground_base",
+            "name": "Sector 78 Outpost Blue Garrison",
+            "nameFa": "پادگان زرهی آبی پایگاه نظامی بخش ۷۸",
+            "team": "player",
+            "position": {
+              "x": -297.5,
+              "y": 12,
+              "z": -127.5
+            },
+            "spawnPoint": {
+              "id": "spawn_sector_78_p_ground",
+              "name": "Ground Staging Depot",
+              "nameFa": "مقر استقرار زرهی آبی",
+              "position": {
+                "x": -297.5,
+                "y": 12,
+                "z": -127.5
+              },
+              "radius": 20,
+              "heading": 0.8,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sector_78_p_hq",
+                "name": "Forward Command Bunker",
+                "nameFa": "سنگر فرماندهی پیشرو",
+                "type": "bunker",
+                "position": {
+                  "x": -289.5,
+                  "y": 6,
+                  "z": -117.5
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_sector_78_p_naval",
+            "type": "naval_port",
+            "name": "Sector 78 Outpost Blue Anchorage",
+            "nameFa": "لنگرگاه دریایی آبی",
+            "team": "player",
+            "position": {
+              "x": -595,
+              "y": -30,
+              "z": -425
+            },
+            "spawnPoint": {
+              "id": "spawn_sector_78_p_naval",
+              "name": "Deepwater Anchorage",
+              "nameFa": "لنگرگاه ناوگان آبی",
+              "position": {
+                "x": -595,
+                "y": -30,
+                "z": -425
+              },
+              "radius": 35,
+              "heading": 0.5,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sector_78_p_pier",
+                "name": "Naval Quay",
+                "nameFa": "اسکله بارگیری ناو جنگی",
+                "type": "pier",
+                "position": {
+                  "x": -552.5,
+                  "y": -28.5,
+                  "z": -382.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        },
+        "enemy": {
+          "airfield": {
+            "id": "base_sector_78_e_airfield",
+            "type": "airfield",
+            "name": "Sector 78 Outpost Red Airbase",
+            "nameFa": "پایگاه هوایی قرمز پایگاه نظامی بخش ۷۸",
+            "team": "enemy",
+            "position": {
+              "x": 382.5,
+              "y": 12.2,
+              "z": 212.5
+            },
+            "runway": {
+              "id": "spawn_sector_78_e_runway",
+              "name": "Runway 27R",
+              "nameFa": "باند پرواز شماره ۲",
+              "start": {
+                "x": 417.5,
+                "y": 12.2,
+                "z": 212.5
+              },
+              "end": {
+                "x": 347.5,
+                "y": 12.2,
+                "z": 212.5
+              },
+              "heading": -1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_sector_78_e_air",
+              "name": "Air Ingress East",
+              "nameFa": "ورود هوایی شرق",
+              "position": {
+                "x": 510,
+                "y": 65,
+                "z": 340
+              },
+              "heading": -2.3,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sector_78_e_radar",
+                "name": "Hostile Airbase Radar",
+                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 402.5,
+                  "y": 8,
+                  "z": 194.5
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_sector_78_e_ground",
+            "type": "ground_base",
+            "name": "Sector 78 Outpost Red Garrison",
+            "nameFa": "پادگان زرهی قرمز پایگاه نظامی بخش ۷۸",
+            "team": "enemy",
+            "position": {
+              "x": 297.5,
+              "y": 12,
+              "z": 127.5
+            },
+            "spawnPoint": {
+              "id": "spawn_sector_78_e_ground",
+              "name": "Hostile Staging Depot",
+              "nameFa": "مقر استقرار زرهی قرمز",
+              "position": {
+                "x": 297.5,
+                "y": 12,
+                "z": 127.5
+              },
+              "radius": 20,
+              "heading": -2.3,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sector_78_e_hq",
+                "name": "Hostile Command Bunker",
+                "nameFa": "سنگر فرماندهی متخاصم",
+                "type": "bunker",
+                "position": {
+                  "x": 289.5,
+                  "y": 6,
+                  "z": 117.5
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_sector_78_e_naval",
+            "type": "naval_port",
+            "name": "Sector 78 Outpost Red Anchorage",
+            "nameFa": "لنگرگاه دریایی قرمز",
+            "team": "enemy",
+            "position": {
+              "x": 595,
+              "y": -30,
+              "z": 425
+            },
+            "spawnPoint": {
+              "id": "spawn_sector_78_e_naval",
+              "name": "Hostile Naval Anchorage",
+              "nameFa": "لنگرگاه ناوگان قرمز",
+              "position": {
+                "x": 595,
+                "y": -30,
+                "z": 425
+              },
+              "radius": 35,
+              "heading": -2.6,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sector_78_e_pier",
+                "name": "Hostile Naval Pier",
+                "nameFa": "اسکله بارگیری متخاصم",
+                "type": "pier",
+                "position": {
+                  "x": 552.5,
+                  "y": -28.5,
+                  "z": 382.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        }
+      },
+      "aiNav": {
+        "navNodes": [
+          {
+            "id": "node_center",
+            "x": 0,
+            "z": 0,
+            "type": "chokepoint",
+            "priority": 1
+          },
+          {
+            "id": "node_p_flank",
+            "x": -255,
+            "z": 255,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_e_flank",
+            "x": 255,
+            "z": -255,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_north_bay",
+            "x": 0,
+            "z": -425,
+            "type": "naval_transit",
+            "priority": 0.8
+          },
+          {
+            "id": "node_south_bay",
+            "x": 0,
+            "z": 425,
+            "type": "naval_transit",
+            "priority": 0.8
+          }
+        ],
+        "combatHotspots": [
+          {
+            "x": 0,
+            "z": 0,
+            "radius": 120,
+            "label": "Central Strategic Sector"
+          }
+        ]
+      },
+      "weatherPreset": "light_fog",
+      "defaultTimeOfDay": "dawn"
+    },
+    {
+      "id": "sea_cave",
+      "name": "Umanose Sea Arches",
+      "nameFa": "صخره و غار دریایی اومانوئوسه",
+      "previewImage": "/images/map_previews/sea_cave.png",
+      "assetSize": "6.41 MB",
+      "loadTimeEst": "~18ms",
+      "description": "Tactical theatre with dynamic terrain and structured bases.",
+      "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
+      "type": "glb",
+      "glbPath": "/models/maps/sea_cave.glb",
+      "scale": 14,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "originOffset": {
+        "x": 280,
+        "y": 0,
+        "z": -370
+      },
+      "seaLevel": 0,
+      "navigableWaterMinDepth": 4,
+      "maxTankSlope": 0.55,
+      "size": {
+        "width": 1800,
+        "height": 180,
+        "depth": 1800
+      },
+      "playableBounds": {
+        "type": "circle",
+        "radius": 900,
+        "warningRadius": 792,
+        "minX": -900,
+        "maxX": 900,
+        "minZ": -900,
+        "maxZ": 900,
+        "flightCeiling": 220
+      },
+      "spawnPoints": {
+        "player": {
+          "land": {
+            "x": -405,
+            "y": 5,
+            "z": -225,
+            "heading": 0.8
+          },
+          "sea": {
+            "x": -630,
+            "y": 0,
+            "z": -450,
+            "heading": 0.5
+          },
+          "air": {
+            "x": -540,
+            "y": 65,
+            "z": -360,
+            "heading": 0.8
+          }
+        },
+        "enemy": {
+          "land": {
+            "x": 405,
+            "y": 5,
+            "z": 225,
+            "heading": -2.3
+          },
+          "sea": {
+            "x": 630,
+            "y": 0,
+            "z": 450,
+            "heading": -2.6
+          },
+          "air": {
+            "x": 540,
+            "y": 65,
+            "z": 360,
+            "heading": -2.3
+          }
+        }
+      },
+      "bases": {
+        "player": {
+          "airfield": {
+            "id": "base_sea_cave_p_airfield",
+            "type": "airfield",
+            "name": "Umanose Sea Arches Blue Airbase",
+            "nameFa": "پایگاه هوایی آبی صخره و غار دریایی اومانوئوسه",
+            "team": "player",
+            "position": {
+              "x": -405,
+              "y": 5.2,
+              "z": -225
+            },
+            "runway": {
+              "id": "spawn_sea_cave_p_runway",
+              "name": "Runway 09L",
+              "nameFa": "باند پرواز شماره ۱",
+              "start": {
+                "x": -440,
+                "y": 5.2,
+                "z": -225
+              },
+              "end": {
+                "x": -370,
+                "y": 5.2,
+                "z": -225
+              },
+              "heading": 1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_sea_cave_p_air",
+              "name": "Air Ingress West",
+              "nameFa": "ورود هوایی غرب",
+              "position": {
+                "x": -540,
+                "y": 65,
+                "z": -360
+              },
+              "heading": 0.8,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sea_cave_p_radar",
+                "name": "Airbase Radar Tower",
+                "nameFa": "دکل رادار پایگاه هوایی",
+                "type": "radar",
+                "position": {
+                  "x": -425,
+                  "y": 8,
+                  "z": -207
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sea_cave_p_fuel",
+                "name": "Fuel Depot Storage",
+                "nameFa": "مخازن سوخت پایگاه",
+                "type": "depot",
+                "position": {
+                  "x": -385,
+                  "y": 7,
+                  "z": -207
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 70,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_sea_cave_p_ground",
+            "type": "ground_base",
+            "name": "Umanose Sea Arches Blue Garrison",
+            "nameFa": "پادگان زرهی آبی صخره و غار دریایی اومانوئوسه",
+            "team": "player",
+            "position": {
+              "x": -315,
+              "y": 5,
+              "z": -135
+            },
+            "spawnPoint": {
+              "id": "spawn_sea_cave_p_ground",
+              "name": "Ground Staging Depot",
+              "nameFa": "مقر استقرار زرهی آبی",
+              "position": {
+                "x": -315,
+                "y": 5,
+                "z": -135
+              },
+              "radius": 20,
+              "heading": 0.8,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sea_cave_p_hq",
+                "name": "Forward Command Bunker",
+                "nameFa": "سنگر فرماندهی پیشرو",
+                "type": "bunker",
+                "position": {
+                  "x": -307,
+                  "y": 6,
+                  "z": -125
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_sea_cave_p_naval",
+            "type": "naval_port",
+            "name": "Umanose Sea Arches Blue Anchorage",
+            "nameFa": "لنگرگاه دریایی آبی",
+            "team": "player",
+            "position": {
+              "x": -630,
+              "y": 0,
+              "z": -450
+            },
+            "spawnPoint": {
+              "id": "spawn_sea_cave_p_naval",
+              "name": "Deepwater Anchorage",
+              "nameFa": "لنگرگاه ناوگان آبی",
+              "position": {
+                "x": -630,
+                "y": 0,
+                "z": -450
+              },
+              "radius": 35,
+              "heading": 0.5,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sea_cave_p_pier",
+                "name": "Naval Quay",
+                "nameFa": "اسکله بارگیری ناو جنگی",
+                "type": "pier",
+                "position": {
+                  "x": -585,
+                  "y": 1.5,
+                  "z": -405
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        },
+        "enemy": {
+          "airfield": {
+            "id": "base_sea_cave_e_airfield",
+            "type": "airfield",
+            "name": "Umanose Sea Arches Red Airbase",
+            "nameFa": "پایگاه هوایی قرمز صخره و غار دریایی اومانوئوسه",
+            "team": "enemy",
+            "position": {
+              "x": 405,
+              "y": 5.2,
+              "z": 225
+            },
+            "runway": {
+              "id": "spawn_sea_cave_e_runway",
+              "name": "Runway 27R",
+              "nameFa": "باند پرواز شماره ۲",
+              "start": {
+                "x": 440,
+                "y": 5.2,
+                "z": 225
+              },
+              "end": {
+                "x": 370,
+                "y": 5.2,
+                "z": 225
+              },
+              "heading": -1.5708,
+              "width": 18,
+              "length": 70,
+              "spawnMode": "runway",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "airSpawn": {
+              "id": "spawn_sea_cave_e_air",
+              "name": "Air Ingress East",
+              "nameFa": "ورود هوایی شرق",
+              "position": {
+                "x": 540,
+                "y": 65,
+                "z": 360
+              },
+              "heading": -2.3,
+              "speed": 35,
+              "altitude": 65,
+              "spawnMode": "air",
+              "validDomains": [
+                "air"
+              ],
+              "validVehicles": [
+                "fighter",
+                "bomber"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sea_cave_e_radar",
+                "name": "Hostile Airbase Radar",
+                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 425,
+                  "y": 8,
+                  "z": 207
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "ground_base": {
+            "id": "base_sea_cave_e_ground",
+            "type": "ground_base",
+            "name": "Umanose Sea Arches Red Garrison",
+            "nameFa": "پادگان زرهی قرمز صخره و غار دریایی اومانوئوسه",
+            "team": "enemy",
+            "position": {
+              "x": 315,
+              "y": 5,
+              "z": 135
+            },
+            "spawnPoint": {
+              "id": "spawn_sea_cave_e_ground",
+              "name": "Hostile Staging Depot",
+              "nameFa": "مقر استقرار زرهی قرمز",
+              "position": {
+                "x": 315,
+                "y": 5,
+                "z": 135
+              },
+              "radius": 20,
+              "heading": -2.3,
+              "spawnMode": "ground",
+              "validDomains": [
+                "land"
+              ],
+              "validVehicles": [
+                "tank",
+                "sam_medium",
+                "sam_long"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sea_cave_e_hq",
+                "name": "Hostile Command Bunker",
+                "nameFa": "سنگر فرماندهی متخاصم",
+                "type": "bunker",
+                "position": {
+                  "x": 307,
+                  "y": 6,
+                  "z": 125
+                },
+                "hp": 450,
+                "maxHp": 450,
+                "points": 90,
+                "isCapturable": true,
+                "isDestroyed": false
+              }
+            ]
+          },
+          "naval_port": {
+            "id": "base_sea_cave_e_naval",
+            "type": "naval_port",
+            "name": "Umanose Sea Arches Red Anchorage",
+            "nameFa": "لنگرگاه دریایی قرمز",
+            "team": "enemy",
+            "position": {
+              "x": 630,
+              "y": 0,
+              "z": 450
+            },
+            "spawnPoint": {
+              "id": "spawn_sea_cave_e_naval",
+              "name": "Hostile Naval Anchorage",
+              "nameFa": "لنگرگاه ناوگان قرمز",
+              "position": {
+                "x": 630,
+                "y": 0,
+                "z": 450
+              },
+              "radius": 35,
+              "heading": -2.6,
+              "minDepth": 4,
+              "spawnMode": "naval",
+              "validDomains": [
+                "sea"
+              ],
+              "validVehicles": [
+                "ship"
+              ]
+            },
+            "structures": [
+              {
+                "id": "struct_sea_cave_e_pier",
+                "name": "Hostile Naval Pier",
+                "nameFa": "اسکله بارگیری متخاصم",
+                "type": "pier",
+                "position": {
+                  "x": 585,
+                  "y": 1.5,
+                  "z": 405
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 80,
+                "isCapturable": false,
+                "isDestroyed": false
+              }
+            ]
+          }
+        }
+      },
+      "aiNav": {
+        "navNodes": [
+          {
+            "id": "node_center",
+            "x": 0,
+            "z": 0,
+            "type": "chokepoint",
+            "priority": 1
+          },
+          {
+            "id": "node_p_flank",
+            "x": -270,
+            "z": 270,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_e_flank",
+            "x": 270,
+            "z": -270,
+            "type": "patrol",
+            "priority": 0.7
+          },
+          {
+            "id": "node_north_bay",
+            "x": 0,
+            "z": -450,
+            "type": "naval_transit",
+            "priority": 0.8
+          },
+          {
+            "id": "node_south_bay",
+            "x": 0,
+            "z": 450,
+            "type": "naval_transit",
+            "priority": 0.8
+          }
+        ],
+        "combatHotspots": [
+          {
+            "x": 0,
+            "z": 0,
+            "radius": 120,
+            "label": "Central Strategic Sector"
+          }
+        ]
+      },
+      "weatherPreset": "rain",
+      "defaultTimeOfDay": "dusk"
+    }
+  ]
+}

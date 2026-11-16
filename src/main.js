@@ -1,0 +1,685 @@
+import * as THREE from 'three';
+import { GameState } from './core/gameState.js';
+import { GameRenderer } from './render/renderer.js';
+import { EnemyAI } from './ai/enemyAI.js';
+import { UIOverlay } from './ui/hud.js';
+import { MenuManager } from './ui/menuManager.js';
+import { i18n } from './ui/i18n.js';
+import { soundManager } from './ui/audio.js';
+import { NetworkManager } from './net/networkManager.js';
+import { DirectInputManager } from './render/directInput.js';
+import { DirectControlHud } from './ui/directControlHud.js';
+import { TuningPanel } from './ui/tuningPanel.js';
+import { TacticalMap } from './ui/tacticalMap.js';
+import { navGrid } from './ai/navGrid.js';
+import { freezeBlackBox } from './core/freezeBlackBox.js';
+import { modelLoader } from './render/modelLoader.js';
+import { ModelAnimationManager } from './render/modelAnimationManager.js';
+import { MODEL_CONFIG, MODEL_CATALOG } from './render/modelConfig.js';
+
+// Initialize Game Engine Architecture & Freeze Flight Data Recorder
+freezeBlackBox.init();
+
+const gameState = new GameState();
+const container = document.getElementById('game-container');
+const uiContainer = document.getElementById('ui-container');
+
+const renderer = new GameRenderer(container);
+const enemyAI = new EnemyAI();
+const uiOverlay = new UIOverlay(uiContainer);
+const networkManager = new NetworkManager();
+const directControlHud = new DirectControlHud(uiContainer);
+const tuningPanel = new TuningPanel(uiContainer);
+const tacticalMap = new TacticalMap({ wrapper: uiContainer });
+
+// Simulation State
+let isSimulationPaused = true; // Paused while on Main Menu
+let lastSnapshotSendTime = 0;
+let activeCommand = null;
+
+// Stage 2 Camera & Quick Switch Settings
+let quickSwitchEnabled = localStorage.getItem('iron_horizon_quick_switch') === 'true';
+const initialCamDist = parseFloat(localStorage.getItem('iron_horizon_cam_dist') || '1.0');
+const initialMouseSens = parseFloat(localStorage.getItem('iron_horizon_mouse_sens') || '1.0');
+const initialInvertY = localStorage.getItem('iron_horizon_invert_y') === 'true';
+renderer.chaseCamera.setCameraSettings({
+  distanceScale: initialCamDist,
+  sensitivityScale: initialMouseSens,
+  invertY: initialInvertY
+});
+
+function activatePlayerVehicle(unit) {
+  if (!unit) return;
+  // Hand off previously controlled vehicle to AI
+  const prevUnit = gameState.getSelectedUnit();
+  if (prevUnit && prevUnit.id !== unit.id) {
+    prevUnit.setDirectControlled(false);
+    prevUnit.aiControlled = true;
+  }
+
+  gameState.selectUnit(unit.id);
+  unit.setDirectControlled(true);
+  unit.aiControlled = false;
+  unit.isHumanControlled = true;
+
+  directInput.setEnabled(true);
+  directControlHud.setVisible(true);
+  renderer.setDirectUnit(unit);
+  container.classList.add('in-battle');
+  directInput.requestPointerLock();
+}
+
+const directInput = new DirectInputManager(renderer.renderer.domElement, {
+  onEscape: () => {
+    if (menuManager.currentScreen === 'GAME') {
+      menuManager.togglePause(true);
+    }
+  },
+  onPointerLockExit: () => {
+    if (menuManager.currentScreen === 'GAME' && !menuManager.endScreenShown) {
+      menuManager.togglePause(true);
+    }
+  }
+});
+
+// Canvas click re-engages pointer lock during active battle
+renderer.renderer.domElement.addEventListener('click', () => {
+  if (menuManager.currentScreen === 'GAME' && !isSimulationPaused && !tuningPanel.isOpen) {
+    directInput.requestPointerLock();
+  }
+});
+
+// F4 Live Physics Tuning Panel toggle
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'F4') {
+    e.preventDefault();
+    const activeUnit = gameState.getUnits().find(u => u.selected && u.health > 0) ||
+      gameState.getUnits().find(u => u.team === 'player' && u.health > 0);
+    tuningPanel.toggle(activeUnit);
+  }
+});
+
+// Initialize Menu Manager with Network Integration
+const menuManager = new MenuManager(uiContainer, {
+  networkManager,
+  gameState,
+  onStartGame: async ({ playerCount, difficulty, chosenVehicle, spawnPointId, spawnMode, mapId, timeOfDay, weather, faction, enemyFaction, loadout }) => {
+    networkManager.destroy(); // Offline / local mode
+    uiOverlay.setNetworkInfo(null);
+    uiOverlay.setLocalSlotId(1);
+    isSimulationPaused = false;
+    uiOverlay.setVisible(true);
+
+    if (faction) gameState.playerFaction = faction;
+    if (enemyFaction) gameState.enemyFaction = enemyFaction;
+
+    if (renderer && renderer.controls) {
+      renderer.controls.autoRotate = false;
+    }
+
+    // Set Map
+    const targetMap = mapId || 'desert_outpost';
+    gameState.setMap(targetMap);
+    await renderer.loadMap(targetMap);
+    navGrid.initGrid(targetMap);
+
+    // Apply Time of Day & Weather
+    renderer.setEnvironment(timeOfDay || 'noon', weather || 'clear');
+
+    // Pre-warming shaders and effects with loading indicator
+    let prewarmEl = document.createElement('div');
+    prewarmEl.id = 'iron-prewarm-loader';
+    prewarmEl.style.cssText = `
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 16px 28px;
+      color: #38bdf8;
+      font-family: 'Chakra Petch', 'Share Tech Mono', sans-serif;
+      font-size: 16px;
+      letter-spacing: 1px;
+      z-index: 100000;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    `;
+    prewarmEl.innerHTML = `<span style="font-size:20px;">⚙️</span> <span>Preparing effects & shaders...</span>`;
+    document.body.appendChild(prewarmEl);
+
+    try {
+      await renderer.prewarmEffects(gameState);
+      soundManager.primeAudio();
+    } catch (e) {
+      console.warn('[Prewarm Error]', e);
+    } finally {
+      if (prewarmEl && prewarmEl.parentNode) prewarmEl.parentNode.removeChild(prewarmEl);
+    }
+
+    enemyAI.startNewMatch({ difficultyId: difficulty }, gameState);
+
+    // Select chosen vehicle or spawn if needed (supports fighter, bomber, tank, ship, sam_medium, sam_long)
+    let playerUnit = null;
+    if (chosenVehicle) {
+      if (spawnPointId) {
+        playerUnit = gameState.spawnPlayerVehicle({
+          vehicleType: chosenVehicle,
+          spawnPointId,
+          spawnMode,
+          faction: gameState.playerFaction,
+          loadout
+        });
+      } else {
+        playerUnit = gameState.getUnits().find(u => u.team === 'player' && u.type === chosenVehicle && u.health > 0);
+        if (!playerUnit) {
+          playerUnit = gameState.spawnPlayerVehicle({
+            vehicleType: chosenVehicle,
+            spawnPointId,
+            spawnMode,
+            faction: gameState.playerFaction,
+            loadout
+          });
+        }
+      }
+    }
+    if (!playerUnit) {
+      playerUnit = gameState.getUnits().find(u => u.team === 'player' && u.health > 0);
+    }
+    if (playerUnit) {
+      activatePlayerVehicle(playerUnit);
+    }
+  },
+  onStartMultiplayerMatch: ({ isHost, slotId, config }) => {
+    isSimulationPaused = false;
+    uiOverlay.setVisible(true);
+    uiOverlay.setLocalSlotId(slotId);
+    const roleTag = isHost ? 'HOST' : 'CLIENT';
+    uiOverlay.setNetworkInfo(`ONLINE 20Hz • ROOM: ${networkManager.roomCode} • ${roleTag} (P${slotId})`);
+
+    if (isHost) {
+      // Host initializes match composition
+      enemyAI.startNewMatch({ difficultyId: config ? config.difficulty : 'medium' }, gameState);
+      // Mark client unit(s) as human-controlled so AI doesn't override them
+      gameState.getUnits().forEach(u => {
+        if (u.slotId !== 1) {
+          u.isHumanControlled = true;
+          u.aiControlled = false;
+        }
+      });
+      const myUnit = gameState.getUnits().find(u => u.slotId === 1 && u.health > 0);
+      if (myUnit) {
+        activatePlayerVehicle(myUnit);
+      }
+    } else {
+      // Client selects their initial unit
+      const myUnit = gameState.getUnits().find(u => (u.slotId === slotId || u.team === 'enemy') && u.health > 0);
+      if (myUnit) {
+        activatePlayerVehicle(myUnit);
+      }
+    }
+  },
+  onRestart: async ({ playerCount, difficulty, chosenVehicle, mapId, timeOfDay, weather }) => {
+    isSimulationPaused = false;
+    menuManager.hideVehicleDestroyed();
+    uiOverlay.setVisible(true);
+
+    const targetMap = mapId || 'desert_outpost';
+    gameState.setMap(targetMap);
+    await renderer.loadMap(targetMap);
+    navGrid.initGrid(targetMap);
+
+    renderer.setEnvironment(timeOfDay || 'noon', weather || 'clear');
+    renderer.resetMatch();
+    directControlHud.reset();
+
+    enemyAI.startNewMatch({ difficultyId: difficulty }, gameState);
+
+    const vehicleToSpawn = chosenVehicle || menuManager.chosenVehicle || 'tank';
+    let playerUnit = gameState.getUnits().find(u => u.team === 'player' && u.type === vehicleToSpawn && u.health > 0);
+    if (!playerUnit) {
+      playerUnit = gameState.respawnPlayerUnit(vehicleToSpawn);
+    }
+    if (!playerUnit) {
+      playerUnit = gameState.getUnits().find(u => u.team === 'player' && u.health > 0);
+    }
+    if (playerUnit) {
+      activatePlayerVehicle(playerUnit);
+    }
+
+    container.classList.add('in-battle');
+    directInput.requestPointerLock();
+    soundManager.resumeAudio();
+    lastTime = performance.now();
+    accumulator = 0;
+  },
+  onPauseToggle: (paused) => {
+    const isMultiplayerActive = Boolean(networkManager && networkManager.isMatchRunning && networkManager.isOnlineCapable());
+    if (!isMultiplayerActive) {
+      isSimulationPaused = paused;
+    }
+    if (paused) {
+      container.classList.remove('in-battle');
+      directInput.exitPointerLock();
+      soundManager.pauseAudio();
+    } else {
+      container.classList.add('in-battle');
+      directInput.requestPointerLock();
+      soundManager.resumeAudio();
+      lastTime = performance.now();
+      accumulator = 0;
+    }
+  },
+  onReleasePointerLock: () => {
+    container.classList.remove('in-battle');
+    directInput.exitPointerLock();
+  },
+  onQuitToMenu: () => {
+    isSimulationPaused = false;
+    menuManager.hideVehicleDestroyed();
+    container.classList.remove('in-battle');
+    directInput.setEnabled(false);
+    directInput.exitPointerLock();
+    renderer.resetMatch();
+    directControlHud.reset();
+    renderer.setAtmosphereMode('dusk');
+    soundManager.stopWeatherAmbience();
+    soundManager.startMenuAmbience();
+    uiOverlay.setVisible(false);
+    directControlHud.setVisible(false);
+    if (renderer && renderer.controls) {
+      renderer.controls.autoRotate = true;
+      renderer.controls.autoRotateSpeed = 0.22;
+    }
+  },
+  onQualityChange: (level) => {
+    renderer.setQuality(level);
+  },
+  onCameraSettingsChange: (settings) => {
+    renderer.chaseCamera.setCameraSettings(settings);
+    if (settings.quickSwitch !== undefined) {
+      quickSwitchEnabled = settings.quickSwitch;
+    }
+    if (settings.throttleMode !== undefined) {
+      directInput.setThrottleMode(settings.throttleMode);
+    }
+    if (settings.flightControlMode !== undefined) {
+      directInput.setFlightControlMode(settings.flightControlMode);
+    }
+  }
+});
+
+// Start with Main Menu visible, HUD hidden, and dark dusk military atmosphere
+uiOverlay.setVisible(false);
+renderer.setAtmosphereMode('dusk');
+if (renderer && renderer.controls) {
+  renderer.controls.autoRotate = true;
+  renderer.controls.autoRotateSpeed = 0.22;
+}
+
+// Background ambient 3D scene display
+enemyAI.startNewMatch({}, gameState);
+
+// Network Event Handlers: Clients send only control inputs (throttle, steering, aim, fire, weapon switch)
+networkManager.on('player_action', ({ slotId, actionType, data }) => {
+  if (actionType === 'control_input' && data) {
+    const unit = gameState.getUnits().find(u => u.slotId === slotId && u.health > 0);
+    if (unit) {
+      gameState.applyDirectCommand(unit.id, data);
+    }
+  }
+});
+
+// Disconnects: if a player drops, their vehicle is handed over to the AI
+networkManager.on('player_disconnected', ({ slotId }) => {
+  console.warn(`[Network] Player slot ${slotId} disconnected. Handing over vehicle to AI.`);
+  const handedOver = gameState.handoverPlayerUnitsToAI(slotId);
+  uiOverlay.setNetworkInfo(`⚠️ P${slotId} DROPPED • AI CONTROLLING ${handedOver} VEHICLES`);
+});
+
+// Client receives 20Hz authoritative snapshot from host
+networkManager.on('snapshot', (snapshot) => {
+  gameState.applySnapshot(snapshot, 0.4);
+});
+
+networkManager.on('host_disconnected', () => {
+  alert(i18n.lang === 'fa' ? 'ارتباط با میزبان قطع شد.' : 'Host disconnected.');
+  menuManager.quitToMenu();
+});
+
+window.THREE = THREE;
+window.__menuManager = menuManager;
+window.__i18n = i18n;
+
+// Expose on window for runtime testing & telemetry
+window.__ironHorizon = {
+  THREE,
+  gameState,
+  renderer,
+  enemyAI,
+  navGrid,
+  uiOverlay,
+  menuManager,
+  networkManager,
+  i18n,
+  soundManager,
+  getFps: () => uiOverlay.getFps(),
+  getUnits: () => gameState.getUnits(),
+  spawnUnit: (type, team = 'player', x = 0, z = 0, heading = 0) => gameState.spawnUnit(type, team, x, z, heading),
+  getProjectiles: () => gameState.getProjectiles(),
+  getSelectedUnit: () => gameState.getSelectedUnit(),
+  selectUnit: (id) => {
+    const sel = gameState.getUnitById(id);
+    if (sel) {
+      activatePlayerVehicle(sel);
+    }
+  },
+  getTerrainAt: (x, z) => gameState.getTerrainAt(x, z),
+  startNewMatch: (options) => enemyAI.startNewMatch(options, gameState),
+  getAiMatchInfo: () => enemyAI.getMatchInfo(),
+  getAiDebugTelemetry: () => enemyAI.getDebugTelemetry(),
+  toggleAiDebug: () => uiOverlay.toggleDebugOverlay(),
+  setLanguage: (lang) => i18n.setLanguage(lang),
+  setQuality: (level) => renderer.setQuality(level),
+  triggerGameOver: (isVictory, stats) => menuManager.triggerGameOver(isVictory, stats),
+  // Vehicle Combat Hooks
+  getControlMode: () => 'direct',
+  directInput,
+  directControlHud,
+  tuningPanel,
+  modelLoader,
+  modelAnimationManager: ModelAnimationManager,
+  modelConfig: MODEL_CONFIG,
+  modelCatalog: MODEL_CATALOG,
+  chaseCamera: renderer.chaseCamera,
+  getAimInfo: () => renderer.getAimInfo(),
+  // Multiplayer Testing Hooks
+  createRoom: (code) => networkManager.createRoom(code),
+  joinRoom: (code) => networkManager.joinRoom(code),
+  startMultiplayerMatch: (config) => menuManager.startMultiplayerGame(config),
+  // Match Loop & Effects Hooks
+  respawnPlayer: (type) => {
+    const newUnit = gameState.respawnPlayerUnit(type);
+    if (newUnit) {
+      activatePlayerVehicle(newUnit);
+    }
+    return newUnit;
+  },
+  setEffectsQuality: (q) => renderer.setEffectsQuality(q),
+  getMatchTickets: () => gameState.teamTickets,
+  getMatchStats: () => gameState.stats,
+  triggerMatchEnd: (res) => gameState.triggerMatchEnd(res),
+  // Base & Spawn Selection Hooks (War Thunder Style)
+  baseManager: gameState.baseManager,
+  getBases: (team) => gameState.getBases(team),
+  getSpawnPoints: (vehicleType, team) => gameState.getSpawnPoints(vehicleType, team),
+  getBaseStructures: (team) => gameState.getBaseStructures(team),
+  damageStructure: (id, amount, attacker) => gameState.damageStructure(id, amount, attacker),
+  getTacticalMapData: () => gameState.getTacticalMapData(),
+  spawnPlayerVehicle: (options) => gameState.spawnPlayerVehicle(options),
+  showSpawnSelection: (options) => menuManager.showSpawnSelection(options),
+  tacticalMap
+};
+
+// Fixed Timestep Simulation Settings
+const FIXED_TIMESTEP = 1 / 60; // 60 Hz deterministic simulation rate
+const MAX_ACCUMULATION = 0.2; // Prevent spiral of death on long freezes
+let accumulator = 0;
+let lastTime = performance.now();
+let errorPanelTimer = null;
+
+function showRuntimeError(msg) {
+  console.error('[Iron Horizon Loop Exception]', msg);
+  let panel = document.getElementById('iron-runtime-error-panel');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'iron-runtime-error-panel';
+    panel.style.cssText = `
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(185, 28, 28, 0.92);
+      color: #fff;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 6px 16px;
+      border-radius: 4px;
+      border: 1px solid #fca5a5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      z-index: 999999;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    `;
+    document.body.appendChild(panel);
+  }
+  panel.textContent = `⚠️ Runtime Alert: ${msg}`;
+  panel.style.opacity = '1';
+  if (errorPanelTimer) clearTimeout(errorPanelTimer);
+  errorPanelTimer = setTimeout(() => {
+    if (panel) panel.style.opacity = '0';
+  }, 4000);
+}
+
+function gameLoop(currentTime) {
+  // ARCHITECTURAL FIX 1: Schedule next frame at the TOP so errors never stop the animation loop
+  requestAnimationFrame(gameLoop);
+
+  freezeBlackBox.setPhase('FRAME_START');
+  const frameStartTime = performance.now();
+  const frameTime = Math.min((currentTime - lastTime) / 1000, MAX_ACCUMULATION);
+  lastTime = currentTime;
+
+  const selectedUnit = gameState.getSelectedUnit();
+
+  try {
+    if (!isSimulationPaused) {
+      freezeBlackBox.setPhase('INPUT_PROCESS');
+      // Process Vehicle Control Input before simulation step
+      if (selectedUnit && selectedUnit.health > 0) {
+        // 1. Mouse delta for camera orbit
+        const { dx, dy } = directInput.consumeMouseDelta();
+        renderer.chaseCamera.handleMouseDelta(dx, dy);
+
+        // 2. Wheel zoom
+        const zd = directInput.consumeZoomDelta();
+        if (zd !== 0) {
+          renderer.chaseCamera.handleZoomDelta(zd, selectedUnit);
+        }
+
+        // 3. Aim raycasting information from camera
+        const aimInfo = renderer.getAimInfo();
+        activeCommand = directInput.getCommand(aimInfo);
+        renderer.sightModeActive = activeCommand.sightMode;
+        renderer.chaseCamera.setFreeLook(activeCommand.freeLook);
+
+        // Targeting Pod & Weapon Camera Handling
+        if (activeCommand.togglePod && (selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber')) {
+          renderer.chaseCamera.togglePodView(selectedUnit);
+        }
+        if (activeCommand.toggleThermal) {
+          renderer.chaseCamera.togglePodThermal();
+        }
+        if (activeCommand.cyclePodZoom) {
+          renderer.chaseCamera.cyclePodZoom();
+        }
+        if (activeCommand.lockPodTarget && renderer.chaseCamera.isPodView) {
+          renderer.chaseCamera.lockPodTarget(selectedUnit, [renderer.activeTerrainObject || renderer.terrainMesh, renderer.sea.mesh, renderer.unitGroup]);
+        }
+        if (activeCommand.tacticalMap && (selectedUnit.type === 'ship' || selectedUnit.type === 'bomber')) {
+          tacticalMap.toggle(gameState, selectedUnit);
+        }
+        renderer.chaseCamera.setMissileCamHold(activeCommand.holdMissileCam, gameState, selectedUnit);
+
+        // Optional quick vehicle switch (keys 1-5, when enabled in settings)
+        if (quickSwitchEnabled && activeCommand.selectedWeaponSlot && activeCommand.selectedWeaponSlot >= 1 && activeCommand.selectedWeaponSlot <= 5) {
+          const slotIdx = activeCommand.selectedWeaponSlot - 1;
+          const livingFriendly = gameState.getUnits().filter(u => u.team === 'player' && u.health > 0);
+          if (livingFriendly[slotIdx] && livingFriendly[slotIdx].id !== selectedUnit.id) {
+            activatePlayerVehicle(livingFriendly[slotIdx]);
+          }
+        }
+
+        // 4. Pass command object to core simulation or network host
+        if (networkManager.mode === 'client') {
+          networkManager.dispatchAction('control_input', activeCommand);
+        } else {
+          gameState.applyDirectCommand(selectedUnit.id, activeCommand);
+        }
+      } else {
+        renderer.sightModeActive = false;
+      }
+
+      // Host or Offline Mode: Run Authoritative Simulation Loop
+      if (networkManager.mode === 'host' || networkManager.mode === 'offline') {
+        accumulator += frameTime;
+
+        freezeBlackBox.setPhase('SIM_STEP');
+        // 1. Core Logic Update with Fixed Timestep (Glenn Fiedler pattern)
+        // Hard-cap sub-steps to 5 per frame to eliminate death spirals / runaway iterations
+        let subSteps = 0;
+        while (accumulator >= FIXED_TIMESTEP && subSteps < 5) {
+          gameState.update(FIXED_TIMESTEP);
+          enemyAI.update(FIXED_TIMESTEP, gameState);
+          accumulator -= FIXED_TIMESTEP;
+          subSteps++;
+        }
+        if (accumulator > FIXED_TIMESTEP * 2) {
+          accumulator = 0; // Prune excessive accumulation
+        }
+
+        freezeBlackBox.setPhase('NETWORK_SNAPSHOT');
+        // 2. Broadcast authoritative snapshot at 20Hz (every 50ms)
+        if (networkManager.mode === 'host' && networkManager.isMatchRunning) {
+          if (currentTime - lastSnapshotSendTime >= 50) {
+            lastSnapshotSendTime = currentTime;
+            networkManager.sendStateSnapshot(gameState.getSnapshot());
+          }
+        }
+
+        // Check Victory / Defeat conditions & Tactical Vehicle Destroyed
+        if (menuManager.currentScreen === 'GAME' && !menuManager.endScreenShown) {
+          // 1. Authoritative ticket exhaustion check
+          if (gameState.matchEnded || gameState.teamTickets.player <= 0 || gameState.teamTickets.enemy <= 0) {
+            const isVictory = gameState.teamTickets.enemy <= 0 || gameState.matchResult === 'VICTORY';
+            menuManager.triggerGameOver(isVictory, {
+              duration: gameState.matchDuration,
+              unitsLost: gameState.playerLostCount,
+              enemiesDestroyed: gameState.enemyLostCount,
+              killsAir: (gameState.stats && gameState.stats.killsAir) || 0,
+              killsGround: (gameState.stats && gameState.stats.killsGround) || 0,
+              killsSea: (gameState.stats && gameState.stats.killsSea) || 0,
+              shotsFired: (gameState.stats && gameState.stats.shotsFired) || 0,
+              shotsHit: (gameState.stats && gameState.stats.shotsHit) || 0,
+              damageDealt: (gameState.stats && gameState.stats.damageDealt) || 0,
+              totalScore: (gameState.stats && gameState.stats.totalScore) || 0
+            });
+          } else {
+            // 2. Check if player's vehicle died while team tickets remain
+            const playerUnit = gameState.getSelectedUnit() || gameState.getUnits().find(u => u.team === 'player' && u.health > 0);
+            if (!playerUnit || playerUnit.health <= 0) {
+              if (gameState.teamTickets.player > 0) {
+                menuManager.showVehicleDestroyed(gameState.teamTickets.player, (selectedVehicleType, spawnPointId, spawnMode) => {
+                  menuManager.hideVehicleDestroyed();
+                  const newUnit = gameState.spawnPlayerVehicle({
+                    vehicleType: selectedVehicleType,
+                    spawnPointId,
+                    spawnMode
+                  });
+                  if (newUnit) {
+                    activatePlayerVehicle(newUnit);
+                    container.classList.add('in-battle');
+                    directInput.requestPointerLock();
+                    soundManager.resumeAudio();
+                    lastTime = performance.now();
+                    accumulator = 0;
+                  }
+                });
+              }
+            } else {
+              menuManager.hideVehicleDestroyed();
+            }
+          }
+        }
+      } else if (networkManager.mode === 'client') {
+        // Client mode: Client does NOT simulate core physics or AI.
+      }
+    } else if (menuManager.currentScreen === 'MENU') {
+      // Ambient camera drift in main menu
+      if (renderer && renderer.controls) {
+        renderer.controls.autoRotate = true;
+        renderer.controls.autoRotateSpeed = 0.4;
+      }
+    }
+
+    if (menuManager.currentScreen === 'GAME') {
+      if (renderer && renderer.controls) {
+        renderer.controls.autoRotate = false;
+      }
+    }
+  } catch (simErr) {
+    showRuntimeError(simErr.message || String(simErr));
+  }
+
+  try {
+    freezeBlackBox.setPhase('UI_OVERLAY_UPDATE');
+    // UI Update (FPS counter, selected unit HUD, Minimap, My Units)
+    uiOverlay.update(gameState, renderer, enemyAI);
+
+    freezeBlackBox.setPhase('RENDER_STEP');
+    // Render Step (Visualizes current game state with interpolation)
+    renderer.render(gameState);
+
+    freezeBlackBox.setPhase('DIRECT_HUD_UPDATE');
+    // Update Vehicle Combat HUD with fresh camera projections & unit states
+    if (!isSimulationPaused && selectedUnit) {
+      const aimInfo = renderer.getAimInfo();
+      const gunScreenPos = renderer.getGunScreenPosition(selectedUnit);
+      const unitScreenPositions = renderer.getUnitScreenPositions(gameState);
+      const leadInfo = (selectedUnit.type === 'fighter') ? renderer.getFighterLeadIndicator(selectedUnit, gameState) : null;
+      const offScreenThreats = (selectedUnit.type === 'fighter') ? renderer.getOffScreenThreats(selectedUnit, gameState) : [];
+      const bombImpact = (selectedUnit.type === 'fighter') ? renderer.getFighterBombImpactPoint(selectedUnit, gameState) : null;
+      const podInfo = renderer.getTargetingPodInfo();
+      directControlHud.update(
+        selectedUnit,
+        aimInfo,
+        activeCommand ? activeCommand.sightMode : false,
+        gunScreenPos,
+        unitScreenPositions,
+        renderer.latestImpactHit,
+        leadInfo,
+        offScreenThreats,
+        gameState,
+        bombImpact,
+        podInfo
+      );
+    }
+  } catch (renderErr) {
+    showRuntimeError(renderErr.message || String(renderErr));
+  }
+
+  // Telemetry & Watchdog
+  const frameDuration = performance.now() - frameStartTime;
+  if (renderer) {
+    renderer.lastFrameDurationMs = frameDuration;
+  }
+  if (frameDuration > 100) {
+    console.warn(`[Watchdog] Frame processing stall: ${frameDuration.toFixed(1)}ms in phase ${freezeBlackBox.currentPhase}`);
+  }
+
+  // Send Heartbeat to Freeze Black Box Worker
+  freezeBlackBox.heartbeat({
+    frameDuration,
+    currentVehicle: selectedUnit ? selectedUnit.type : 'none',
+    currentWeapon: selectedUnit && selectedUnit.weapons ? (selectedUnit.weapons[selectedUnit.selectedWeaponIndex || 0]?.type || 'none') : 'none',
+    projectilesCount: gameState.projectiles ? gameState.projectiles.length : 0,
+    explosionsCount: renderer.explosions ? renderer.explosions.length : 0,
+    particlesCount: (renderer.dustParticles ? renderer.dustParticles.length : 0) + (renderer.damagePuffs ? renderer.damagePuffs.length : 0)
+  });
+}
+
+requestAnimationFrame(gameLoop);
+console.log('Iron Horizon - Stage 6 Multiplayer (PeerJS WebRTC 20Hz) initialized successfully.');

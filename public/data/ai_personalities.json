@@ -1,0 +1,480 @@
+{
+  "matchPlans": {
+    "rush": {
+      "id": "rush",
+      "name": "Blitz Rush",
+      "tag": "Overwhelming Offensive",
+      "description": "Concentrates all available assets in an immediate synchronized offensive thrust.",
+      "targetPriorities": {
+        "primary": "effective_closest",
+        "focusFireBonus": 0.45
+      },
+      "utilityBiases": {
+        "attackDirect": 1.45,
+        "focusFire": 1.35,
+        "pincerFlank": 0.75,
+        "feintAndBait": 0.45,
+        "retreatTactical": 0.4,
+        "escortAlly": 0.6,
+        "terrainAmbush": 0.35,
+        "hitAndRun": 1.1,
+        "searchPatrol": 1.0
+      },
+      "openingDelay": 0.2
+    },
+    "aggressive_rush": {
+      "id": "aggressive_rush",
+      "name": "Aggressive Rush",
+      "tag": "All-Out Shock Assault",
+      "description": "Faction shock doctrine: concentrated armor and air blitz directly assaulting enemy frontlines.",
+      "targetPriorities": {
+        "primary": "effective_closest",
+        "focusFireBonus": 0.55
+      },
+      "utilityBiases": {
+        "attackDirect": 1.6,
+        "focusFire": 1.4,
+        "pincerFlank": 0.7,
+        "feintAndBait": 0.3,
+        "retreatTactical": 0.3,
+        "escortAlly": 0.7,
+        "terrainAmbush": 0.3,
+        "hitAndRun": 1.2,
+        "searchPatrol": 1.0
+      },
+      "openingDelay": 0.1
+    },
+    "sam_umbrella": {
+      "id": "sam_umbrella",
+      "name": "SAM Air Defense Umbrella",
+      "tag": "Layered Standoff Defense",
+      "description": "Maintains long-range missile air defense dome, locking down hostile airspace while escorting armor.",
+      "targetPriorities": {
+        "primary": "air_targets_first",
+        "focusFireBonus": 0.7
+      },
+      "utilityBiases": {
+        "attackDirect": 0.6,
+        "focusFire": 1.5,
+        "pincerFlank": 0.6,
+        "feintAndBait": 0.8,
+        "retreatTactical": 1.3,
+        "escortAlly": 1.8,
+        "terrainAmbush": 1.4,
+        "hitAndRun": 0.7,
+        "searchPatrol": 1.1
+      },
+      "openingDelay": 0.5
+    },
+    "flanking": {
+      "id": "flanking",
+      "name": "Flanking Maneuver",
+      "tag": "Encirclement & Pincer",
+      "description": "Sends agile forces around perimeter sectors to attack enemy flanks while pinning center.",
+      "targetPriorities": {
+        "primary": "flank_pincer",
+        "focusFireBonus": 0.6
+      },
+      "utilityBiases": {
+        "attackDirect": 0.75,
+        "focusFire": 1.25,
+        "pincerFlank": 1.85,
+        "feintAndBait": 1.6,
+        "retreatTactical": 1.0,
+        "escortAlly": 0.9,
+        "terrainAmbush": 1.5,
+        "hitAndRun": 1.45,
+        "searchPatrol": 1.2
+      },
+      "openingDelay": 0.7
+    },
+    "bomber_strike": {
+      "id": "bomber_strike",
+      "name": "Bomber Strike Package",
+      "tag": "Heavy Carpet & Standoff Bombardment",
+      "description": "Fighter escort safeguards strategic heavy bombers delivering high-tonnage carpet strikes on hostile formations.",
+      "targetPriorities": {
+        "primary": "weakest_enemy",
+        "focusFireBonus": 0.65
+      },
+      "utilityBiases": {
+        "attackDirect": 1.2,
+        "focusFire": 1.45,
+        "pincerFlank": 0.8,
+        "feintAndBait": 0.6,
+        "retreatTactical": 0.9,
+        "escortAlly": 1.9,
+        "terrainAmbush": 0.8,
+        "hitAndRun": 1.3,
+        "searchPatrol": 1.15
+      },
+      "openingDelay": 0.4
+    },
+    "naval_bombardment": {
+      "id": "naval_bombardment",
+      "name": "Naval Cruise Missile Bombardment",
+      "tag": "Maritime Standoff Barrage",
+      "description": "Warships maintain deep standoff offshore, unleashing cruise missiles and heavy naval gun barrages.",
+      "targetPriorities": {
+        "primary": "effective_closest",
+        "focusFireBonus": 0.6
+      },
+      "utilityBiases": {
+        "attackDirect": 0.8,
+        "focusFire": 1.4,
+        "pincerFlank": 1.1,
+        "feintAndBait": 0.9,
+        "retreatTactical": 1.4,
+        "escortAlly": 1.3,
+        "terrainAmbush": 1.0,
+        "hitAndRun": 1.6,
+        "searchPatrol": 1.0
+      },
+      "openingDelay": 0.6
+    },
+    "turtle": {
+      "id": "turtle",
+      "name": "Iron Bastion",
+      "tag": "Defensive Perimeter",
+      "description": "Secures fortified base and strategic ridge; lures attacking forces into pre-sighted killzones.",
+      "targetPriorities": {
+        "primary": "nearest_intruder",
+        "focusFireBonus": 0.55
+      },
+      "utilityBiases": {
+        "attackDirect": 0.5,
+        "focusFire": 1.15,
+        "pincerFlank": 0.65,
+        "feintAndBait": 0.85,
+        "retreatTactical": 1.35,
+        "escortAlly": 1.45,
+        "terrainAmbush": 1.55,
+        "hitAndRun": 0.8,
+        "searchPatrol": 0.85
+      },
+      "openingDelay": 1.5
+    },
+    "air_first": {
+      "id": "air_first",
+      "name": "Air Supremacy Lead",
+      "tag": "Aviation Vanguard",
+      "description": "Fighters establish air dominance and harass surface targets before ground forces advance.",
+      "targetPriorities": {
+        "primary": "air_targets_first",
+        "focusFireBonus": 0.5
+      },
+      "utilityBiases": {
+        "attackDirect": 0.9,
+        "focusFire": 1.25,
+        "pincerFlank": 0.85,
+        "feintAndBait": 0.9,
+        "retreatTactical": 1.0,
+        "escortAlly": 1.2,
+        "terrainAmbush": 0.95,
+        "hitAndRun": 1.65,
+        "searchPatrol": 1.25
+      },
+      "openingDelay": 0.8
+    },
+    "bait_and_flank": {
+      "id": "bait_and_flank",
+      "name": "Bait & Pincer",
+      "tag": "Deceptive Encirclement",
+      "description": "A forward scout lures the opponent into a trap while flanking elements encircle from the wings.",
+      "targetPriorities": {
+        "primary": "flank_pincer",
+        "focusFireBonus": 0.65
+      },
+      "utilityBiases": {
+        "attackDirect": 0.7,
+        "focusFire": 1.2,
+        "pincerFlank": 1.65,
+        "feintAndBait": 1.7,
+        "retreatTactical": 1.1,
+        "escortAlly": 0.85,
+        "terrainAmbush": 1.45,
+        "hitAndRun": 1.25,
+        "searchPatrol": 1.15
+      },
+      "openingDelay": 1.0
+    },
+    "economy_of_tickets": {
+      "id": "economy_of_tickets",
+      "name": "Attritional Economy",
+      "tag": "Ticket Conservation",
+      "description": "Prudent tactical doctrine emphasizing survival, hit-and-run, high retreat thresholds, and trading favorably.",
+      "targetPriorities": {
+        "primary": "weakest_enemy",
+        "focusFireBonus": 0.75
+      },
+      "utilityBiases": {
+        "attackDirect": 0.6,
+        "focusFire": 1.45,
+        "pincerFlank": 1.15,
+        "feintAndBait": 1.15,
+        "retreatTactical": 1.65,
+        "escortAlly": 1.55,
+        "terrainAmbush": 1.35,
+        "hitAndRun": 1.55,
+        "searchPatrol": 1.0
+      },
+      "openingDelay": 1.2
+    }
+  },
+  "personalities": {
+    "aggressive": {
+      "id": "aggressive",
+      "name": "Aggressive",
+      "tag": "Blitzkrieg Assault",
+      "description": "Sends all forces forward immediately with relentless pressure and minimal retreat threshold.",
+      "retreatThreshold": 0.12,
+      "baseDefenseRadius": 999,
+      "ambushWaitTime": 0,
+      "attackTiming": {
+        "minDelay": 0,
+        "maxDelay": 1.5
+      },
+      "targetStrategy": "effective_closest",
+      "flankAngleDeg": 0,
+      "groupCoordination": false,
+      "utilityBiases": {
+        "attackDirect": 1.4,
+        "focusFire": 1.3,
+        "pincerFlank": 0.8,
+        "feintAndBait": 0.5,
+        "retreatTactical": 0.4,
+        "escortAlly": 0.6,
+        "terrainAmbush": 0.4,
+        "hitAndRun": 1.0,
+        "searchPatrol": 1.0
+      }
+    },
+    "defensive": {
+      "id": "defensive",
+      "name": "Defensive",
+      "tag": "Fortress Bastion",
+      "description": "Establishes a defensive perimeter around base; engages only intruders penetrating territory.",
+      "retreatThreshold": 0.38,
+      "baseDefenseRadius": 42,
+      "ambushWaitTime": 0,
+      "attackTiming": {
+        "minDelay": 1.0,
+        "maxDelay": 3.0
+      },
+      "targetStrategy": "nearest_intruder",
+      "flankAngleDeg": 0,
+      "groupCoordination": false,
+      "utilityBiases": {
+        "attackDirect": 0.5,
+        "focusFire": 1.1,
+        "pincerFlank": 0.7,
+        "feintAndBait": 0.8,
+        "retreatTactical": 1.4,
+        "escortAlly": 1.5,
+        "terrainAmbush": 1.5,
+        "hitAndRun": 0.7,
+        "searchPatrol": 0.8
+      }
+    },
+    "combined_arms": {
+      "id": "combined_arms",
+      "name": "Combined Arms",
+      "tag": "Synergy Strike",
+      "description": "Coordinates diverse unit types in synchronized pairs to mutually cover weaknesses.",
+      "retreatThreshold": 0.25,
+      "baseDefenseRadius": 999,
+      "ambushWaitTime": 0,
+      "attackTiming": {
+        "minDelay": 1.5,
+        "maxDelay": 3.5
+      },
+      "targetStrategy": "complementary_focus",
+      "flankAngleDeg": 20,
+      "groupCoordination": true,
+      "utilityBiases": {
+        "attackDirect": 1.0,
+        "focusFire": 1.4,
+        "pincerFlank": 1.2,
+        "feintAndBait": 1.1,
+        "retreatTactical": 1.0,
+        "escortAlly": 1.4,
+        "terrainAmbush": 1.0,
+        "hitAndRun": 1.1,
+        "searchPatrol": 1.1
+      }
+    },
+    "hunter": {
+      "id": "hunter",
+      "name": "Hunter",
+      "tag": "Priority Executioner",
+      "description": "Scans and concentrates overwhelming firepower on the player's most vulnerable or wounded unit.",
+      "retreatThreshold": 0.2,
+      "baseDefenseRadius": 999,
+      "ambushWaitTime": 0,
+      "attackTiming": {
+        "minDelay": 0.5,
+        "maxDelay": 2.0
+      },
+      "targetStrategy": "weakest_enemy",
+      "flankAngleDeg": 0,
+      "groupCoordination": true,
+      "utilityBiases": {
+        "attackDirect": 1.1,
+        "focusFire": 1.6,
+        "pincerFlank": 1.0,
+        "feintAndBait": 0.9,
+        "retreatTactical": 0.8,
+        "escortAlly": 0.9,
+        "terrainAmbush": 1.0,
+        "hitAndRun": 1.3,
+        "searchPatrol": 1.3
+      }
+    },
+    "flanker": {
+      "id": "flanker",
+      "name": "Flanker",
+      "tag": "Pincer Encirclement",
+      "description": "Divides forces to advance along opposite outer flanks and execute crossfire encirclement.",
+      "retreatThreshold": 0.25,
+      "baseDefenseRadius": 999,
+      "ambushWaitTime": 0,
+      "attackTiming": {
+        "minDelay": 1.5,
+        "maxDelay": 4.5
+      },
+      "targetStrategy": "flank_pincer",
+      "flankAngleDeg": 55,
+      "groupCoordination": true,
+      "utilityBiases": {
+        "attackDirect": 0.7,
+        "focusFire": 1.1,
+        "pincerFlank": 1.7,
+        "feintAndBait": 1.3,
+        "retreatTactical": 1.0,
+        "escortAlly": 0.8,
+        "terrainAmbush": 1.2,
+        "hitAndRun": 1.2,
+        "searchPatrol": 1.1
+      }
+    },
+    "ambusher": {
+      "id": "ambusher",
+      "name": "Ambusher",
+      "tag": "Concealed Trap",
+      "description": "Lies in wait concealed on perimeter until triggered by proximity or time, then strikes suddenly.",
+      "retreatThreshold": 0.3,
+      "baseDefenseRadius": 999,
+      "ambushWaitTime": 6.0,
+      "attackTiming": {
+        "minDelay": 5.0,
+        "maxDelay": 9.0
+      },
+      "targetStrategy": "sudden_strike",
+      "flankAngleDeg": 30,
+      "groupCoordination": true,
+      "utilityBiases": {
+        "attackDirect": 0.8,
+        "focusFire": 1.1,
+        "pincerFlank": 1.2,
+        "feintAndBait": 1.4,
+        "retreatTactical": 1.1,
+        "escortAlly": 0.9,
+        "terrainAmbush": 1.8,
+        "hitAndRun": 1.3,
+        "searchPatrol": 1.0
+      }
+    }
+  },
+  "compositions": [
+    {
+      "id": "standard_trio",
+      "name": "Balanced Triad",
+      "units": ["fighter", "tank", "ship"]
+    },
+    {
+      "id": "air_supremacy",
+      "name": "Air Superiority Wing",
+      "units": ["fighter", "fighter", "tank"]
+    },
+    {
+      "id": "armored_column",
+      "name": "Heavy Iron Vanguard",
+      "units": ["tank", "tank", "fighter"]
+    },
+    {
+      "id": "naval_bombard",
+      "name": "Coastal Armada",
+      "units": ["ship", "tank", "ship"]
+    },
+    {
+      "id": "rapid_skirmish",
+      "name": "Sky-Sea Interceptors",
+      "units": ["fighter", "ship", "fighter"]
+    },
+    {
+      "id": "heavy_dread",
+      "name": "Armored Dreadnoughts",
+      "units": ["tank", "tank", "ship"]
+    },
+    {
+      "id": "sam_bastion",
+      "name": "Integrated Air Defense Umbrella",
+      "units": ["sam_long", "tank", "fighter"]
+    },
+    {
+      "id": "sam_ambush",
+      "name": "Tactical SAM Ambush Network",
+      "units": ["sam_medium", "tank", "ship"]
+    }
+  ],
+  "difficulties": {
+    "easy": {
+      "id": "easy",
+      "name": "Easy",
+      "reactionDelay": 0.85,
+      "aimSpread": 0.28,
+      "mistakeProbability": 0.22,
+      "visionRangeMultiplier": 0.85,
+      "memoryDuration": 10.0,
+      "coordinationFactor": 0.4,
+      "retreatEnabled": false
+    },
+    "medium": {
+      "id": "medium",
+      "name": "Medium",
+      "reactionDelay": 0.45,
+      "aimSpread": 0.08,
+      "mistakeProbability": 0.08,
+      "visionRangeMultiplier": 1.0,
+      "memoryDuration": 18.0,
+      "coordinationFactor": 0.75,
+      "retreatEnabled": true
+    },
+    "hard": {
+      "id": "hard",
+      "name": "Hard",
+      "reactionDelay": 0.15,
+      "aimSpread": -0.05,
+      "mistakeProbability": 0.01,
+      "visionRangeMultiplier": 1.25,
+      "memoryDuration": 32.0,
+      "coordinationFactor": 1.0,
+      "retreatEnabled": true
+    }
+  },
+  "perception": {
+    "visionRange": {
+      "air": 120,
+      "land": 75,
+      "sea": 85
+    },
+    "radarRange": {
+      "air": 160,
+      "land": 90,
+      "sea": 140,
+      "sam": 190
+    },
+    "terrainOcclusionHeightBuffer": 1.2,
+    "lostTargetSearchRadius": 35
+  }
+}

@@ -1,0 +1,2154 @@
+{
+  "metadata": {
+    "generatedAt": "2026-11-15T13:15:21.733Z",
+    "totalModels": 35,
+    "totalOriginalMB": 279.08,
+    "totalCompressedMB": 207.79,
+    "overallCompressionRatio": "25.5%"
+  },
+  "placeholderSlot": {
+    "enabled": true,
+    "visualFallback": "procedural_mesh",
+    "notice": "Active when a unit has no GLB model assigned or during async model streaming"
+  },
+  "models": {
+    "s-400": {
+      "id": "s-400",
+      "name": "S-400 Triumf TEL (5P85TE2)",
+      "fileName": "s-400.glb",
+      "country": "Russia",
+      "force": "air_defense",
+      "category": "sam",
+      "runtimePath": "/models/runtime/Russia/Russia-AntiAirs/s-400.glb",
+      "triangles": 27898,
+      "fileSizeOriginal": 18267680,
+      "fileSizeCompressed": 16565944,
+      "scale": 0.0043,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        -436.281,
+        116.86
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 7.8,
+      "realDimensions": {
+        "length": 13.5,
+        "width": 3.1,
+        "height": 3.8
+      },
+      "modelDimensions": {
+        "dx": 420.31,
+        "dy": 876.47,
+        "dz": 1814.16
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "SM_S400_VarA_01_01_Rockets_4_1",
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": [
+          "SM_S400_VarA_01_01_Rockets_4_1",
+          "SM_S400_VarA_01_01_Rockets_4.001_0"
+        ]
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "tu-160": {
+      "id": "tu-160",
+      "name": "Tupolev Tu-160 Blackjack",
+      "fileName": "tu-160.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "bomber",
+      "runtimePath": "/models/runtime/Russia/Russia-Bombers/tu-160.glb",
+      "triangles": 51906,
+      "fileSizeOriginal": 8352724,
+      "fileSizeCompressed": 3078760,
+      "scale": 1.652308,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        0,
+        0.006,
+        -0.312
+      ],
+      "groundOffset": 0.35,
+      "waterlineOffset": 0,
+      "targetLength": 12,
+      "realDimensions": {
+        "length": 54.1,
+        "width": 55.7,
+        "height": 13.1
+      },
+      "modelDimensions": {
+        "dx": 7.26,
+        "dy": 6.9,
+        "dz": 1.66
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "tu-22": {
+      "id": "tu-22",
+      "name": "Tupolev Tu-22M3 Backfire",
+      "fileName": "tu-22.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "bomber",
+      "runtimePath": "/models/runtime/Russia/Russia-Bombers/tu-22.glb",
+      "triangles": 126317,
+      "fileSizeOriginal": 17009904,
+      "fileSizeCompressed": 11698392,
+      "scale": 0.008065,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.016,
+        -208.895
+      ],
+      "groundOffset": 0.35,
+      "waterlineOffset": 0,
+      "targetLength": 12,
+      "realDimensions": {
+        "length": 42.4,
+        "width": 34.3,
+        "height": 11.1
+      },
+      "modelDimensions": {
+        "dx": 1198.67,
+        "dy": 1487.83,
+        "dz": 326.12
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "tu-95": {
+      "id": "tu-95",
+      "name": "Tupolev Tu-95 Bear",
+      "fileName": "tu-95.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "bomber",
+      "runtimePath": "/models/runtime/Russia/Russia-Bombers/tu-95.glb",
+      "triangles": 83283,
+      "fileSizeOriginal": 16355520,
+      "fileSizeCompressed": 13940256,
+      "scale": 0.158322,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        -3.939,
+        -3.366
+      ],
+      "groundOffset": 0.35,
+      "waterlineOffset": 0,
+      "targetLength": 12,
+      "realDimensions": {
+        "length": 46.2,
+        "width": 50.1,
+        "height": 12.1
+      },
+      "modelDimensions": {
+        "dx": 75.79,
+        "dy": 33.26,
+        "dz": 36
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "mig-21": {
+      "id": "mig-21",
+      "name": "MiG-21bis Fishbed",
+      "fileName": "mig-21.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/Russia/Russia-Fighters/Gen 3/mig-21.glb",
+      "triangles": 4240,
+      "fileSizeOriginal": 1753884,
+      "fileSizeCompressed": 1161224,
+      "scale": 0.001144,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        -110.831,
+        0,
+        -122.078
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 14.1,
+        "width": 7.2,
+        "height": 4.1
+      },
+      "modelDimensions": {
+        "dx": 3323.09,
+        "dy": 1511.34,
+        "dz": 875.18
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "mig-23": {
+      "id": "mig-23",
+      "name": "MiG-23UB Flogger",
+      "fileName": "mig-23.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/Russia/Russia-Fighters/Gen 3/mig-23.glb",
+      "triangles": 45501,
+      "fileSizeOriginal": 15143016,
+      "fileSizeCompressed": 13183528,
+      "scale": 0.008582,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0.001,
+        76.474,
+        -11.425
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 16.7,
+        "width": 14,
+        "height": 4.8
+      },
+      "modelDimensions": {
+        "dx": 197.61,
+        "dy": 442.76,
+        "dz": 113.61
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "mig-29": {
+      "id": "mig-29",
+      "name": "MiG-29 Fulcrum",
+      "fileName": "Mig-29.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/Russia/Russia-Fighters/Gen 4/Mig-29.glb",
+      "triangles": 33981,
+      "fileSizeOriginal": 6261084,
+      "fileSizeCompressed": 3813936,
+      "scale": 0.021503,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        -33.979,
+        0,
+        4.403
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 17.3,
+        "width": 11.4,
+        "height": 4.7
+      },
+      "modelDimensions": {
+        "dx": 176.72,
+        "dy": 113.58,
+        "dz": 48.22
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "su-27": {
+      "id": "su-27",
+      "name": "Su-27 Flanker",
+      "fileName": "Su-27.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/Russia/Russia-Fighters/Gen 4/Su-27.glb",
+      "triangles": 14589,
+      "fileSizeOriginal": 3526500,
+      "fileSizeCompressed": 2949304,
+      "scale": 0.159997,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        -0.303,
+        -0.952
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 21.9,
+        "width": 14.7,
+        "height": 5.9
+      },
+      "modelDimensions": {
+        "dx": 14.7,
+        "dy": 23.75,
+        "dz": 7
+      },
+      "nodeMap": {
+        "landingGear": [
+          "gear_l2",
+          "gear_l2_Material #25_0",
+          "gear_r",
+          "gear_r_Material #25_0",
+          "gear_r2",
+          "gear_r2_Material #25_0",
+          "gear_r_hatch1",
+          "gear_r_hatch1_Material #25_0",
+          "gear_l_hatch1",
+          "gear_l_hatch1_Material #25_0",
+          "gear_r_hatch2",
+          "gear_r_hatch2_Material #25_0",
+          "gear_l_hatch2",
+          "gear_l_hatch2_Material #25_0",
+          "nose_gear",
+          "nose_gear_Material #25_0",
+          "nose_gear_hatch",
+          "nose_gear_hatch_Material #25_0",
+          "gear_l",
+          "gear_l_Material #25_0"
+        ],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "su-35": {
+      "id": "su-35",
+      "name": "Su-35 Flanker-E",
+      "fileName": "Su-35.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/Russia/Russia-Fighters/Gen 5/Su-35.glb",
+      "triangles": 31416,
+      "fileSizeOriginal": 6368052,
+      "fileSizeCompressed": 4050424,
+      "scale": 0.01737,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        -28.732,
+        0,
+        6.389
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 21.9,
+        "width": 15.3,
+        "height": 5.9
+      },
+      "modelDimensions": {
+        "dx": 218.76,
+        "dy": 147.85,
+        "dz": 61.44
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "su-57": {
+      "id": "su-57",
+      "name": "Su-57 Felon",
+      "fileName": "Su-57.glb",
+      "country": "Russia",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/Russia/Russia-Fighters/Gen 5/Su-57.glb",
+      "triangles": 31929,
+      "fileSizeOriginal": 23050640,
+      "fileSizeCompressed": 20652832,
+      "scale": 0.019398,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        -10.989,
+        0,
+        -1.368
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 20.1,
+        "width": 14.1,
+        "height": 4.6
+      },
+      "modelDimensions": {
+        "dx": 195.9,
+        "dy": 141.7,
+        "dz": 45.67
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "charles_de_gaulle_aircraft_carrier": {
+      "id": "charles_de_gaulle_aircraft_carrier",
+      "name": "Charles de Gaulle Aircraft Carrier",
+      "fileName": "charles_de_gaulle_aircraft_carrier.glb",
+      "country": "Russia",
+      "force": "sea",
+      "category": "carrier",
+      "runtimePath": "/models/runtime/Russia/Russia-Navy/Aircraft Carrier/charles_de_gaulle_aircraft_carrier.glb",
+      "triangles": 14009,
+      "fileSizeOriginal": 8085052,
+      "fileSizeCompressed": 7373328,
+      "scale": 0.00136,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        -27583.098,
+        -8378.188,
+        -8641.306
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 1.2,
+      "targetLength": 75,
+      "realDimensions": {
+        "length": 261.5,
+        "width": 64.4,
+        "height": 60
+      },
+      "modelDimensions": {
+        "dx": 55166.2,
+        "dy": 16756.38,
+        "dz": 17282.61
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "kirov-class_cruiser": {
+      "id": "kirov-class_cruiser",
+      "name": "Kirov-class Battlecruiser",
+      "fileName": "kirov-class_cruiser.glb",
+      "country": "Russia",
+      "force": "sea",
+      "category": "cruiser",
+      "runtimePath": "/models/runtime/Russia/Russia-Navy/Ships/kirov-class_cruiser.glb",
+      "triangles": 66056,
+      "fileSizeOriginal": 6909440,
+      "fileSizeCompressed": 3937128,
+      "scale": 299.580952,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        -0.152,
+        -0.022
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.8,
+      "targetLength": 52,
+      "realDimensions": {
+        "length": 252,
+        "width": 28.5,
+        "height": 59
+      },
+      "modelDimensions": {
+        "dx": 0.02,
+        "dy": 0.17,
+        "dz": 0.04
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "sovremenny-class_destroyer": {
+      "id": "sovremenny-class_destroyer",
+      "name": "Sovremenny-class Destroyer",
+      "fileName": "sovremenny-class_destroyer.glb",
+      "country": "Russia",
+      "force": "sea",
+      "category": "destroyer",
+      "runtimePath": "/models/runtime/Russia/Russia-Navy/Ships/sovremenny-class_destroyer.glb",
+      "triangles": 48925,
+      "fileSizeOriginal": 5902288,
+      "fileSizeCompressed": 3988112,
+      "scale": 28.954095,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        -0.207,
+        -1.473,
+        -0.133
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.45,
+      "targetLength": 32,
+      "realDimensions": {
+        "length": 156,
+        "width": 17.3,
+        "height": 42
+      },
+      "modelDimensions": {
+        "dx": 0.16,
+        "dy": 1.11,
+        "dz": 0.27
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "steregushchiy_class_corvette": {
+      "id": "steregushchiy_class_corvette",
+      "name": "Steregushchiy-class Corvette",
+      "fileName": "steregushchiy_class_corvette.glb",
+      "country": "Russia",
+      "force": "sea",
+      "category": "corvette",
+      "runtimePath": "/models/runtime/Russia/Russia-Navy/Ships/steregushchiy_class_corvette.glb",
+      "triangles": 23385,
+      "fileSizeOriginal": 2201720,
+      "fileSizeCompressed": 982264,
+      "scale": 6.155771,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0.007,
+        0.035,
+        -0.667
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.35,
+      "targetLength": 20,
+      "realDimensions": {
+        "length": 104.5,
+        "width": 13,
+        "height": 25
+      },
+      "modelDimensions": {
+        "dx": 0.42,
+        "dy": 3.25,
+        "dz": 1.03
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "russian_tank_kv-122_prototype": {
+      "id": "russian_tank_kv-122_prototype",
+      "name": "KV-122 Heavy Tank Prototype",
+      "fileName": "russian_tank_kv-122_prototype.glb",
+      "country": "Russia",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv-122_prototype.glb",
+      "triangles": 43481,
+      "fileSizeOriginal": 14190976,
+      "fileSizeCompressed": 12022984,
+      "scale": 0.018923,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        27.075,
+        42.44,
+        -34.049
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 6.8,
+      "realDimensions": {
+        "length": 6.75,
+        "width": 3.25,
+        "height": 2.7
+      },
+      "modelDimensions": {
+        "dx": 189.53,
+        "dy": 359.35,
+        "dz": 120.5
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "russian_tank_kv-1s": {
+      "id": "russian_tank_kv-1s",
+      "name": "KV-1S Heavy Tank",
+      "fileName": "russian_tank_kv-1s.glb",
+      "country": "Russia",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv-1s.glb",
+      "triangles": 42334,
+      "fileSizeOriginal": 14115340,
+      "fileSizeCompressed": 11994120,
+      "scale": 0.023998,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        4.512,
+        -29.746
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 6.8,
+      "realDimensions": {
+        "length": 6.75,
+        "width": 3.25,
+        "height": 2.64
+      },
+      "modelDimensions": {
+        "dx": 135.38,
+        "dy": 283.36,
+        "dz": 111.9
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "russian_tank_kv1_up-_armored": {
+      "id": "russian_tank_kv1_up-_armored",
+      "name": "KV-1 Ekranami Heavy Tank",
+      "fileName": "russian_tank_kv1_up-_armored.glb",
+      "country": "Russia",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv1_up-_armored.glb",
+      "triangles": 42580,
+      "fileSizeOriginal": 14230384,
+      "fileSizeCompressed": 12096504,
+      "scale": 0.024695,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.503,
+        -30.332
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 6.8,
+      "realDimensions": {
+        "length": 6.75,
+        "width": 3.32,
+        "height": 2.71
+      },
+      "modelDimensions": {
+        "dx": 135.38,
+        "dy": 275.36,
+        "dz": 113.07
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "patriot": {
+      "id": "patriot",
+      "name": "MIM-104 Patriot M901 TEL",
+      "fileName": "Patriot.glb",
+      "country": "USA",
+      "force": "air_defense",
+      "category": "sam",
+      "runtimePath": "/models/runtime/USA/USA-AntiAirs/Patriot.glb",
+      "triangles": 13649,
+      "fileSizeOriginal": 2715820,
+      "fileSizeCompressed": 1988088,
+      "scale": 0.345636,
+      "rotation": [
+        -1.5707963267948966,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        2.423,
+        0,
+        -5.489
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 7.8,
+      "realDimensions": {
+        "length": 10,
+        "width": 2.8,
+        "height": 3.6
+      },
+      "modelDimensions": {
+        "dx": 22.57,
+        "dy": 10.24,
+        "dz": 11.07
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": [
+          "MIM-104 Patriot Surface-To-Air Missile (SAM).obj.cleaner.materialmerger.gles"
+        ]
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "b-52": {
+      "id": "b-52",
+      "name": "B-52H Stratofortress",
+      "fileName": "b-52.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "bomber",
+      "runtimePath": "/models/runtime/USA/USA-Bombers/b-52.glb",
+      "triangles": 16616,
+      "fileSizeOriginal": 2962928,
+      "fileSizeCompressed": 2165560,
+      "scale": 0.214354,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        0,
+        -2.513,
+        -3.062
+      ],
+      "groundOffset": 0.35,
+      "waterlineOffset": 0,
+      "targetLength": 12,
+      "realDimensions": {
+        "length": 48.5,
+        "width": 56.4,
+        "height": 12.4
+      },
+      "modelDimensions": {
+        "dx": 55.98,
+        "dy": 11.98,
+        "dz": 48.78
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [
+          "EngineBlades_0"
+        ],
+        "missiles": []
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "b1": {
+      "id": "b1",
+      "name": "B-1B Lancer",
+      "fileName": "B1.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "bomber",
+      "runtimePath": "/models/runtime/USA/USA-Bombers/B1.glb",
+      "triangles": 10079,
+      "fileSizeOriginal": 760072,
+      "fileSizeCompressed": 300048,
+      "scale": 0.269779,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.46,
+        0.173
+      ],
+      "groundOffset": 0.35,
+      "waterlineOffset": 0,
+      "targetLength": 12,
+      "realDimensions": {
+        "length": 44.5,
+        "width": 41.8,
+        "height": 10.4
+      },
+      "modelDimensions": {
+        "dx": 40.78,
+        "dy": 5.71,
+        "dz": 44.48
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "b2": {
+      "id": "b2",
+      "name": "B-2 Spirit",
+      "fileName": "B2.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "bomber",
+      "runtimePath": "/models/runtime/USA/USA-Bombers/B2.glb",
+      "triangles": 61507,
+      "fileSizeOriginal": 6028872,
+      "fileSizeCompressed": 4384248,
+      "scale": 0.022913,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        11.783,
+        0,
+        22.995
+      ],
+      "groundOffset": 0.35,
+      "waterlineOffset": 0,
+      "targetLength": 12,
+      "realDimensions": {
+        "length": 21,
+        "width": 52.4,
+        "height": 5.2
+      },
+      "modelDimensions": {
+        "dx": 214.86,
+        "dy": 523.72,
+        "dz": 112.96
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "f-4": {
+      "id": "f-4",
+      "name": "F-4 Phantom II",
+      "fileName": "F-4.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/USA/USA-Fighters/Gen 3/F-4.glb",
+      "triangles": 48262,
+      "fileSizeOriginal": 7609072,
+      "fileSizeCompressed": 4120760,
+      "scale": 0.019837,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        -4.82,
+        0,
+        6.773
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 19.2,
+        "width": 11.7,
+        "height": 5
+      },
+      "modelDimensions": {
+        "dx": 191.56,
+        "dy": 117.72,
+        "dz": 54.63
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": [
+          "F4-missile-rail_8"
+        ]
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "f-5": {
+      "id": "f-5",
+      "name": "F-5 Tiger II",
+      "fileName": "F-5.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/USA/USA-Fighters/Gen 3/F-5.glb",
+      "triangles": 15067,
+      "fileSizeOriginal": 1337452,
+      "fileSizeCompressed": 524152,
+      "scale": 0.113592,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        -1.595,
+        -6.711
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 14.4,
+        "width": 8.1,
+        "height": 4
+      },
+      "modelDimensions": {
+        "dx": 18.03,
+        "dy": 9.4,
+        "dz": 33.45
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "f-15": {
+      "id": "f-15",
+      "name": "F-15 Eagle",
+      "fileName": "F-15.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/USA/USA-Fighters/Gen 4/F-15.glb",
+      "triangles": 3528,
+      "fileSizeOriginal": 3886036,
+      "fileSizeCompressed": 2972064,
+      "scale": 0.000897,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        10.831,
+        0,
+        -135.737
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 19.4,
+        "width": 13,
+        "height": 5.6
+      },
+      "modelDimensions": {
+        "dx": 4234.36,
+        "dy": 2852.06,
+        "dz": 1246.58
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "f-16": {
+      "id": "f-16",
+      "name": "F-16 Fighting Falcon",
+      "fileName": "F-16.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/USA/USA-Fighters/Gen 4/F-16.glb",
+      "triangles": 4504,
+      "fileSizeOriginal": 4575756,
+      "fileSizeCompressed": 4130920,
+      "scale": 0.253753,
+      "rotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        -1.318,
+        -1.069
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 15,
+        "width": 10,
+        "height": 4.9
+      },
+      "modelDimensions": {
+        "dx": 9.56,
+        "dy": 14.98,
+        "dz": 4.63
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "f-18": {
+      "id": "f-18",
+      "name": "F/A-18 Hornet",
+      "fileName": "F-18.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/USA/USA-Fighters/Gen 4/F-18.glb",
+      "triangles": 4270,
+      "fileSizeOriginal": 4786024,
+      "fileSizeCompressed": 3686496,
+      "scale": 0.000984,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        -66.237,
+        0.126,
+        -114.893
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 17.1,
+        "width": 12.3,
+        "height": 4.7
+      },
+      "modelDimensions": {
+        "dx": 3862.14,
+        "dy": 2903.76,
+        "dz": 1064.58
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "f-22": {
+      "id": "f-22",
+      "name": "F-22 Raptor",
+      "fileName": "F-22.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/USA/USA-Fighters/Gen 5/F-22.glb",
+      "triangles": 106393,
+      "fileSizeOriginal": 13549236,
+      "fileSizeCompressed": 7416216,
+      "scale": 0.201005,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        -1.245,
+        0.812
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 18.9,
+        "width": 13.6,
+        "height": 5.1
+      },
+      "modelDimensions": {
+        "dx": 13.66,
+        "dy": 5.12,
+        "dz": 18.91
+      },
+      "nodeMap": {
+        "landingGear": [
+          "wheel_lf.child.001_0",
+          "gear_rm1_19",
+          "gear_lm1_20"
+        ],
+        "bayDoors": [
+          "door_dside_f_14",
+          "door_hatch_r_16",
+          "door_hatch_l_17"
+        ],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "f-35": {
+      "id": "f-35",
+      "name": "F-35 Lightning II",
+      "fileName": "F-35.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/USA/USA-Fighters/Gen 5/F-35.glb",
+      "triangles": 12168,
+      "fileSizeOriginal": 1543568,
+      "fileSizeCompressed": 1027392,
+      "scale": 0.137638,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        -0.05,
+        -6.509,
+        -3.624
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 3.8,
+      "realDimensions": {
+        "length": 15.7,
+        "width": 10.7,
+        "height": 4.4
+      },
+      "modelDimensions": {
+        "dx": 12.9,
+        "dy": 27.61,
+        "dz": 25.99
+      },
+      "nodeMap": {
+        "landingGear": [
+          "noseGear_45",
+          "leftGear_51",
+          "rightGear_57"
+        ],
+        "bayDoors": [
+          "leftNoseDoor_21",
+          "rightNoseDoor_22",
+          "leftDoor_25",
+          "rightDoor_26",
+          "topLiftDoor_29"
+        ],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "uss_nimitz_cvn-68_aircraft_carrier": {
+      "id": "uss_nimitz_cvn-68_aircraft_carrier",
+      "name": "USS Nimitz (CVN-68)",
+      "fileName": "uss_nimitz_cvn-68_aircraft_carrier.glb",
+      "country": "USA",
+      "force": "sea",
+      "category": "carrier",
+      "runtimePath": "/models/runtime/USA/USA-Navy/Aircraft Carrier/uss_nimitz_cvn-68_aircraft_carrier.glb",
+      "triangles": 502356,
+      "fileSizeOriginal": 16480788,
+      "fileSizeCompressed": 17351192,
+      "scale": 0.00563,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        -6361.251,
+        -469.307,
+        -1001.146
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 1.2,
+      "targetLength": 75,
+      "realDimensions": {
+        "length": 332.8,
+        "width": 76.8,
+        "height": 73
+      },
+      "modelDimensions": {
+        "dx": 13321.6,
+        "dy": 3600.68,
+        "dz": 2910.27
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "brandenburg_class_frigate": {
+      "id": "brandenburg_class_frigate",
+      "name": "Brandenburg-class Frigate",
+      "fileName": "Brandenburg_class_frigate.glb",
+      "country": "USA",
+      "force": "sea",
+      "category": "frigate",
+      "runtimePath": "/models/runtime/USA/USA-Navy/Ships/Brandenburg_class_frigate.glb",
+      "triangles": 18220,
+      "fileSizeOriginal": 1947032,
+      "fileSizeCompressed": 1020168,
+      "scale": 6.235054,
+      "rotation": [
+        -1.5707963267948966,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        0.277,
+        -0.022,
+        -0.599
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.4,
+      "targetLength": 26,
+      "realDimensions": {
+        "length": 139,
+        "width": 16.7,
+        "height": 35
+      },
+      "modelDimensions": {
+        "dx": 4.17,
+        "dy": 0.51,
+        "dz": 1.13
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "makin-island": {
+      "id": "makin-island",
+      "name": "USS Makin Island (Duplicate Destroyer)",
+      "fileName": "Makin-Island.glb",
+      "country": "USA",
+      "force": "sea",
+      "category": "destroyer",
+      "runtimePath": "/models/runtime/USA/USA-Navy/Ships/Makin-Island.glb",
+      "triangles": 248206,
+      "fileSizeOriginal": 23601208,
+      "fileSizeCompressed": 11364672,
+      "scale": 0.480005,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        1.046,
+        0,
+        -6.826
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.45,
+      "targetLength": 32,
+      "realDimensions": {
+        "length": 110,
+        "width": 11,
+        "height": 28
+      },
+      "modelDimensions": {
+        "dx": 8.8,
+        "dy": 66.67,
+        "dz": 18.37
+      },
+      "nodeMap": {
+        "landingGear": [
+          "BSD005_Icarus_1941_midfront_Icarus_cm040_steering_wheel_642_0"
+        ],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": "BSD005_Icarus_1941_midfront_Icarus_bm604_voice_tube_657_0",
+        "radar": "BSD005_Icarus_1941_midfront_Icarus_bm675_antenna_mf_df_237_0",
+        "rotors": [
+          "BSD005_Icarus_1941_midfront_Icarus_cm001_propeller_988_0",
+          "BSD005_Icarus_1941_midfront_Icarus_cm001_propeller_557_0"
+        ],
+        "missiles": []
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "roose-type-054a_class_frigate": {
+      "id": "roose-type-054a_class_frigate",
+      "name": "Type 054A Frigate",
+      "fileName": "Roose-type-054a_class_frigate.glb",
+      "country": "USA",
+      "force": "sea",
+      "category": "frigate",
+      "runtimePath": "/models/runtime/USA/USA-Navy/Ships/Roose-type-054a_class_frigate.glb",
+      "triangles": 67742,
+      "fileSizeOriginal": 9030068,
+      "fileSizeCompressed": 5374232,
+      "scale": 0.191937,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        -5.316,
+        -13.192
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.4,
+      "targetLength": 26,
+      "realDimensions": {
+        "length": 134,
+        "width": 16,
+        "height": 35
+      },
+      "modelDimensions": {
+        "dx": 17.74,
+        "dy": 135.46,
+        "dz": 34.25
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "chieftain_mk-5": {
+      "id": "chieftain_mk-5",
+      "name": "Chieftain Mk 5 Main Battle Tank",
+      "fileName": "chieftain_mk-5.glb",
+      "country": "USA",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/USA/USA-Tanks/chieftain_mk-5.glb",
+      "triangles": 55147,
+      "fileSizeOriginal": 6531532,
+      "fileSizeCompressed": 4172072,
+      "scale": 0.014785,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        83.78,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 6.8,
+      "realDimensions": {
+        "length": 7.5,
+        "width": 3.5,
+        "height": 2.9
+      },
+      "modelDimensions": {
+        "dx": 154.17,
+        "dy": 167.32,
+        "dz": 459.92
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "Object_2",
+        "gunBarrel": "Object_5",
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": true,
+      "proceduralFallback": false
+    },
+    "is-7_heavy_tank": {
+      "id": "is-7_heavy_tank",
+      "name": "IS-7 Heavy Tank",
+      "fileName": "is-7_heavy_tank.glb",
+      "country": "USA",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/USA/USA-Tanks/is-7_heavy_tank.glb",
+      "triangles": 11249,
+      "fileSizeOriginal": 1878276,
+      "fileSizeCompressed": 1274968,
+      "scale": 2.72,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 6.8,
+      "realDimensions": {
+        "length": 7.4,
+        "width": 3.44,
+        "height": 2.48
+      },
+      "modelDimensions": {
+        "dx": 0.75,
+        "dy": 2.5,
+        "dz": 0.83
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "t29_heavy_tank": {
+      "id": "t29_heavy_tank",
+      "name": "T29 Heavy Tank",
+      "fileName": "t29_heavy_tank.glb",
+      "country": "USA",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/USA/USA-Tanks/t29_heavy_tank.glb",
+      "triangles": 10488,
+      "fileSizeOriginal": 1686108,
+      "fileSizeCompressed": 1119480,
+      "scale": 2.72,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 6.8,
+      "realDimensions": {
+        "length": 7.6,
+        "width": 3.8,
+        "height": 3.2
+      },
+      "modelDimensions": {
+        "dx": 0.84,
+        "dy": 2.5,
+        "dz": 0.96
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true
+    },
+    "m1a2_abrams": {
+      "id": "m1a2_abrams",
+      "name": "M1A2 Abrams Main Battle Tank",
+      "fileName": "m1a2_abrams.glb",
+      "country": "USA",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/USA/USA-Tanks/m1a2_abrams.glb",
+      "scale": 0.55,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.5,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 9.7,
+      "realDimensions": {
+        "length": 9.7,
+        "width": 3.66,
+        "height": 2.44
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turretGroup",
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "m1128_stryker": {
+      "id": "m1128_stryker",
+      "name": "M1128 Stryker Mobile Gun System",
+      "fileName": "m1128_stryker.glb",
+      "country": "USA",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/USA/USA-Tanks/m1128_stryker.glb",
+      "scale": 0.55,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.45,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 7,
+      "realDimensions": {
+        "length": 6.95,
+        "width": 2.72,
+        "height": 2.64
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turretGroup",
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "leopard_2a7v": {
+      "id": "leopard_2a7v",
+      "name": "Leopard 2A7V Main Battle Tank (Allied NATO)",
+      "fileName": "leopard_2a7v.glb",
+      "country": "USA",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/USA/USA-Tanks/leopard_2a7v.glb",
+      "scale": 0.55,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.5,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 9.7,
+      "realDimensions": {
+        "length": 9.67,
+        "width": 3.75,
+        "height": 2.5
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turretGroup",
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "a-10": {
+      "id": "a-10",
+      "name": "A-10C Thunderbolt II Warthog",
+      "fileName": "a-10.glb",
+      "country": "USA",
+      "force": "air",
+      "category": "fighter",
+      "runtimePath": "/models/runtime/USA/USA-Fighters/a-10.glb",
+      "scale": 0.22,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "groundOffset": 0.12,
+      "waterlineOffset": 0,
+      "targetLength": 16.2,
+      "realDimensions": {
+        "length": 16.26,
+        "width": 17.53,
+        "height": 4.47
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": null,
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "arleigh_burke_destroyer": {
+      "id": "arleigh_burke_destroyer",
+      "name": "Arleigh Burke Guided Missile Destroyer (DDG)",
+      "fileName": "arleigh_burke_destroyer.glb",
+      "country": "USA",
+      "force": "sea",
+      "category": "ship",
+      "runtimePath": "/models/runtime/USA/USA-Navy/Ships/arleigh_burke_destroyer.glb",
+      "scale": 1,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.45,
+      "targetLength": 15,
+      "realDimensions": {
+        "length": 155,
+        "width": 20,
+        "height": 45
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turret_fwd",
+        "gunBarrel": null,
+        "radar": "mast",
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "avenger_shorad": {
+      "id": "avenger_shorad",
+      "name": "AN/TWQ-1 Avenger SHORAD Air Defense System",
+      "fileName": "avenger_shorad.glb",
+      "country": "USA",
+      "force": "air_defense",
+      "category": "sam",
+      "runtimePath": "/models/runtime/USA/USA-AntiAirs/avenger_shorad.glb",
+      "scale": 0.45,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.4,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 4.95,
+      "realDimensions": {
+        "length": 4.95,
+        "width": 2.18,
+        "height": 2.64
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turretGroup",
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "t-90m": {
+      "id": "t-90m",
+      "name": "T-90M Proryv Main Battle Tank",
+      "fileName": "t-90m.glb",
+      "country": "Russia",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/Russia/Russia-Tanks/t-90m.glb",
+      "scale": 0.55,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.5,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 9.53,
+      "realDimensions": {
+        "length": 9.53,
+        "width": 3.78,
+        "height": 2.22
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turretGroup",
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "t-14_armata": {
+      "id": "t-14_armata",
+      "name": "T-14 Armata Next-Gen Main Battle Tank",
+      "fileName": "t-14_armata.glb",
+      "country": "Russia",
+      "force": "land",
+      "category": "tank",
+      "runtimePath": "/models/runtime/Russia/Russia-Tanks/t-14_armata.glb",
+      "scale": 0.55,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.5,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 10.8,
+      "realDimensions": {
+        "length": 10.8,
+        "width": 3.5,
+        "height": 3.3
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turretGroup",
+        "gunBarrel": null,
+        "radar": null,
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "admiral_gorshkov_frigate": {
+      "id": "admiral_gorshkov_frigate",
+      "name": "Admiral Gorshkov Guided Missile Frigate",
+      "fileName": "admiral_gorshkov_frigate.glb",
+      "country": "Russia",
+      "force": "sea",
+      "category": "ship",
+      "runtimePath": "/models/runtime/Russia/Russia-Navy/Ships/admiral_gorshkov_frigate.glb",
+      "scale": 1,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.45,
+      "targetLength": 13.5,
+      "realDimensions": {
+        "length": 135,
+        "width": 16,
+        "height": 35
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turret_fwd",
+        "gunBarrel": null,
+        "radar": "mast",
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "slava_class_cruiser": {
+      "id": "slava_class_cruiser",
+      "name": "Slava-class Guided Missile Cruiser",
+      "fileName": "slava_class_cruiser.glb",
+      "country": "Russia",
+      "force": "sea",
+      "category": "ship",
+      "runtimePath": "/models/runtime/Russia/Russia-Navy/Ships/slava_class_cruiser.glb",
+      "scale": 1,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "groundOffset": 0,
+      "waterlineOffset": 0.45,
+      "targetLength": 18,
+      "realDimensions": {
+        "length": 186.4,
+        "width": 20.8,
+        "height": 42
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turret_fwd",
+        "gunBarrel": null,
+        "radar": "mast",
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    },
+    "pantsir_s1": {
+      "id": "pantsir_s1",
+      "name": "Pantsir-S1 SPAAG/SAM Air Defense System",
+      "fileName": "pantsir_s1.glb",
+      "country": "Russia",
+      "force": "air_defense",
+      "category": "sam",
+      "runtimePath": "/models/runtime/Russia/Russia-AntiAirs/pantsir_s1.glb",
+      "scale": 0.45,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0.45,
+        0
+      ],
+      "groundOffset": 0.08,
+      "waterlineOffset": 0,
+      "targetLength": 8.5,
+      "realDimensions": {
+        "length": 8.5,
+        "width": 2.5,
+        "height": 3.8
+      },
+      "nodeMap": {
+        "landingGear": [],
+        "bayDoors": [],
+        "turret": "turretGroup",
+        "gunBarrel": null,
+        "radar": "radarGroup",
+        "rotors": [],
+        "missiles": []
+      },
+      "hasSeparableParts": false,
+      "proceduralFallback": true,
+      "isPlaceholder": true
+    }
+  }
+}

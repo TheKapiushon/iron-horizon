@@ -1,0 +1,617 @@
+/**
+ * Iron Horizon - Core Projectile Simulation with Advanced Missile Flight Mechanics
+ * ARCHITECTURE RULE: Pure logic only. NEVER import Three.js or src/render here.
+ * Deterministic simulation at 60Hz.
+ */
+
+let nextProjectileId = 1;
+
+export class Projectile {
+  /**
+   * @param {Object} options
+   * @param {string} options.sourceUnitId
+   * @param {string} options.sourceType
+   * @param {string} options.targetUnitId
+   * @param {string} options.team - 'player' | 'enemy'
+   * @param {{ x: number, y: number, z: number }} options.startPosition
+   * @param {{ x: number, y: number, z: number }} options.targetPosition
+   * @param {number} options.speed
+   * @param {number} options.damage
+   * @param {string} [options.projectileType]
+   * @param {string} [options.category]
+   * @param {number} [options.gravity]
+   * @param {{ x: number, y: number, z: number }} [options.velocity]
+   * @param {number} [options.blastRadius]
+   * @param {string} [options.guidance]
+   * @param {number} [options.turnRate]
+   * @param {string} [options.vfxKey]
+   * @param {string} [options.sfxKey]
+   * @param {string} [options.fuseType]
+   * @param {number} [options.proximityRadius]
+   * @param {number} [options.seekerCone]
+   * @param {number} [options.boostDuration]
+   * @param {number} [options.cruiseAltitude]
+   * @param {boolean} [options.isCruiseMissile]
+   */
+  constructor({
+    sourceUnitId,
+    sourceType,
+    targetUnitId,
+    team,
+    startPosition,
+    targetPosition,
+    speed,
+    damage,
+    projectileType = 'bullet',
+    category = '',
+    gravity = 0,
+    velocity = null,
+    blastRadius = 0,
+    guidance = 'none',
+    turnRate = 0,
+    vfxKey = '',
+    sfxKey = '',
+    fuseType = 'impact',
+    proximityRadius = 0,
+    seekerCone = 60,
+    boostDuration = 2.0,
+    cruiseAltitude = 10.0,
+    isCruiseMissile = false,
+    targetStructureId = null
+  } = {}) {
+    this.id = `proj_${nextProjectileId++}`;
+    this.sourceUnitId = sourceUnitId;
+    this.sourceType = sourceType;
+    this.targetUnitId = targetUnitId;
+    this.targetStructureId = targetStructureId;
+    this.team = team;
+    this.position = { ...startPosition };
+    this.targetPosition = { ...targetPosition };
+    this.speed = speed;
+    this.damage = damage;
+    this.projectileType = projectileType;
+    this.category = category || (projectileType === 'missile' ? 'missile' : projectileType);
+    this.gravity = gravity;
+    this.velocity = velocity ? { ...velocity } : null;
+    this.blastRadius = blastRadius || 0;
+    this.guidance = guidance || 'none';
+    this.turnRate = turnRate || 0;
+    this.vfxKey = vfxKey || '';
+    this.sfxKey = sfxKey || '';
+
+    // Advanced Missile Mechanics
+    this.fuseType = fuseType;
+    if (this.fuseType === 'proximity' && proximityRadius <= 0) {
+      this.proximityRadius = (this.category === 'SAM') ? 9.5 : (this.category === 'CIWS' ? 3.0 : 4.0);
+    } else {
+      this.proximityRadius = (this.category === 'SAM') ? Math.max(9.0, proximityRadius) : proximityRadius;
+    }
+
+    this.seekerCone = seekerCone || 60;
+    this.boostDuration = boostDuration !== undefined ? boostDuration : ((this.category === 'SAM') ? 3.5 : 2.0);
+    this.phase = 'boost';
+    this.isBoosting = true;
+    this.lossOfLock = false;
+
+    // Land-Attack Cruise Missile (Tomahawk)
+    this.isCruiseMissile = isCruiseMissile || (this.category === 'land-attack cruise missile') || (this.projectileType === 'cruise_missile');
+    this.cruiseAltitude = cruiseAltitude || 10.0;
+    this.cruiseStage = this.isCruiseMissile ? 'climb' : 'none'; // 'climb' | 'cruise' | 'terminal_dive'
+
+    this.alive = true;
+    this.hasImpacted = false;
+    this.impactPosition = null;
+    this.impactSurface = 'land';
+    this.impactUnitId = null;
+    this.hitDetails = null;
+    this.lifetime = 0;
+    this.maxLifetime = this.isCruiseMissile ? 16.0 : 7.0;
+    this.decoyedByFlareId = null;
+    this.notchTimer = 0;
+  }
+
+  /**
+   * Returns current smoke trail emission parameters for renderer
+   * @returns {{ active: boolean, phase: string, density: number }}
+   */
+  getSmokeTrailState() {
+    const isMissileOrRocket = (this.projectileType === 'missile' || this.projectileType === 'rocket' || this.isCruiseMissile);
+    return {
+      active: isMissileOrRocket && this.alive,
+      phase: this.phase,
+      density: this.isBoosting ? 1.0 : 0.35
+    };
+  }
+
+  /**
+   * Handle impact damage and splash radius
+   * @param {Object} gameState
+   * @param {Object|null} directHitUnit
+   * @private
+   */
+  _onImpact(gameState, directHitUnit = null) {
+    if (!this.alive && this.hasImpacted) return;
+    this.alive = false;
+    this.hasImpacted = true;
+    this.impactPosition = { ...this.position };
+
+    // Smoke shell screen deployment
+    const isSmoke = (this.projectileType === 'smoke' || this.vfxKey === 'vfx_smoke_screen');
+    if (isSmoke && gameState && gameState.addSmokeScreen) {
+      gameState.addSmokeScreen({
+        x: this.position.x,
+        y: this.position.y,
+        z: this.position.z,
+        radius: 14.0,
+        duration: 15.0
+      });
+    }
+
+    // 1. Direct hit damage
+    if (directHitUnit && directHitUnit.health > 0) {
+      this.impactUnitId = directHitUnit.id;
+      const projDir = this.velocity ? {
+        x: this.velocity.x,
+        y: this.velocity.y,
+        z: this.velocity.z
+      } : {
+        x: this.targetPosition.x - this.position.x,
+        y: this.targetPosition.y - this.position.y,
+        z: this.targetPosition.z - this.position.z
+      };
+      const len = Math.hypot(projDir.x, projDir.y, projDir.z) || 1;
+      projDir.x /= len; projDir.y /= len; projDir.z /= len;
+
+      if (directHitUnit.type === 'ship' && directHitUnit.takeCompartmentDamage) {
+        this.hitDetails = directHitUnit.takeCompartmentDamage(this.damage, this.position, this.projectileType);
+      } else if (directHitUnit.type === 'tank' && directHitUnit.takeArmorDamage) {
+        this.hitDetails = directHitUnit.takeArmorDamage(this.damage, this.position, projDir, this.projectileType);
+      } else {
+        const remaining = directHitUnit.takeDamage(this.damage);
+        this.hitDetails = {
+          remainingHp: remaining,
+          damageDealt: Math.round(this.damage),
+          hitZone: 'hull'
+        };
+      }
+    }
+
+    // 2. Blast radius area damage
+    if (this.blastRadius > 0 && gameState && gameState.getUnits) {
+      for (const other of gameState.getUnits()) {
+        if (other.health > 0 && other.id !== this.impactUnitId) {
+          const dx = other.position.x - this.position.x;
+          const dy = other.position.y - this.position.y;
+          const dz = other.position.z - this.position.z;
+          const dist = Math.hypot(dx, dy, dz);
+          if (dist <= this.blastRadius) {
+            const factor = Math.max(0, 1 - (dist / this.blastRadius));
+            const splashDamage = this.damage * factor * 0.85;
+            if (other.type === 'ship' && other.takeCompartmentDamage) {
+              other.takeCompartmentDamage(splashDamage, this.position, this.projectileType);
+            } else if (other.type === 'tank' && other.takeArmorDamage) {
+              other.takeArmorDamage(splashDamage, this.position, null, 'blast');
+            } else {
+              other.takeDamage(splashDamage);
+            }
+          }
+        }
+      }
+    }
+
+    // 2b. Base Structure Damage (Tactical Map / Precision Strike Target)
+    if (gameState && gameState.baseManager && gameState.baseManager.structures) {
+      const effBlast = Math.max(10.0, (this.blastRadius || 0) + 4.0);
+      for (const s of gameState.baseManager.structures) {
+        if (!s.isDestroyed && s.team !== this.team) {
+          const sdx = s.position.x - this.position.x;
+          const sdz = s.position.z - this.position.z;
+          const sdist = Math.hypot(sdx, sdz);
+          const isDirectTarget = (this.targetStructureId && s.id === this.targetStructureId);
+          if (sdist <= effBlast || isDirectTarget) {
+            const factor = isDirectTarget ? 1.0 : Math.max(0.25, 1.0 - (sdist / effBlast));
+            const structDmg = this.damage * factor;
+            gameState.baseManager.damageStructure(s.id, structDmg, null, gameState);
+          }
+        }
+      }
+    }
+
+    // 3. Register impact in gameState for rendering
+    if (gameState) {
+      const impactData = {
+        x: this.position.x,
+        y: this.position.y,
+        z: this.position.z,
+        surface: this.impactSurface || 'land',
+        hitUnitId: this.impactUnitId,
+        timestamp: Date.now(),
+        hitDetails: {
+          ...(this.hitDetails || {}),
+          blastRadius: this.blastRadius,
+          vfxKey: this.vfxKey,
+          sfxKey: this.sfxKey,
+          isBomb: (this.projectileType === 'bomb'),
+          isSmoke
+        }
+      };
+      if (gameState.addRecentImpact) {
+        gameState.addRecentImpact(impactData);
+      } else if (gameState.recentImpacts) {
+        if (gameState.recentImpacts.length >= 30) {
+          gameState.recentImpacts.splice(0, gameState.recentImpacts.length - 29);
+        }
+        gameState.recentImpacts.push(impactData);
+      }
+    }
+  }
+
+  /**
+   * Advance projectile simulation
+   * @param {number} dt
+   * @param {import('./gameState.js').GameState} gameState
+   */
+  update(dt, gameState) {
+    if (!this.alive) return;
+
+    // NaN & Infinity Guard
+    if (!Number.isFinite(this.position.x) || !Number.isFinite(this.position.y) || !Number.isFinite(this.position.z) ||
+        (this.velocity && (!Number.isFinite(this.velocity.x) || !Number.isFinite(this.velocity.y) || !Number.isFinite(this.velocity.z)))) {
+      console.warn(`[Non-Finite Guard] Projectile ${this.id} (${this.projectileType}) invalid coordinates/velocity. Detonating safely.`);
+      this._onImpact(gameState, null);
+      return;
+    }
+
+    this.lifetime += dt;
+    if (this.lifetime >= this.maxLifetime) {
+      this.alive = false;
+      return;
+    }
+
+    // Boost vs Coast Phase Management
+    if (this.lifetime < this.boostDuration) {
+      this.phase = 'boost';
+      this.isBoosting = true;
+    } else {
+      this.phase = 'coast';
+      this.isBoosting = false;
+    }
+
+    // Proximity Fuse Check: Detonates when passing close to any hostile unit
+    if (this.fuseType === 'proximity' && this.proximityRadius > 0 && gameState && gameState.getUnits) {
+      for (const unit of gameState.getUnits()) {
+        if (unit.id !== this.sourceUnitId && unit.team !== this.team && unit.health > 0) {
+          const dx = unit.position.x - this.position.x;
+          const dy = unit.position.y - this.position.y;
+          const dz = unit.position.z - this.position.z;
+          const dist = Math.hypot(dx, dy, dz);
+          if (dist <= this.proximityRadius) {
+            this._onImpact(gameState, unit);
+            return;
+          }
+        }
+      }
+    }
+
+    // Land-Attack Cruise Missile (Tomahawk) Flight Profile
+    if (this.isCruiseMissile && this.velocity) {
+      const terrainNow = (gameState && gameState.getTerrainAt) ? gameState.getTerrainAt(this.position.x, this.position.z) : { height: 0, type: 'water' };
+      const groundY = terrainNow ? terrainNow.height : 0;
+      const targetCruiseY = groundY + this.cruiseAltitude;
+
+      const toTgtX = this.targetPosition.x - this.position.x;
+      const toTgtZ = this.targetPosition.z - this.position.z;
+      const horizDist = Math.hypot(toTgtX, toTgtZ);
+
+      // State transitions: climb -> cruise -> terminal_dive
+      if (this.cruiseStage === 'climb') {
+        if (this.position.y >= targetCruiseY || this.lifetime > 1.8) {
+          this.cruiseStage = 'cruise';
+        } else {
+          this.velocity.y = Math.max(this.velocity.y, 20.0); // Positive climb rate
+        }
+      }
+
+      if (this.cruiseStage === 'cruise') {
+        if (horizDist <= 32.0) {
+          this.cruiseStage = 'terminal_dive';
+        } else {
+          // Terrain Following: smooth adjustment to targetCruiseY
+          const altDiff = targetCruiseY - this.position.y;
+          this.velocity.y += altDiff * 4.0 * dt;
+          this.velocity.y *= Math.max(0, 1 - 2.5 * dt); // Damp vertical oscillation
+
+          // Horizontal steering and acceleration towards target
+          const desAngle = Math.atan2(toTgtX, toTgtZ);
+          const cruiseSpeed = this.speed || 85;
+          const desVx = Math.sin(desAngle) * cruiseSpeed;
+          const desVz = Math.cos(desAngle) * cruiseSpeed;
+          const steerRate = 4.0 * dt;
+          this.velocity.x += (desVx - this.velocity.x) * steerRate;
+          this.velocity.z += (desVz - this.velocity.z) * steerRate;
+        }
+      }
+
+      if (this.cruiseStage === 'terminal_dive') {
+        // Steep terminal pitch down into ground/target coordinate
+        const toTgtY = this.targetPosition.y - this.position.y;
+        const totDist = Math.hypot(toTgtX, toTgtY, toTgtZ) || 1;
+        if (totDist <= 2.5) {
+          const tgtUnit = (this.targetUnitId && gameState && gameState.getUnitById) ? gameState.getUnitById(this.targetUnitId) : null;
+          this._onImpact(gameState, tgtUnit);
+          return;
+        }
+        const terminalSpeed = (this.speed || 85) * 1.3;
+        const desVx = (toTgtX / totDist) * terminalSpeed;
+        const desVy = (toTgtY / totDist) * terminalSpeed;
+        const desVz = (toTgtZ / totDist) * terminalSpeed;
+        const diveRate = 5.0 * dt;
+        this.velocity.x += (desVx - this.velocity.x) * diveRate;
+        this.velocity.y += (desVy - this.velocity.y) * diveRate;
+        this.velocity.z += (desVz - this.velocity.z) * diveRate;
+      }
+    }
+
+    // Ballistic physics & guided flight mode
+    if (this.velocity) {
+      // Proportional navigation homing if guided
+      const isHoming = (this.guidance === 'IR' || this.guidance === 'heat' || this.guidance === 'radar' || this.guidance === 'semi-active' || this.guidance === 'laser' || this.guidance === 'GPS' || this.guidance === 'inertial+terminal');
+      
+      if (isHoming && !this.lossOfLock && !this.isCruiseMissile && gameState) {
+        let tPos = null;
+
+        // 1. IR Flare Countermeasure Seduction
+        if (this.guidance === 'IR' || this.guidance === 'heat') {
+          if (this.decoyedByFlareId && gameState.getFlares) {
+            const flare = gameState.getFlares().find(f => f.id === this.decoyedByFlareId);
+            if (flare) {
+              tPos = flare.position;
+            } else {
+              this.guidance = 'none'; // Flare burnt out, missile goes dumb
+              this.lossOfLock = true;
+            }
+          } else if (gameState.getFlares) {
+            const flares = gameState.getFlares();
+            for (const flare of flares) {
+              const fdx = flare.position.x - this.position.x;
+              const fdy = flare.position.y - this.position.y;
+              const fdz = flare.position.z - this.position.z;
+              const fdist = Math.hypot(fdx, fdy, fdz);
+              if (fdist < 85) {
+                const spd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || 1;
+                const dot = (fdx * this.velocity.x + fdy * this.velocity.y + fdz * this.velocity.z) / (fdist * spd);
+                if (dot > 0.60) {
+                  // High probability of seduction by hot flares
+                  if (Math.random() < 0.85) {
+                    this.decoyedByFlareId = flare.id;
+                    tPos = flare.position;
+                    break;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // 2. Radar Chaff & Naval Decoy Countermeasure Seduction
+        if ((this.guidance === 'radar' || this.guidance === 'semi-active') && !tPos && gameState.getFlares) {
+          const flares = gameState.getFlares();
+          for (const flare of flares) {
+            // Only radar chaff bundles or naval decoys with radar cross-section affect radar seekers
+            const isRadarDecoy = flare.isChaff || flare.type === 'chaff' || (flare.radarCrossSection && flare.radarCrossSection > 0);
+            if (!isRadarDecoy) continue;
+
+            const fdx = flare.position.x - this.position.x;
+            const fdy = flare.position.y - this.position.y;
+            const fdz = flare.position.z - this.position.z;
+            const fdist = Math.hypot(fdx, fdy, fdz);
+            if (fdist < 75) {
+              const spd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || 1;
+              const dot = (fdx * this.velocity.x + fdy * this.velocity.y + fdz * this.velocity.z) / (fdist * spd);
+              if (dot > 0.60) {
+                // High probability for large naval decoys / chaff bundles
+                const seductionRate = (flare.radarCrossSection && flare.radarCrossSection > 50) ? 0.75 : 0.45;
+                if (!this._chaffChecked && Math.random() < seductionRate) {
+                  this.guidance = 'none'; // Radar lock broken by chaff / decoy
+                  this.lossOfLock = true;
+                  break;
+                }
+                this._chaffChecked = true;
+              }
+            }
+          }
+        }
+
+        // 3. Normal Target Tracking & Seeker Cone Check
+        if (!tPos && this.targetUnitId && gameState.getUnitById && !this.lossOfLock) {
+          const target = gameState.getUnitById(this.targetUnitId);
+          if (target && target.health > 0) {
+            const losX = target.position.x - this.position.x;
+            const losY = target.position.y - this.position.y;
+            const losZ = target.position.z - this.position.z;
+            const losDist = Math.hypot(losX, losY, losZ) || 1;
+
+            // Seeker Cone & Gimbal Limit Check
+            const spd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || 1;
+            const dot = (losX * this.velocity.x + losY * this.velocity.y + losZ * this.velocity.z) / (losDist * spd);
+            const halfConeRad = ((this.seekerCone || 60) * 0.5) * (Math.PI / 180);
+            const angle = Math.acos(Math.max(-1, Math.min(1, dot)));
+
+            const isInitialPitchover = (this.category === 'SAM' || this.isVls || this.initialVelocitySet || this.projectileType === 'bomb' || this.category === 'guided bomb') && this.lifetime < 1.5;
+            if (angle > halfConeRad && !isInitialPitchover) {
+              // Target maneuvered outside seeker cone -> Loss of Lock
+              this.guidance = 'none';
+              this.lossOfLock = true;
+            } else {
+              // Radar Notching check
+              if (this.guidance === 'radar' || this.guidance === 'semi-active') {
+                const normLosX = losX / losDist;
+                const normLosZ = losZ / losDist;
+                const tHead = target.heading || 0;
+                const tDirX = Math.sin(tHead);
+                const tDirZ = Math.cos(tHead);
+                const aspectDot = normLosX * tDirX + normLosZ * tDirZ;
+                const isCold = (aspectDot > 0.78);
+                const isNotch = (Math.abs(aspectDot) < 0.24 && Math.abs(target.speed || 0) > 6);
+
+                if (isCold || isNotch) {
+                  this.notchTimer = (this.notchTimer || 0) + dt;
+                  if (this.notchTimer > 0.35) {
+                    this.guidance = 'none';
+                    this.lossOfLock = true;
+                  }
+                } else {
+                  this.notchTimer = Math.max(0, (this.notchTimer || 0) - dt);
+                }
+              }
+
+              if (!this.lossOfLock) {
+                let leadX = 0;
+                let leadZ = 0;
+                if (target.speed && target.heading !== undefined) {
+                  const pSpd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || this.speed || 100;
+                  const rawDist = Math.hypot(target.position.x - this.position.x, target.position.y - this.position.y, target.position.z - this.position.z);
+                  const timeToHit = Math.min(1.5, rawDist / pSpd);
+                  leadX = Math.sin(target.heading) * target.speed * timeToHit;
+                  leadZ = Math.cos(target.heading) * target.speed * timeToHit;
+                }
+                tPos = {
+                  x: target.position.x + leadX,
+                  y: target.position.y + (target.domain === 'air' ? 0.2 : 1.0),
+                  z: target.position.z + leadZ
+                };
+              }
+            }
+          }
+        }
+
+        // 4. Ground Coordinate / Laser Spot / GPS Waypoint Tracking (Pod or Tactical Map)
+        if (!tPos && this.targetPosition && !this.lossOfLock && (this.guidance === 'laser' || this.guidance === 'GPS' || this.guidance === 'optical_lead' || this.guidance === 'inertial+terminal')) {
+          const losX = this.targetPosition.x - this.position.x;
+          const losY = this.targetPosition.y - this.position.y;
+          const losZ = this.targetPosition.z - this.position.z;
+          const losDist = Math.hypot(losX, losY, losZ) || 1;
+
+          // Seeker Cone & Gimbal Limit Check for laser/optical
+          const spd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || 1;
+          const dot = (losX * this.velocity.x + losY * this.velocity.y + losZ * this.velocity.z) / (losDist * spd);
+          const halfConeRad = ((this.seekerCone || 60) * 0.5) * (Math.PI / 180);
+          const angle = Math.acos(Math.max(-1, Math.min(1, dot)));
+
+          if (this.guidance === 'laser' && angle > halfConeRad && this.lifetime > 1.2) {
+            this.lossOfLock = true;
+          } else {
+            tPos = this.targetPosition;
+          }
+        }
+
+        // Steer toward tPos
+        if (tPos) {
+          const desiredDx = tPos.x - this.position.x;
+          const desiredDy = tPos.y - this.position.y;
+          const desiredDz = tPos.z - this.position.z;
+          const desiredDist = Math.hypot(desiredDx, desiredDy, desiredDz);
+          if (desiredDist > 0.001) {
+            const curSpeed = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || this.speed || 100;
+            const targetSpeed = this.speed || 120;
+            const effSpeed = Math.min(targetSpeed, curSpeed + 80 * dt);
+            const desiredVx = (desiredDx / desiredDist) * effSpeed;
+            const desiredVy = (desiredDy / desiredDist) * effSpeed;
+            const desiredVz = (desiredDz / desiredDist) * effSpeed;
+            const effTurnRate = (this.category === 'SAM') ? Math.max(4.5, this.turnRate || 3.5) : (this.turnRate || 2.4);
+            const turnFactor = Math.min(1.0, effTurnRate * dt);
+            this.velocity.x += (desiredVx - this.velocity.x) * turnFactor;
+            this.velocity.y += (desiredVy - this.velocity.y) * turnFactor;
+            this.velocity.z += (desiredVz - this.velocity.z) * turnFactor;
+          }
+        }
+      }
+
+      this.velocity.y -= this.gravity * dt;
+      this.position.x += this.velocity.x * dt;
+      this.position.y += this.velocity.y * dt;
+      this.position.z += this.velocity.z * dt;
+
+      // Post-step NaN & Infinity Guard
+      if (!Number.isFinite(this.position.x) || !Number.isFinite(this.position.y) || !Number.isFinite(this.position.z) ||
+          !Number.isFinite(this.velocity.x) || !Number.isFinite(this.velocity.y) || !Number.isFinite(this.velocity.z)) {
+        this._onImpact(gameState, null);
+        return;
+      }
+
+      // 1. Unit collision check
+      if (this.alive && gameState && gameState.getUnits) {
+        for (const unit of gameState.getUnits()) {
+          if (unit.id !== this.sourceUnitId && unit.team !== this.team && unit.health > 0) {
+            const dx = unit.position.x - this.position.x;
+            const dy = unit.position.y - this.position.y;
+            const dz = unit.position.z - this.position.z;
+
+            let isHit = false;
+            if (unit.type === 'ship') {
+              const sHead = unit.heading || 0;
+              const sinH = Math.sin(sHead);
+              const cosH = Math.cos(sHead);
+              const localX = dx * cosH - dz * sinH;
+              const localZ = dx * sinH + dz * cosH;
+              if (Math.abs(localX) <= 4.5 && Math.abs(localZ) <= 19.5 && Math.abs(dy) <= 6.5) {
+                isHit = true;
+              }
+            } else {
+              const hitRadius = unit.domain === 'air' ? 2.5 : 2.0;
+              if (Math.hypot(dx, dz) < hitRadius && Math.abs(dy) < 3.0) {
+                isHit = true;
+              }
+            }
+
+            if (isHit) {
+              this._onImpact(gameState, unit);
+              return;
+            }
+          }
+        }
+      }
+
+      // 2. Terrain / water collision check
+      if (gameState && gameState.getTerrainAt) {
+        const terrain = gameState.getTerrainAt(this.position.x, this.position.z);
+        if (terrain && this.position.y <= terrain.height) {
+          this.position.y = terrain.height;
+          this.impactSurface = terrain.type;
+          this._onImpact(gameState, null);
+          return;
+        }
+      }
+      return;
+    }
+
+    // Target coordinate tracking for non-ballistic projectiles
+    let targetUnit = null;
+    if (gameState && gameState.getUnitById && this.targetUnitId) {
+      targetUnit = gameState.getUnitById(this.targetUnitId);
+      if (targetUnit && targetUnit.health > 0) {
+        this.targetPosition.x = targetUnit.position.x;
+        this.targetPosition.y = targetUnit.position.y;
+        this.targetPosition.z = targetUnit.position.z;
+      }
+    }
+
+    const dx = this.targetPosition.x - this.position.x;
+    const dy = this.targetPosition.y - this.position.y;
+    const dz = this.targetPosition.z - this.position.z;
+    const distance = Math.hypot(dx, dy, dz);
+    const step = this.speed * dt;
+
+    if (distance <= step || distance < 0.9) {
+      this.position.x = this.targetPosition.x;
+      this.position.y = this.targetPosition.y;
+      this.position.z = this.targetPosition.z;
+      this._onImpact(gameState, targetUnit);
+    } else {
+      const invDist = distance > 0.0001 ? (1.0 / distance) : 0;
+      this.position.x += (dx * invDist) * step;
+      this.position.y += (dy * invDist) * step;
+      this.position.z += (dz * invDist) * step;
+    }
+  }
+}

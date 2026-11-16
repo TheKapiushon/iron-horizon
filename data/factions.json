@@ -1,0 +1,461 @@
+{
+  "version": "1.0.0",
+  "factions": {
+    "usa": {
+      "id": "usa",
+      "name": "United States Armed Forces",
+      "shortName": "USA",
+      "countryCode": "US",
+      "description": "Technologically advanced expeditionary force emphasizing stealth, air superiority, precision guided munitions, and integrated sensor networks.",
+      "colors": {
+        "primary": "#1d4ed8",
+        "secondary": "#60a5fa",
+        "accent": "#f59e0b",
+        "uiBadge": "#2563eb",
+        "hud": "#00ffcc",
+        "minimap": "#3b82f6"
+      },
+      "emblem": "<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='#1d4ed8' stroke='#ffffff' stroke-width='4'/><polygon points='50,15 61,38 85,38 66,54 73,78 50,62 27,78 34,54 15,38 39,38' fill='#ffffff'/></svg>",
+      "defaultAiDoctrine": "air_first",
+      "doctrines": [
+        "air_first",
+        "bomber_strike",
+        "sam_umbrella",
+        "flanking",
+        "aggressive_rush"
+      ],
+      "doctrineDescriptions": {
+        "air_first": "F-22 and F-35 stealth fighters sweep the airspace first, destroying hostile air defense and clearing safe corridors.",
+        "bomber_strike": "B-52 and B-1B heavy strategic bombers execute high-altitude carpet and standoff precision bombing escorted by fighters.",
+        "sam_umbrella": "MIM-104 Patriot batteries establish an overlapping air defense dome to neutralize enemy air power before ground push.",
+        "flanking": "High-speed tactical units maneuver along perimeter axes to encircle and attack opposing forces from vulnerable rear sectors.",
+        "aggressive_rush": "Rapid synchronized combined-arms thrust seeking to overwhelm frontline resistance in an initial blitz."
+      },
+      "roster": {
+        "tank": [
+          {
+            "unitId": "m1a2_abrams",
+            "modelId": "m1a2_abrams",
+            "name": "M1A2 Abrams MBT",
+            "role": "Main Battle Tank (Heavy 120mm Gun, Depleted Uranium Armor, APS)",
+            "isStealth": false
+          },
+          {
+            "unitId": "m1128_stryker",
+            "modelId": "m1128_stryker",
+            "name": "M1128 Stryker MGS",
+            "role": "Light Wheeled Assault Gun (105mm Gun, High Mobility, Flanking)",
+            "isStealth": false
+          },
+          {
+            "unitId": "leopard_2a7v",
+            "modelId": "leopard_2a7v",
+            "name": "Leopard 2A7V (NATO)",
+            "role": "Allied Main Battle Tank (120mm L/55 Gun, Hunter-Killer Optics)",
+            "isStealth": false
+          },
+          {
+            "unitId": "chieftain_mk-5",
+            "modelId": "chieftain_mk-5",
+            "name": "Chieftain Mk 5 (NATO)",
+            "role": "Allied Main Battle Tank (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "t29_heavy_tank",
+            "modelId": "t29_heavy_tank",
+            "name": "T29 Heavy Tank",
+            "role": "US Experimental Breakthrough Tank (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "is-7_heavy_tank",
+            "modelId": "is-7_heavy_tank",
+            "name": "IS-7 Evaluator (Captured)",
+            "role": "Captured Heavy Assault Evaluator (Reserve)",
+            "isStealth": false
+          }
+        ],
+        "fighter": [
+          {
+            "unitId": "f-35",
+            "modelId": "f-35",
+            "name": "F-35 Lightning II",
+            "generation": 5,
+            "role": "Multirole Stealth Strike Fighter",
+            "isStealth": true
+          },
+          {
+            "unitId": "f-22",
+            "modelId": "f-22",
+            "name": "F-22 Raptor",
+            "generation": 5,
+            "role": "Air Dominance Stealth Interceptor",
+            "isStealth": true
+          },
+          {
+            "unitId": "f-16",
+            "modelId": "f-16",
+            "name": "F-16 Fighting Falcon",
+            "generation": 4,
+            "role": "Agile Multirole Dogfighter",
+            "isStealth": false
+          },
+          {
+            "unitId": "a-10",
+            "modelId": "a-10",
+            "name": "A-10C Thunderbolt II Warthog",
+            "generation": 4,
+            "role": "Close Air Support & Tank Buster (30mm GAU-8, Maverick)",
+            "isStealth": false
+          },
+          {
+            "unitId": "f-15",
+            "modelId": "f-15",
+            "name": "F-15 Eagle",
+            "generation": 4,
+            "role": "Heavy Air Superiority (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "f-18",
+            "modelId": "f-18",
+            "name": "F/A-18 Hornet",
+            "generation": 4,
+            "role": "Carrier Strike Fighter (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "f-4",
+            "modelId": "f-4",
+            "name": "F-4 Phantom II",
+            "generation": 3,
+            "role": "Heavy Interceptor (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "f-5",
+            "modelId": "f-5",
+            "name": "F-5 Tiger II",
+            "generation": 3,
+            "role": "Light Tactical Fighter (Reserve)",
+            "isStealth": false
+          }
+        ],
+        "bomber": [
+          {
+            "unitId": "b-52",
+            "modelId": "b-52",
+            "name": "B-52H Stratofortress",
+            "role": "Heavy Strategic Subsonic Carpet Bomber",
+            "isStealth": false
+          },
+          {
+            "unitId": "b2",
+            "modelId": "b2",
+            "name": "B-2 Spirit",
+            "role": "Stealth Flying Wing Strategic Penetrator",
+            "isStealth": true
+          },
+          {
+            "unitId": "b1",
+            "modelId": "b1",
+            "name": "B-1B Lancer",
+            "role": "Supersonic Low-Altitude Penetrator",
+            "isStealth": false
+          }
+        ],
+        "ship": [
+          {
+            "unitId": "arleigh_burke_destroyer",
+            "modelId": "arleigh_burke_destroyer",
+            "name": "Arleigh Burke DDG",
+            "role": "Aegis Guided Missile Destroyer (Tomahawk VLS, Harpoon, 127mm)",
+            "isStealth": false
+          },
+          {
+            "unitId": "brandenburg_class_frigate",
+            "modelId": "brandenburg_class_frigate",
+            "name": "Brandenburg Frigate (NATO)",
+            "role": "Allied Guided Missile Frigate (Harpoon ASM, 40mm AA, CIWS)",
+            "isStealth": false
+          },
+          {
+            "unitId": "makin-island",
+            "modelId": "makin-island",
+            "name": "USS Makin Island Escort",
+            "role": "Destroyer Escort (Dual Naval Guns, Harpoon, Decoys)",
+            "isStealth": false
+          },
+          {
+            "unitId": "roose-type-054a_class_frigate",
+            "modelId": "roose-type-054a_class_frigate",
+            "name": "Type 054A Evaluator",
+            "role": "Evaluator Guided Missile Frigate (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "uss_nimitz_cvn-68_aircraft_carrier",
+            "modelId": "uss_nimitz_cvn-68_aircraft_carrier",
+            "name": "USS Nimitz (CVN-68)",
+            "role": "Nuclear Supercarrier Flagship & Resupply Hub",
+            "isStealth": false
+          }
+        ],
+        "sam": [
+          {
+            "unitId": "patriot",
+            "modelId": "patriot",
+            "name": "MIM-104 Patriot M901",
+            "role": "Medium/Long-Range Tactical Phased Array SAM System",
+            "isStealth": false
+          },
+          {
+            "unitId": "avenger_shorad",
+            "modelId": "avenger_shorad",
+            "name": "AN/TWQ-1 Avenger SHORAD",
+            "role": "Mobile Short-Range Air Defense System (Stinger Salvo + .50cal)",
+            "isStealth": false
+          }
+        ]
+      },
+      "placeholders": {
+        "m1a2_abrams": {
+          "id": "placeholder_m1a2",
+          "name": "M1A2 Abrams MBT (Missing Model)",
+          "category": "tank",
+          "isPlaceholder": true,
+          "notice": "Asset gap identified in MODEL_AUDIT.md: No modern Abrams GLB present in imported assets. Procedural fallback active."
+        },
+        "ah64_apache": {
+          "id": "placeholder_ah64",
+          "name": "AH-64D Apache (Missing Model)",
+          "category": "helicopter",
+          "isPlaceholder": true,
+          "notice": "Asset gap: No US attack helicopter present in imported assets. Procedural fallback active."
+        }
+      }
+    },
+    "russia": {
+      "id": "russia",
+      "name": "Armed Forces of the Russian Federation",
+      "shortName": "Russia",
+      "countryCode": "RU",
+      "description": "Doctrinal force focusing on heavy armor penetration, deep tactical echelons, long-range SAM anti-access umbrellas, and supersonic anti-ship missile salvos.",
+      "colors": {
+        "primary": "#dc2626",
+        "secondary": "#f87171",
+        "accent": "#facc15",
+        "uiBadge": "#b91c1c",
+        "hud": "#ff3344",
+        "minimap": "#ef4444"
+      },
+      "emblem": "<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='#b91c1c' stroke='#facc15' stroke-width='4'/><polygon points='50,12 62,37 88,37 67,53 75,78 50,62 25,78 33,53 12,37 38,37' fill='#facc15'/></svg>",
+      "defaultAiDoctrine": "sam_umbrella",
+      "doctrines": [
+        "sam_umbrella",
+        "aggressive_rush",
+        "flanking",
+        "air_first",
+        "bomber_strike",
+        "naval_bombardment"
+      ],
+      "doctrineDescriptions": {
+        "sam_umbrella": "S-400 Triumf long-range missile batteries deploy at perimeter to lock down all incoming hostile aircraft and create a 160m no-fly zone.",
+        "aggressive_rush": "Heavy armor and assault guns push directly into enemy territory with rapid suppression fire.",
+        "flanking": "Agile combat units flank through terrain contours and coastlines to surprise enemy flanks.",
+        "air_first": "Su-57 and Su-35 air superiority fighters establish localized air control before armor advances.",
+        "bomber_strike": "Tu-160 and Tu-22M3 strategic bombers deliver high-volume standoff carpet strikes onto entrenched positions.",
+        "naval_bombardment": "Kirov battlecruiser and Sovremenny destroyer launch long-range cruise missile and naval artillery salvos against shore targets."
+      },
+      "roster": {
+        "tank": [
+          {
+            "unitId": "t-90m",
+            "modelId": "t-90m",
+            "name": "T-90M Proryv MBT",
+            "role": "Main Battle Tank (125mm 2A46M-5, Relikt ERA, Arena APS)",
+            "isStealth": false
+          },
+          {
+            "unitId": "t-14_armata",
+            "modelId": "t-14_armata",
+            "name": "T-14 Armata Next-Gen MBT",
+            "role": "Next-Gen Unmanned Turret MBT (125mm 2A82-1M, Afghanit APS)",
+            "isStealth": false
+          },
+          {
+            "unitId": "russian_tank_kv-122_prototype",
+            "modelId": "russian_tank_kv-122_prototype",
+            "name": "KV-122 Prototype",
+            "role": "Heavy Breakthrough Assault Tank (122mm Gun, High Alpha)",
+            "isStealth": false
+          },
+          {
+            "unitId": "russian_tank_kv-1s",
+            "modelId": "russian_tank_kv-1s",
+            "name": "KV-1S Heavy Tank",
+            "role": "Fast Breakthrough Heavy Tank (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "russian_tank_kv1_up-_armored",
+            "modelId": "russian_tank_kv1_up-_armored",
+            "name": "KV-1 Ekranami",
+            "role": "Up-Armored Heavy Tank (Reserve)",
+            "isStealth": false
+          }
+        ],
+        "fighter": [
+          {
+            "unitId": "su-35",
+            "modelId": "su-35",
+            "name": "Su-35 Flanker-E",
+            "generation": 4,
+            "role": "Supermaneuverable Air Dominance Fighter",
+            "isStealth": false
+          },
+          {
+            "unitId": "su-57",
+            "modelId": "su-57",
+            "name": "Su-57 Felon",
+            "generation": 5,
+            "role": "Fifth-Gen Multirole Stealth Fighter",
+            "isStealth": true
+          },
+          {
+            "unitId": "mig-29",
+            "modelId": "mig-29",
+            "name": "MiG-29 Fulcrum",
+            "generation": 4,
+            "role": "Tactical Frontline Agile Fighter",
+            "isStealth": false
+          },
+          {
+            "unitId": "su-27",
+            "modelId": "su-27",
+            "name": "Su-27 Flanker",
+            "generation": 4,
+            "role": "Heavy Air Superiority Fighter (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "mig-23",
+            "modelId": "mig-23",
+            "name": "MiG-23UB Flogger",
+            "generation": 3,
+            "role": "Variable-Sweep Interceptor (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "mig-21",
+            "modelId": "mig-21",
+            "name": "MiG-21bis Fishbed",
+            "generation": 3,
+            "role": "Light Point-Defense Interceptor (Reserve)",
+            "isStealth": false
+          }
+        ],
+        "bomber": [
+          {
+            "unitId": "tu-95",
+            "modelId": "tu-95",
+            "name": "Tupolev Tu-95 Bear",
+            "role": "Turboprop Strategic Heavy Standoff Bomber",
+            "isStealth": false
+          },
+          {
+            "unitId": "tu-160",
+            "modelId": "tu-160",
+            "name": "Tupolev Tu-160 Blackjack",
+            "role": "Supersonic Variable-Sweep Strategic Heavy Bomber",
+            "isStealth": false
+          },
+          {
+            "unitId": "tu-22",
+            "modelId": "tu-22",
+            "name": "Tupolev Tu-22M3 Backfire",
+            "role": "Maritime Strike / Supersonic Bomber (Reserve)",
+            "isStealth": false
+          }
+        ],
+        "ship": [
+          {
+            "unitId": "admiral_gorshkov_frigate",
+            "modelId": "admiral_gorshkov_frigate",
+            "name": "Admiral Gorshkov Frigate",
+            "role": "Guided Missile Frigate (Tsirkon / Kalibr Cruise Missiles, 130mm Gun)",
+            "isStealth": false
+          },
+          {
+            "unitId": "slava_class_cruiser",
+            "modelId": "slava_class_cruiser",
+            "name": "Slava-class Cruiser",
+            "role": "Guided Missile Cruiser (16x P-1000 Vulkan Heavy ASM Canisters)",
+            "isStealth": false
+          },
+          {
+            "unitId": "sovremenny-class_destroyer",
+            "modelId": "sovremenny-class_destroyer",
+            "name": "Sovremenny Destroyer",
+            "role": "Guided Missile Destroyer (Moskit Supersonic ASM, Dual 130mm)",
+            "isStealth": false
+          },
+          {
+            "unitId": "kirov-class_cruiser",
+            "modelId": "kirov-class_cruiser",
+            "name": "Kirov Battlecruiser",
+            "role": "Nuclear Guided Missile Battlecruiser (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "steregushchiy_class_corvette",
+            "modelId": "steregushchiy_class_corvette",
+            "name": "Steregushchiy Corvette",
+            "role": "Multi-Role Guided Missile Corvette (Reserve)",
+            "isStealth": false
+          },
+          {
+            "unitId": "charles_de_gaulle_aircraft_carrier",
+            "modelId": "charles_de_gaulle_aircraft_carrier",
+            "name": "Fleet Carrier Flagship",
+            "role": "Naval Aviation Platform Flagship & Resupply Hub",
+            "isStealth": false
+          }
+        ],
+        "sam": [
+          {
+            "unitId": "s-400",
+            "modelId": "s-400",
+            "name": "S-400 Triumf TEL",
+            "role": "Strategic Long-Range Anti-Air Missile System (48N6E2)",
+            "isStealth": false
+          },
+          {
+            "unitId": "pantsir_s1",
+            "modelId": "pantsir_s1",
+            "name": "Pantsir-S1 SPAAG/SAM",
+            "role": "Short-Range Air Defense System (Twin 30mm Guns + 12x 57E6 SAMs)",
+            "isStealth": false
+          }
+        ]
+      },
+      "placeholders": {
+        "t90m_proryv": {
+          "id": "placeholder_t90m",
+          "name": "T-90M Proryv MBT (Missing Model)",
+          "category": "tank",
+          "isPlaceholder": true,
+          "notice": "Asset gap identified in MODEL_AUDIT.md: No modern Russian MBT present (only WWII KV-1 variants). Procedural fallback active."
+        },
+        "ka52_alligator": {
+          "id": "placeholder_ka52",
+          "name": "Ka-52 Alligator (Missing Model)",
+          "category": "helicopter",
+          "isPlaceholder": true,
+          "notice": "Asset gap: No Russian attack helicopter present in imported assets. Procedural fallback active."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "iron-horizon",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5175",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:heights": "node scripts/build_height_grid.js"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.5",
+    "three": "^0.170.0",
+    "three-mesh-bvh": "^0.9.18"
+  },
+  "devDependencies": {
+    "gltf-pipeline": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}

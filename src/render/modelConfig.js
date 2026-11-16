@@ -1,0 +1,134 @@
+/**
+ * Visual configuration for 3D unit models in the Three.js rendering layer.
+ * 
+ * ARCHITECTURAL CONSTRAINT:
+ * This file belongs strictly to src/render/ and contains visual transforms
+ * (scale, rotation, offset, shadow settings). It must NEVER be imported by src/core/.
+ */
+
+import unitsConfig from '../../data/units.json' assert { type: 'json' };
+import modelsCatalog from '../../data/models.json' assert { type: 'json' };
+
+const u = unitsConfig.units || {};
+const cat = modelsCatalog.models || {};
+
+// Base backward-compatible configs for standard 5 vehicle classes
+const baseDefaults = {
+  fighter: {
+    path: '/models/Fighter.glb',
+    scale: u.fighter?.modelScale || 0.22,
+    rotation: u.fighter?.modelRotation || [0, -Math.PI * 0.5, 0],
+    offset: u.fighter?.modelOffset || [0, 0, 0],
+    groundOffset: 0.12,
+    waterlineOffset: 0.0,
+    castShadow: true,
+    receiveShadow: true,
+    healthBarY: 2.2,
+    selectionRadius: 2.6
+  },
+  tank: {
+    path: '/models/Tank.glb',
+    scale: u.tank?.modelScale || 0.55,
+    rotation: u.tank?.modelRotation || [0, 0, 0],
+    offset: u.tank?.modelOffset || [0, 0.5, 0],
+    groundOffset: 0.08,
+    waterlineOffset: 0.0,
+    castShadow: true,
+    receiveShadow: true,
+    healthBarY: 2.8,
+    selectionRadius: 2.4
+  },
+  ship: {
+    path: '/models/Ship.glb',
+    scale: u.ship?.modelScale || 4.2,
+    rotation: u.ship?.modelRotation || [0, 0, 0],
+    offset: u.ship?.modelOffset || [0, 0, 0],
+    groundOffset: 0.0,
+    waterlineOffset: 0.45,
+    castShadow: true,
+    receiveShadow: true,
+    healthBarY: 3.8,
+    selectionRadius: 4.5
+  },
+  sam_long: {
+    path: '/models/sam_s400.glb',
+    scale: u.sam_long?.modelScale || 0.0052,
+    rotation: u.sam_long?.modelRotation || [0, 0, 0],
+    offset: u.sam_long?.modelOffset || [0, 0.02, -320],
+    groundOffset: 0.08,
+    waterlineOffset: 0.0,
+    castShadow: true,
+    receiveShadow: true,
+    healthBarY: 4.8,
+    selectionRadius: 4.5
+  },
+  sam_medium: {
+    path: '/models/sam_patriot.glb',
+    scale: u.sam_medium?.modelScale || 0.24,
+    rotation: u.sam_medium?.modelRotation || [0, -Math.PI * 0.5, 0],
+    offset: u.sam_medium?.modelOffset || [2.424, 0.05, 0],
+    groundOffset: 0.08,
+    waterlineOffset: 0.0,
+    castShadow: true,
+    receiveShadow: true,
+    healthBarY: 3.2,
+    selectionRadius: 3.2
+  },
+  bomber: {
+    path: cat['b-52']?.runtimePath || '/models/runtime/USA/USA-Bombers/b-52.glb',
+    scale: u.bomber?.modelScale || cat['b-52']?.scale || 0.214,
+    rotation: u.bomber?.modelRotation || cat['b-52']?.rotation || [0, -Math.PI * 0.5, 0],
+    offset: u.bomber?.modelOffset || cat['b-52']?.pivot || [0, -2.513, -3.062],
+    groundOffset: 0.35,
+    waterlineOffset: 0.0,
+    targetLength: 12.0,
+    castShadow: true,
+    receiveShadow: true,
+    healthBarY: 4.5,
+    selectionRadius: 6.5,
+    nodeMap: cat['b-52']?.nodeMap || {}
+  }
+};
+
+export const MODEL_CONFIG = { ...baseDefaults };
+
+// Populate all registered runtime models from data/models.json
+Object.entries(cat).forEach(([id, m]) => {
+  const isAir = (m.force === 'air');
+  const isSea = (m.force === 'sea');
+  const isLand = (m.force === 'land' || m.force === 'air_defense');
+
+  MODEL_CONFIG[id] = {
+    id: m.id,
+    name: m.name,
+    country: m.country,
+    force: m.force,
+    category: m.category,
+    path: m.runtimePath,
+    scale: m.scale,
+    rotation: m.rotation || [0, 0, 0],
+    offset: m.pivot || [0, 0, 0],
+    groundOffset: m.groundOffset || 0.08,
+    waterlineOffset: m.waterlineOffset || 0.0,
+    targetLength: m.targetLength,
+    nodeMap: m.nodeMap || {},
+    hasSeparableParts: m.hasSeparableParts,
+    proceduralFallback: m.proceduralFallback,
+    castShadow: true,
+    receiveShadow: true,
+    healthBarY: isSea ? 4.5 : (isAir ? 2.5 : 2.8),
+    selectionRadius: isSea ? 6.0 : (isAir ? 3.0 : 2.5)
+  };
+});
+
+/**
+ * Returns model configuration for a given unit or model ID.
+ * Falls back gracefully to default unit type if specific model is not found.
+ */
+export function getModelConfig(key) {
+  if (MODEL_CONFIG[key]) return MODEL_CONFIG[key];
+  if (baseDefaults[key]) return baseDefaults[key];
+  return null;
+}
+
+export const MODEL_CATALOG = modelsCatalog;

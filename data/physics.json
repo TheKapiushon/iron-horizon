@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Iron Horizon Vehicle Physics Configuration",
+  "description": "Tunable vehicle physics parameters referencing War Thunder Arcade battles feel, scaled to the Iron Horizon 2400x2200m combat map.",
+  "aircraft": {
+    "displayName": "Fighter Aircraft (F-16 / MiG-29 Scale)",
+    "description": "High-agility 3D flight model with mouse-aim, pitch/roll/yaw rate limits, aerodynamic energy exchange, stall behavior, and altitude ceiling.",
+    "maxSpeed": 48.0,
+    "stallSpeed": 14.0,
+    "turnRate": 1.4,
+    "rollRate": 3.4,
+    "pitchRate": 1.9,
+    "acceleration": 9.0,
+    "drag": 5.5,
+    "climbRate": 16.0,
+    "diveAccel": 14.0,
+    "ceiling": 120.0,
+    "cruiseAltitude": 55.0,
+    "maxG": 9.0,
+    "gLimits": {
+      "positive": 9.0,
+      "negative": -3.5
+    },
+    "gearMaxSpeed": 28.0,
+    "gearDragFactor": 0.40,
+    "flaresAllowed": true,
+    "fighterScreenWidthRatio": 0.70,
+    "fighterScreenAnchorY": 0.64,
+    "speedLines": {
+      "minSpeedRatio": 0.70,
+      "maxSpeedRatio": 1.05,
+      "maxOpacity": 0.28,
+      "afterburnerBoost": 0.35
+    }
+  },
+  "bomber": {
+    "displayName": "Strategic Heavy Bomber (B-52 / Tu-95 / B-2 Scale)",
+    "description": "Heavy strategic flight model with high cruise ceiling, wide turn radius, low max G, slow roll rate, internal bomb bays, and high structural durability.",
+    "maxSpeed": 36.0,
+    "stallSpeed": 11.0,
+    "turnRate": 0.75,
+    "rollRate": 1.15,
+    "pitchRate": 0.85,
+    "maxG": 3.0,
+    "gLimits": {
+      "positive": 3.0,
+      "negative": -1.5
+    },
+    "acceleration": 6.0,
+    "drag": 4.2,
+    "climbRate": 10.0,
+    "diveAccel": 8.0,
+    "ceiling": 200.0,
+    "cruiseAltitude": 110.0,
+    "bomberScreenWidthRatio": 0.85,
+    "bomberScreenAnchorY": 0.64,
+    "takeoffDistance": 220.0,
+    "gearMaxSpeed": 22.0,
+    "gearDragFactor": 0.45,
+    "flaresAllowed": true
+  },
+  "tank": {
+    "displayName": "Main Battle Tank (Heavy Ground Chassis)",
+    "description": "Grounded tracked vehicle physics adhering strictly to terrain height, 4 track contact points, smoothed visual suspension, and decoupled turret/gun elevation.",
+    "maxSpeed": 9.5,
+    "acceleration": 5.0,
+    "braking": 14.0,
+    "hullTurnRate": 1.4,
+    "turretRate": 1.25,
+    "gunElevationLimits": {
+      "minPitch": -0.16,
+      "maxPitch": 0.40
+    },
+    "slopeLimit": 0.55,
+    "suspensionStiffness": 26.0,
+    "suspensionDamping": 7.5
+  },
+  "ship": {
+    "displayName": "Naval Frigate / Destroyer",
+    "description": "Massive naval displacement physics riding dynamic ocean waves, damped visual pitch/roll clamping, hydrodynamic rudder turning radius, and hull heeling into turns.",
+    "maxSpeed": 7.5,
+    "acceleration": 0.7,
+    "braking": 0.45,
+    "rudderRate": 0.45,
+    "turningRadius": 55.0,
+    "waveResponse": {
+      "pitchClampDeg": 6.0,
+      "rollClampDeg": 12.0,
+      "heelFactor": 0.15,
+      "heelDamping": 2.5,
+      "wavePitchDamping": 4.0,
+      "waveRollDamping": 4.0
+    }
+  },
+  "sam_long": {
+    "displayName": "Long-Range SAM Battery (S-400 Chassis)",
+    "description": "Heavy strategic wheeled/tracked transporter-erector-launcher with stable firing posture and restricted slope mobility.",
+    "maxSpeed": 6.5,
+    "acceleration": 4.0,
+    "braking": 12.0,
+    "hullTurnRate": 1.1,
+    "turretRate": 0.8,
+    "gunElevationLimits": {
+      "minPitch": 0.0,
+      "maxPitch": 1.45
+    },
+    "slopeLimit": 0.50,
+    "suspensionStiffness": 24.0,
+    "suspensionDamping": 7.0
+  },
+  "sam_medium": {
+    "displayName": "Medium-Range SAM Battery (Patriot / Buk Chassis)",
+    "description": "Mobile tactical air-defense vehicle with rapid traverse radar mount and agile terrain handling.",
+    "maxSpeed": 8.0,
+    "acceleration": 6.0,
+    "braking": 14.0,
+    "hullTurnRate": 1.4,
+    "turretRate": 1.1,
+    "gunElevationLimits": {
+      "minPitch": 0.0,
+      "maxPitch": 1.35
+    },
+    "slopeLimit": 0.52,
+    "suspensionStiffness": 25.0,
+    "suspensionDamping": 7.2
+  }
+}
