@@ -524,7 +524,8 @@ function gameLoop(currentTime) {
 
         // 3. Aim raycasting information from camera
         const aimInfo = renderer.getAimInfo();
-        activeCommand = directInput.getCommand(aimInfo);
+        const isPod = Boolean(renderer.chaseCamera && renderer.chaseCamera.isPodView);
+        activeCommand = directInput.getCommand(aimInfo, isPod);
         renderer.sightModeActive = activeCommand.sightMode;
         renderer.chaseCamera.setFreeLook(activeCommand.freeLook);
 

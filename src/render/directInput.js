@@ -119,6 +119,14 @@ export class DirectInputManager {
     }
   }
 
+  getBinding(action) {
+    return this.bindings[action] ? [...this.bindings[action]] : [];
+  }
+
+  getBindings() {
+    return Object.assign({}, this.bindings);
+  }
+
   resetBindings() {
     this.bindings = Object.assign({}, DEFAULT_KEY_BINDINGS);
     this.throttleMode = 'hold';
@@ -372,7 +380,7 @@ export class DirectInputManager {
     return d;
   }
 
-  getCommand(aimInfo = null) {
+  getCommand(aimInfo = null, isPodView = false) {
     let throttle = 0;
     if (this._isActionHeld('throttleUp') || this.keys.has('KeyW') || this.keys.has('ArrowUp')) throttle += 1;
     if (this._isActionHeld('throttleDown') || this.keys.has('KeyS') || this.keys.has('ArrowDown')) throttle -= 1;
@@ -457,6 +465,7 @@ export class DirectInputManager {
       weaponCycleDelta,
       throttleMode: this.throttleMode,
       flightControlMode: this.flightControlMode,
+      isPodView: Boolean(isPodView),
       aimPoint: aimInfo ? aimInfo.point : null,
       aimDirection: aimInfo ? aimInfo.direction : null
     };

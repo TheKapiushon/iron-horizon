@@ -72,7 +72,22 @@ export class Projectile {
     this.projectileType = projectileType;
     this.category = category || (projectileType === 'missile' ? 'missile' : projectileType);
     this.gravity = gravity;
-    this.velocity = velocity ? { ...velocity } : null;
+    if (velocity) {
+      this.velocity = { ...velocity };
+    } else if (startPosition && targetPosition) {
+      const dx = targetPosition.x - startPosition.x;
+      const dy = targetPosition.y - startPosition.y;
+      const dz = targetPosition.z - startPosition.z;
+      const d = Math.hypot(dx, dy, dz) || 1;
+      const spd = speed || 40;
+      this.velocity = {
+        x: (dx / d) * spd,
+        y: (dy / d) * spd,
+        z: (dz / d) * spd
+      };
+    } else {
+      this.velocity = null;
+    }
     this.blastRadius = blastRadius || 0;
     this.guidance = guidance || 'none';
     this.turnRate = turnRate || 0;
@@ -355,7 +370,8 @@ export class Projectile {
     // Ballistic physics & guided flight mode
     if (this.velocity) {
       // Proportional navigation homing if guided
-      const isHoming = (this.guidance === 'IR' || this.guidance === 'heat' || this.guidance === 'radar' || this.guidance === 'semi-active' || this.guidance === 'laser' || this.guidance === 'GPS' || this.guidance === 'inertial+terminal');
+      const gLower = (this.guidance || '').toLowerCase();
+      const isHoming = (gLower.includes('ir') || gLower.includes('heat') || gLower.includes('radar') || gLower.includes('semi-active') || gLower.includes('laser') || gLower.includes('gps') || gLower.includes('flir') || gLower.includes('tv') || gLower.includes('optical') || gLower.includes('inertial') || this.category === 'guided bomb');
       
       if (isHoming && !this.lossOfLock && !this.isCruiseMissile && gameState) {
         let tPos = null;
@@ -492,7 +508,8 @@ export class Projectile {
         }
 
         // 4. Ground Coordinate / Laser Spot / GPS Waypoint Tracking (Pod or Tactical Map)
-        if (!tPos && this.targetPosition && !this.lossOfLock && (this.guidance === 'laser' || this.guidance === 'GPS' || this.guidance === 'optical_lead' || this.guidance === 'inertial+terminal')) {
+        const isGroundGuided = (gLower.includes('laser') || gLower.includes('gps') || gLower.includes('flir') || gLower.includes('tv') || gLower.includes('optical') || gLower.includes('inertial') || this.category === 'guided bomb');
+        if (!tPos && this.targetPosition && !this.lossOfLock && isGroundGuided) {
           const losX = this.targetPosition.x - this.position.x;
           const losY = this.targetPosition.y - this.position.y;
           const losZ = this.targetPosition.z - this.position.z;

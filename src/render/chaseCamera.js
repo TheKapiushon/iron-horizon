@@ -166,8 +166,9 @@ export class ChaseCamera {
     // Elevation limits: [-90 deg, +20 deg] (-1.571 to +0.349 rad)
     this.podGimbalPitch = Math.max(-1.571, Math.min(0.349, this.podGimbalPitch + pitchDelta));
 
-    // Noticeable manual slew breaks ground lock so player can retarget
-    if (Math.hypot(dx, dy) > 2.5 && this.podLockedPos) {
+    // Deliberate large manual slew (> 35px) breaks ground lock so player can retarget freely;
+    // normal mouse aim/flutter (< 35px) preserves lock tracking smoothly.
+    if (Math.hypot(dx, dy) > 35.0 && this.podLockedPos) {
       this.podLockedPos = null;
       this.podLockedTargetId = null;
     }

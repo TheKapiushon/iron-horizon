@@ -85,8 +85,10 @@ async function capture() {
     const result = await send('Page.captureScreenshot', { format: 'png' });
     const buffer = Buffer.from(result.data, 'base64');
     const outPath = path.join(ARTIFACTS_DIR, filename);
+    const localPath = path.join('D:\\IronHorizon', filename);
     fs.writeFileSync(outPath, buffer);
-    console.log(`Saved screenshot: ${outPath} (${buffer.length} bytes)`);
+    fs.writeFileSync(localPath, buffer);
+    console.log(`Saved screenshot: ${filename} (${buffer.length} bytes)`);
   }
 
   try {

@@ -658,12 +658,45 @@ export class TacticalMap {
       const tgt = this.selectedTargets[i % this.selectedTargets.length];
       wpn.discharge();
 
-      // Launch position from ship launch points
-      const lPoints = this.playerUnit.launchPoints || [];
-      const activeLp = lPoints.length > 0 ? lPoints[i % lPoints.length] : { offset: { x: 0, y: 2.2, z: 8.0 } };
-      const startPos = this.playerUnit.transformLocalOffsetToWorld ?
-                       this.playerUnit.transformLocalOffsetToWorld(activeLp.offset) :
-                       { x: this.playerUnit.position.x, y: this.playerUnit.position.y + 2.2, z: this.playerUnit.position.z };
+      // Launch position and physics for Bomb vs Cruise Missile
+      const isBomb = (wpn.type === 'bomb' || wpn.category?.includes('guided bomb') || wpn.category?.includes('bomb') || this.playerUnit.type === 'bomber');
+      
+      let startPos;
+      let velocity;
+      let projType = 'missile';
+      let cat = 'land-attack cruise missile';
+      let isCruise = true;
+      let grav = 0;
+      let vfx = 'vfx_missile_cruise';
+      let sfx = 'sfx_missile_launch';
+      let guidance = 'inertial+terminal';
+
+      if (isBomb) {
+        // Precision Guided Bomb dropped from internal bay of strategic bomber
+        startPos = { x: this.playerUnit.position.x, y: this.playerUnit.position.y - 1.8, z: this.playerUnit.position.z };
+        const acSpd = this.playerUnit.speed || 30;
+        const acHeading = this.playerUnit.heading || 0;
+        velocity = {
+          x: Math.sin(acHeading) * acSpd,
+          y: -8.0,
+          z: Math.cos(acHeading) * acSpd
+        };
+        projType = 'bomb';
+        cat = 'guided bomb';
+        isCruise = false;
+        grav = 9.8;
+        vfx = 'vfx_bomb_explosion';
+        sfx = 'sfx_bomb_drop';
+        guidance = 'GPS';
+      } else {
+        // Ship VLS Vertical Booster Launch
+        const lPoints = this.playerUnit.launchPoints || [];
+        const activeLp = lPoints.length > 0 ? lPoints[i % lPoints.length] : { offset: { x: 0, y: 2.2, z: 8.0 } };
+        startPos = this.playerUnit.transformLocalOffsetToWorld ?
+                         this.playerUnit.transformLocalOffsetToWorld(activeLp.offset) :
+                         { x: this.playerUnit.position.x, y: this.playerUnit.position.y + 2.2, z: this.playerUnit.position.z };
+        velocity = { x: 0, y: 32.0, z: 0 }; // VLS vertical boost
+      }
 
       const proj = new Projectile({
         sourceUnitId: this.playerUnit.id,
@@ -673,21 +706,21 @@ export class TacticalMap {
         team: this.playerUnit.team,
         startPosition: startPos,
         targetPosition: { ...tgt.position },
-        speed: wpn.speed || 85,
+        speed: wpn.speed || (isBomb ? 45 : 85),
         damage: wpn.damage || 180,
-        projectileType: 'missile',
-        category: 'land-attack cruise missile',
+        projectileType: projType,
+        category: cat,
         fuseType: 'impact',
         seekerCone: 75,
-        isCruiseMissile: true,
+        isCruiseMissile: isCruise,
         cruiseAltitude: 12.0,
-        gravity: 0,
-        velocity: { x: 0, y: 32.0, z: 0 }, // VLS vertical boost
+        gravity: grav,
+        velocity: velocity,
         blastRadius: wpn.blastRadius || 10.0,
-        guidance: 'inertial+terminal',
-        turnRate: 1.4,
-        vfxKey: 'vfx_missile_cruise',
-        sfxKey: 'sfx_missile_launch'
+        guidance: guidance,
+        turnRate: isBomb ? 2.5 : 1.4,
+        vfxKey: vfx,
+        sfxKey: sfx
       });
 
       this.gameState.addProjectile(proj);

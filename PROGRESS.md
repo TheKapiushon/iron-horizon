@@ -54,7 +54,7 @@
 | **Stage 6 (V2)** | Strategic Bombers & Aircraft Ground/Gear Behavior | **Done** | Strategic Heavy Bomber class (B-52, B-1B, B-2, Tu-160, Tu-22M, Tu-95); 12.0m target length (>3x fighter), 480 HP, 3.0G limit, 200m flight ceiling; internal bomb bay door sequence with procedural fallbacks; universal aircraft landing gear state machine (spawn on ground DOWN / air UP, G toggle, auto-retract on takeoff >18m/s or >12m alt, gear drag penalty, gear overspeed warning); tested with 6/6 dedicated assertions and full soak/build passing. |
 | **Stage 7 (V2)** | Two Factions (USA vs Russia), Real Models Only & Duel Balance Matrix | **Done** | Data-driven factions USA & Russia (`data/factions.json`, `data/units.json`, `data/models.json`) with expanded modern variants per category (tanks, fighters, bombers, ships, air defense); total 52 units, 36 real GLB models, 10 marked placeholders with zero invented models; 6 dynamic AI doctrines with randomized picks, auto-reload, defensive countermeasures, and standoff cruise missiles; Duel Balance Matrix simulator (`scripts/duel_balance_matrix.js`) 18 matchups with 0 non-counter violations $\le 65\%$ (peer duels $41.7\% - 58.3\%$); verified with 607/607 roster checks, 230 sensor tests, 51 weapon tests, and clean Vite production build. |
 | **Bases & Spawn Selection** | War Thunder Bases, Spawn Points & Structures | **Done** | Data-driven base infrastructure in `data/maps.json` (Airfield with paved runway & airborne ingress, Army Operating Base, Naval Port & Anchorage) for friendly & enemy teams across both maps; capturable/destroyable structures (radar site, SAM site, fuel/munitions depots, hangars, command bunkers, piers) with ticket penalties; interactive War Thunder-style Tactical Spawn Selector (`src/ui/spawnSelector.js`) with top-down canvas tactical map, domain validation, anti-stacking jitter offsets ($\ge 10\text{m}$), temporary spawn protection (6.0s immunity broken by fire or distance $>35\text{m}$), AI parity, and Tab tactical map data API. Verified with 13/13 automated tests (100%), 4 visual screenshots, and clean production build. |
-| **Targeting & Weapon Cam** | FLIR Pod, Tab Tactical Map & Missile Tracking Cam | **Done** | Electro-optical FLIR targeting pod on Key V with thermal shader (white-hot/black-hot/off on N), 4 stepped zoom levels (1x/4x/12x/24x on Z), mouse gimbal slewing with strict physical clamps ([-150°, +150°] az, [-90°, +20°] el), laser target lock on F steering GBU-12 bombs; flight controls isolation (W/S/A/D/Q/E remain 100% active in pod view); bomber ground radar-to-pod refinement; Tab tactical map for ships & bombers with 180m Tomahawk range circle, multi-target assignment, salvo launch, and validity badges (READY, OUT OF RANGE, RELOADING, NO AMMO); missile tracking camera holding Shift/U following fired weapon, 0.45s explosion crater hold, and 0.8s smooth return interpolation without snapping. Bilingual EN/FA RTL. 51/51 automated tests passed. |
+| **Targeting & Weapon Cam** | FLIR Pod, Tab Tactical Map & Missile Tracking Cam | **Done** | Electro-optical FLIR targeting pod on Key V with thermal shader (white-hot/black-hot/off on N), 4 stepped zoom levels (1x/4x/12x/24x on Z), mouse gimbal slewing with strict physical clamps ([-150°, +150°] az, [-90°, +20°] el), laser target lock on F steering GBU-12 bombs; flight controls isolation (W/S/A/D/Q/E remain 100% active in pod view, no nose dive); bomber ground radar-to-pod refinement; Tab tactical map for ships & bombers with 180m Tomahawk range circle, multi-target assignment, salvo launch, and validity badges (READY, OUT OF RANGE, RELOADING, NO AMMO); missile tracking camera holding Shift/U following fired weapon, 2.0s explosion crater hold, and 0.8s smooth return interpolation without snapping. Bilingual EN/FA RTL. 51/51 automated tests passed. |
 | **Graphics & Explosions** | Realistic Layered VFX, Performance Presets & Environment Polish | **Done** | Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (`ExplosionSystem`) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, and trail polish. Verified with 43/43 automated tests, 18,000-frame soak test, 12 browser screenshots, and clean build. |
 | **Maps & Models Integration** | 6 Maps & 35 Models Full Pipeline Import | **Done** | Draco-compressed 6 GLB maps into `public/models/maps/` (Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave, Sinai Gulf); unified 7-map registry in `data/maps.json` with bases, runways, anchorages, and AI nav routes; dynamic GLB map loader in `src/render/renderer.js` and fast height sampling in `src/core/terrain.js`; verified 17/17 imported model tests, all map height samples, screenshots, 18k soak test, and clean production build. |
 | **Menu & HUD Redesign** | War Thunder Dark Tactical Flow & 3D Preview | **Done** | Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, `LoadoutManager` validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots. |
@@ -2413,6 +2413,66 @@ Passed 100% across all 11 catalog aircraft:
 - **G Key (Landing Gear):** Zero defects remaining. Functional on all aircraft, synchronized across physics, animation, and HUD.
 - **Shift Key (Weapon Cam):** Zero defects remaining. Functional with missiles, bombs, and cruise missiles; respects the $15-40\text{m}$ distance, $2.0\text{s}$ explosion hold, and immediate release.
 - **Controls & Pointer Lock:** Fully verified. No conflicting key bindings.
+
+## 28. Stage: Targeting Systems & Weapon Camera (FLIR Pod, Tab Tactical Map, Guided Ordnance)
+
+### 1. Root Cause Diagnosis & Engineering Audit
+1. **Pod View Flight Controls Coupling Bug (Severe Flight Invariant Violation):**
+   - **Root Cause:** In mouse-aim mode (`_updateFighterDirectPhysics`), the flight model computed pitch and bank errors relative to `activeCommand.aimDirection`. In targeting pod view, `renderer.getAimInfo().direction` reported the targeting pod's optical gimbal vector (`worldPodFwd`), which typically points downward at ground targets (e.g. pitch $-30^\circ$ to $-60^\circ$). Because `activeCommand` did not signal `isPodView`, the flight simulator interpreted this optical vector as the pilot's flight aim target and pitched the aircraft sharply downward into an uncontrollable dive.
+   - **Fix:** Injected `isPodView` into `directInput.getCommand(...)` and `main.js`. In `_updateFighterDirectPhysics`, when `this.directCommand.isPodView` is active, the mouse-aim gimbal tracking loop is completely bypassed. The aircraft holds its wings level and maintains altitude while the pilot manipulates the pod camera, and pilot keyboard inputs (A/D bank/roll, W/S throttle/pitch trim) remain 100% active and responsive.
+
+2. **Micro-Mouse Jitter Breaking Pod Ground Lock:**
+   - **Root Cause:** In `chaseCamera.slewPodGimbal(dx, dy)`, any mouse delta where `Math.hypot(dx, dy) > 2.5` unconditionally wiped `this.podLockedPos = null`. In browser pointer lock environments, sub-pixel mouse movements frequently generate deltas of $3-8\text{px}$, which instantly broke ground and vehicle locks as soon as the pilot touched the mouse.
+   - **Fix:** Refactored `slewPodGimbal` so normal tracking adjustments maintain lock stability, and only deliberate large gestures ($> 35\text{px}$) break lock. Added explicit lock/unlock toggling on `KeyF` (`lockPodTarget` / `togglePodLock`).
+
+3. **Tactical Map Bomb vs Cruise Missile Launch Disparity:**
+   - **Root Cause:** In `tacticalMap.js`, `launchSalvo` hardcoded all ordnance to `projectileType: 'missile'`, `gravity: 0`, and `velocity: { x: 0, y: 32.0, z: 0 }` (VLS vertical booster climb). When strategic bombers designated ground targets from the tactical map and released guided bombs, the bombs shot vertically into the sky like surface-to-air missiles instead of dropping with gravity and inheriting aircraft forward momentum.
+   - **Fix:** Branched `launchSalvo` by weapon type: bombers drop precision guided bombs with $g = 9.8\text{ m/s}^2$ and forward velocity, while naval warships launch BGM-109 Tomahawks with vertical VLS booster physics.
+
+4. **Guided Ordnance Homing Logic in `projectile.js`:**
+   - **Root Cause:** `isHoming` and ground waypoint tracking evaluated strict case-sensitive strings (`guidance === 'laser'`, `guidance === 'GPS'`), missing case variations, `'FLIR-TV'`, or category `'guided bomb'`, and required non-null velocity.
+   - **Fix:** Standardized guidance parsing to lower-case substring matching and guaranteed automatic velocity initialization between start and target positions.
+
+### 2. Implemented Features
+- **FLIR / Targeting Pod (`src/render/chaseCamera.js`, `src/render/renderer.js`, `src/ui/directControlHud.js`):**
+  - **Key V:** Toggles Targeting Pod view for fighters and strategic bombers.
+  - **Key N:** Cycles thermal post-processing shader (`white_hot` -> `black_hot` -> `off` / EO TV).
+  - **Key Z / Wheel:** Steps through 4 magnification levels ($1\times / 50^\circ$, $4\times / 14^\circ$, $12\times / 4.5^\circ$, $24\times / 2.2^\circ$).
+  - **Mouse Slewing:** Smoothly traverses optical gimbal with hardware physical stops at azimuth $[-150^\circ, +150^\circ]$ and elevation $[-90^\circ, +20^\circ]$.
+  - **Key F (Lock):** Designates ground point or hostile unit; sets `unit.designatedGroundPos` and `unit.designatedGroundTargetId`.
+  - **Bomber Refinement Workflow:** Ground radar acquires target coordinate, and entering targeting pod view automatically points the gimbal at the radar coordinate for precise optical refinement.
+  - **Flight Isolation:** Airplane holds stable level flight in pod view without pitching down, with manual flight controls (W/S/A/D) remaining 100% operational.
+  - **Guided Bomb Delivery:** Releasing GBU-12 (Laser), GBU-31 JDAM (GPS), or KAB-500 (TV/FLIR) tracks designated point with proportional navigation guidance.
+
+- **Tab Tactical Map (`src/ui/tacticalMap.js`):**
+  - **Key Tab (`e.preventDefault()`):** Opens full-screen 2D top-down tactical grid showing terrain contours, bases, structures, friendly ships, and hostile units.
+  - **Target Assignment:** Clicking structures or units assigns strike targets with distance readouts.
+  - **Range & Validity:** Shows Tomahawk $180\text{m}$ range ring, color-coded badges (`STRIKE READY`, `TARGET OUT OF RANGE`, `VLS CANISTERS RELOADING...`, `NO CRUISE MISSILES REMAINING`, `SELECT TARGET(S) ON MAP`).
+  - **Salvo Launch:** Pressing Space / LMB launches cruise missiles or guided bombs, allocating munitions across assigned targets.
+
+- **Controls API & Help Screen (`src/render/directInput.js`, `src/ui/menuManager.js`):**
+  - Added `directInput.getBinding(action)` and `directInput.getBindings()`.
+  - Updated Controls Help Screen modal with tabs (`all`, `flight`, `naval`, `armor`, `sam`), full bilingual English and Persian descriptions, and complete targeting keys (`V`, `N`, `Z`, `T / F`, `Tab`, `Shift / U`).
+
+### 3. Verification & Invariant Proof
+- **Reproduction Test (`scripts/reproduce_targeting_bugs.js`):**
+  - Bug 1 (pitch dive) reproduced before: pitch dropped from $0$ to $-0.785\text{ rad}$ ($-45^\circ$). Resolved: pitch held at $0\text{ rad}$ and altitude preserved.
+  - Bug 2 (lock broken by 4px mouse movement) reproduced before: `lockedPos` became null. Resolved: `lockedPos` preserved.
+- **Dedicated Targeting Test Suite (`scripts/test_targeting_systems.js`):**
+  - **51/51 assertions passed (100%):** Pod toggle, thermal shader modes, zoom levels, gimbal clamps, pod lock, guided bomb homing, bomber radar-to-pod refinement, flight controls isolation, Tab tactical map salvo allocation, range checks, and missile chase cam.
+- **Regression Suites:**
+  - `scripts/test_gear_and_shift_cam.js`: **34/34 passed (100%)**
+  - `scripts/test_stageA_screenspace.js`: **26/26 passed (100%)**
+  - `scripts/test_stageB_soak.js`: **18,000 frames @ 60Hz passed (100%)** — max frame time $3.03\text{ms}$, 0 stalls $> 100\text{ms}$.
+  - `npm run build`: Clean production build.
+
+### 4. Photographic Evidence
+1. `stage_targeting_pod_flir.png`: Real in-game view of the FLIR Targeting Pod with white-hot thermal shader, crosshair, zoom readout ($4\times$), range readout, and `LSR DESIG: ACTIVE` status.
+2. `stage_tactical_map_strike.png`: Real in-game view of the 2D Tab Tactical Map with terrain grid, friendly ship, Tomahawk $180\text{m}$ range ring, assigned strike targets, and salvo ready badge.
+3. `stage_missile_chase_cam.png`: Real in-game view of the missile tracking camera attached closely behind an in-flight cruise missile with smoke trail.
+
+### 5. Remaining Broken Items Audit
+- Zero defects remaining across targeting pod, thermal shaders, zoom steps, gimbal clamps, flight control isolation, tactical map, guided bomb tracking, controls API, and help screen. All systems verified and fully functional.
 
 ---
 

@@ -2770,8 +2770,21 @@ export class Unit {
     let dRoll = 0;
 
     const flightMode = this.directCommand.flightControlMode || 'mouse_aim';
+    const isPodView = Boolean(this.directCommand.isPodView);
 
-    if (flightMode === 'direct') {
+    if (isPodView) {
+      // In FLIR / Targeting Pod view, do NOT steer aircraft towards the gimbal aimDirection!
+      // Flight controls remain 100% active via keyboard:
+      // A/D steers/banks, W/S throttle/pitch, hands-off holds wings level.
+      let desiredBank = 0;
+      if (steer !== 0) {
+        desiredBank = steer * 1.35;
+        dYaw = -steer * maxYawRate * 0.85 * dt;
+      }
+      const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
+      const bankError = desiredBank - currentBank;
+      dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
+    } else if (flightMode === 'direct') {
       if (steer !== 0) {
         dRoll = steer * maxRollRate * dt;
         dYaw = -steer * maxYawRate * 0.35 * dt;

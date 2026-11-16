@@ -168,7 +168,7 @@
       "id": "sensor_targeting_pod",
       "name": "AN/AAQ-33 Sniper Advanced Targeting Pod (ATP) / T220",
       "displayName": "FLIR / EO Targeting Pod",
-      "type": "track",
+      "type": "electro-optical",
       "category": "targeting-pod",
       "range": 200.0,
       "maxRange": 200.0,

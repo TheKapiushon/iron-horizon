@@ -1677,49 +1677,45 @@ export class MenuManager {
     const content = this.wrapper.querySelector('#controls-tab-content');
     if (!content) return;
 
+    const isFa = (i18n && i18n.lang === 'fa');
+
     const allControls = [
-      { key: 'W / S', desc: 'Throttle / Manual Transmission Gears / Naval Telegraph', group: 'flight' },
-      { key: 'A / D', desc: 'Roll / Turn / Rudder Steering', group: 'flight' },
-      { key: 'Q / E', desc: 'Rudder Yaw Trim / Coaxial Traverse', group: 'flight' },
-      { key: 'G', desc: 'Landing Gear UP / DOWN (with automatic overspeed retraction)', group: 'flight' },
-      { key: 'B / MMB', desc: 'Internal Bomb Bay Doors & Release Bombs', group: 'flight' },
-      { key: 'X', desc: 'Countermeasures: Dispense Flare & Chaff Bundle', group: 'defense' },
-      { key: 'LMB', desc: 'Primary Fire: Main Cannon / High-Velocity Gun / Selected Weapon', group: 'combat' },
-      { key: 'RMB', desc: 'Gunner Optics Zoom / Sight Mode / SAM Radar Scope Lock', group: 'combat' },
-      { key: 'Space', desc: 'Secondary Weapon Fire (Coaxial MG / AAM Missile / Cruise Missile)', group: 'combat' },
-      { key: 'Left Ctrl', desc: 'Cycle Secondary Munitions / Alternate Shell Types', group: 'combat' },
-      { key: 'R', desc: 'Reload Active Cannon / Cycle Air-to-Air Missile Seeker', group: 'combat' },
-      { key: 'V', desc: 'Electro-Optical FLIR Targeting Pod Camera', group: 'sensors' },
-      { key: 'N', desc: 'FLIR Thermal Mode Toggle (White-Hot / Black-Hot / Off)', group: 'sensors' },
-      { key: 'Z', desc: 'Targeting Pod Stepped Zoom (1x, 4x, 12x, 24x)', group: 'sensors' },
-      { key: 'T / F', desc: 'Radar Lock / Laser Target Designation on Ground Target', group: 'sensors' },
-      { key: 'Tab', desc: 'Tactical Salvo Strike Map & Coordinate Designation', group: 'tactical' },
-      { key: 'Shift / U', desc: 'Weapon Tracking Camera (Hold to follow fired missile or bomb)', group: 'tactical' },
-      { key: 'C', desc: 'Free-Look Orbit Camera', group: 'tactical' },
-      { key: 'Esc', desc: 'Pause Match & In-Game Menu', group: 'tactical' }
+      { key: 'W / S', desc: 'Throttle / Manual Transmission Gears / Naval Telegraph', descFa: 'دریچه گاز / دنده‌های دستی تانک / تلگراف ناوبری ناو جنگی', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'A / D', desc: 'Roll / Turn / Rudder Steering (Screen-Space)', descFa: 'رول پرواز / گردش شاسی / سکان هدایت شناور (همگام با فضای تصویر)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'Q / E', desc: 'Rudder Yaw Trim / Coaxial Traverse', descFa: 'تریم یاو و رادر هواپیما / تراورس مستقل مسلسل هم‌محور تانک', tags: ['flight', 'armor'] },
+      { key: 'G', desc: 'Landing Gear UP / DOWN (with automatic takeoff retraction)', descFa: 'چرخ و ارابه فرود هواگرد (باز / جمع) با جمع‌شدن خودکار پس از برخاست', tags: ['flight'] },
+      { key: 'B / MMB', desc: 'Internal Bomb Bay Doors & Release Guided/Free-Fall Bombs', descFa: 'درب‌های محفظه بمب داخلی و رهاسازی بمب‌های هدایت‌شونده و سقوط آزاد', tags: ['flight'] },
+      { key: 'X', desc: 'Countermeasures: Dispense Flare & Chaff Bundle / Radar Silence', descFa: 'اقدامات متقابل: پرتاب بسته شراره/چف (هوایی) یا سکوت راداری پدافند', tags: ['flight', 'sam'] },
+      { key: 'LMB', desc: 'Primary Fire: Main Cannon / High-Velocity Gun / Selected Weapon', descFa: 'آتش اصلی: توپ اتوماتیک ۲۰ میلی‌متری / توپ اصلی تانک / برجک‌های ناو', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'RMB', desc: 'Gunner Optics Zoom / Sight Mode / SAM Radar Scope', descFa: 'بزرگ‌نمایی اپتیک دیده‌بان / زوم نشانه‌گیری / اسکوپ راداری PPI سامانه پدافند', tags: ['armor', 'naval', 'sam'] },
+      { key: 'Space', desc: 'Secondary Weapon Fire (Coaxial MG / AAM Missile / Cruise Missile)', descFa: 'شلیک سلاح ثانویه (مسلسل هم‌محور تانک / موشک حرارتی / موشک کروز ناو)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'Left Ctrl', desc: 'Cycle Secondary Munitions / Alternate Shell Types', descFa: 'چرخش میان مهمات ثانویه و تغییر نوع گلوله‌های زره‌پوش', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'R', desc: 'Reload Active Cannon / Cycle Air-to-Air Missile Seeker', descFa: 'بارگذاری مجدد خشاب توپ / انتخاب جستجوگر موشک هوا‌به‌هوا', tags: ['flight', 'armor'] },
+      { key: 'V', desc: 'Electro-Optical FLIR Targeting Pod Camera (Fighters & Bombers)', descFa: 'دوربین غلاف الکترواپتیکال و دید حرارتی FLIR (جنگنده و بمب‌افکن)', tags: ['flight'] },
+      { key: 'N', desc: 'FLIR Thermal Mode Toggle (White-Hot / Black-Hot / Off)', descFa: 'تغییر فیلتر دید حرارتی FLIR (گرم‌سفید / گرم‌سیاه / خاموش)', tags: ['flight'] },
+      { key: 'Z', desc: 'Targeting Pod Stepped Zoom (1x, 4x, 12x, 24x)', descFa: 'تغییر مرحله‌ای زوم پاد نشانه‌گیری (۱x، ۴x، ۱۲x، ۲۴x)', tags: ['flight'] },
+      { key: 'T / F', desc: 'Radar Lock / Laser Target Designation on Ground Target', descFa: 'قفل راداری و نشانه‌گذاری لیزری نقطه و اهداف زمینی با غلاف FLIR', tags: ['flight', 'sam'] },
+      { key: 'Tab', desc: 'Tactical Salvo Strike Map & Coordinate Designation (Ship & Bomber)', descFa: 'نقشه تاکتیکی ۲بعدی پرتاب سالوو موشک‌های کروز و بمب‌های هدایت‌شونده', tags: ['naval', 'flight'] },
+      { key: 'Shift / U', desc: 'Weapon Tracking Camera (Hold to follow fired missile or bomb)', descFa: 'دوربین تعقیب پرواز سلاح (نگه‌داشتن برای دنبال‌کردن موشک/بمب تا لحظه انفجار)', tags: ['flight', 'naval', 'sam'] },
+      { key: 'C', desc: 'Free-Look Orbit Camera', descFa: 'دوربین دید آزاد و پیرامونی هواگرد (Free-Look)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'Esc', desc: 'Pause Match & In-Game Menu', descFa: 'توقف موقت بازی و منوی حین نبرد', tags: ['flight', 'armor', 'naval', 'sam'] }
     ];
 
-    const filtered = (tab === 'all') ? allControls : allControls.filter(c => {
-      if (tab === 'flight') return c.group === 'flight';
-      if (tab === 'armor') return c.group === 'combat' || c.group === 'defense';
-      if (tab === 'naval') return c.group === 'combat' || c.group === 'tactical';
-      if (tab === 'sam') return c.group === 'sensors' || c.group === 'combat';
-      return true;
-    });
+    const filtered = (tab === 'all') ? allControls : allControls.filter(c => c.tags && c.tags.includes(tab));
 
     content.innerHTML = `
       <table class="controls-data-table">
         <thead>
           <tr>
-            <th style="width: 220px;">KEYBINDING</th>
-            <th>FUNCTION & SYSTEM SPECIFICATION</th>
+            <th style="width: 220px;">${isFa ? 'کلید یا ورودی' : 'KEYBINDING'}</th>
+            <th>${isFa ? 'عملکرد و مشخصات سامانه رزمی' : 'FUNCTION & SYSTEM SPECIFICATION'}</th>
           </tr>
         </thead>
         <tbody>
           ${filtered.map(item => `
             <tr>
               <td><kbd class="tactical-kbd">${item.key}</kbd></td>
-              <td class="control-desc-cell">${item.desc}</td>
+              <td class="control-desc-cell">${isFa ? item.descFa : item.desc}</td>
             </tr>
           `).join('')}
         </tbody>
