@@ -1339,7 +1339,7 @@ export class GameRenderer {
             unitModel.position.z = -(unit.barrelRecoil || 0) * 0.20;
           }
           // Hook universal animation manager (landing gear, bay doors, turret, barrel, radar, canisters, LOD)
-          const cmd = (this.directInput && typeof this.directInput.getCommand === 'function') ? this.directInput.getCommand() : null;
+          const cmd = unit.directCommand || null;
           ModelAnimationManager.update(unitModel, unit, dt, cmd, this.camera);
         }
 

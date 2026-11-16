@@ -11,6 +11,7 @@ import { DirectInputManager } from './render/directInput.js';
 import { DirectControlHud } from './ui/directControlHud.js';
 import { TuningPanel } from './ui/tuningPanel.js';
 import { TacticalMap } from './ui/tacticalMap.js';
+import { InputDebugOverlay } from './ui/inputDebugOverlay.js';
 import { navGrid } from './ai/navGrid.js';
 import { freezeBlackBox } from './core/freezeBlackBox.js';
 import { modelLoader } from './render/modelLoader.js';
@@ -55,6 +56,7 @@ const networkManager = new NetworkManager();
 const directControlHud = new DirectControlHud(uiContainer);
 const tuningPanel = new TuningPanel(uiContainer);
 const tacticalMap = new TacticalMap({ wrapper: uiContainer });
+const inputDebugOverlay = new InputDebugOverlay(uiContainer);
 
 // Simulation State
 let isSimulationPaused = true; // Paused while on Main Menu
@@ -105,6 +107,11 @@ const directInput = new DirectInputManager(renderer.renderer.domElement, {
     }
   }
 });
+
+// Hook key events for F1 Input Debug Overlay
+directInput.onKeyEvent = (ev) => {
+  inputDebugOverlay.recordEvent(ev);
+};
 
 // Canvas click re-engages pointer lock during active battle
 renderer.renderer.domElement.addEventListener('click', () => {
@@ -414,6 +421,7 @@ window.__ironHorizon = {
   directInput,
   directControlHud,
   tuningPanel,
+  inputDebugOverlay,
   modelLoader,
   modelAnimationManager: ModelAnimationManager,
   modelConfig: MODEL_CONFIG,
@@ -521,6 +529,10 @@ function gameLoop(currentTime) {
         renderer.chaseCamera.setFreeLook(activeCommand.freeLook);
 
         // Targeting Pod & Weapon Camera Handling
+        if (activeCommand.toggleGear && selectedUnit && (selectedUnit.domain === 'air' || selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber')) {
+          selectedUnit.toggleGear();
+          activeCommand.toggleGear = false;
+        }
         if (activeCommand.togglePod && (selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber')) {
           renderer.chaseCamera.togglePodView(selectedUnit);
         }
@@ -680,6 +692,11 @@ function gameLoop(currentTime) {
         bombImpact,
         podInfo
       );
+    }
+
+    // Update F1 Input & Controls Debug Overlay
+    if (inputDebugOverlay) {
+      inputDebugOverlay.update(directInput, selectedUnit, renderer.chaseCamera);
     }
   } catch (renderErr) {
     showRuntimeError(renderErr.message || String(renderErr));

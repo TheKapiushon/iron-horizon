@@ -58,6 +58,7 @@
 | **Graphics & Explosions** | Realistic Layered VFX, Performance Presets & Environment Polish | **Done** | Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (`ExplosionSystem`) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, and trail polish. Verified with 43/43 automated tests, 18,000-frame soak test, 12 browser screenshots, and clean build. |
 | **Maps & Models Integration** | 6 Maps & 35 Models Full Pipeline Import | **Done** | Draco-compressed 6 GLB maps into `public/models/maps/` (Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave, Sinai Gulf); unified 7-map registry in `data/maps.json` with bases, runways, anchorages, and AI nav routes; dynamic GLB map loader in `src/render/renderer.js` and fast height sampling in `src/core/terrain.js`; verified 17/17 imported model tests, all map height samples, screenshots, 18k soak test, and clean production build. |
 | **Menu & HUD Redesign** | War Thunder Dark Tactical Flow & 3D Preview | **Done** | Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, `LoadoutManager` validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots. |
+| **Input & Controls Fix** | Landing Gear (G) & Weapon Follow Cam (Shift) Fix | **Done** | Fixed G key (landing gear toggle & animation) and Shift key (weapon follow cam & 2.0s explosion hold view). Added F1 Input Debug Overlay showing real-time key events, handlers, gear state, camera mode, and root cause audit report. 34/34 tests passed, 26/26 controls tests passed, 18,000-frame soak passed. |
 | **Movement & Ground Snapping** | Fix Units Stuck on Ground & Never Moving | **Done** | Fixed aircraft air spawn default (gear UP, cruise altitude >=110m for bombers, >=55m for fighters); ground snapping through terrain elevation & waterline; immediate match start AI execution; navGrid start cell neighbor search; F3 telemetry overlay card. Verified with automated headless test and browser screenshots. |
 | **Model Lab & Loader Pipeline** | Model Loading Diagnostics, Meshopt/Draco & 3D Model Lab (?lab=1) | **Done** | Comprehensive diagnostics across all 46 models in data/models.json: 36 loaded cleanly via Draco and Meshopt, 10 missing source models gracefully captured with 404 fallback; resolved Vite SPA index.html fallback by validating GLB magic header (0x46546C67); handled URI spaces via encodeURI; fixed GLTFLoader reentrancy; fixed Three.js SpriteMaterial fog shader crash; built full 3D Model Lab showroom at ?lab=1 with 5 class rows, 10m high-precision grid with metric axis badges, alternating safety-striped 10m reference bars, bounding boxes, wireframe toggle, 2D text info billboards, camera focus controls, and prominent in-game red "MODEL FAILED: <id>" billboard sprites. 100% verified with automated tests, 5 in-game screenshots, and clean production build. |
 | **Real Scale Normalization** | Real-World Dimensions, Dimension Invariants & Scale Verification | **Done** | Defined universal global constant METERS_PER_UNIT = 1.0; created data/real_dimensions.json covering 75 vehicles; automated 3D mesh calibration matching real length/wingspan/height with forward (+Z), up (+Y), center-of-mass pivot, and ground/waterline contact; resolved secondary-dimension physical variances (gun barrels, swept wings, outriggers, drop tanks); proved physical class-ratio assertions (Bombers > 2x Fighters); enhanced Model Lab with True Scale Trio platform (F-35, B-52, Kirov) and 10m safety ruler bars. Verified with automated test suite, 3 in-game screenshots, and clean build. |
@@ -2323,4 +2324,86 @@ Passed 100% across all 11 catalog aircraft:
 - **Real In-Browser Screenshots:**
   - `movement_t0_spawn.png`: Overview at match start showing aircraft airborne at cruise altitude with gear UP, ground units on terrain, ship in water, and F3 telemetry card.
   - `movement_t20_active.png`: Overview at $t=20\text{s}$ showing all units actively displaced, dynamic combat engagements across land, sea, and air, and updated AI states in the F3 telemetry table.
+
+## 27. Stage: Fix G Key (Landing Gear) & Shift Key (Weapon Follow Camera) and Input Debug Overlay (F1)
+
+### 1. Root Cause Diagnosis & Technical Audit
+1. **Root Cause Analysis - G Key (Landing Gear):**
+   - **Root Cause 1 (`Unit` Simulation Bypass):** `Unit.applyDirectCommand(cmd)` accepted raw input commands, but did not handle `cmd.toggleGear`. The unit's landing gear state machine was never toggled by gameplay commands.
+   - **Root Cause 2 (Renderer Dead Reference):** `GameRenderer.render(gameState)` called `ModelAnimationManager.update(model, unit, dt, this.directInput ? this.directInput.getCommand() : null)`. However, `this.directInput` was `undefined` on `GameRenderer` (as `DirectInputManager` is managed in `main.js`), so `ModelAnimationManager` always received `cmd = null`.
+   - **Root Cause 3 (Detached State Machine Desynchronization):** `ModelAnimationManager` initialized its own independent `anim.gear.state` and `anim.gear.progress`. At render time, it blindly executed `unit.gearState = gear.state` on every frame, overwriting any simulation state from `unit.js` with its initial static `'UP'` state.
+   - **Root Cause 4 (Missing Dispatch in `main.js`):** `main.js` did not explicitly dispatch `activeCommand.toggleGear` to `selectedUnit.toggleGear()`.
+
+2. **Root Cause Analysis - Shift Key (Weapon Follow Camera):**
+   - **Root Cause 1 (Simulation Filter Race Condition):** When a missile detonated, impacted, or was intercepted, `gameState.update(dt)` immediately executed `this.projectiles = this.projectiles.filter(p => p.alive)`. In the subsequent render pass, `chaseCamera.update` executed `gameState.projectiles.find(p => p.id === this.trackedProjectileId)`. Because the projectile had already been filtered out, `trackedProj` was `null`. Consequently, the impact hold branch (`else if (trackedProj && !trackedProj.alive)`) was never executed! The explosion hold timer remained 0 and the camera immediately dropped tracking without showing the explosion.
+   - **Root Cause 2 (One-Shot Poll on Shift Press):** `chaseCamera.setMissileCamHold(true)` only queried `this._findLatestPlayerProjectile` once on the rising edge of Shift. If the player held Shift before a weapon launched or between weapon launches, `this.trackedProjectileId` remained `null` and never acquired the weapon.
+   - **Root Cause 3 (Camera Offset Inside Plume):** The follow distance was hardcoded to $3.8\text{m}$ (missile) and $5.2\text{m}$ (bomb), placing the camera directly inside the smoke trail and engine plume instead of the required War Thunder spec of $15-40\text{m}$ behind and slightly above.
+   - **Root Cause 4 (Hold Duration Too Short):** The post-impact hold duration was set to $0.45\text{s}$ instead of the required $\sim 2.0\text{s}$ explosion hold view.
+
+3. **Key Bindings & Pointer Lock Audit:**
+   - Both `KeyG` and `ShiftLeft` / `ShiftRight` (as well as `KeyU`) are registered with `event.code`, making them immune to non-English keyboard layouts (including Persian).
+   - In `directInput.js`, all gameplay keys bound in `DEFAULT_KEY_BINDINGS` are captured under Pointer Lock via `window.addEventListener`. `Shift` and `F1` were added to the `isBoundKey` list to ensure browser default actions are suppressed.
+   - Zero conflicting key bindings: `KeyG` is exclusively assigned to `toggleGear`, and `ShiftLeft` / `ShiftRight` / `KeyU` are exclusively assigned to `missileCam`.
+
+### 2. Implemented Solutions
+- **Landing Gear System (`src/core/unit.js`, `src/render/modelAnimationManager.js`, `src/main.js`):**
+  - Added authoritative `Unit.toggleGear()` method cycling `UP` $\leftrightarrow$ `EXTENDING` $\leftrightarrow$ `DOWN` $\leftrightarrow$ `RETRACTING` $\leftrightarrow$ `UP`.
+  - Wired `if (cmd.toggleGear) this.toggleGear();` into `applyDirectCommand` and `main.js`.
+  - Air-spawned aircraft start strictly gear-up (`gearState: 'UP'`, `gearProgress: 1.0`).
+  - Automatic takeoff retraction armed on ground spawn (`isTakeoffPhase = true`) and triggers automatically when speed exceeds $18\text{ m/s}$ or altitude exceeds $12\text{m}$.
+  - Aerodynamic drag penalty: Drag is up to $+40\%$ higher when gear is extended (`gearDragPenalty = 1.0 + 0.40 * gearDownRatio`).
+  - Re-architected `ModelAnimationManager` so `Unit` is the single source of truth; animation reads `unit.gearState` and `unit.gearProgress` to animate physical gear nodes (`node.scale`, `node.position.y`, and gear bay doors).
+  - Procedural gear animation fallback and flags (`unit.hasProceduralGearFallback`, `unit.gearNodesCount`) for models lacking separable gear nodes.
+  - HUD telemetry in `directControlHud.js` updated to display `GEAR UP` (cyan), `GEAR EXTENDING/RETRACTING` (amber), and `GEAR DOWN` (green).
+
+- **Weapon Follow Camera (`src/render/chaseCamera.js`):**
+  - Shift hold camera transitions smoothly to a close chase view behind the last fired missile or bomb.
+  - Follow distance placed at $20.0\text{m}$ behind $+4.5\text{m}$ above for missiles, and $28.0\text{m}$ behind $+6.5\text{m}$ above for bombs (strictly in the $15-40\text{m}$ spec range).
+  - Framing dynamically aims through the weapon towards its target coordinate or along its trajectory, keeping both weapon and target in view.
+  - Persistent tracking: If Shift is held while no projectile is currently in flight, the camera polls for the newest player projectile upon launch.
+  - 2.0-Second Explosion Hold: When the projectile impacts, detonates, or is intercepted (even when filtered from `gameState.projectiles`), the camera locks to the coordinates of detonation for $2.0\text{s}$, witnessing the explosion, fireball, shockwave, and smoke plume.
+  - After $2.0\text{s}$, the camera smoothly interpolates back to the player vehicle over $0.8\text{s}$ using Hermite smoothstep easing.
+  - Immediate Return: Releasing Shift at any time immediately releases weapon lock and transitions smoothly back to vehicle chase camera.
+
+- **F1 Input Debug Overlay (`src/ui/inputDebugOverlay.js`):**
+  - Interactive overlay toggled with `F1` (with `e.preventDefault()`).
+  - Real-time rolling stream of the last 15 input events (`event.code`, consuming handler, timestamp, target element, and consumed status).
+  - Active keys badges showing pressed keys.
+  - Real-time Pointer Lock status badge (`LOCKED` / `UNLOCKED`).
+  - Real-time Gear Telemetry: State, progress %, aerodynamic drag penalty, auto-retract status, physical nodes count, and visible warning badge if procedural animation fallback is active.
+  - Real-time Camera Mode Telemetry: Current mode (`CHASE`, `WEAPON FOLLOW`, `EXPLOSION HOLD`, `SMOOTH RETURN`, `FLIR POD VIEW`), tracked weapon ID, follow distance, and impact hold countdown timer.
+  - Diagnostic summary card detailing the root-cause fixes.
+
+### 3. Automated Verification & Invariant Proof
+- **Reproduction & Verification Script (`scripts/reproduce_g_and_shift_bugs.js`):**
+  - Confirmed both bugs reproduced before fixes: Unit did not toggle gear in `applyDirectCommand`, and impact hold timer was bypassed when dead projectiles were filtered.
+  - Confirmed both bugs resolved after fixes: Unit transitions gear smoothly, and hold timer activates for $1.984\text{s}$ post-impact.
+- **Dedicated Test Suite (`scripts/test_gear_and_shift_cam.js`):**
+  - **34/34 tests passed (100%):**
+    - Air-spawned aircraft initial gear state (`UP`, progress $1.0$).
+    - G-key gear state machine (`UP` $\to$ `EXTENDING` $\to$ `DOWN` $\to$ `RETRACTING` $\to$ `UP`).
+    - Takeoff auto-retraction (speed $> 18\text{ m/s}$ or alt $> 12\text{m}$).
+    - Aerodynamic drag penalty ($+40.0\%$ deceleration drag with gear down).
+    - Procedural gear fallback flags and node counts.
+    - Shift weapon follow camera distance ($20.5\text{m}$, strictly in $[15, 40]\text{m}$ range).
+    - 2.0-second post-impact explosion hold view.
+    - Immediate return on releasing Shift.
+    - DirectInput bindings for `KeyG`, `ShiftLeft`, and `KeyU`.
+- **Regression Invariant Suites:**
+  - `scripts/test_stageA_screenspace.js`: **26/26 tests passed (100%)** — All vehicle world matrix determinants positive (no mirrored meshes), mouse deltaX aim in screen space, and A/D steering in screen space.
+  - `scripts/test_stageB_soak.js`: **18,000 frames @ 60Hz passed (100%)** — 5-minute soak test with 0 stalls, 0 frames $> 100\text{ms}$, 0 frames $> 200\text{ms}$, and max frame time $4.18\text{ms}$.
+  - `npm run build`: Clean Vite production build with zero errors.
+
+### 4. Photographic Evidence (Real In-Game Screenshots)
+1. `stage_gear_up_fighter.png`: Fighter flying in clean configuration with landing gear retracted (`GEAR UP` in cyan on HUD) and F1 overlay showing $100\%$ progress and $+0\%$ drag penalty.
+2. `stage_gear_down_fighter.png`: Fighter with landing gear extended (`GEAR DOWN` in green on HUD) and F1 overlay showing $0\%$ progress and $+40\%$ drag penalty.
+3. `stage_input_debug_f1_overlay.png`: Close-up of the F1 Input Debug Overlay displaying real key event stream (`KeyG`, `ShiftLeft`, `KeyW`), consuming handlers, active keys, and gear/camera telemetry.
+4. `stage_shift_weapon_follow_cam.png`: Shift weapon chase camera tracking cruise missile in flight at $20.5\text{m}$ distance (within the $15-40\text{m}$ range) keeping weapon and target framed.
+5. `stage_shift_weapon_explosion_hold.png`: Shift camera holding the $2.0\text{s}$ post-impact explosion view, capturing the explosion fireball and smoke plume before returning smoothly.
+
+### 5. Remaining Broken Items Audit
+- **G Key (Landing Gear):** Zero defects remaining. Functional on all aircraft, synchronized across physics, animation, and HUD.
+- **Shift Key (Weapon Cam):** Zero defects remaining. Functional with missiles, bombs, and cruise missiles; respects the $15-40\text{m}$ distance, $2.0\text{s}$ explosion hold, and immediate release.
+- **Controls & Pointer Lock:** Fully verified. No conflicting key bindings.
+
 

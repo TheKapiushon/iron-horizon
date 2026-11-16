@@ -78,6 +78,7 @@ export class ChaseCamera {
     // Missile / Weapon Tracking Camera (Shift hold)
     this.missileCamActive = false;
     this.trackedProjectileId = null;
+    this.missileCamHadAliveTarget = false;
     this.missileCamImpactHoldTimer = 0;
     this.missileCamReturnTimer = 0;
     this.missileCamReturnDuration = 0.8;
@@ -234,14 +235,19 @@ export class ChaseCamera {
     const wasActive = this.missileCamActive;
     this.missileCamActive = Boolean(active);
 
-    if (this.missileCamActive && !wasActive) {
-      this.trackedProjectileId = this._findLatestPlayerProjectile(gameState, unit);
-    } else if (!this.missileCamActive && wasActive) {
-      if (this.trackedProjectileId) {
-        this.missileCamReturnTimer = this.missileCamReturnDuration;
-        this.trackedProjectileId = null;
-        this.missileCamImpactHoldTimer = 0;
+    if (this.missileCamActive) {
+      if (!this.trackedProjectileId || !wasActive) {
+        this.trackedProjectileId = this._findLatestPlayerProjectile(gameState, unit);
+        this.missileCamHadAliveTarget = Boolean(this.trackedProjectileId);
       }
+    } else if (!this.missileCamActive && wasActive) {
+      // Releasing Shift returns immediately
+      if (this.trackedProjectileId || this.missileCamImpactHoldTimer > 0 || this.missileCamHadAliveTarget) {
+        this.missileCamReturnTimer = this.missileCamReturnDuration;
+      }
+      this.trackedProjectileId = null;
+      this.missileCamImpactHoldTimer = 0;
+      this.missileCamHadAliveTarget = false;
     }
   }
 
@@ -419,16 +425,21 @@ export class ChaseCamera {
     if (this.missileCamActive || this.missileCamImpactHoldTimer > 0) {
       let trackedProj = null;
       if (gameState && gameState.projectiles) {
-        trackedProj = gameState.projectiles.find(p => p.id === this.trackedProjectileId);
-        if (!trackedProj && this.missileCamActive) {
-          this.trackedProjectileId = this._findLatestPlayerProjectile(gameState, unit);
-          if (this.trackedProjectileId) {
+        if (this.trackedProjectileId) {
+          trackedProj = gameState.projectiles.find(p => p.id === this.trackedProjectileId);
+        }
+        if (!trackedProj && this.missileCamActive && this.missileCamImpactHoldTimer <= 0) {
+          // Poll for newest living projectile if holding Shift
+          const newId = this._findLatestPlayerProjectile(gameState, unit);
+          if (newId) {
+            this.trackedProjectileId = newId;
             trackedProj = gameState.projectiles.find(p => p.id === this.trackedProjectileId);
           }
         }
       }
 
       if (trackedProj && trackedProj.alive) {
+        this.missileCamHadAliveTarget = true;
         this.missileCamImpactHoldTimer = 0;
         const pPos = trackedProj.position;
         let dirX = 0, dirY = 0, dirZ = 1;
@@ -447,8 +458,9 @@ export class ChaseCamera {
         }
 
         const isBomb = (trackedProj.projectileType === 'bomb' || trackedProj.category?.includes('bomb'));
-        const camFollowDist = isBomb ? 5.2 : 3.8;
-        const camFollowHeight = isBomb ? 2.2 : 1.1;
+        // User spec: close chase view 15-40 m behind and slightly above
+        const camFollowDist = isBomb ? 28.0 : 20.0;
+        const camFollowHeight = isBomb ? 6.5 : 4.5;
 
         const desiredX = pPos.x - dirX * camFollowDist;
         let desiredY = pPos.y - dirY * camFollowDist + camFollowHeight;
@@ -456,18 +468,29 @@ export class ChaseCamera {
 
         if (typeof getTerrainHeight === 'function') {
           const gH = getTerrainHeight(desiredX, desiredZ);
-          if (Number.isFinite(gH) && desiredY < gH + 0.6) {
-            desiredY = gH + 0.6;
+          if (Number.isFinite(gH) && desiredY < gH + 1.2) {
+            desiredY = gH + 1.2;
           }
         }
 
         this.camera.position.set(desiredX, desiredY, desiredZ);
-        const lookDist = 45.0;
-        const lookTarget = new THREE.Vector3(
-          pPos.x + dirX * lookDist,
-          pPos.y + dirY * lookDist,
-          pPos.z + dirZ * lookDist
-        );
+
+        // Keep weapon and target in view
+        let lookTarget;
+        if (trackedProj.targetPosition) {
+          lookTarget = new THREE.Vector3(
+            trackedProj.targetPosition.x,
+            trackedProj.targetPosition.y,
+            trackedProj.targetPosition.z
+          );
+        } else {
+          const lookDist = 75.0;
+          lookTarget = new THREE.Vector3(
+            pPos.x + dirX * lookDist,
+            pPos.y + dirY * lookDist,
+            pPos.z + dirZ * lookDist
+          );
+        }
         this.camera.lookAt(lookTarget);
         this.camera.fov = 48;
         this.camera.updateProjectionMatrix();
@@ -483,14 +506,17 @@ export class ChaseCamera {
         };
         this.gizmoGroup.visible = false;
         return this.aimInfo;
-      } else if (trackedProj && !trackedProj.alive) {
-        // Projectile just impacted! Hold camera for 0.45s to witness impact and blast
+      } else if (this.missileCamHadAliveTarget || this.missileCamImpactHoldTimer > 0) {
+        // Projectile just impacted, was intercepted, or detonated!
+        // Hold camera for 2.0s to witness impact, explosion, and smoke
         if (this.missileCamImpactHoldTimer <= 0) {
-          this.missileCamImpactHoldTimer = 0.45;
+          this.missileCamImpactHoldTimer = 2.0;
+          this.missileCamHadAliveTarget = false;
+          this.trackedProjectileId = null;
         }
         this.missileCamImpactHoldTimer -= dt;
         if (this.missileCamImpactHoldTimer <= 0) {
-          this.trackedProjectileId = null;
+          this.missileCamImpactHoldTimer = 0;
           this.missileCamActive = false;
           this.missileCamReturnTimer = this.missileCamReturnDuration;
         }

@@ -564,10 +564,28 @@ export class Unit {
       } else if (cmd.selectedShellIndex !== undefined && cmd.selectedShellIndex !== null) {
         this.selectWeapon(cmd.selectedShellIndex - 1);
       }
+      if (cmd.toggleGear) {
+        this.toggleGear();
+      }
       if (cmd.weaponCycleDelta) {
         this.cycleWeapon(cmd.weaponCycleDelta);
       }
     }
+  }
+
+  /**
+   * Toggle landing gear state machine for aircraft (Key G)
+   * @returns {boolean} true if gear state was toggled
+   */
+  toggleGear() {
+    if (this.domain !== 'air' && this.type !== 'fighter' && this.type !== 'bomber') return false;
+    this.isTakeoffPhase = false;
+    if (this.gearState === 'DOWN' || this.gearState === 'EXTENDING') {
+      this.gearState = 'RETRACTING';
+    } else {
+      this.gearState = 'EXTENDING';
+    }
+    return true;
   }
 
   deployFlares(gameState) {
@@ -2611,14 +2629,9 @@ export class Unit {
       }
     }
 
-    // Landing Gear input and state machine (G key & takeoff auto-retract)
+    // Landing Gear input processed in applyDirectCommand / toggleGear()
     if (this.directCommand.toggleGear) {
-      this.isTakeoffPhase = false;
-      if (this.gearState === 'DOWN' || this.gearState === 'EXTENDING') {
-        this.gearState = 'RETRACTING';
-      } else {
-        this.gearState = 'EXTENDING';
-      }
+      this.directCommand.toggleGear = false;
     }
 
     const terrainH = getTerrainHeight(this.position.x, this.position.z) || 0;

@@ -53,6 +53,8 @@ export class DirectInputManager {
     this.throttleMode = 'hold'; // 'hold' | 'toggle'
     this.flightControlMode = 'mouse_aim'; // 'mouse_aim' | 'direct'
 
+    this.onKeyEvent = null; // Optional diagnostic hook for InputDebugOverlay (F1)
+
     this.bindings = Object.assign({}, DEFAULT_KEY_BINDINGS);
     this._loadBindings();
 
@@ -209,10 +211,31 @@ export class DirectInputManager {
     if (this.isEnabled) {
       const isBoundKey = e.code === 'Space' || e.code === 'Tab' ||
         e.code.startsWith('Arrow') || e.code.startsWith('Control') ||
-        e.code.startsWith('Key') || e.code.startsWith('Digit');
+        e.code.startsWith('Key') || e.code.startsWith('Digit') ||
+        e.code.startsWith('Shift');
       if (isBoundKey) {
         e.preventDefault();
       }
+    }
+
+    if (this.onKeyEvent) {
+      let handler = 'DirectInput.pass';
+      if (e.code === 'KeyG') handler = 'Unit.toggleGear';
+      else if (e.code.startsWith('Shift') || e.code === 'KeyU') handler = 'ChaseCamera.missileCam';
+      else if (e.code === 'KeyW' || e.code === 'KeyS' || e.code.startsWith('Arrow')) handler = 'DirectInput.throttle';
+      else if (e.code === 'KeyA' || e.code === 'KeyD') handler = 'DirectInput.steer';
+      else if (e.code === 'Space') handler = 'Weapons.secondaryFire';
+      else if (e.code === 'KeyV' || e.code === 'KeyN' || e.code === 'KeyZ') handler = 'TargetingPod';
+      else if (e.code === 'Tab') handler = 'TacticalMap';
+      else handler = 'DirectInput.boundKey';
+
+      this.onKeyEvent({
+        type: 'KEYDOWN',
+        code: e.code,
+        handler,
+        target: 'window',
+        consumed: true
+      });
     }
 
     if (e.repeat) return;

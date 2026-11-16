@@ -267,37 +267,28 @@ export class ModelAnimationManager {
       const spd = unit.speed || 0;
       const alt = unit.altitude || (unit.position ? unit.position.y : 0);
 
-      // Manual toggle via G key
-      if (command && command.toggleGear) {
-        if (gear.state === 'DOWN' || gear.state === 'EXTENDING') {
-          gear.state = 'RETRACTING';
-        } else {
-          gear.state = 'EXTENDING';
+      // Synchronize with Unit simulation state machine (Unit is source of truth)
+      if (unit.gearState) {
+        gear.state = unit.gearState;
+        if (unit.gearProgress !== undefined) {
+          gear.progress = unit.gearProgress;
         }
+      } else {
+        // Fallback for units without simulation state
+        if (gear.state === 'RETRACTING') {
+          gear.progress = Math.min(1.0, gear.progress + dt * 1.6);
+          if (gear.progress >= 1.0) gear.state = 'UP';
+        } else if (gear.state === 'EXTENDING') {
+          gear.progress = Math.max(0.0, gear.progress - dt * 1.6);
+          if (gear.progress <= 0.0) gear.state = 'DOWN';
+        }
+        unit.gearState = gear.state;
+        unit.gearProgress = gear.progress;
       }
 
-      // Automatic retract on takeoff: speed > 18 m/s or altitude > 12m
-      if (gear.state === 'DOWN' && (spd > 18 || alt > 12)) {
-        gear.state = 'RETRACTING';
-      }
-      // Automatic extend on low-speed low-altitude landing approach
-      if (gear.state === 'UP' && spd < 12 && alt < 8) {
-        gear.state = 'EXTENDING';
-      }
-
-      // Progress interpolation
-      const retractSpeed = 1.6; // ~0.65s transition
-      if (gear.state === 'RETRACTING') {
-        gear.progress = Math.min(1.0, gear.progress + dt * retractSpeed);
-        if (gear.progress >= 1.0) gear.state = 'UP';
-      } else if (gear.state === 'EXTENDING') {
-        gear.progress = Math.max(0.0, gear.progress - dt * retractSpeed);
-        if (gear.progress <= 0.0) gear.state = 'DOWN';
-      }
-
-      // Expose to unit telemetry for HUD / aerodynamics drag
-      unit.gearState = gear.state;
-      unit.gearProgress = gear.progress;
+      // Flag whether model has physical separable nodes or uses procedural fallback
+      unit.hasProceduralGearFallback = !gear.hasNodes;
+      unit.gearNodesCount = gear.nodes ? gear.nodes.length : 0;
 
       // Apply to physical 3D scene-graph nodes if present
       if (gear.hasNodes) {
