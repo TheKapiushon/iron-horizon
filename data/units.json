@@ -386,7 +386,7 @@
           "defaultAmmo": 2
         }
       ],
-      "faction": "neutral",
+      "faction": "usa",
       "rcs": 2.5,
       "sensorId": "sensor_fighter_aesa",
       "hasAfterburner": true,
@@ -571,7 +571,8 @@
             }
           ]
         }
-      }
+      },
+      "modelId": "f-35"
     },
     "tank": {
       "id": "tank",
@@ -832,7 +833,7 @@
           "defaultAmmo": 250
         }
       ],
-      "faction": "neutral",
+      "faction": "usa",
       "rcs": 9,
       "sensorId": "sensor_tank_optics",
       "presets": {
@@ -966,7 +967,8 @@
             }
           ]
         }
-      }
+      },
+      "modelId": "leopard_2a7v"
     },
     "ship": {
       "id": "ship",
@@ -1431,7 +1433,7 @@
           "defaultAmmo": 16
         }
       ],
-      "faction": "neutral",
+      "faction": "usa",
       "rcs": 2500,
       "sensorId": "sensor_naval_radar",
       "presets": {
@@ -1615,7 +1617,8 @@
             }
           ]
         }
-      }
+      },
+      "modelId": "arleigh_burke_destroyer"
     },
     "sam_long": {
       "id": "sam_long",
@@ -1788,7 +1791,8 @@
             }
           ]
         }
-      }
+      },
+      "modelId": "s-400"
     },
     "sam_medium": {
       "id": "sam_medium",
@@ -1961,7 +1965,8 @@
             }
           ]
         }
-      }
+      },
+      "modelId": "patriot"
     },
     "bomber": {
       "id": "bomber",
@@ -2228,7 +2233,7 @@
         "flaresAllowed": true,
         "mouseAimSensitivity": 0.85
       },
-      "faction": "neutral",
+      "faction": "usa",
       "rcs": 35,
       "sensorId": "sensor_bomber_ground_radar",
       "hasAfterburner": false,
@@ -2338,7 +2343,8 @@
             }
           ]
         }
-      }
+      },
+      "modelId": "b-52"
     },
     "f-22": {
       "id": "f-22",
@@ -4082,7 +4088,7 @@
       "id": "f-16",
       "name": "F-16 Fighting Falcon",
       "domain": "air",
-      "hp": 195,
+      "hp": 200,
       "speed": 30,
       "minSpeed": 7,
       "turnRate": 1.62,
@@ -4104,7 +4110,7 @@
       "attackCooldown": 1,
       "projectileSpeed": 52,
       "projectileType": "bullet",
-      "armor": 14,
+      "armor": 15,
       "damageVariance": 0.15,
       "damageMultipliers": {
         "fighter": 1,
@@ -8076,7 +8082,7 @@
       "name": "Chieftain Mk 5 (NATO)",
       "domain": "land",
       "groundOffset": 0.08,
-      "hp": 240,
+      "hp": 245,
       "speed": 9.2,
       "minSpeed": 0,
       "turnRate": 1.15,
@@ -21713,7 +21719,7 @@
       "name": "Arleigh Burke Guided Missile Destroyer (DDG)",
       "domain": "sea",
       "waterlineOffset": 0.45,
-      "hp": 880,
+      "hp": 900,
       "speed": 6.8,
       "minSpeed": 0,
       "turnRate": 0.55,
@@ -21733,7 +21739,7 @@
       "attackCooldown": 1,
       "projectileSpeed": 50,
       "projectileType": "missile",
-      "armor": 66,
+      "armor": 68,
       "damageVariance": 0.15,
       "damageMultipliers": {
         "fighter": 1.025,
