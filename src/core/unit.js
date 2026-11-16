@@ -418,7 +418,8 @@ export class Unit {
   selectWeapon(index) {
     if (this.weapons && this.weapons.length > 0) {
       const curW = this.getActiveWeapon();
-      if (curW && curW.state === 'RELOADING') {
+      // Only cancel partial manual reload if rounds remain in the magazine (tactical cancel)
+      if (curW && curW.state === 'RELOADING' && curW.currentAmmo > 0) {
         curW.cancelReload();
       }
       this.selectedWeaponIndex = Math.max(0, Math.min(this.weapons.length - 1, index));
@@ -901,6 +902,48 @@ export class Unit {
    * @param {number} dt - delta time in seconds
    * @param {import('./gameState.js').GameState} [gameState]
    */
+  _updateWeaponsAndAbilities(dt, gameState) {
+    // 1. Resupply zone status check
+    if (gameState && gameState.isUnitInResupplyZone) {
+      this.isInResupplyZone = gameState.isUnitInResupplyZone(this);
+    }
+
+    // 2. Vehicle Abilities update
+    if (this.abilities) {
+      for (const ab of this.abilities) {
+        ab.update(dt, gameState);
+      }
+    }
+
+    // 3. Cooldown Timers
+    if (this.attackCooldownTimer > 0) {
+      this.attackCooldownTimer = Math.max(0, this.attackCooldownTimer - dt);
+    }
+    if (this.secondaryCooldownTimer > 0) {
+      this.secondaryCooldownTimer = Math.max(0, this.secondaryCooldownTimer - dt);
+    }
+    if (this.missileCooldownTimer > 0) {
+      this.missileCooldownTimer = Math.max(0, this.missileCooldownTimer - dt);
+    }
+    if (this.coaxCooldownTimer > 0) {
+      this.coaxCooldownTimer = Math.max(0, this.coaxCooldownTimer - dt);
+    }
+
+    // 4. Weapons & Shared Reload State Machine update
+    if (this.weapons) {
+      const currentTarget = (this.targetEnemyId && gameState && gameState.getUnitById) ? gameState.getUnitById(this.targetEnemyId) : null;
+      const aimHeading = (this.turretYaw !== undefined ? this.turretYaw : this.heading);
+      for (const w of this.weapons) {
+        w.update(dt, currentTarget, this.position, aimHeading, this.isInResupplyZone);
+      }
+      const activeW = this.getActiveWeapon();
+      if (activeW) {
+        this.ammo = activeW.currentAmmo;
+        this.maxAmmo = activeW.maxAmmo;
+      }
+    }
+  }
+
   update(dt, gameState) {
     if (this.health <= 0) return;
 
@@ -928,6 +971,9 @@ export class Unit {
         updateLockStateMachine(this, dt, gameState, isLockReq);
       }
     }
+
+    // Advance weapons, reload state machine, resupply and vehicle abilities
+    this._updateWeaponsAndAbilities(dt, gameState);
 
     if (this.isDirectControlled && this.directCommand) {
       if (this.type === 'tank') {
@@ -1226,35 +1272,6 @@ export class Unit {
         }
       }
       this._updateShipAntiAir(dt, gameState);
-    }
-
-    // Check resupply zone status
-    if (gameState && gameState.isUnitInResupplyZone) {
-      this.isInResupplyZone = gameState.isUnitInResupplyZone(this);
-    }
-
-    // Vehicle Abilities update
-    if (this.abilities) {
-      for (const ab of this.abilities) {
-        ab.update(dt, gameState);
-      }
-    }
-
-    // 6. Weapons & Combat Timers
-    if (this.weapons) {
-      const currentTarget = (this.targetEnemyId && gameState && gameState.getUnitById) ? gameState.getUnitById(this.targetEnemyId) : null;
-      for (const w of this.weapons) {
-        w.update(dt, currentTarget, this.position, (this.turretYaw !== undefined ? this.turretYaw : this.heading), this.isInResupplyZone);
-      }
-      const activeW = this.getActiveWeapon();
-      if (activeW) {
-        this.ammo = activeW.currentAmmo;
-        this.maxAmmo = activeW.maxAmmo;
-      }
-    }
-
-    if (this.attackCooldownTimer > 0) {
-      this.attackCooldownTimer -= dt;
     }
 
     if (gameState && gameState.getUnits) {
@@ -1709,16 +1726,16 @@ export class Unit {
 
       if (dist < this.minEngagementRange) {
         this.lockState = 'blind_zone';
-        this.lockTimer = 0;
+        this.samLockTimer = 0;
       } else {
         this.launcherElevation = Math.min(1.0, this.launcherElevation + 1.4 * dt);
-        this.lockTimer += dt;
-        if (this.lockTimer >= this.radarLockTime) {
+        this.samLockTimer = (this.samLockTimer || 0) + dt;
+        if (this.samLockTimer >= (this.radarLockTime || 2.0) || this.lockState === 'locked') {
           this.lockState = 'locked';
           if (isFireTriggered && this.attackCooldownTimer <= 0 && activeW && activeW.isReady()) {
             this.fireAt(bestTarget, gameState);
-            this.attackCooldownTimer = activeW.reloadTime;
-            this.lockTimer = 0;
+            this.attackCooldownTimer = activeW.cycleTimer || (1.0 / (activeW.fireRate || 0.15));
+            this.samLockTimer = 0;
             this.lockState = 'tracking';
           }
         } else {
@@ -1728,7 +1745,7 @@ export class Unit {
     } else {
       this.radarTargetId = null;
       this.lockState = 'searching';
-      this.lockTimer = 0;
+      this.samLockTimer = 0;
       this.launcherElevation = Math.max(0, this.launcherElevation - 0.6 * dt);
     }
   }
@@ -2001,6 +2018,9 @@ export class Unit {
 
       if (activeShell) {
         activeShell.discharge();
+        if (crewReloadPenalty > 1.0 && activeShell.state === 'RELOADING') {
+          activeShell.reloadTimer = reloadTime;
+        }
         this.ammo = activeShell.currentAmmo;
       } else {
         this.ammo--;
@@ -2071,9 +2091,10 @@ export class Unit {
       ? (this.weapons.find(w => w.id === 'tank_coax_mg') || this.weapons[3])
       : null;
 
-    if (isCoaxTriggered && coaxWpn && coaxWpn.currentAmmo > 0 && this.coaxCooldownTimer <= 0) {
+    const isCoaxReady = coaxWpn ? coaxWpn.isReady() : (this.coaxCooldownTimer <= 0 && this.ammo > 0);
+    if (isCoaxTriggered && coaxWpn && isCoaxReady) {
       coaxWpn.discharge();
-      this.coaxCooldownTimer = coaxWpn.reloadTime || 0.09;
+      this.coaxCooldownTimer = coaxWpn.cycleTimer || (1.0 / (coaxWpn.fireRate || 12.5));
       if (this.selectedWeaponIndex === 3) this.ammo = coaxWpn.currentAmmo;
 
       const barrelElevation = this.turretPitch;
@@ -2338,8 +2359,8 @@ export class Unit {
 
     if (isMainTriggered && isMainReady) {
       const cfg = this.directControlConfig || {};
-      const reloadTime = mainBatteryWeapon ? mainBatteryWeapon.reloadTime : (cfg.reloadTime || 3.8);
-      this.attackCooldownTimer = reloadTime;
+      const cycleInterval = mainBatteryWeapon ? (mainBatteryWeapon.cycleTimer || (1.0 / (mainBatteryWeapon.fireRate || 0.26))) : (cfg.reloadTime || 3.8);
+      this.attackCooldownTimer = cycleInterval;
 
       if (mainBatteryWeapon) {
         mainBatteryWeapon.discharge();
@@ -2412,9 +2433,10 @@ export class Unit {
 
     // B. Anti-Air Machine Gun Fire (LMB when AA selected or when missiles selected)
     const isAaTriggered = (primaryFire || fire) && (this.selectedWeaponIndex === 3 || this.selectedWeaponIndex >= 4);
-    if (isAaTriggered && aaWeapon && aaWeapon.isReady() && this.secondaryCooldownTimer <= 0) {
+    const isAaReady = aaWeapon ? aaWeapon.isReady() : (this.secondaryCooldownTimer <= 0 && this.ammo > 0);
+    if (isAaTriggered && aaWeapon && isAaReady) {
       aaWeapon.discharge();
-      this.secondaryCooldownTimer = aaWeapon.reloadTime || 0.16;
+      this.secondaryCooldownTimer = aaWeapon.cycleTimer || (1.0 / (aaWeapon.fireRate || 6.25));
       if (this.selectedWeaponIndex === 3) this.ammo = aaWeapon.currentAmmo;
 
       const cosP = Math.cos(this.turretPitch || 0);
@@ -2460,9 +2482,10 @@ export class Unit {
 
     // C. Deck Missile Launch (Space key fires active missile from ship deck/hull launch points)
     const isMissileTriggered = secondaryFire || (activeMissileWpn && this.getActiveWeapon() === activeMissileWpn && (primaryFire || fire));
-    if (isMissileTriggered && activeMissileWpn && activeMissileWpn.isReady() && (this.missileCooldownTimer || 0) <= 0) {
+    const isMissileReady = activeMissileWpn ? activeMissileWpn.isReady() : ((this.missileCooldownTimer || 0) <= 0);
+    if (isMissileTriggered && activeMissileWpn && isMissileReady) {
       activeMissileWpn.discharge();
-      this.missileCooldownTimer = activeMissileWpn.reloadTime || 6.0;
+      this.missileCooldownTimer = activeMissileWpn.cycleTimer || (1.0 / (activeMissileWpn.fireRate || 0.5));
       if (this.selectedWeaponIndex >= 4) this.ammo = activeMissileWpn.currentAmmo;
 
       // Select launch points matching the active missile weapon type
@@ -2946,7 +2969,7 @@ export class Unit {
 
     // Primary Fire: 20mm Internal Cannon (LMB) - Excluded for Bombers
     if (this.type !== 'bomber' && isCannonTriggered && !this.isGunJammed && isCannonReady) {
-      const fireInterval = cannonWpn ? cannonWpn.reloadTime : (60 / (cfg.cannonRpm || 600));
+      const fireInterval = cannonWpn ? (cannonWpn.cycleTimer || (1.0 / (cannonWpn.fireRate || 10))) : (60 / (cfg.cannonRpm || 600));
       this.attackCooldownTimer = fireInterval;
 
       if (cannonWpn) {
@@ -3049,9 +3072,10 @@ export class Unit {
       isSecTriggered = true;
     }
 
-    if (isSecTriggered && secWeapon && secWeapon.isReady() && this.secondaryCooldownTimer <= 0) {
+    const isSecReady = secWeapon ? secWeapon.isReady() : (this.secondaryCooldownTimer <= 0);
+    if (isSecTriggered && secWeapon && isSecReady) {
       secWeapon.discharge();
-      this.secondaryCooldownTimer = Math.max(0.4, secWeapon.reloadTime || 1.5);
+      this.secondaryCooldownTimer = secWeapon.cycleTimer || (1.0 / (secWeapon.fireRate || 0.5));
       if (this.selectedWeaponIndex > 0) this.ammo = secWeapon.currentAmmo;
 
       let dirX, dirY, dirZ;

@@ -284,6 +284,9 @@ export class WeaponInstance {
       if (this.reloadTimer <= 0) {
         this.finishReload();
       }
+    } else if (this.state === RELOAD_STATE.EMPTY && this.currentAmmo === 0 && (this.reserveAmmo > 0 || this.reserveAmmo === -1)) {
+      // Auto-reload on empty magazine when reserve ammunition is available
+      this.startReload();
     }
 
     // 4. Guidance lock acquisition

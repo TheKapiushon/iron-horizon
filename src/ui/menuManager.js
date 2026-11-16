@@ -997,7 +997,11 @@ export class MenuManager {
         soundManager.playClick();
         const v = btn.getAttribute('data-vehicle');
         this.modalDestroyed.classList.add('hidden');
-        if (this.callbacks.onRespawnVehicle) {
+        if (this._onVehicleRespawnCallback) {
+          const cb = this._onVehicleRespawnCallback;
+          this._onVehicleRespawnCallback = null;
+          cb(v);
+        } else if (this.callbacks.onRespawnVehicle) {
           this.callbacks.onRespawnVehicle(v);
         } else {
           this.showSpawnSelection({
@@ -1544,6 +1548,35 @@ export class MenuManager {
     this.renderControlsContent('all');
   }
 
+  showVehicleControls(vehicleType = 'all') {
+    this.showControlsHelp();
+    this.renderControlsContent(vehicleType);
+  }
+
+  getVehicleControlsData(vehicleType = 'all') {
+    return [
+      { key: 'W / S', desc: 'Throttle / Manual Transmission Gears / Naval Telegraph', group: 'flight' },
+      { key: 'A / D', desc: 'Roll / Turn / Rudder Steering', group: 'flight' },
+      { key: 'Q / E', desc: 'Rudder Yaw Trim / Coaxial Traverse', group: 'flight' },
+      { key: 'G', desc: 'Landing Gear UP / DOWN', group: 'flight' },
+      { key: 'B / MMB', desc: 'Internal Bomb Bay Doors & Release Bombs', group: 'flight' },
+      { key: 'X', desc: 'Countermeasures: Dispense Flare & Chaff Bundle', group: 'defense' },
+      { key: 'LMB', desc: 'Primary Fire: Main Cannon', group: 'combat' },
+      { key: 'RMB', desc: 'Gunner Optics Zoom / Sight Mode', group: 'combat' },
+      { key: 'Space', desc: 'Secondary Weapon Fire', group: 'combat' },
+      { key: 'Left Ctrl', desc: 'Cycle Secondary Munitions', group: 'combat' },
+      { key: 'R', desc: 'Reload Active Cannon', group: 'combat' },
+      { key: 'V', desc: 'FLIR Targeting Pod Camera', group: 'sensors' },
+      { key: 'N', desc: 'FLIR Thermal Mode Toggle', group: 'sensors' },
+      { key: 'Z', desc: 'Targeting Pod Stepped Zoom', group: 'sensors' },
+      { key: 'F', desc: 'Laser Designator / Radar Lock', group: 'sensors' },
+      { key: 'Tab', desc: 'Tactical Salvo Strike Map', group: 'tactical' },
+      { key: 'Shift / U', desc: 'Weapon Tracking Camera', group: 'tactical' },
+      { key: 'C', desc: 'Free-Look Orbit Camera', group: 'tactical' },
+      { key: 'Esc', desc: 'Pause Match & In-Game Menu', group: 'tactical' }
+    ];
+  }
+
   renderControlsContent(tab = 'all') {
     const content = this.wrapper.querySelector('#controls-tab-content');
     if (!content) return;
@@ -1710,6 +1743,31 @@ export class MenuManager {
     }
   }
 
+  triggerGameOver(isVictory = false, stats = {}) {
+    let matchDuration = stats.matchDuration;
+    if (!matchDuration && stats.duration !== undefined) {
+      const m = Math.floor(stats.duration / 60);
+      const s = Math.floor(stats.duration % 60);
+      matchDuration = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+    let accuracy = stats.accuracy;
+    if (accuracy === undefined && stats.shotsFired > 0) {
+      accuracy = Math.round((stats.shotsHit / stats.shotsFired) * 100);
+    }
+    return this.showEndScreen({
+      isVictory: Boolean(isVictory),
+      matchDuration,
+      unitsLost: stats.unitsLost,
+      killsAir: stats.killsAir,
+      killsGround: stats.killsGround,
+      killsSea: stats.killsSea,
+      shotsFired: stats.shotsFired,
+      accuracy,
+      damageDealt: stats.damageDealt,
+      totalScore: stats.totalScore
+    });
+  }
+
   showEndScreen(results = {}) {
     if (this.endScreenShown) return;
     this.endScreenShown = true;
@@ -1748,10 +1806,14 @@ export class MenuManager {
     soundManager.startMenuAmbience();
   }
 
-  showVehicleDestroyed(data = {}) {
+  showVehicleDestroyed(data = {}, onRespawn = null) {
     if (this.endScreenShown || this.currentScreen !== 'GAME') return;
+    const tickets = (typeof data === 'number') ? data : (data.remainingTickets !== undefined ? data.remainingTickets : 0);
     if (this.destroyedTicketsVal) {
-      this.destroyedTicketsVal.textContent = data.remainingTickets !== undefined ? data.remainingTickets : 0;
+      this.destroyedTicketsVal.textContent = tickets.toString();
+    }
+    if (typeof onRespawn === 'function') {
+      this._onVehicleRespawnCallback = onRespawn;
     }
     this.modalDestroyed.classList.remove('hidden');
     if (document.exitPointerLock) document.exitPointerLock();

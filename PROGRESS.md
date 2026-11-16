@@ -63,6 +63,7 @@
 | **Model Lab & Loader Pipeline** | Model Loading Diagnostics, Meshopt/Draco & 3D Model Lab (?lab=1) | **Done** | Comprehensive diagnostics across all 46 models in data/models.json: 36 loaded cleanly via Draco and Meshopt, 10 missing source models gracefully captured with 404 fallback; resolved Vite SPA index.html fallback by validating GLB magic header (0x46546C67); handled URI spaces via encodeURI; fixed GLTFLoader reentrancy; fixed Three.js SpriteMaterial fog shader crash; built full 3D Model Lab showroom at ?lab=1 with 5 class rows, 10m high-precision grid with metric axis badges, alternating safety-striped 10m reference bars, bounding boxes, wireframe toggle, 2D text info billboards, camera focus controls, and prominent in-game red "MODEL FAILED: <id>" billboard sprites. 100% verified with automated tests, 5 in-game screenshots, and clean production build. |
 | **Real Scale Normalization** | Real-World Dimensions, Dimension Invariants & Scale Verification | **Done** | Defined universal global constant METERS_PER_UNIT = 1.0; created data/real_dimensions.json covering 75 vehicles; automated 3D mesh calibration matching real length/wingspan/height with forward (+Z), up (+Y), center-of-mass pivot, and ground/waterline contact; resolved secondary-dimension physical variances (gun barrels, swept wings, outriggers, drop tanks); proved physical class-ratio assertions (Bombers > 2x Fighters); enhanced Model Lab with True Scale Trio platform (F-35, B-52, Kirov) and 10m safety ruler bars. Verified with automated test suite, 3 in-game screenshots, and clean build. |
 | **Weapons & Afterburners** | Weapon & Engine-Flame Hierarchy, Scale & State Management | **Done** | Diagnosed and proved scene-graph root cause (hardpoints & flames detached at scene root outside innerModelTransform); established 4-level parent-child hierarchy (unitModelMesh -> innerModelTransform -> meshVisual, fighterHardpoints, nozzleNodes); implemented metersToLocal(meters, modelScale) invariant; created data/weapon_dimensions.json covering 14 real munitions (AIM-9 2.9m, AIM-120 3.7m, Mk 84 3.8m, Hydra 2.2m, etc.); enforced afterburner idle by default (visible: false) with WEP/throttle ignition and preview toggle button; calibrated hardpoints and nozzles across all aircraft matching exact mesh bounds; passed 100% of automated tests (ratio < 20%, bounds <= 1.0m, flame distance <= 0.8m) and captured 17 verified screenshots. |
+| **Weapons Fire Rate & Reload Fix** | Fix Weapons Firing Only Once & Shared Reload State Machine | **Done** | Fixed direct control early return bypassing weapon update loop; unified `_updateWeaponsAndAbilities` tick; corrected vehicle-specific cooldowns from magazine reload time to 1/fireRate cycleTimer; isolated samLockTimer; continuous background reload across weapon switching for empty magazines; automated test suite `test_weapons_fire_cycles.js` (312/312 assertions passed); 18,000-frame soak test passed; 3 in-game screenshots captured. |
 
 
 
@@ -2405,5 +2406,84 @@ Passed 100% across all 11 catalog aircraft:
 - **G Key (Landing Gear):** Zero defects remaining. Functional on all aircraft, synchronized across physics, animation, and HUD.
 - **Shift Key (Weapon Cam):** Zero defects remaining. Functional with missiles, bombs, and cruise missiles; respects the $15-40\text{m}$ distance, $2.0\text{s}$ explosion hold, and immediate release.
 - **Controls & Pointer Lock:** Fully verified. No conflicting key bindings.
+
+---
+
+## Weapons Fire Rate & Shared Reload State Machine Audit & Fix
+
+### 1. Root Cause Analysis
+- **Primary Root Cause (Direct Control Early Return Bypassing Weapon Update Loop):**
+  - In `src/core/unit.js` inside `Unit.prototype.update(dt, gameState)`, direct-control logic terminated with an early return (`return;` at line 953) after processing vehicle physics and weapon fire commands.
+  - The weapon instance update loop (`for (const w of this.weapons) w.update(dt);`) resided at lines 1244–1256, strictly inside the AI combat branch.
+  - Consequently, whenever any vehicle was directly controlled by the player, `weapon.update(dt)` was never invoked.
+  - Upon the first shot, `weapon.fire()` decremented ammo by 1, set `weapon.cycleTimer = 1.0 / weapon.fireRate`, and transitioned `weapon.state` to `RELOAD_STATE.FIRING`. Because `weapon.update(dt)` was skipped, `cycleTimer` never decremented, freezing in `FIRING` forever. Subsequent calls to `weapon.isReady()` returned `false`, permanently locking the weapon after exactly one shot.
+  - For single-shot weapons (e.g., Tank main cannon, 1-round magazine) or upon reaching an empty magazine, `weapon.startReload()` transitioned the weapon to `RELOAD_STATE.RELOADING` with `reloadTimer = reloadTime`. Because `update(dt)` was never reached, `reloadTimer` froze indefinitely, permanently locking the weapon in reload.
+- **Secondary Root Cause (Vehicle-Specific Cooldowns Overwritten with Full Reload Time):**
+  - Vehicle direct-control fire methods (`directShoot` variants in `unit.js`) previously assigned weapon cooldown timers (`attackCooldownTimer`, `secondaryCooldownTimer`, `coaxCooldownTimer`, `missileCooldownTimer`) directly to `weapon.reloadTime` (e.g., 4.0s for coax MG, 2.5s for 40mm AA, 4.0s for bombs) instead of weapon cycle cadence (`1.0 / weapon.fireRate` or `weapon.cycleTimer`), artificially stalling sustained fire.
+- **Tertiary Root Cause (Lock Timer Collision on SAM Units):**
+  - In direct-control SAM tracking, `unit.lockTimer` was being used, which conflicted with `sensorSystem.js` (`updateLockStateMachine`) that continually reset `unit.lockTimer = 0` when the player vehicle lacked an active radar lock state machine target.
+- **Quaternary Root Cause (Tactical Reload Cancellation Discarding Empty Magazines):**
+  - `unit.selectWeapon(index)` previously called `currentWeapon.cancelReload()` unconditionally on every weapon switch. If a player switched away from an empty weapon while reloading, the magazine remained at 0 and was dropped out of reload state.
+
+### 2. Architectural Solution (Shared Reload State Machine)
+- **Unified Per-Tick Weapon & Ability Update (`src/core/unit.js`):**
+  - Introduced authoritative `_updateWeaponsAndAbilities(dt, gameState)` in `Unit.prototype`.
+  - Executed on every simulation frame for **all** units (player-controlled and AI alike) before direct control handling and AI decision logic.
+  - Updates all vehicle ability cooldowns (`smokeCooldown`, `flaresCooldown`, `thermalCooldown`, `activeProtectionCooldown`, `afterburnerCooldown`, `decoyCooldown`, `ciwsCooldown`).
+  - Decrements all vehicle cooldown timers (`attackCooldownTimer`, `secondaryCooldownTimer`, `missileCooldownTimer`, `coaxCooldownTimer`).
+  - Iterates over all attached weapon instances (`this.weapons`) and executes `w.update(dt)` deterministically at 60Hz.
+  - Synchronizes legacy telemetry fields (`this.ammo`, `this.maxAmmo`) with the active weapon instance for full backward compatibility with HUD telemetry cards.
+- **Shared Auto-Reload on Empty Magazine (`src/core/weapon.js`):**
+  - In `WeaponInstance.prototype.update(dt)`: If `this.state === RELOAD_STATE.EMPTY && this.currentAmmo === 0 && (this.reserveAmmo > 0 || this.reserveAmmo === -1)`, automatically initiates `this.startReload()` so empty magazines reload naturally without requiring redundant manual key presses.
+- **Empty vs Non-Empty Weapon Switch Reload Policy (`src/core/unit.js`):**
+  - In `Unit.prototype.selectWeapon(index)`: Only cancel reload if `curW.currentAmmo > 0` (canceling a tactical reload to fire immediately). If `curW.currentAmmo === 0`, the weapon continues its background reload countdown unimpeded across weapon switches.
+- **Dedicated SAM Launcher Lock Timer (`src/core/unit.js`):**
+  - Isolated direct-control SAM launcher tracking to `this.samLockTimer`, fully decoupling it from `sensorSystem.js`'s `unit.lockTimer`.
+- **Harmonized Cadence Cooldowns:**
+  - Coaxial MG, 20mm cannon, 40mm AA, secondary missiles, and main battery turrets now enforce cycle delays matching `activeW.cycleTimer` (or `1.0 / activeW.fireRate`), reserving `weapon.reloadTime` strictly for magazine replenishment.
+
+### 3. Automated Verification & Regression Proof
+- **Headless Bug Reproduction (`scripts/reproduce_firing_bug.js`):**
+  - Confirmed all weapons originally froze after exactly 1 shot:
+    - Fighter 20mm Vulcan: Fired 1 shot (400 $\to$ 399), `cycleTimer` froze at $0.10\text{s}$, state permanently stuck in `FIRING`.
+    - Tank 75mm AP: Fired 1 shell (1 $\to$ 0), `reloadTimer` froze at $3.00\text{s}$, state permanently stuck in `RELOADING`.
+    - Tank Coax MG: Fired 1 round, `cycleTimer` froze at $0.08\text{s}$.
+    - Ship 128mm: Fired 1 salvo, `cycleTimer` froze at $3.85\text{s}$.
+    - Ship 40mm AA: Fired 1 shot, `cycleTimer` froze at $0.16\text{s}$.
+    - Bomber 2000lb Bomb: Dropped 1 bomb, `cycleTimer` froze at $2.00\text{s}$.
+- **Dedicated Exhaustive Test Suite (`scripts/test_weapons_fire_cycles.js`):**
+  - **312 / 312 assertions passed (100%):**
+    - **Suite 1 (Exact Regression Verification):** Direct control sustained fire dispatches consecutive rounds without freeze across all unit types.
+    - **Suite 2 (Category Exhaustion & Reload):** All 10 weapon categories (Cannon, Machine Gun, Air-to-Air Missile, SAM, Anti-Ship Missile, Cruise Missile, Guided Bomb, Free-Fall Bomb, Rocket Pod, CIWS) fire their entire magazine at exact rated cadence, complete automatic reload from reserves, and fire from the second magazine.
+    - **Suite 3 (Weapon Switching Mid-Sequence):** Preserves ammunition and state across switches (Slot 1 $\to$ Slot 2 $\to$ Slot 1); switches do not abort empty magazine reloads; fire resumes immediately upon re-selecting.
+    - **Suite 4 (Input Modes - Click vs Hold):** Discrete single clicks dispatch exactly 1 round; held fire key dispatches sustained, unbroken fire at the exact mathematical fireRate.
+    - **Suite 5 (Vehicle Class Matrix):** Verified live sustained fire on Fighter, Tank (Main Cannon + Coax MG), Ship (128mm Main + 40mm AA + Missiles), Bomber, SAM Long, and SAM Medium.
+- **Existing Suite Verification:**
+  - `scripts/test_weapons_reload.js`: **52 / 52 assertions passed (100%)**.
+  - `scripts/test_sensors_radar.js`: **172 / 172 assertions passed (100%)**.
+  - `scripts/test_stage3_weapons_headless.js`: **35 / 35 weapons passed (100%)**.
+  - `scripts/test_stage2_pause_defeat.js`: **83 / 83 assertions passed (100%)**.
+  - `scripts/test_stageB_soak.js`: **18,000 frames (5 simulated minutes @ 60Hz) passed** with 0 frames $> 100\text{ms}$, 0 frames $> 200\text{ms}$, and 0 NaNs.
+- **Production Build:**
+  - `npm run build`: Clean production build in 6.21s with zero errors or warnings.
+
+### 4. Vehicle Class Telemetry & In-Game Evidence
+- **Telemetry Verification Across Vehicle Classes:**
+  - **Fighter (20mm Vulcan):** Fired continuous 20-round burst in $2.0\text{s}$ (fireRate $10\text{ rounds/sec}$); ammo decremented from 400 to 380; cycle timer advanced through $0.10\text{s}$ cycles.
+  - **Tank (7.62mm Coaxial MG):** Continuous fire discharged 25 rounds in $2.0\text{s}$ (fireRate $12.5\text{ rounds/sec}$); ammo decremented from 250 to 225.
+  - **Tank (75mm APCBC Cannon):** Fired shell 1 (1 $\to$ 0), entered `RELOADING`, completed $3.0\text{s}$ reload, restored to $1 / 19$, and fired shell 2 on subsequent trigger.
+  - **Ship (40mm Bofors AA):** Fired continuous burst at $6.25\text{ rounds/sec}$; decremented cleanly without stall.
+  - **Bomber (2000lb Heavy Bomb):** Released bomb 1, cycled over $2.0\text{s}$, released bomb 2, emptied internal bay, reloaded cleanly.
+  - **SAM Medium & Long:** Guided missile launches successfully decremented canister ammo, completed launch sequence, and replenished from reserves.
+- **Photographic Evidence (Real In-Game Screenshots):**
+  1. `ammo_counter_sustained_fire_initial.png`: Initial state showing 7.62mm Coaxial MG selected with 250 / 750 rounds in `READY` status.
+  2. `ammo_counter_sustained_fire_active.png`: Sustained fire in progress via held mouse button, ammo decremented to 238 / 750 with active `CYCLING` state badge.
+  3. `ammo_counter_reload_progress.png`: Switched to 75mm APCBC Cannon and fired, showing 0 / 20 with active reload countdown bar and Coax MG remaining at 235 / 750.
+
+### 5. Remaining Broken Items Audit
+- **Weapons Fire & Cycle Cadence:** Zero defects remaining. All weapons cycle continuously at their exact rated fireRate while fire keys are held or clicked.
+- **Reload State Machine:** Zero defects remaining. Transitions through `READY` $\to$ `FIRING` $\to$ `CYCLING` $\to$ `EMPTY` $\to$ `RELOADING` $\to$ `READY` are unified, deterministic, and fully automated.
+- **Weapon Switching:** Zero defects remaining. Non-empty tactical reloads can be aborted; empty magazine reloads continue in background.
+
 
 
