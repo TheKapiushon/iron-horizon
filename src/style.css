@@ -1156,15 +1156,17 @@ html[dir="rtl"] .respawn-selection-section, body.rtl-layout .respawn-selection-s
 /* Top Left AI Panel */
 #ai-match-panel {
   position: absolute;
-  top: 14px;
+  top: 12px;
   left: 14px;
   background: var(--bg-panel-dark);
   border: 1px solid var(--military-border);
-  padding: 8px 12px;
-  min-width: 220px;
+  padding: 6px 12px;
+  min-width: 230px;
+  max-width: 280px;
   color: var(--military-steel-100);
   pointer-events: auto;
   clip-path: var(--cut-corner-sm);
+  z-index: 10;
 }
 
 .match-header {
@@ -2617,7 +2619,8 @@ html[dir="rtl"] .spawn-vehicle-card {
   padding: 2px 10px;
   border-radius: 2px;
   border: 1px solid transparent;
-  text-transform: uppercase;
+  text-transform: none;
+  font-weight: 600;
   transition: all 0.2s ease;
 }
 
@@ -3433,7 +3436,7 @@ html[dir="rtl"] .controls-data-table th {
   line-height: 1.4;
 }
 
-/* Resolution Optimizations for 1080p and 1440p */
+/* Resolution Optimizations for 1080p, 1440p, and 4K */
 @media (min-width: 1920px) {
   .flow-screen-title {
     font-size: 1.85rem;
@@ -3441,6 +3444,38 @@ html[dir="rtl"] .controls-data-table th {
   .vehicle-select-body {
     grid-template-columns: 400px 1fr 420px;
     gap: 20px;
+  }
+}
+
+@media (min-width: 2560px) {
+  /* 1440p High-DPI Scaling */
+  .flow-screen-title {
+    font-size: 2.1rem;
+  }
+  .vehicle-select-body {
+    grid-template-columns: 460px 1fr 480px;
+    gap: 28px;
+  }
+  #ai-match-panel {
+    min-width: 260px;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 3840px) {
+  /* 4K Ultra-HD Scaling */
+  .flow-screen-title {
+    font-size: 2.8rem;
+  }
+  .vehicle-select-body {
+    grid-template-columns: 600px 1fr 640px;
+    gap: 36px;
+  }
+  #ai-match-panel {
+    min-width: 320px;
+    padding: 12px 18px;
+    font-size: 1.15rem;
   }
 }
 

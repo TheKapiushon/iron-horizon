@@ -16,6 +16,8 @@
 
 import { soundManager } from './audio.js';
 import { i18n, translations } from './i18n.js';
+import { getTerrainHeight } from '../core/terrain.js';
+import { getSpeedKmh, getMachNumber, getKnots, getAltitudeM, formatDistance, SIM_TO_DISPLAY_FACTOR } from '../core/unitConversions.js';
 
 export class DirectControlHud {
   constructor(parentContainer) {
@@ -989,21 +991,22 @@ export class DirectControlHud {
         .dc-hp-enemy { background: #ff5252; }
         .dc-hp-friendly { background: #40c4ff; }
 
-        /* 11. Fighter Aviation Flight Telemetry Panel (Top-Left) */
+        /* 11. Fighter & Bomber Aviation Flight Telemetry Panel (Top-Left, non-overlapping) */
         .dc-flight-telemetry {
           position: absolute;
-          top: 56px;
-          left: 24px;
-          background: rgba(8, 16, 26, 0.88);
+          top: 108px;
+          left: 14px;
+          background: rgba(8, 16, 26, 0.90);
           border: 1px solid rgba(0, 255, 204, 0.35);
           box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
           backdrop-filter: blur(8px);
-          padding: 10px 16px;
-          border-radius: 6px;
+          padding: 8px 14px;
+          border-radius: 4px;
           display: none;
           flex-direction: column;
-          gap: 6px;
-          min-width: 170px;
+          gap: 5px;
+          min-width: 175px;
+          z-index: 10;
         }
 
         .dc-telemetry-row {
@@ -1141,6 +1144,27 @@ export class DirectControlHud {
           color: #ffffff;
           border: 2px solid #fed7aa;
           box-shadow: 0 0 25px rgba(249, 115, 22, 0.8);
+          padding: 8px 24px;
+          border-radius: 4px;
+          font-size: 13px;
+          font-weight: 800;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          display: none;
+          animation: pulse-stall 0.4s infinite alternate;
+          z-index: 50;
+        }
+
+        /* 13c. Low Altitude / Terrain Warning Banner */
+        .dc-terrain-warning-banner {
+          position: absolute;
+          top: 190px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: rgba(220, 38, 38, 0.95);
+          color: #ffffff;
+          border: 2px solid #fecaca;
+          box-shadow: 0 0 25px rgba(239, 68, 68, 0.85);
           padding: 8px 24px;
           border-radius: 4px;
           font-size: 13px;
@@ -2159,9 +2183,13 @@ export class DirectControlHud {
           <span class="dc-telem-label">ALT</span>
           <span class="dc-telem-val" id="dc-air-alt">18 m</span>
         </div>
-        <div class="dc-telemetry-row">
+        <div class="dc-telemetry-row" id="dc-air-ammo-row">
           <span class="dc-telem-label">AMMO</span>
           <span class="dc-telem-val" id="dc-air-ammo">400</span>
+        </div>
+        <div class="dc-telemetry-row" id="dc-air-bombs-row" style="display: none;">
+          <span class="dc-telem-label">BOMBS</span>
+          <span class="dc-telem-val" id="dc-air-bombs">8</span>
         </div>
         <div class="dc-telemetry-row">
           <span class="dc-telem-label">FLARES [X]</span>
@@ -2202,6 +2230,9 @@ export class DirectControlHud {
 
       <!-- 13b. Gear Overspeed Warning Banner -->
       <div class="dc-gear-overspeed-banner" id="dc-gear-overspeed-banner">⚠️ GEAR OVERSPEED - RETRACT GEAR [G]</div>
+
+      <!-- 13c. Low Altitude Terrain Warning Banner -->
+      <div class="dc-terrain-warning-banner" id="dc-terrain-warning">⚠️ LOW ALTITUDE - PULL UP</div>
 
       <!-- 14. Lead Indicator Reticle -->
       <div class="dc-lead-marker" id="dc-lead-marker">
@@ -2460,7 +2491,10 @@ export class DirectControlHud {
     this.airThrEl = this.wrapper.querySelector('#dc-air-thr');
     this.airSpdEl = this.wrapper.querySelector('#dc-air-spd');
     this.airAltEl = this.wrapper.querySelector('#dc-air-alt');
+    this.airAmmoRowEl = this.wrapper.querySelector('#dc-air-ammo-row');
     this.airAmmoEl = this.wrapper.querySelector('#dc-air-ammo');
+    this.airBombsRowEl = this.wrapper.querySelector('#dc-air-bombs-row');
+    this.airBombsEl = this.wrapper.querySelector('#dc-air-bombs');
     this.airFlaresEl = this.wrapper.querySelector('#dc-air-flares');
     this.airGearEl = this.wrapper.querySelector('#dc-air-gear');
     this.gunHeatSectionEl = this.wrapper.querySelector('#dc-gun-heat-section');
@@ -2470,6 +2504,7 @@ export class DirectControlHud {
     this.horizonDiskEl = this.wrapper.querySelector('#dc-horizon-disk');
     this.stallBannerEl = this.wrapper.querySelector('#dc-stall-banner');
     this.gearOverspeedBannerEl = this.wrapper.querySelector('#dc-gear-overspeed-banner');
+    this.terrainWarningEl = this.wrapper.querySelector('#dc-terrain-warning');
     this.leadMarkerEl = this.wrapper.querySelector('#dc-lead-marker');
     this.leadTextEl = this.wrapper.querySelector('#dc-lead-text');
     this.ccipMarkerEl = this.wrapper.querySelector('#dc-ccip-marker');
@@ -2682,6 +2717,38 @@ export class DirectControlHud {
     }
   }
 
+  _getControlsHintText(unit, isFa) {
+    if (!unit) return '';
+    const isBomber = (unit.baseClass === 'bomber' || unit.type === 'bomber');
+    const isFighter = (unit.baseClass === 'fighter' || (unit.domain === 'air' && !isBomber));
+    const isShip = (unit.domain === 'sea' || unit.baseClass === 'ship' || unit.type === 'ship');
+    const isSam = Boolean(unit.isSam || unit.baseClass === 'sam_long' || unit.baseClass === 'sam_medium' || unit.type === 'sam_long' || unit.type === 'sam_medium');
+
+    if (isBomber) {
+      return isFa
+        ? '[W/S: گاز و تراتل | A/D: رول و گردش | کلیک چپ/Space/B: رهاسازی بمب از دریچه | Tab: نقشه راهبردی | V: پاد هدف‌گیری | G: چرخ فرود | X: فلر]'
+        : '[W/S: THROTTLE | A/D: ROLL/YAW | LMB/SPACE/B: DROP BOMB (BAY) | TAB: TAC MAP | V: TARGETING POD | G: GEAR | X: FLARES]';
+    }
+    if (isFighter) {
+      return isFa
+        ? '[W/S: گاز (پس‌سوز WEP) | A/D: رول/یاو | کلیک چپ: توپ | کلیک راست: زوم | Space: موشک هوابه‌هوا | R: تغییر موشک | Ctrl: چرخش سلاح زمینی | B: پرتاب بمب/راکت | G: چرخ فرود | X: فلر]'
+        : '[W/S: THROTTLE (WEP) | A/D: ROLL/YAW | LMB: CANNON | RMB: AIM | SPACE: AAM MISSILE | R: SWITCH AAM | CTRL: CYCLE AG | B: DROP AG | G: GEAR | X: FLARES]';
+    }
+    if (isShip) {
+      return isFa
+        ? '[W/S: تلگراف موتور | A/D: سکان | کلیک چپ: توپ پدافندی ۴۰م‌م/۱۲۸م‌م | کلیک راست: دید ناو | Space: شلیک موشک | Ctrl: تعویض موشک | Tab: نقشه موشکی]'
+        : '[W/S: TELEGRAPH | A/D: RUDDER | LMB: 40mm AA GUN / 128mm | RMB: SIGHT | SPACE: FIRE MISSILE | CTRL: SWITCH MISSILE | TAB: TAC MAP]';
+    }
+    if (isSam) {
+      return isFa
+        ? '[W/S/A/D: رانندگی شاسی | ماوس: جهت پرتابگر | کلیک راست: اسکوپ رادار | کلیک چپ/Space: شلیک موشک سام | Ctrl: انتخاب هدف | R: روشن/خاموش رادار]'
+        : '[W/S/A/D: DRIVE/STEER | MOUSE: AIM LAUNCHER | RMB: RADAR SCOPE | LMB/SPACE: FIRE SAM | CTRL: CYCLE TARGET | R: RADAR TOGGLE]';
+    }
+    return isFa
+      ? '[W/S: دنده/حرکت | A/D: گردش تانک | کلیک چپ: شلیک توپ اصلی | کلیک راست: دید توپچی | Space: تیربار هم‌محور | Ctrl: تغییر مهمات | T: دود استتار]'
+      : '[W/S: DRIVE/REVERSE | A/D: PIVOT/STEER | LMB: MAIN GUN | RMB: GUN SIGHT | SPACE: COAX MG | CTRL: CYCLE SHELL | T: SMOKE]';
+  }
+
   update(unit, aimInfo, isSightMode, gunScreenPos = null, visibleUnitScreenPositions = [], latestImpactHit = null, leadInfo = null, offScreenThreats = [], gameState = null, bombImpact = null, podInfo = null) {
     if (!this.visible) return;
 
@@ -2745,37 +2812,17 @@ export class DirectControlHud {
     this.sightOverlayEl.style.display = this.isSightMode ? 'flex' : 'none';
 
     // 1. Vehicle Title & Hint
-    const isShip = (unit.type === 'ship');
-    const isAir = (unit.type === 'fighter' || unit.type === 'bomber' || unit.domain === 'air');
-    const isBomber = (unit.type === 'bomber');
-    const isSam = Boolean(unit.isSam || unit.type === 'sam_long' || unit.type === 'sam_medium');
+    const isBomber = (unit.baseClass === 'bomber' || unit.type === 'bomber');
+    const isAir = (unit.domain === 'air' || unit.type === 'fighter' || unit.type === 'bomber' || unit.baseClass === 'fighter' || isBomber);
+    const isShip = (unit.domain === 'sea' || unit.baseClass === 'ship' || unit.type === 'ship');
+    const isSam = Boolean(unit.isSam || unit.type === 'sam_long' || unit.type === 'sam_medium' || unit.baseClass === 'sam_long' || unit.baseClass === 'sam_medium');
 
     if (this.vehicleTitleEl) {
       this.vehicleTitleEl.textContent = `${unit.name.toUpperCase()} (P${unit.slotId || 1})`;
     }
     if (this.controlsHintEl) {
       const isFa = (i18n.lang === 'fa');
-      if (isBomber) {
-        this.controlsHintEl.textContent = isFa
-          ? '[W/S: گاز و سرعت | A/D: رول و گردش | B: پرتاب بمب از دریچه داخلی | G: باز/بستن چرخ فرود | X: شراره‌های حرارتی (فلر)]'
-          : '[W/S: THROTTLE | A/D: ROLL/YAW | B: DROP BOMBS (BAY DOORS) | G: TOGGLE LANDING GEAR | X: FLARES]';
-      } else if (isAir) {
-        this.controlsHintEl.textContent = isFa
-          ? '[W/S: گاز (پس‌سوز WEP) | A/D: رول/یاو | کلیک چپ: توپ | کلیک راست: زوم | Space: موشک هوابه‌هوا | R: تغییر موشک | Ctrl: چرخش سلاح زمینی | B: پرتاب بمب/راکت | G: چرخ فرود | X: فلر]'
-          : '[W/S: THROTTLE (WEP) | A/D: ROLL/YAW | LMB: CANNON | RMB: AIM | SPACE: AAM MISSILE | R: SWITCH AAM | CTRL: CYCLE AG | B: DROP AG | G: GEAR | X: FLARES]';
-      } else if (isShip) {
-        this.controlsHintEl.textContent = isFa
-          ? '[W/S: تلگراف موتور | A/D: سکان | کلیک چپ: توپ پدافندی ۴۰م‌م/۱۲۸م‌م | کلیک راست: دید ناو | Space: شلیک موشک کروز/سنگین | Ctrl: تعویض نوع موشک]'
-          : '[W/S: TELEGRAPH | A/D: RUDDER | LMB: 40mm AA GUN / 128mm | RMB: SIGHT | SPACE: FIRE MISSILE | CTRL: SWITCH MISSILE TYPE]';
-      } else if (isSam) {
-        this.controlsHintEl.textContent = isFa
-          ? '[W/S/A/D: رانندگی شاسی | ماوس: جهت پرتابگر | کلیک راست: اسکوپ رادار | کلیک چپ/Space: شلیک موشک سام | Ctrl: انتخاب هدف بعدی]'
-          : '[W/S/A/D: DRIVE/STEER | MOUSE: AIM LAUNCHER | RMB: RADAR SCOPE | LMB/SPACE: FIRE SAM | CTRL: CYCLE TARGET]';
-      } else {
-        this.controlsHintEl.textContent = isFa
-          ? '[W/S: گاز/دنده‌عقب | A/D: گردش تانک | کلیک چپ: شلیک سلاح انتخابی | کلیک راست: دید توپچی | Space: تیربار هم‌محور | Ctrl: تغییر سلاح (توپ اصلی / تیربار هم‌محور)]'
-          : '[W/S: DRIVE/REVERSE | A/D: PIVOT/STEER | LMB: FIRE SELECTED WEAPON | RMB: GUN SIGHT | SPACE: COAX MG | CTRL: SWITCH MAIN GUN / COAX MG]';
-      }
+      this.controlsHintEl.textContent = this._getControlsHintText(unit, isFa);
     }
 
     // 2. Mode Switching: Toggle Tank vs Naval vs Air vs SAM widgets
@@ -3025,7 +3072,7 @@ export class DirectControlHud {
     this.turretLine.style.transform = `rotate(${turretDeg}deg)`;
 
     this.gearValEl.textContent = unit.currentGear || 'N';
-    const kmh = Math.round(Math.abs(unit.speed || 0) * 3.6);
+    const kmh = getSpeedKmh(unit.speed, 'land', unit.baseClass || 'tank');
     this.speedValEl.textContent = `${kmh} km/h`;
     this.rpmValEl.textContent = `${unit.currentRpm || 800} RPM`;
     this.brakeBadgeEl.style.display = unit.isBraking ? 'inline-block' : 'none';
@@ -3115,8 +3162,9 @@ export class DirectControlHud {
       }
 
       if (this.podTelemetryTagEl && unit) {
-        const ias = Math.round((unit.speed || 0) * 3.6);
-        const alt = Math.round(unit.position.y || 0);
+        const isBomber = (unit.baseClass === 'bomber' || unit.type === 'bomber');
+        const ias = getSpeedKmh(unit.speed, 'air', isBomber ? 'bomber' : 'fighter');
+        const alt = getAltitudeM(unit.position.y);
         this.podTelemetryTagEl.textContent = `IAS: ${ias} km/h | ALT: ${alt}m`;
       }
     } else {
@@ -3125,6 +3173,8 @@ export class DirectControlHud {
   }
 
   _updateAviationHud(unit, leadInfo, offScreenThreats, bombImpact = null) {
+    const isBomber = (unit.baseClass === 'bomber' || unit.type === 'bomber');
+
     // 1. Throttle / WEP
     const thr = Math.round(unit.throttlePercent !== undefined ? unit.throttlePercent : 100);
     if (unit.isWepActive) {
@@ -3133,47 +3183,42 @@ export class DirectControlHud {
       this.airThrEl.textContent = `${thr}%`;
     }
 
-    // 2. Airspeed (km/h)
-    const spdKmh = Math.round(Math.abs(unit.speed || 0) * 3.6);
-    this.airSpdEl.textContent = `${spdKmh} km/h`;
+    // 2. Airspeed (km/h) & Mach
+    const spdKmh = getSpeedKmh(unit.speed, 'air', isBomber ? 'bomber' : 'fighter');
+    const mach = getMachNumber(spdKmh);
+    this.airSpdEl.textContent = `${spdKmh} km/h (M ${mach.toFixed(2)})`;
 
     // 3. Altitude (m)
-    const altM = Math.max(0, Math.round(unit.position.y || 0));
+    const altM = getAltitudeM(unit.position.y);
     this.airAltEl.textContent = `${altM} m`;
 
-    // 4. Cannon rounds & Active Weapon ammo
-    const activeWpn = unit.getActiveWeapon ? unit.getActiveWeapon() : null;
-    this.airAmmoEl.textContent = `${unit.ammo !== undefined ? unit.ammo : 400}`;
-
-    // 4b. Countermeasure Flares
-    if (this.airFlaresEl) {
-      this.airFlaresEl.textContent = `${unit.flares !== undefined ? unit.flares : 16}`;
-    }
-
-    // 4c. Landing Gear State
-    if (this.airGearEl) {
-      const gState = unit.gearState || 'UP';
-      this.airGearEl.textContent = gState;
-      if (gState === 'DOWN') {
-        this.airGearEl.style.color = '#22c55e';
-      } else if (gState === 'RETRACTING' || gState === 'EXTENDING') {
-        this.airGearEl.style.color = '#f59e0b';
-      } else {
-        this.airGearEl.style.color = '#00ffcc';
-      }
-    }
-
-    // 4d. Gear Overspeed Warning Banner
-    if (this.gearOverspeedBannerEl) {
-      this.gearOverspeedBannerEl.style.display = unit.gearOverspeed ? 'block' : 'none';
-    }
-
-    // 5. Cannon Heat / Jamming (Fighters only; Bombers carry only bombs)
-    if (unit.type === 'bomber') {
+    // 4. Armament Telemetry: Bombers show ONLY bombs; Fighters show Cannon Ammo
+    if (isBomber) {
       if (this.gunHeatSectionEl) this.gunHeatSectionEl.style.display = 'none';
-      if (this.airAmmoEl) this.airAmmoEl.textContent = '---';
+      if (this.airAmmoRowEl) this.airAmmoRowEl.style.display = 'none';
+      if (this.airBombsRowEl) this.airBombsRowEl.style.display = 'flex';
+
+      let totalBombs = 0;
+      if (unit.weapons && unit.weapons.length > 0) {
+        unit.weapons.forEach(w => {
+          if (w.category === 'free-fall bomb' || w.category === 'guided bomb' || w.type === 'bomb') {
+            totalBombs += (w.currentAmmo || 0);
+          }
+        });
+      } else {
+        totalBombs = unit.ammo || 8;
+      }
+      if (this.airBombsEl) this.airBombsEl.textContent = `${totalBombs}`;
+
+      // Bombers don't have dogfight nose cannon or AAM dogfight seeker
+      if (this.seekerCircleEl) this.seekerCircleEl.style.display = 'none';
+      if (this.leadMarkerEl) this.leadMarkerEl.style.display = 'none';
     } else {
       if (this.gunHeatSectionEl) this.gunHeatSectionEl.style.display = 'block';
+      if (this.airAmmoRowEl) this.airAmmoRowEl.style.display = 'flex';
+      if (this.airBombsRowEl) this.airBombsRowEl.style.display = 'none';
+      this.airAmmoEl.textContent = `${unit.ammo !== undefined ? unit.ammo : 400}`;
+
       const heat = Math.min(1, Math.max(0, unit.gunHeat || 0));
       const heatPct = Math.round(heat * 100);
       this.gunHeatFillEl.style.width = `${heatPct}%`;
@@ -3200,6 +3245,42 @@ export class DirectControlHud {
       }
     }
 
+    // 4b. Countermeasure Flares
+    if (this.airFlaresEl) {
+      this.airFlaresEl.textContent = `${unit.flares !== undefined ? unit.flares : 16}`;
+    }
+
+    // 4c. Landing Gear State
+    if (this.airGearEl) {
+      const gState = unit.gearState || 'UP';
+      this.airGearEl.textContent = gState;
+      if (gState === 'DOWN') {
+        this.airGearEl.style.color = '#22c55e';
+      } else if (gState === 'RETRACTING' || gState === 'EXTENDING') {
+        this.airGearEl.style.color = '#f59e0b';
+      } else {
+        this.airGearEl.style.color = '#00ffcc';
+      }
+    }
+
+    // 4d. Gear Overspeed Warning Banner
+    if (this.gearOverspeedBannerEl) {
+      this.gearOverspeedBannerEl.style.display = unit.gearOverspeed ? 'block' : 'none';
+    }
+
+    // 4e. Low Altitude / Terrain Warning Banner
+    const terrainH = getTerrainHeight(unit.position.x, unit.position.z) || 0;
+    const clearance = Math.max(0, unit.position.y - terrainH);
+    const isLowAlt = (clearance < 25.0 && !unit.isTakeoffPhase && unit.gearState !== 'DOWN');
+    if (this.terrainWarningEl) {
+      this.terrainWarningEl.style.display = isLowAlt ? 'block' : 'none';
+      if (isLowAlt) {
+        this.terrainWarningEl.textContent = (i18n.lang === 'fa')
+          ? '⚠️ اخطار: ارتفاع بسیار کم • صعود کنید'
+          : '⚠️ LOW ALTITUDE - PULL UP';
+      }
+    }
+
     // 6. Stall Warning Banner
     if (this.stallBannerEl) {
       this.stallBannerEl.style.display = unit.isStalled ? 'block' : 'none';
@@ -3218,7 +3299,7 @@ export class DirectControlHud {
       this.leadMarkerEl.style.left = `${leadInfo.x}px`;
       this.leadMarkerEl.style.top = `${leadInfo.y}px`;
       if (this.leadTextEl) {
-        this.leadTextEl.textContent = `LEAD • ${leadInfo.distance}m`;
+        this.leadTextEl.textContent = `LEAD • ${formatDistance(leadInfo.distance)}`;
       }
     } else {
       this.leadMarkerEl.style.display = 'none';
@@ -3232,7 +3313,7 @@ export class DirectControlHud {
         this.ccipMarkerEl.style.top = `${bombImpact.y}px`;
       }
       if (this.ccipTextEl) {
-        this.ccipTextEl.textContent = `CCIP • ${bombImpact.distance}m (${bombImpact.timeToImpact}s)`;
+        this.ccipTextEl.textContent = `CCIP • ${formatDistance(bombImpact.distance)} (${bombImpact.timeToImpact}s)`;
       }
     } else {
       if (this.ccipMarkerEl) {
@@ -3802,8 +3883,9 @@ export class DirectControlHud {
       }
     });
 
-    const knots = Math.abs(unit.speed || 0) * 1.944;
-    this.navalSpeedValEl.textContent = `${activeStep} • ${knots.toFixed(1)} kt`;
+    const kmh = getSpeedKmh(unit.speed, 'sea', unit.baseClass || 'ship');
+    const knots = getKnots(kmh);
+    this.navalSpeedValEl.textContent = `${activeStep} • ${knots.toFixed(1)} kt (${kmh} km/h)`;
 
     // Rudder needle position
     const maxRudder = (unit.directControlConfig && unit.directControlConfig.maxRudderAngle) || 0.60;

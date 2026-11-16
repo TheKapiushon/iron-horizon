@@ -52,6 +52,15 @@ export class SpawnSelector {
       <div class="modal-box glassmorphism spawn-select-card">
         <div class="spawn-select-header">
           <div class="spawn-header-left">
+            <div class="flow-step-breadcrumb" style="margin-bottom: 8px;">
+              <span class="step-chip completed" data-i18n="stepSetup">1 Setup</span>
+              <span class="step-divider">──</span>
+              <span class="step-chip completed" data-i18n="stepVehicle">2 Vehicle</span>
+              <span class="step-divider">──</span>
+              <span class="step-chip completed" data-i18n="stepLoadout">3 Loadout</span>
+              <span class="step-divider">──</span>
+              <span class="step-chip active" data-i18n="stepSpawn">4 Spawn</span>
+            </div>
             <span class="spawn-header-badge">WAR THUNDER TACTICAL DEPLOYMENT</span>
             <h2 class="spawn-header-title" data-i18n="spawnSelectionTitle">TACTICAL DEPLOYMENT • SPAWN SELECTION</h2>
             <p class="spawn-header-subtitle" data-i18n="spawnSelectionSubtitle">Select a staging point on the tactical map to deploy your combat vehicle</p>

@@ -5,6 +5,7 @@ import { BUILD_STAMP } from '../buildStamp.js';
 import { SpawnSelector } from './spawnSelector.js';
 import { VehiclePreview } from './vehiclePreview.js';
 import { LoadoutManager } from '../core/loadoutManager.js';
+import { getSpeedKmh, getMachNumber, getKnots, getSensorRangeKm } from '../core/unitConversions.js';
 import factionsConfig from '../../data/factions.json' assert { type: 'json' };
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 import weaponsConfig from '../../data/weapons.json' assert { type: 'json' };
@@ -129,13 +130,13 @@ export class MenuManager {
       <div id="screen-match-setup" class="screen-view">
         <div class="flow-header-panel">
           <div class="flow-step-breadcrumb">
-            <span class="step-chip active" data-i18n="stepSetup">1. Mission Setup</span>
+            <span class="step-chip active" data-i18n="stepSetup">1 Setup</span>
             <span class="step-divider">──</span>
-            <span class="step-chip" data-i18n="stepVehicle">2. Vehicle Selection</span>
+            <span class="step-chip" data-i18n="stepVehicle">2 Vehicle</span>
             <span class="step-divider">──</span>
-            <span class="step-chip" data-i18n="stepLoadout">3. Loadout Config</span>
+            <span class="step-chip" data-i18n="stepLoadout">3 Loadout</span>
             <span class="step-divider">──</span>
-            <span class="step-chip" data-i18n="stepSpawn">4. Tactical Spawn</span>
+            <span class="step-chip" data-i18n="stepSpawn">4 Spawn</span>
           </div>
           <h2 class="flow-screen-title" data-i18n="matchSetup">Mission Setup</h2>
           <p class="flow-screen-subtitle" data-i18n="matchSetupSubtitle">Configure combat theater, opposing forces, and battle conditions</p>
@@ -219,13 +220,13 @@ export class MenuManager {
       <div id="screen-vehicle-select" class="screen-view">
         <div class="flow-header-panel">
           <div class="flow-step-breadcrumb">
-            <span class="step-chip" data-i18n="stepSetup">1. Mission Setup</span>
+            <span class="step-chip completed" data-i18n="stepSetup">1 Setup</span>
             <span class="step-divider">──</span>
-            <span class="step-chip active" data-i18n="stepVehicle">2. Vehicle Selection</span>
+            <span class="step-chip active" data-i18n="stepVehicle">2 Vehicle</span>
             <span class="step-divider">──</span>
-            <span class="step-chip" data-i18n="stepLoadout">3. Loadout Config</span>
+            <span class="step-chip" data-i18n="stepLoadout">3 Loadout</span>
             <span class="step-divider">──</span>
-            <span class="step-chip" data-i18n="stepSpawn">4. Tactical Spawn</span>
+            <span class="step-chip" data-i18n="stepSpawn">4 Spawn</span>
           </div>
           <div class="vehicle-select-top-bar">
             <div>
@@ -279,13 +280,13 @@ export class MenuManager {
       <div id="screen-loadout" class="screen-view">
         <div class="flow-header-panel">
           <div class="flow-step-breadcrumb">
-            <span class="step-chip" data-i18n="stepSetup">1. Mission Setup</span>
+            <span class="step-chip completed" data-i18n="stepSetup">1 Setup</span>
             <span class="step-divider">──</span>
-            <span class="step-chip" data-i18n="stepVehicle">2. Vehicle Selection</span>
+            <span class="step-chip completed" data-i18n="stepVehicle">2 Vehicle</span>
             <span class="step-divider">──</span>
-            <span class="step-chip active" data-i18n="stepLoadout">3. Loadout Config</span>
+            <span class="step-chip active" data-i18n="stepLoadout">3 Loadout</span>
             <span class="step-divider">──</span>
-            <span class="step-chip" data-i18n="stepSpawn">4. Tactical Spawn</span>
+            <span class="step-chip" data-i18n="stepSpawn">4 Spawn</span>
           </div>
           <h2 class="flow-screen-title" data-i18n="loadoutTitle">PAYLOAD & HARDPOINT LOADOUT CONFIGURATION</h2>
           <p class="flow-screen-subtitle" data-i18n="loadoutSubtitle">Assign authorized munitions to external pylons, internal bays, and weapon mounts</p>
@@ -1307,10 +1308,14 @@ export class MenuManager {
     const unitSpec = allUnits[this.chosenVehicle] || allUnits.fighter || {};
     const factionData = (factionsConfig.factions || {})[this.playerFaction] || {};
 
-    const speedKmH = Math.round((unitSpec.speed || 30) * 3.6);
+    const domain = unitSpec.domain || 'air';
+    const baseClass = unitSpec.baseClass || (domain === 'air' ? (unitSpec.cruiseAltitude >= 90 ? 'bomber' : 'fighter') : domain);
+    const speedKmH = getSpeedKmh(unitSpec.speed || 30, domain, baseClass);
+    const mach = getMachNumber(speedKmH);
+    const knots = getKnots(speedKmH);
     const hp = unitSpec.hp || 100;
     const rcs = unitSpec.rcs !== undefined ? unitSpec.rcs : 2.5;
-    const sensorRange = unitSpec.sensorRange || 150;
+    const sensorRangeKm = getSensorRangeKm(unitSpec.sensorRange || 150);
     const maxPayload = unitSpec.maxPayloadWeight || 4500;
     const isStealth = Boolean(unitSpec.stealth || rcs < 0.1);
 
@@ -1330,6 +1335,10 @@ export class MenuManager {
       return `<span class="armament-pill">${wName}</span>`;
     }).join('');
 
+    const speedDisplay = (domain === 'air')
+      ? `${speedKmH} km/h (M ${mach.toFixed(2)})`
+      : ((domain === 'sea') ? `${speedKmH} km/h (${knots} kts)` : `${speedKmH} km/h`);
+
     specsPanel.innerHTML = `
       <div class="specs-card-header">
         <div class="specs-faction-badge">${factionData.shortName || 'USA'} • ${unitSpec.domain?.toUpperCase() || 'AIR'}</div>
@@ -1341,10 +1350,10 @@ export class MenuManager {
         <div class="telemetry-bar-item">
           <div class="telemetry-label-row">
             <span class="telemetry-name" data-i18n="statSpeed">Max Speed</span>
-            <span class="telemetry-val">${speedKmH} km/h</span>
+            <span class="telemetry-val">${speedDisplay}</span>
           </div>
           <div class="telemetry-progress-track">
-            <div class="telemetry-fill-bar" style="width: ${Math.min(100, (speedKmH / 1200) * 100)}%;"></div>
+            <div class="telemetry-fill-bar" style="width: ${Math.min(100, (speedKmH / 1500) * 100)}%;"></div>
           </div>
         </div>
 
@@ -1361,10 +1370,10 @@ export class MenuManager {
         <div class="telemetry-bar-item">
           <div class="telemetry-label-row">
             <span class="telemetry-name" data-i18n="statSensors">Sensor Range</span>
-            <span class="telemetry-val">${sensorRange} m</span>
+            <span class="telemetry-val">${sensorRangeKm} km</span>
           </div>
           <div class="telemetry-progress-track">
-            <div class="telemetry-fill-bar fill-cyan" style="width: ${Math.min(100, (sensorRange / 350) * 100)}%;"></div>
+            <div class="telemetry-fill-bar fill-cyan" style="width: ${Math.min(100, (sensorRangeKm / 380) * 100)}%;"></div>
           </div>
         </div>
 

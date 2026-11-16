@@ -166,8 +166,9 @@ export class GameState {
       }
 
       if (!transform) {
-        const spec = unitsConfig.units[type];
-        const domain = (spec && spec.domain) || (type === 'fighter' ? 'air' : (type === 'ship' ? 'sea' : 'land'));
+        const spec = unitsConfig.units[type] || {};
+        const isAir = (spec.domain === 'air' || spec.baseClass === 'fighter' || spec.baseClass === 'bomber' || type === 'fighter' || type === 'bomber');
+        const domain = spec.domain || (isAir ? 'air' : ((type === 'ship' || spec.domain === 'sea') ? 'sea' : 'land'));
         const slots = playerSlots[domain] || playerSlots.land;
         const idx = playerIndices[domain] % slots.length;
         playerIndices[domain]++;
@@ -214,8 +215,9 @@ export class GameState {
       }
 
       if (!transform) {
-        const spec = unitsConfig.units[type];
-        const domain = (spec && spec.domain) || (type === 'fighter' ? 'air' : (type === 'ship' ? 'sea' : 'land'));
+        const spec = unitsConfig.units[type] || {};
+        const isAir = (spec.domain === 'air' || spec.baseClass === 'fighter' || spec.baseClass === 'bomber' || type === 'fighter' || type === 'bomber');
+        const domain = spec.domain || (isAir ? 'air' : ((type === 'ship' || spec.domain === 'sea') ? 'sea' : 'land'));
         const slots = enemySlots[domain] || enemySlots.land;
         const idx = enemyIndices[domain] % slots.length;
         enemyIndices[domain]++;
@@ -578,7 +580,9 @@ export class GameState {
     } else {
       const activeMap = getActiveTerrainMap() || {};
       const pSp = activeMap.spawnPoints?.player || {};
-      const domain = (vehicleType === 'fighter' || vehicleType === 'bomber') ? 'air' : ((vehicleType === 'ship') ? 'sea' : 'land');
+      const spec = unitsConfig.units[vehicleType] || {};
+      const isAir = (spec.domain === 'air' || spec.baseClass === 'fighter' || spec.baseClass === 'bomber' || vehicleType === 'fighter' || vehicleType === 'bomber');
+      const domain = spec.domain || (isAir ? 'air' : ((vehicleType === 'ship' || spec.domain === 'sea') ? 'sea' : 'land'));
       const sp = pSp[domain] || { x: 0, y: 0, z: 0, heading: 0 };
       transform = { x: sp.x, y: sp.y || 0, z: sp.z, heading: sp.heading || 0 };
     }

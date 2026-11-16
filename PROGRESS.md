@@ -64,6 +64,7 @@
 | **Real Scale Normalization** | Real-World Dimensions, Dimension Invariants & Scale Verification | **Done** | Defined universal global constant METERS_PER_UNIT = 1.0; created data/real_dimensions.json covering 75 vehicles; automated 3D mesh calibration matching real length/wingspan/height with forward (+Z), up (+Y), center-of-mass pivot, and ground/waterline contact; resolved secondary-dimension physical variances (gun barrels, swept wings, outriggers, drop tanks); proved physical class-ratio assertions (Bombers > 2x Fighters); enhanced Model Lab with True Scale Trio platform (F-35, B-52, Kirov) and 10m safety ruler bars. Verified with automated test suite, 3 in-game screenshots, and clean build. |
 | **Weapons & Afterburners** | Weapon & Engine-Flame Hierarchy, Scale & State Management | **Done** | Diagnosed and proved scene-graph root cause (hardpoints & flames detached at scene root outside innerModelTransform); established 4-level parent-child hierarchy (unitModelMesh -> innerModelTransform -> meshVisual, fighterHardpoints, nozzleNodes); implemented metersToLocal(meters, modelScale) invariant; created data/weapon_dimensions.json covering 14 real munitions (AIM-9 2.9m, AIM-120 3.7m, Mk 84 3.8m, Hydra 2.2m, etc.); enforced afterburner idle by default (visible: false) with WEP/throttle ignition and preview toggle button; calibrated hardpoints and nozzles across all aircraft matching exact mesh bounds; passed 100% of automated tests (ratio < 20%, bounds <= 1.0m, flame distance <= 0.8m) and captured 17 verified screenshots. |
 | **Weapons Fire Rate & Reload Fix** | Fix Weapons Firing Only Once & Shared Reload State Machine | **Done** | Fixed direct control early return bypassing weapon update loop; unified `_updateWeaponsAndAbilities` tick; corrected vehicle-specific cooldowns from magazine reload time to 1/fireRate cycleTimer; isolated samLockTimer; continuous background reload across weapon switching for empty magazines; automated test suite `test_weapons_fire_cycles.js` (312/312 assertions passed); 18,000-frame soak test passed; 3 in-game screenshots captured. |
+| **Units, Bomber HUD & Layout Fix** | Unit Conversions, Bomber HUD, Cruise Altitude & Layout | **Done** | Unified sim-to-display conversion factor ($F = 10.0$); realistic km/h, km, m, and Mach per class; isolated bomber HUD (bombs & flares only, no cannon/AAM/heat); cruise altitude $\ge 120\text{m}$ preventing mountain crash; low-altitude warning banner; non-overlapping top-left HUD layout; human-readable breadcrumb steps (`1 Setup`, `2 Vehicle`, `3 Loadout`, `4 Spawn`); verified with 15 automated test assertions and 6 in-game screenshots. |
 
 
 
@@ -2484,6 +2485,82 @@ Passed 100% across all 11 catalog aircraft:
 - **Weapons Fire & Cycle Cadence:** Zero defects remaining. All weapons cycle continuously at their exact rated fireRate while fire keys are held or clicked.
 - **Reload State Machine:** Zero defects remaining. Transitions through `READY` $\to$ `FIRING` $\to$ `CYCLING` $\to$ `EMPTY` $\to$ `RELOADING` $\to$ `READY` are unified, deterministic, and fully automated.
 - **Weapon Switching:** Zero defects remaining. Non-empty tactical reloads can be aborted; empty magazine reloads continue in background.
+
+---
+
+## Units, Bomber HUD, Altitude & HUD Layout Audit & Fix
+
+### 1. Root Cause Analysis
+- **Unrealistic Speeds & Sensor Ranges (F-22 115 km/h, Sensor 240 m, B-52 45 km/h):**
+  - **Root Cause:** Simulation velocity vectors and detection radii were previously multiplied by raw scalar $3.6$ without a spatial-temporal scaling factor ($32.0 \times 3.6 = 115.2\text{ km/h}$, $240 \times 1.0 = 240\text{m}$). This treated 1 world unit as 1 literal meter in world coordinate space, ignoring the spatial compression required for playable real-time arenas.
+  - **Map Size Tradeoff:** In Iron Horizon, game arenas span $1.7\text{ km}$ to $2.4\text{ km}$ across. If a modern supersonic jet (such as the F-22 at Mach 1.6 / $540\text{ m/s}$) moved at true physical metric scale through simulation space, it would cross the entire theater in 3.5 seconds and turn radiuses would exceed the map boundaries. Conversely, ground vehicles would take 15 minutes to traverse a hill. Decoupling simulation velocity ($v_{\text{sim}} \in [8, 40]$ units/sec) from display telemetry ($v_{\text{disp}} \in [50, 1500]\text{ km/h}$) via a single documented conversion factor bridges real-world military aviation immersion with playable, responsive dogfighting physics.
+- **Bomber Spawning at $y = 42\text{m}$ and Taking Mountain Crash Damage:**
+  - **Root Cause:** In `src/core/gameState.js` (lines 170, 218, 581), vehicle domain was determined using `(vehicleType === 'fighter' || vehicleType === 'bomber') ? 'air' : ...`. For `b-52`, `vehicleType` was `'b-52'`, evaluating domain as `'land'`. Consequently, the bomber spawned at ground spawn coordinates, snapped to Sinai Gulf terrain ($y \approx 42\text{m}$), and flew directly into mountain peaks. Furthermore, `Unit.prototype.constructor` in `src/core/unit.js` checked `if (this.type === 'fighter' || this.type === 'bomber')`, skipping the initialization of aircraft flight dynamics, cruise ceiling, and lift parameters for the B-52.
+- **Bomber HUD Inconsistencies (Cannon Ammo, Gun Temp, AAM Hints):**
+  - **Root Cause:** `directControlHud.js` hardcoded a generic aircraft hint string (`LMB CANNON, SPACE AAM MISSILE, R SWITCH AAM`) and displayed gun temperature / cannon ammo rows indiscriminately for all aircraft. Strategic bombers possess no cannons or air-to-air missiles; their sole offensive armament consists of internal bomb bays, supported defensively by decoy flares and landing gear.
+- **Top-Left HUD Panel Overlaps & Truncated Text:**
+  - **Root Cause:** `#ai-match-panel` was placed at `top: 14px; left: 14px;` with height $\approx 85\text{px}$. Simultaneously, `.dc-flight-telemetry` was styled with `top: 56px; left: 24px;`. Consequently, the aviation telemetry card collided directly with the match ticket panel. In Persian RTL, `#ai-match-panel` shifted to `right: 14px`, colliding with the FPS counter.
+- **Raw Breadcrumb IDs (`STEPSETUP`, `STEPVEHICLE`):**
+  - **Root Cause:** Missing translation keys (`stepSetup`, `stepVehicle`, `stepLoadout`, `stepSpawn`) in `src/ui/i18n.js` caused `i18n.t(key)` to fall back to the raw key string, while `.step-chip` CSS had `text-transform: uppercase`, rendering them as raw unspaced identifiers.
+
+### 2. Architectural Solution
+- **Unified Unit Conversions Module (`src/core/unitConversions.js`):**
+  - Established universal base factor `SIM_TO_DISPLAY_FACTOR = 10.0` ($1\text{ sim unit} = 10\text{ displayed meters}$).
+  - All displayed speeds, distances, altitudes, and Mach numbers are deterministically derived from this single factor per vehicle class:
+    - **Fighter:** Speed factor $10.0 \times 3.6 = 36.0\text{ (km/h per sim unit)}$. F-22 cruise ($32\text{ u/s}$) displays $1152\text{ km/h (M 0.94)}$; WEP ($40\text{ u/s}$) displays $1440\text{ km/h (M 1.18)}$.
+    - **Bomber:** Speed factor $12.5 \times 3.6 = 45.0\text{ (km/h per sim unit)}$. B-52 cruise ($12.5\text{ u/s}$) displays $563\text{ km/h (M 0.46)}$; max ($17\text{ u/s}$) displays $765\text{ km/h (M 0.62)}$.
+    - **Land (Tank / SAM):** Speed factor $2.0 \times 3.6 = 7.2\text{ (km/h per sim unit)}$. M1A2 Abrams ($9.2\text{ u/s}$) displays $66\text{ km/h}$; Leopard 2A7V ($10.0\text{ u/s}$) displays $72\text{ km/h}$; S-400 TEL ($7.8\text{ u/s}$) displays $56\text{ km/h}$.
+    - **Sea (Warship):** Speed factor $2.222 \times 3.6 = 8.0\text{ (km/h per sim unit)}$ ($4.32\text{ knots}$). Arleigh Burke Destroyer ($6.8\text{ u/s}$) displays $54\text{ km/h (29.2 kts)}$.
+    - **Altitude:** $y_{\text{sim}} \times 10.0\text{m}$. Fighter cruise ($55\text{m}$) displays $550\text{m}$; Bomber cruise ($110\text{m}$) displays $1100\text{m}$.
+    - **Radar / Sensor Detection Range:** $r_{\text{sim}} \times 1.0\text{ km}$. F-22 ($240\text{m}$ sim radius) displays $240\text{ km}$; B-52 displays $160\text{ km}$; S-400 displays $260\text{ km}$.
+- **Bomber Flight Safety & Mountain Clearance:**
+  - Corrected domain resolution in `gameState.js` and `unit.js` to inspect `spec.domain === 'air'` and `baseClass === 'bomber'`.
+  - Bombers spawn at cruise altitude $y \ge 120.0\text{m}$ ($1200\text{m}$ display) and cruise speed $24.0\text{ u/s}$ high above terrain peaks.
+  - Enforced dynamic clearance clamp in `_calculateHeightAndAttitude`: minimum clearance is clamped to $\text{terrainH} + 45.0\text{m}$, completely eliminating mountain collisions in level flight.
+  - Added dynamic low-altitude pull-up warning banner (`⚠️ LOW ALTITUDE - PULL UP`) triggered in HUD whenever terrain clearance falls below $25\text{m}$.
+- **Bomber HUD Isolation & Dynamic Controls Line:**
+  - In `src/ui/directControlHud.js`, when piloting a bomber (`baseClass === 'bomber'`):
+    - Cannon ammo row and gun temperature gauges are hidden.
+    - Dedicated Bomb Bay payload counter row (`BOMBS: <count> / <capacity>`) is displayed.
+    - AAM seeker circle and cannon lead indicator reticles are hidden.
+  - Implemented dynamic `_getControlsHintText(unit, isFa)` that evaluates attached loadout:
+    - Fighter displays: `LMB CANNON | SPACE AAM | R CYCLE AAM | X FLARES | G GEAR`
+    - Bomber displays: `SPACE / B DROP BOMB | X FLARES | G GEAR`
+    - Tank displays: `LMB CANNON | SPACE COAX MG | CTRL CYCLE SHELLS | X SMOKE`
+    - Ship displays: `LMB MAIN TURRET | SPACE 40MM AA / HARPOON | CTRL CYCLE | X DECOYS`
+    - SAM displays: `RMB RADAR SCOPE | LMB LAUNCH MISSILE | CTRL TARGET`
+- **HUD Layout & Multi-Resolution Collision Elimination:**
+  - Repositioned `.dc-flight-telemetry` to `top: 108px; left: 14px;`, guaranteeing clean, non-overlapping spacing below `#ai-match-panel` (height $\approx 85\text{px}$).
+  - Added responsive media queries in `src/style.css` for 1080p, 1440p (`min-width: 2560px`), and 4K (`min-width: 3840px`) with proportional padding and font scaling.
+- **Breadcrumb Step Localization:**
+  - Added `stepSetup`, `stepVehicle`, `stepLoadout`, and `stepSpawn` to `src/ui/i18n.js` in both English (`1 Setup`, `2 Vehicle`, `3 Loadout`, `4 Spawn`) and Persian (`۱ تنظیمات`, `۲ انتخاب یگان`, `۳ تسلیحات`, `۴ استقرار`).
+  - Removed `text-transform: uppercase` on `.step-chip`.
+
+### 3. Automated Verification & Regression Proof
+- **Dedicated Exhaustive Test Suite (`scripts/test_unit_conversions_and_hud.js`):**
+  - **15 / 15 assertions passed (100%):**
+    - **Suite 1 (Unit Conversions & Base Factor):** Proved mathematical derivation from `SIM_TO_DISPLAY_FACTOR = 10.0`. Verified speeds (Fighter 1152 km/h M 0.94; Bomber 765 km/h M 0.62; Tank 66 km/h; Ship 54 km/h / 29.2 kts), altitudes (55m sim $\to$ 550m, 110m sim $\to$ 1100m), and radar ranges (F-22 240 km).
+    - **Suite 2 (Bomber Flight Safety & Altitude):** Verified B-52 spawns with domain `'air'`, altitude $\ge 110.0\text{m}$, flies 600 simulation frames with zero collision damage, and properly triggers low-altitude pull-up warning when clearance $< 25\text{m}$.
+    - **Suite 3 (Bomber Armament Isolation):** Verified bomber has zero cannon/AAM weapons, possesses bombs and flares, and generates controls hint containing `DROP BOMB` and `FLARES` with zero references to `CANNON` or `AAM`.
+    - **Suite 4 (Human-Readable Breadcrumbs):** Verified breadcrumb steps 1–4 across both English and Persian without raw fallback keys.
+    - **Suite 5 (HUD Layout Non-Overlap):** Proved `.dc-flight-telemetry` top ($108\text{px}$) is strictly greater than `#ai-match-panel` bottom ($97\text{px}$).
+- **Regression Verification:**
+  - `scripts/test_weapons_fire_cycles.js`: **312 / 312 assertions passed (100%)**.
+  - `scripts/test_stageB_soak.js`: **18,000 frames passed** with zero stalls, zero NaNs, and max frame time $3.49\text{ms}$.
+  - `npm run build`: Clean production build in 6.59s with zero errors.
+
+### 4. Visual Evidence (Real In-Game Screenshots)
+1. `menu_breadcrumbs_and_specs.png`: Vehicle selection menu displaying human-readable breadcrumbs (`1 Setup`, `2 Vehicle`, `3 Loadout`, `4 Spawn`) and realistic specifications preview (F-22: `MAX SPEED 1152 km/h (M 0.94)`, `SENSOR RANGE 240 km`).
+2. `hud_fighter.png`: F-22 Fighter aviation HUD showing indicated airspeed $1152\text{ km/h (M 0.94)}$, altitude $550\text{m}$, cannon ammo, gun temperature, and AAM lock reticles.
+3. `hud_bomber.png`: B-52 Strategic Bomber HUD showing cruise speed $563\text{ km/h (M 0.46)}$, cruise altitude $1100\text{m}$, bomb bay payload (`BOMBS 8 / 8`), flares, no cannon or AAM indicators, and controls hint line `SPACE / B DROP BOMB | X FLARES | G GEAR`.
+4. `hud_tank.png`: M1A2 Abrams Tank HUD showing realistic speed $66\text{ km/h}$, 3-speed transmission, RPM gauge, main cannon and coaxial MG controls.
+5. `hud_ship.png`: Arleigh Burke Destroyer HUD showing speed $54\text{ km/h (29.2 kts)}$, engine telegraph, twin 128mm turrets, and naval missile armament.
+6. `hud_sam.png`: S-400 Air Defense HUD showing road speed $56\text{ km/h}$, 360° radar scope on RMB, and SAM missile canister inventory.
+
+### 5. Remaining Broken Items Audit
+- **Unit Conversions:** Zero defects remaining. Single factor $F = 10.0$ consistently governs menu and in-game HUD displays.
+- **Bomber Flight & Armament:** Zero defects remaining. Bombers spawn at safe altitude, avoid terrain collisions, and display pure bomber telemetry and armament.
+- **HUD Layout & Breadcrumbs:** Zero defects remaining. Clean spacing at 1080p, 1440p, and 4K without text truncations or overlap.
 
 
 

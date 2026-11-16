@@ -259,7 +259,9 @@ export class Unit {
     }
 
     // Fighter & Bomber flight dynamics
-    if (this.type === 'fighter' || this.type === 'bomber') {
+    const isAirVehicle = (this.domain === 'air' || this.type === 'fighter' || this.type === 'bomber' || this.baseClass === 'fighter' || this.baseClass === 'bomber');
+    if (isAirVehicle) {
+      const isBomber = (this.baseClass === 'bomber' || this.type === 'bomber');
       const cfg = this.directControlConfig || {};
       this.throttlePercent = 100;
       this.isWepActive = false;
@@ -269,14 +271,14 @@ export class Unit {
       this.isCrashed = false;
       this.gunHeat = 0;
       this.isGunJammed = false;
-      this.ammo = cfg.cannonRounds || (this.type === 'bomber' ? 0 : 400);
-      this.maxAmmo = cfg.cannonRounds || (this.type === 'bomber' ? 0 : 400);
-      this.selectedAamIndex = (this.type === 'bomber') ? -1 : 1; // AIM-9 heat seeker (slot 2)
-      this.selectedAgIndex = (this.type === 'bomber') ? 0 : 5;  // 2000lb heavy bomb (slot 6)
-      this.airCruisingAltitude = spec.cruiseAltitude || phys.cruiseAltitude || (this.type === 'bomber' ? 110.0 : 55.0);
-      this.flightCeiling = spec.flightCeiling || phys.ceiling || (this.type === 'bomber' ? 200.0 : 120.0);
-      this.maxG = spec.maxG || phys.maxG || (this.type === 'bomber' ? 3.0 : 9.0);
-      this.speed = (cfg.cruiseSpeed || (this.type === 'bomber' ? 24.0 : 32.0)) * this.worldSpeedScale;
+      this.ammo = cfg.cannonRounds || (isBomber ? 0 : 400);
+      this.maxAmmo = cfg.cannonRounds || (isBomber ? 0 : 400);
+      this.selectedAamIndex = isBomber ? -1 : 1; // AIM-9 heat seeker (slot 2)
+      this.selectedAgIndex = isBomber ? 0 : 5;  // 2000lb heavy bomb (slot 6)
+      this.airCruisingAltitude = spec.cruiseAltitude || phys.cruiseAltitude || (isBomber ? 120.0 : 55.0);
+      this.flightCeiling = spec.flightCeiling || phys.ceiling || (isBomber ? 220.0 : 120.0);
+      this.maxG = spec.maxG || phys.maxG || (isBomber ? 3.0 : 9.0);
+      this.speed = (cfg.cruiseSpeed || (isBomber ? 24.0 : 32.0)) * this.worldSpeedScale;
       this.flaresAllowed = spec.flaresAllowed !== undefined ? spec.flaresAllowed : (phys.flaresAllowed !== undefined ? phys.flaresAllowed : true);
       this.flares = 16;
       this.maxFlares = 16;
@@ -302,8 +304,8 @@ export class Unit {
       this.gearState = isSpawnOnGround ? 'DOWN' : 'UP';
       this.gearProgress = isSpawnOnGround ? 0.0 : 1.0; // 0.0 = fully extended (DOWN), 1.0 = fully stowed (UP)
       this.gearOverspeed = false;
-      this.gearDragFactor = spec.gearDragFactor || phys.gearDragFactor || (this.type === 'bomber' ? 0.45 : 0.40);
-      this.gearMaxSpeed = (spec.gearMaxSpeed || phys.gearMaxSpeed || (this.type === 'bomber' ? 22.0 : 28.0)) * this.worldSpeedScale;
+      this.gearDragFactor = spec.gearDragFactor || phys.gearDragFactor || (isBomber ? 0.45 : 0.40);
+      this.gearMaxSpeed = (spec.gearMaxSpeed || phys.gearMaxSpeed || (isBomber ? 22.0 : 28.0)) * this.worldSpeedScale;
 
       // Bomb Bay Doors State Machine (for Bombers & internal weapon bays)
       this.bayDoorOpen = false;
@@ -716,9 +718,10 @@ export class Unit {
         return { y: this.isDirectControlled ? this.position.y : targetY, pitch: this.pitch || 0, roll: this.roll || 0 };
       }
 
-      const defaultCruise = (this.type === 'bomber' || this.baseClass === 'bomber') ? 110.0 : 55.0;
+      const defaultCruise = (this.type === 'bomber' || this.baseClass === 'bomber') ? 120.0 : 55.0;
       const targetAltitude = this.airCruisingAltitude || (surfaceH + defaultCruise);
-      const cruiseY = Math.min(ceiling - 5.0, Math.max(surfaceH + 25.0, targetAltitude));
+      const minClearance = (this.type === 'bomber' || this.baseClass === 'bomber') ? 45.0 : 25.0;
+      const cruiseY = Math.min(ceiling - 5.0, Math.max(surfaceH + minClearance, targetAltitude));
       return { y: this.isDirectControlled ? this.position.y : cruiseY, pitch: this.pitch || 0, roll: this.roll || 0 };
     }
 
