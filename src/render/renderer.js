@@ -1412,7 +1412,8 @@ export class GameRenderer {
               const spd = unit.speed || 0;
               updateFighterGear(modelGroup.userData.gearData, spd, alt, 0.016);
             }
-            if (modelGroup.userData.afterburner) {
+            const abs = modelGroup.userData.afterburners || (modelGroup.userData.afterburner ? [modelGroup.userData.afterburner] : []);
+            if (abs.length > 0) {
               let throttle = 0.8;
               let isWep = false;
               if (unit.directCommand && unit.directCommand.throttle !== undefined) {
@@ -1424,7 +1425,9 @@ export class GameRenderer {
               } else {
                 throttle = Math.min(1.0, (unit.speed || 16) / 24);
               }
-              updateAfterburner(modelGroup.userData.afterburner, throttle, isWep, 0.016);
+              for (let i = 0; i < abs.length; i++) {
+                updateAfterburner(abs[i], throttle, isWep, 0.016);
+              }
             }
           }
 

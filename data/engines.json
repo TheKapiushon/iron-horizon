@@ -1,0 +1,2668 @@
+{
+  "metadata": {
+    "generatedAt": "2026-11-16T12:25:42.235Z",
+    "schemaVersion": "1.0.0",
+    "description": "Physical engine and exhaust nozzle specifications per model (nozzleCount, nozzle positions, radius, direction, hasAfterburner, nozzleShape, exhaustEffect)",
+    "nozzleShapes": [
+      "circular",
+      "rectangular",
+      "slot"
+    ],
+    "exhaustEffects": [
+      "afterburner",
+      "smoke_shimmer",
+      "heat_shimmer_only",
+      "diesel_exhaust"
+    ]
+  },
+  "models": {
+    "s-400": {
+      "modelId": "s-400",
+      "name": "S-400 Triumf TEL (5P85TE2) Heavy Chassis Diesel Engine",
+      "force": "air_defense",
+      "category": "sam",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "position": {
+            "x": 1.302,
+            "y": 1.064,
+            "z": -3.375
+          },
+          "radius": 0.18,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "tu-160": {
+      "modelId": "tu-160",
+      "name": "4x Kuznetsov NK-32 Afterburning Turbofans",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 4,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 6.2,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l1",
+          "name": "Left Nacelle Inner",
+          "position": {
+            "x": 2.45,
+            "y": -0.8,
+            "z": -10.8
+          },
+          "radius": 0.52,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_l2",
+          "name": "Left Nacelle Outer",
+          "position": {
+            "x": 3.55,
+            "y": -0.8,
+            "z": -10.8
+          },
+          "radius": 0.52,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r1",
+          "name": "Right Nacelle Inner",
+          "position": {
+            "x": -2.45,
+            "y": -0.8,
+            "z": -10.8
+          },
+          "radius": 0.52,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r2",
+          "name": "Right Nacelle Outer",
+          "position": {
+            "x": -3.55,
+            "y": -0.8,
+            "z": -10.8
+          },
+          "radius": 0.52,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "tu-22": {
+      "modelId": "tu-22",
+      "name": "2x Kuznetsov NK-25 Afterburning Turbofans",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.8,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 1.15,
+            "y": 0.65,
+            "z": -13.2
+          },
+          "radius": 0.5,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -1.15,
+            "y": 0.65,
+            "z": -13.2
+          },
+          "radius": 0.5,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "tu-95": {
+      "modelId": "tu-95",
+      "name": "4x Kuznetsov NK-12MV Turboprops with Contra-Rotating Propellers",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 4,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "nozzle_nacelle_l1",
+          "name": "Inboard Left Nacelle Exhaust",
+          "position": {
+            "x": 7.2,
+            "y": 0.4,
+            "z": -3.1
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_l2",
+          "name": "Outboard Left Nacelle Exhaust",
+          "position": {
+            "x": 13.8,
+            "y": 0.6,
+            "z": -6.4
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_r1",
+          "name": "Inboard Right Nacelle Exhaust",
+          "position": {
+            "x": -7.2,
+            "y": 0.4,
+            "z": -3.1
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_r2",
+          "name": "Outboard Right Nacelle Exhaust",
+          "position": {
+            "x": -13.8,
+            "y": 0.6,
+            "z": -6.4
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "mig-21": {
+      "modelId": "mig-21",
+      "name": "Tumansky R-25-300 Afterburning Turbojet",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.2,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Centerline Nozzle",
+          "position": {
+            "x": 0,
+            "y": 0.05,
+            "z": -6.9
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "mig-23": {
+      "modelId": "mig-23",
+      "name": "Khachaturov R-35-300 Afterburning Turbojet",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.6,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Centerline Nozzle",
+          "position": {
+            "x": 0,
+            "y": 0.08,
+            "z": -7.8
+          },
+          "radius": 0.48,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "mig-29": {
+      "modelId": "mig-29",
+      "name": "2x Klimov RD-33 Afterburning Turbofans",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.8,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 1.05,
+            "y": 0,
+            "z": -7.95
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -1.05,
+            "y": 0,
+            "z": -7.95
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "su-27": {
+      "modelId": "su-27",
+      "name": "2x Saturn AL-31F Afterburning Turbofans",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.3,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 1.25,
+            "y": -0.02,
+            "z": -10.35
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -1.25,
+            "y": -0.02,
+            "z": -10.35
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "su-35": {
+      "modelId": "su-35",
+      "name": "2x Saturn AL-41F1S Thrust-Vectoring Turbofans",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.4,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left TVC Engine Nozzle",
+          "position": {
+            "x": 1.25,
+            "y": -0.02,
+            "z": -10.4
+          },
+          "radius": 0.46,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right TVC Engine Nozzle",
+          "position": {
+            "x": -1.25,
+            "y": -0.02,
+            "z": -10.4
+          },
+          "radius": 0.46,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "su-57": {
+      "modelId": "su-57",
+      "name": "2x NPO Saturn AL-41F1 / Izdeliye 30 3D TVC Turbofans",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.5,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left 3D TVC Nozzle",
+          "position": {
+            "x": 1.35,
+            "y": -0.05,
+            "z": -9.45
+          },
+          "radius": 0.46,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right 3D TVC Nozzle",
+          "position": {
+            "x": -1.35,
+            "y": -0.05,
+            "z": -9.45
+          },
+          "radius": 0.46,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "charles_de_gaulle_aircraft_carrier": {
+      "modelId": "charles_de_gaulle_aircraft_carrier",
+      "name": "Charles de Gaulle Aircraft Carrier Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "carrier",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 57,
+            "z": 20.92
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 55.2,
+            "z": -31.38
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "kirov-class_cruiser": {
+      "modelId": "kirov-class_cruiser",
+      "name": "Kirov-class Battlecruiser Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "cruiser",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 56.05,
+            "z": 20.16
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 54.28,
+            "z": -30.24
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "sovremenny-class_destroyer": {
+      "modelId": "sovremenny-class_destroyer",
+      "name": "Sovremenny-class Destroyer Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "destroyer",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 39.9,
+            "z": 12.48
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 38.64,
+            "z": -18.72
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "steregushchiy_class_corvette": {
+      "modelId": "steregushchiy_class_corvette",
+      "name": "Steregushchiy-class Corvette Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "corvette",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 23.75,
+            "z": 8.36
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 23,
+            "z": -12.54
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "russian_tank_kv-122_prototype": {
+      "modelId": "russian_tank_kv-122_prototype",
+      "name": "KV-122 Heavy Tank Prototype Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.215,
+            "z": -3.2399999999999998
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "russian_tank_kv-1s": {
+      "modelId": "russian_tank_kv-1s",
+      "name": "KV-1S Heavy Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.1880000000000002,
+            "z": -3.2399999999999998
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "russian_tank_kv1_up-_armored": {
+      "modelId": "russian_tank_kv1_up-_armored",
+      "name": "KV-1 Ekranami Heavy Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.2195,
+            "z": -3.2399999999999998
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "patriot": {
+      "modelId": "patriot",
+      "name": "MIM-104 Patriot M901 TEL Heavy Chassis Diesel Engine",
+      "force": "air_defense",
+      "category": "sam",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "position": {
+            "x": 1.176,
+            "y": 1.0080000000000002,
+            "z": -2.5
+          },
+          "radius": 0.18,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "b-52": {
+      "modelId": "b-52",
+      "name": "8x Pratt & Whitney TF33-P-3 Turbofans in 4 Twin Underwing Pods",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 8,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "nozzle_pod1_l1",
+          "name": "Inboard Left Pod (Inner)",
+          "position": {
+            "x": 10.15,
+            "y": -2.25,
+            "z": -1.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_l2",
+          "name": "Inboard Left Pod (Outer)",
+          "position": {
+            "x": 10.95,
+            "y": -2.25,
+            "z": -1.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_l3",
+          "name": "Outboard Left Pod (Inner)",
+          "position": {
+            "x": 17.85,
+            "y": -1.85,
+            "z": -4.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_l4",
+          "name": "Outboard Left Pod (Outer)",
+          "position": {
+            "x": 18.65,
+            "y": -1.85,
+            "z": -4.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod3_r1",
+          "name": "Inboard Right Pod (Inner)",
+          "position": {
+            "x": -10.15,
+            "y": -2.25,
+            "z": -1.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod3_r2",
+          "name": "Inboard Right Pod (Outer)",
+          "position": {
+            "x": -10.95,
+            "y": -2.25,
+            "z": -1.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod4_r3",
+          "name": "Outboard Right Pod (Inner)",
+          "position": {
+            "x": -17.85,
+            "y": -1.85,
+            "z": -4.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod4_r4",
+          "name": "Outboard Right Pod (Outer)",
+          "position": {
+            "x": -18.65,
+            "y": -1.85,
+            "z": -4.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "b1": {
+      "modelId": "b1",
+      "name": "4x General Electric F101-GE-102 Afterburning Turbofans",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 4,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.6,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l1",
+          "name": "Left Nacelle Inner",
+          "position": {
+            "x": 2.15,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_l2",
+          "name": "Left Nacelle Outer",
+          "position": {
+            "x": 3.05,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r1",
+          "name": "Right Nacelle Inner",
+          "position": {
+            "x": -2.15,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r2",
+          "name": "Right Nacelle Outer",
+          "position": {
+            "x": -3.05,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "b2": {
+      "modelId": "b2",
+      "name": "4x General Electric F118-GE-100 Non-Afterburning Turbofans (Buried Stealth Installation)",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "slot",
+      "exhaustEffect": "heat_shimmer_only",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "slot_exhaust_l",
+          "name": "Left Upper-Surface Stealth Exhaust Slot",
+          "position": {
+            "x": 3.65,
+            "y": 0.72,
+            "z": -4.1
+          },
+          "radius": 0.35,
+          "width": 1.6,
+          "height": 0.2,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "slot"
+        },
+        {
+          "id": "slot_exhaust_r",
+          "name": "Right Upper-Surface Stealth Exhaust Slot",
+          "position": {
+            "x": -3.65,
+            "y": 0.72,
+            "z": -4.1
+          },
+          "radius": 0.35,
+          "width": 1.6,
+          "height": 0.2,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "slot"
+        }
+      ]
+    },
+    "f-4": {
+      "modelId": "f-4",
+      "name": "2x General Electric J79-GE-17 Turbojets",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.8,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 0.85,
+            "y": -0.15,
+            "z": -8.6
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -0.85,
+            "y": -0.15,
+            "z": -8.6
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "f-5": {
+      "modelId": "f-5",
+      "name": "2x General Electric J85-GE-21 Turbojets",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 3.8,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 0.52,
+            "y": 0.02,
+            "z": -6.75
+          },
+          "radius": 0.32,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -0.52,
+            "y": 0.02,
+            "z": -6.75
+          },
+          "radius": 0.32,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "f-15": {
+      "modelId": "f-15",
+      "name": "2x Pratt & Whitney F100-PW-229 Turbofans",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 1.1,
+            "y": 0.05,
+            "z": -8.95
+          },
+          "radius": 0.44,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -1.1,
+            "y": 0.05,
+            "z": -8.95
+          },
+          "radius": 0.44,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "f-16": {
+      "modelId": "f-16",
+      "name": "General Electric F110-GE-129 Turbofan",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.5,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Main Centerline Exhaust Nozzle",
+          "position": {
+            "x": 0,
+            "y": 0.05,
+            "z": -7.1
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "f-18": {
+      "modelId": "f-18",
+      "name": "2x General Electric F404-GE-402 Turbofans",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.6,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 0.72,
+            "y": 0.02,
+            "z": -7.9
+          },
+          "radius": 0.4,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -0.72,
+            "y": 0.02,
+            "z": -7.9
+          },
+          "radius": 0.4,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "f-22": {
+      "modelId": "f-22",
+      "name": "2x Pratt & Whitney F119-PW-100 2D Vectoring Turbofans",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "rectangular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.2,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left 2D Stealth Vectoring Nozzle",
+          "position": {
+            "x": 1.15,
+            "y": 0.08,
+            "z": -8.85
+          },
+          "radius": 0.44,
+          "width": 0.88,
+          "height": 0.46,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "rectangular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right 2D Stealth Vectoring Nozzle",
+          "position": {
+            "x": -1.15,
+            "y": 0.08,
+            "z": -8.85
+          },
+          "radius": 0.44,
+          "width": 0.88,
+          "height": 0.46,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "rectangular"
+        }
+      ]
+    },
+    "f-35": {
+      "modelId": "f-35",
+      "name": "Pratt & Whitney F135-PW-100/600",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.8,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Main Vectoring Nozzle",
+          "position": {
+            "x": 0,
+            "y": 0.15,
+            "z": -7.45
+          },
+          "radius": 0.48,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "uss_nimitz_cvn-68_aircraft_carrier": {
+      "modelId": "uss_nimitz_cvn-68_aircraft_carrier",
+      "name": "USS Nimitz (CVN-68) Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "carrier",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 69.35,
+            "z": 26.624000000000002
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 67.16,
+            "z": -39.936
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "brandenburg_class_frigate": {
+      "modelId": "brandenburg_class_frigate",
+      "name": "Brandenburg-class Frigate Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "frigate",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 33.25,
+            "z": 11.120000000000001
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 32.2,
+            "z": -16.68
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "makin-island": {
+      "modelId": "makin-island",
+      "name": "USS Makin Island (Duplicate Destroyer) Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "destroyer",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 53.199999999999996,
+            "z": 20.56
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 51.52,
+            "z": -30.84
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "roose-type-054a_class_frigate": {
+      "modelId": "roose-type-054a_class_frigate",
+      "name": "Type 054A Frigate Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "frigate",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 33.25,
+            "z": 10.72
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 32.2,
+            "z": -16.08
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "chieftain_mk-5": {
+      "modelId": "chieftain_mk-5",
+      "name": "Chieftain Mk 5 Main Battle Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.305,
+            "z": -3.5999999999999996
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "is-7_heavy_tank": {
+      "modelId": "is-7_heavy_tank",
+      "name": "IS-7 Heavy Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.116,
+            "z": -3.552
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "t29_heavy_tank": {
+      "modelId": "t29_heavy_tank",
+      "name": "T29 Heavy Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.4400000000000002,
+            "z": -3.6479999999999997
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "m1a2_abrams": {
+      "modelId": "m1a2_abrams",
+      "name": "M1A2 Abrams Main Battle Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.098,
+            "z": -4.704
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "m1128_stryker": {
+      "modelId": "m1128_stryker",
+      "name": "M1128 Stryker Mobile Gun System Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.1880000000000002,
+            "z": -3.336
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "leopard_2a7v": {
+      "modelId": "leopard_2a7v",
+      "name": "Leopard 2A7V Main Battle Tank (Allied NATO) Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.125,
+            "z": -4.656
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "a-10": {
+      "modelId": "a-10",
+      "name": "2x General Electric TF34-GE-100A High-Bypass Turbofans",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "nozzle_nacelle_l",
+          "name": "Left Nacelle Exhaust",
+          "position": {
+            "x": 1.85,
+            "y": 1.15,
+            "z": -3.4
+          },
+          "radius": 0.48,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_r",
+          "name": "Right Nacelle Exhaust",
+          "position": {
+            "x": -1.85,
+            "y": 1.15,
+            "z": -3.4
+          },
+          "radius": 0.48,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "arleigh_burke_destroyer": {
+      "modelId": "arleigh_burke_destroyer",
+      "name": "Arleigh Burke Guided Missile Destroyer (DDG) Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "ship",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 42.75,
+            "z": 12.4
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 41.4,
+            "z": -18.599999999999998
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "avenger_shorad": {
+      "modelId": "avenger_shorad",
+      "name": "AN/TWQ-1 Avenger SHORAD Air Defense System Heavy Chassis Diesel Engine",
+      "force": "air_defense",
+      "category": "sam",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "position": {
+            "x": 0.9156000000000001,
+            "y": 0.7392000000000001,
+            "z": -1.2375
+          },
+          "radius": 0.18,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "t-90m": {
+      "modelId": "t-90m",
+      "name": "T-90M Proryv Main Battle Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 0.9990000000000001,
+            "z": -4.56
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "t-14_armata": {
+      "modelId": "t-14_armata",
+      "name": "T-14 Armata Next-Gen Main Battle Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.4849999999999999,
+            "z": -5.184
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "admiral_gorshkov_frigate": {
+      "modelId": "admiral_gorshkov_frigate",
+      "name": "Admiral Gorshkov Guided Missile Frigate Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "ship",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 33.25,
+            "z": 10.8
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 32.2,
+            "z": -16.2
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "slava_class_cruiser": {
+      "modelId": "slava_class_cruiser",
+      "name": "Slava-class Guided Missile Cruiser Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "ship",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 39.9,
+            "z": 14.88
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 38.64,
+            "z": -22.32
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "pantsir_s1": {
+      "modelId": "pantsir_s1",
+      "name": "Pantsir-S1 SPAAG/SAM Air Defense System Heavy Chassis Diesel Engine",
+      "force": "air_defense",
+      "category": "sam",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "position": {
+            "x": 1.05,
+            "y": 1.064,
+            "z": -2.125
+          },
+          "radius": 0.18,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "b-2": {
+      "modelId": "b-2",
+      "name": "4x General Electric F118-GE-100 Non-Afterburning Turbofans (Buried Stealth Installation)",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "slot",
+      "exhaustEffect": "heat_shimmer_only",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "slot_exhaust_l",
+          "name": "Left Upper-Surface Stealth Exhaust Slot",
+          "position": {
+            "x": 3.65,
+            "y": 0.72,
+            "z": -4.1
+          },
+          "radius": 0.35,
+          "width": 1.6,
+          "height": 0.2,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "slot"
+        },
+        {
+          "id": "slot_exhaust_r",
+          "name": "Right Upper-Surface Stealth Exhaust Slot",
+          "position": {
+            "x": -3.65,
+            "y": 0.72,
+            "z": -4.1
+          },
+          "radius": 0.35,
+          "width": 1.6,
+          "height": 0.2,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "slot"
+        }
+      ]
+    },
+    "b-1b": {
+      "modelId": "b-1b",
+      "name": "4x General Electric F101-GE-102 Afterburning Turbofans",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 4,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.6,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l1",
+          "name": "Left Nacelle Inner",
+          "position": {
+            "x": 2.15,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_l2",
+          "name": "Left Nacelle Outer",
+          "position": {
+            "x": 3.05,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r1",
+          "name": "Right Nacelle Inner",
+          "position": {
+            "x": -2.15,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r2",
+          "name": "Right Nacelle Outer",
+          "position": {
+            "x": -3.05,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "b1b": {
+      "modelId": "b1b",
+      "name": "4x General Electric F101-GE-102 Afterburning Turbofans",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 4,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.6,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l1",
+          "name": "Left Nacelle Inner",
+          "position": {
+            "x": 2.15,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_l2",
+          "name": "Left Nacelle Outer",
+          "position": {
+            "x": 3.05,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r1",
+          "name": "Right Nacelle Inner",
+          "position": {
+            "x": -2.15,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r2",
+          "name": "Right Nacelle Outer",
+          "position": {
+            "x": -3.05,
+            "y": -0.65,
+            "z": -7.5
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "tu-22m": {
+      "modelId": "tu-22m",
+      "name": "2x Kuznetsov NK-25 Afterburning Turbofans",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.8,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 1.15,
+            "y": 0.65,
+            "z": -13.2
+          },
+          "radius": 0.5,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -1.15,
+            "y": 0.65,
+            "z": -13.2
+          },
+          "radius": 0.5,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "tu22m": {
+      "modelId": "tu22m",
+      "name": "2x Kuznetsov NK-25 Afterburning Turbofans",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 5.8,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": 1.15,
+            "y": 0.65,
+            "z": -13.2
+          },
+          "radius": 0.5,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": -1.15,
+            "y": 0.65,
+            "z": -13.2
+          },
+          "radius": 0.5,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "f35": {
+      "modelId": "f35",
+      "name": "Pratt & Whitney F135-PW-100/600",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.8,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Main Vectoring Nozzle",
+          "position": {
+            "x": 0,
+            "y": 0.15,
+            "z": -7.45
+          },
+          "radius": 0.48,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "fighter": {
+      "modelId": "fighter",
+      "name": "General Electric F110-GE-129 Turbofan",
+      "force": "air",
+      "category": "fighter",
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzleShape": "circular",
+      "exhaustEffect": "afterburner",
+      "flameLength": 4.5,
+      "afterburnerThreshold": 0.85,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Main Centerline Exhaust Nozzle",
+          "position": {
+            "x": 0,
+            "y": 0.05,
+            "z": -7.1
+          },
+          "radius": 0.45,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "bomber": {
+      "modelId": "bomber",
+      "name": "8x Pratt & Whitney TF33-P-3 Turbofans in 4 Twin Underwing Pods",
+      "force": "air",
+      "category": "bomber",
+      "nozzleCount": 8,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "nozzle_pod1_l1",
+          "name": "Inboard Left Pod (Inner)",
+          "position": {
+            "x": 10.15,
+            "y": -2.25,
+            "z": -1.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_l2",
+          "name": "Inboard Left Pod (Outer)",
+          "position": {
+            "x": 10.95,
+            "y": -2.25,
+            "z": -1.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_l3",
+          "name": "Outboard Left Pod (Inner)",
+          "position": {
+            "x": 17.85,
+            "y": -1.85,
+            "z": -4.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_l4",
+          "name": "Outboard Left Pod (Outer)",
+          "position": {
+            "x": 18.65,
+            "y": -1.85,
+            "z": -4.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod3_r1",
+          "name": "Inboard Right Pod (Inner)",
+          "position": {
+            "x": -10.15,
+            "y": -2.25,
+            "z": -1.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod3_r2",
+          "name": "Inboard Right Pod (Outer)",
+          "position": {
+            "x": -10.95,
+            "y": -2.25,
+            "z": -1.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod4_r3",
+          "name": "Outboard Right Pod (Inner)",
+          "position": {
+            "x": -17.85,
+            "y": -1.85,
+            "z": -4.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod4_r4",
+          "name": "Outboard Right Pod (Outer)",
+          "position": {
+            "x": -18.65,
+            "y": -1.85,
+            "z": -4.4
+          },
+          "radius": 0.38,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "tank": {
+      "modelId": "tank",
+      "name": "M1A2 Abrams Main Battle Tank Main Diesel/Gas Turbine Powerplant",
+      "force": "land",
+      "category": "tank",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "position": {
+            "x": 0,
+            "y": 1.098,
+            "z": -4.704
+          },
+          "radius": 0.28,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "sam_long": {
+      "modelId": "sam_long",
+      "name": "S-400 Triumf TEL (5P85TE2) Heavy Chassis Diesel Engine",
+      "force": "air_defense",
+      "category": "sam",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "position": {
+            "x": 1.302,
+            "y": 1.064,
+            "z": -3.375
+          },
+          "radius": 0.18,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "sam_medium": {
+      "modelId": "sam_medium",
+      "name": "MIM-104 Patriot M901 TEL Heavy Chassis Diesel Engine",
+      "force": "air_defense",
+      "category": "sam",
+      "nozzleCount": 1,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "diesel_exhaust",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "position": {
+            "x": 1.176,
+            "y": 1.0080000000000002,
+            "z": -2.5
+          },
+          "radius": 0.18,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    },
+    "ship": {
+      "modelId": "ship",
+      "name": "Kirov-class Battlecruiser Marine Propulsion Gas Turbines / Nuclear Boilers",
+      "force": "sea",
+      "category": "cruiser",
+      "nozzleCount": 2,
+      "hasAfterburner": false,
+      "nozzleShape": "circular",
+      "exhaustEffect": "smoke_shimmer",
+      "flameLength": 0,
+      "afterburnerThreshold": 1,
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 56.05,
+            "z": 20.16
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "position": {
+            "x": 0,
+            "y": 54.28,
+            "z": -30.24
+          },
+          "radius": 1.2,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  }
+}

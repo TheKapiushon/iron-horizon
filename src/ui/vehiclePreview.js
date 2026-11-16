@@ -264,17 +264,9 @@ export class VehiclePreview {
 
     afterburners.forEach(ab => {
       if (this.afterburnerActive) {
-        ab.group.visible = true;
         updateAfterburner(ab, 1.1, true, 0.016);
       } else {
-        ab.group.visible = false;
         updateAfterburner(ab, 0.0, false, 0.016);
-      }
-    });
-
-    this.currentMesh.traverse(child => {
-      if (child.name === 'afterburner') {
-        child.visible = this.afterburnerActive;
       }
     });
   }

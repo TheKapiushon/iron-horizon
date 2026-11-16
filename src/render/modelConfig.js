@@ -11,9 +11,10 @@ import modelsCatalog from '../../data/models.json' assert { type: 'json' };
 import realDimensionsCatalog from '../../data/real_dimensions.json' assert { type: 'json' };
 import weaponDimensionsCatalog from '../../data/weapon_dimensions.json' assert { type: 'json' };
 import hardpointsCatalog from '../../data/hardpoints.json' assert { type: 'json' };
+import enginesCatalog from '../../data/engines.json' assert { type: 'json' };
 import { METERS_PER_UNIT, metersToLocal, localToMeters } from '../core/constants.js';
 
-export { METERS_PER_UNIT, metersToLocal, localToMeters, realDimensionsCatalog, weaponDimensionsCatalog, hardpointsCatalog };
+export { METERS_PER_UNIT, metersToLocal, localToMeters, realDimensionsCatalog, weaponDimensionsCatalog, hardpointsCatalog, enginesCatalog };
 
 const u = unitsConfig.units || {};
 const cat = modelsCatalog.models || {};
@@ -118,8 +119,14 @@ Object.entries(cat).forEach(([id, m]) => {
     waterlineOffset: m.waterlineOffset || 0.0,
     targetLength: m.targetLength,
     nodeMap: m.nodeMap || {},
-    nozzles: m.nozzles || [],
-    hasAfterburner: m.hasAfterburner,
+    engines: enginesCatalog.models?.[id] || null,
+    nozzleCount: enginesCatalog.models?.[id]?.nozzleCount ?? (m.nozzles?.length || 0),
+    nozzles: enginesCatalog.models?.[id]?.nozzles || m.nozzles || [],
+    hasAfterburner: enginesCatalog.models?.[id]?.hasAfterburner !== undefined ? enginesCatalog.models[id].hasAfterburner : (m.hasAfterburner !== false),
+    nozzleShape: enginesCatalog.models?.[id]?.nozzleShape || 'circular',
+    exhaustEffect: enginesCatalog.models?.[id]?.exhaustEffect || ((enginesCatalog.models?.[id]?.hasAfterburner !== false) ? 'afterburner' : 'smoke_shimmer'),
+    flameLength: enginesCatalog.models?.[id]?.flameLength || 4.5,
+    afterburnerThreshold: enginesCatalog.models?.[id]?.afterburnerThreshold !== undefined ? enginesCatalog.models[id].afterburnerThreshold : 0.85,
     hardpoints: hardpointsCatalog.models?.[id]?.hardpoints || m.hardpoints || [],
     hasSeparableParts: m.hasSeparableParts,
     proceduralFallback: m.proceduralFallback,

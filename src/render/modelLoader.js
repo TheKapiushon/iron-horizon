@@ -5,214 +5,9 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { MODEL_CONFIG, getModelConfig, metersToLocal } from './modelConfig.js';
 import { ModelAnimationManager } from './modelAnimationManager.js';
 import { createFighterHardpointsVisual } from './weaponVisuals.js';
+import { createEngineNozzleVisual, updateEngineNozzleVisual, createAfterburnerEffect, updateAfterburner } from './engineVisuals.js';
 
-/**
- * Creates dynamic afterburner effect attached to Jet nozzle.
- * Features:
- * - Scaled to exact physical meters via metersToLocal(1.0, modelScale)
- * - Stretched emissive cones (outer flame + high-temp blue inner core)
- * - Mach shock diamonds along the supersonic exhaust plume
- * - Heat shimmer glow disk at nozzle orifice
- * - Dynamic flickering point light
- * - Animated spark/exhaust particle stream
- * - Default state: IDLE / OFF (visible = false, light intensity = 0)
- */
-export function createAfterburnerEffect(nozzleOffset = [0, 0, 0], nozzleDiameter = 0.85, flameLength = 4.5, modelScale = 1.0) {
-  const abGroup = new THREE.Group();
-  abGroup.name = 'afterburner';
-  abGroup.position.set(nozzleOffset[0], nozzleOffset[1], nozzleOffset[2]);
-  abGroup.scale.setScalar(metersToLocal(1.0, modelScale));
-  // Idle by default in preview and game spawn
-  abGroup.visible = false;
-
-  // 1. Outer Flame Cone (bright luminous orange/yellow)
-  const outerLength = flameLength;
-  const outerRadius = Math.max(0.18, nozzleDiameter * 0.48);
-  const outerGeo = new THREE.ConeGeometry(outerRadius, outerLength, 16, 1, true);
-  outerGeo.rotateX(-Math.PI * 0.5); // Tip points backward along -Z
-  outerGeo.translate(0, 0, -outerLength * 0.5);
-
-  const outerMat = new THREE.MeshBasicMaterial({
-    color: 0xff6600,
-    transparent: true,
-    opacity: 0.85,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    depthWrite: false
-  });
-  const outerCone = new THREE.Mesh(outerGeo, outerMat);
-  outerCone.name = 'outerCone';
-  abGroup.add(outerCone);
-
-  // 2. Inner Core Cone (electric blue/cyan high-temperature core)
-  const innerLength = flameLength * 0.65;
-  const innerRadius = outerRadius * 0.5;
-  const innerGeo = new THREE.ConeGeometry(innerRadius, innerLength, 16, 1, true);
-  innerGeo.rotateX(-Math.PI * 0.5);
-  innerGeo.translate(0, 0, -innerLength * 0.5);
-
-  const innerMat = new THREE.MeshBasicMaterial({
-    color: 0x44ddff,
-    transparent: true,
-    opacity: 0.95,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    depthWrite: false
-  });
-  const innerCone = new THREE.Mesh(innerGeo, innerMat);
-  innerCone.name = 'innerCone';
-  abGroup.add(innerCone);
-
-  // 3. Shock Diamonds (Mach Disks inside supersonic jet exhaust)
-  const shockDisks = [];
-  const diskGeo = new THREE.RingGeometry(innerRadius * 0.2, innerRadius * 0.85, 12);
-  diskGeo.rotateX(Math.PI * 0.5);
-  const diskMat = new THREE.MeshBasicMaterial({
-    color: 0xccffff,
-    transparent: true,
-    opacity: 0.85,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    depthWrite: false
-  });
-  [-flameLength * 0.18, -flameLength * 0.38, -flameLength * 0.58, -flameLength * 0.78].forEach(zPos => {
-    const disk = new THREE.Mesh(diskGeo, diskMat);
-    disk.position.set(0, 0, zPos);
-    abGroup.add(disk);
-    shockDisks.push(disk);
-  });
-
-  // 4. Heat Shimmer Glow Disk at nozzle orifice
-  const glowGeo = new THREE.CircleGeometry(nozzleDiameter * 0.5, 16);
-  glowGeo.rotateX(Math.PI);
-  const glowMat = new THREE.MeshBasicMaterial({
-    color: 0xffaa00,
-    transparent: true,
-    opacity: 0.7,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  const glowDisk = new THREE.Mesh(glowGeo, glowMat);
-  glowDisk.position.set(0, 0, -0.05);
-  abGroup.add(glowDisk);
-
-  // 5. Dynamic Flickering Point Light (idle = 0 intensity)
-  const flameLight = new THREE.PointLight(0xff7722, 0.0, 15.0);
-  flameLight.name = 'flameLight';
-  flameLight.position.set(0, 0, -flameLength * 0.35);
-  abGroup.add(flameLight);
-
-  // 6. Particle System (embers / exhaust sparks)
-  const particleCount = 24;
-  const pGeo = new THREE.BufferGeometry();
-  const pPositions = new Float32Array(particleCount * 3);
-  const pVelocities = [];
-
-  for (let i = 0; i < particleCount; i++) {
-    pPositions[i * 3] = (Math.random() - 0.5) * 0.15;
-    pPositions[i * 3 + 1] = (Math.random() - 0.5) * 0.15;
-    pPositions[i * 3 + 2] = -Math.random() * flameLength;
-
-    pVelocities.push({
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      vz: -10.0 - Math.random() * 14.0,
-      life: Math.random() * 0.25,
-      maxLife: 0.25
-    });
-  }
-
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-  const pMat = new THREE.PointsMaterial({
-    color: 0xffbb44,
-    size: 0.25,
-    transparent: true,
-    opacity: 0.8,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  const particles = new THREE.Points(pGeo, pMat);
-  abGroup.add(particles);
-
-  return {
-    group: abGroup,
-    outerCone,
-    innerCone,
-    shockDisks,
-    glowDisk,
-    flameLight,
-    particles,
-    pPositions,
-    pVelocities,
-    flameLength
-  };
-}
-
-/**
- * Updates afterburner effect intensity, flame stretch, flicker, and exhaust particles.
- */
-export function updateAfterburner(abData, throttle, isWep, dt = 0.016) {
-  if (!abData || !abData.group) return;
-
-  const clampedThrottle = Math.max(0, Math.min(1.1, throttle !== undefined ? throttle : 0.0));
-
-  // Below 85% throttle and not in WEP (idle / cruise), afterburner flame is completely off
-  if (clampedThrottle < 0.85 && !isWep) {
-    abData.group.visible = false;
-    if (abData.flameLight) abData.flameLight.intensity = 0;
-    return;
-  }
-
-  abData.group.visible = true;
-
-  // WEP (110%) gives maximum elongation and electric heat intensity
-  const wepFactor = isWep ? 1.55 : (clampedThrottle > 1.0 ? 1.45 : clampedThrottle);
-
-  // Stretch cones based on throttle & WEP
-  const stretchZ = wepFactor * (0.85 + Math.random() * 0.15);
-  const stretchXY = 0.8 + wepFactor * 0.25;
-
-  abData.outerCone.scale.set(stretchXY, stretchXY, stretchZ);
-  abData.innerCone.scale.set(stretchXY * 0.9, stretchXY * 0.9, stretchZ * 1.15);
-
-  // Opacity & Color intensity
-  const baseAlpha = Math.min(1.0, 0.4 + wepFactor * 0.55);
-  abData.outerCone.material.opacity = baseAlpha;
-  abData.innerCone.material.opacity = Math.min(1.0, baseAlpha * 1.25);
-
-  // Flickering point light
-  const flicker = 0.8 + Math.random() * 0.4;
-  abData.flameLight.intensity = (isWep ? 3.6 : 1.8 * clampedThrottle) * flicker;
-  abData.flameLight.color.setHex(isWep ? 0x55ccff : 0xff7722);
-
-  // Shock diamonds visibility during high power
-  abData.shockDisks.forEach((disk, idx) => {
-    disk.visible = (clampedThrottle > 0.65);
-    disk.scale.setScalar(0.7 + wepFactor * 0.45 + Math.sin(performance.now() * 0.02 + idx) * 0.1);
-  });
-
-  // Glow shimmer
-  abData.glowDisk.scale.setScalar(0.8 + wepFactor * 0.35 + Math.random() * 0.12);
-
-  // Particles update
-  const posArr = abData.pPositions;
-  const vels = abData.pVelocities;
-  for (let i = 0; i < vels.length; i++) {
-    const v = vels[i];
-    v.life += dt;
-    if (v.life >= v.maxLife) {
-      v.life = 0;
-      posArr[i * 3] = (Math.random() - 0.5) * 0.12;
-      posArr[i * 3 + 1] = (Math.random() - 0.5) * 0.12;
-      posArr[i * 3 + 2] = -0.05;
-    } else {
-      posArr[i * 3] += v.vx * dt;
-      posArr[i * 3 + 1] += v.vy * dt;
-      posArr[i * 3 + 2] += v.vz * dt * (isWep ? 1.4 : 1.0);
-    }
-  }
-  abData.particles.geometry.attributes.position.needsUpdate = true;
-}
+export { createEngineNozzleVisual, updateEngineNozzleVisual, createAfterburnerEffect, updateAfterburner };
 
 /**
  * Updates landing gear state machine and folding animation.
@@ -467,36 +262,61 @@ class ModelLoader {
     }
 
     const isAir = (config.force === 'air') || config.category === 'fighter' || config.category === 'bomber' || key === 'fighter' || key === 'bomber';
-    if (isAir) {
-      // Nozzles and afterburner
-      const hasAb = (config.hasAfterburner !== false) && (config.category === 'fighter' || key === 'fighter' || (config.nozzles && config.nozzles.length > 0));
+    const hasEngineConfig = Boolean(config.engines || (config.nozzles && config.nozzles.length > 0) || isAir);
+    if (hasEngineConfig) {
+      const engineCfg = config.engines || {
+        hasAfterburner: config.hasAfterburner !== false,
+        flameLength: config.flameLength || 4.5,
+        afterburnerThreshold: config.afterburnerThreshold !== undefined ? config.afterburnerThreshold : 0.85,
+        nozzleShape: config.nozzleShape || 'circular',
+        exhaustEffect: config.exhaustEffect || ((config.hasAfterburner !== false) ? 'afterburner' : 'smoke_shimmer')
+      };
+
+      const rawNozzles = (config.nozzles && config.nozzles.length > 0)
+        ? config.nozzles
+        : (engineCfg.nozzles && engineCfg.nozzles.length > 0)
+          ? engineCfg.nozzles
+          : [{ id: 'nozzle_c', position: { x: 0, y: 0.05, z: -(config.targetLength ? config.targetLength * 0.48 : 2.05) }, radius: 0.45, shape: 'circular' }];
+
       const abInstances = [];
-      if (hasAb) {
-        const nozzles = (config.nozzles && config.nozzles.length > 0) ? config.nozzles : [
-          { id: 'nozzle_c', offset: [0, 0.05, -(config.targetLength ? config.targetLength * 0.48 : 2.05)], diameter: 0.95 }
-        ];
+      rawNozzles.forEach((nz, idx) => {
+        const nzId = nz.id || `nozzle_${idx}`;
+        const nozzleNode = new THREE.Group();
+        nozzleNode.name = `nozzleNode_${nzId}`;
 
-        nozzles.forEach((nz, idx) => {
-          const nozzleNode = new THREE.Group();
-          nozzleNode.name = `nozzleNode_${nz.id || idx}`;
-          // Offsets are stored in model-local space via metersToLocal
-          nozzleNode.position.set(
-            metersToLocal(nz.offset[0], modelScale),
-            metersToLocal(nz.offset[1], modelScale),
-            metersToLocal(nz.offset[2], modelScale)
-          );
+        // Support position as {x, y, z} or [x, y, z] or legacy offset [x, y, z]
+        let px = 0, py = 0, pz = 0;
+        if (nz.position) {
+          px = Array.isArray(nz.position) ? nz.position[0] : (nz.position.x || 0);
+          py = Array.isArray(nz.position) ? nz.position[1] : (nz.position.y || 0);
+          pz = Array.isArray(nz.position) ? nz.position[2] : (nz.position.z || 0);
+        } else if (nz.offset) {
+          px = nz.offset[0] || 0;
+          py = nz.offset[1] || 0;
+          pz = nz.offset[2] || 0;
+        }
 
-          // Engine effects are children of nozzle nodes and use metersToLocal
-          const abData = createAfterburnerEffect([0, 0, 0], nz.diameter || 0.85, 4.5, modelScale);
-          // Engines idle with no afterburner by default
-          abData.group.visible = false;
-          abData.flameLight.intensity = 0;
-          nozzleNode.add(abData.group);
+        // Parent nozzleNode positioned in scaled model local space
+        nozzleNode.position.set(
+          metersToLocal(px, modelScale),
+          metersToLocal(py, modelScale),
+          metersToLocal(pz, modelScale)
+        );
 
-          scaledModelNode.add(nozzleNode);
-          abInstances.push(abData);
-        });
-      }
+        // Visual nozzle attached to nozzleNode at local [0, 0, 0]
+        const nozzleSpec = {
+          ...nz,
+          id: nzId,
+          position: [0, 0, 0],
+          radius: nz.radius || (nz.diameter ? nz.diameter * 0.5 : 0.45),
+          shape: nz.shape || engineCfg.nozzleShape || 'circular'
+        };
+        const abData = createEngineNozzleVisual(nozzleSpec, engineCfg, modelScale);
+        nozzleNode.add(abData.group);
+
+        scaledModelNode.add(nozzleNode);
+        abInstances.push(abData);
+      });
 
       modelGroup.userData.afterburners = abInstances;
       if (abInstances.length > 0) {

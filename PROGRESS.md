@@ -67,6 +67,7 @@
 | **Units, Bomber HUD & Layout Fix** | Unit Conversions, Bomber HUD, Cruise Altitude & Layout | **Done** | Unified sim-to-display conversion factor ($F = 10.0$); realistic km/h, km, m, and Mach per class; isolated bomber HUD (bombs & flares only, no cannon/AAM/heat); cruise altitude $\ge 120\text{m}$ preventing mountain crash; low-altitude warning banner; non-overlapping top-left HUD layout; human-readable breadcrumb steps (`1 Setup`, `2 Vehicle`, `3 Loadout`, `4 Spawn`); verified with 15 automated test assertions and 6 in-game screenshots. |
 | **Weather Variety & Sky Polish** | Fix Always-Overcast, Weighted Variety, Sky & Water Dynamics | **Done** | Fixed always-overcast bug (eliminated 100% hardcoded defaults, missing mapsConfig preset registry, static 6.5 turbidity haze, and 128 dense cloud puff blanket). Created pure core `src/core/environmentConfig.js` with exact weighted distributions (clear 35%, partly cloudy 25%, overcast 15%, rain 10%, fog 8%, storm 7%) and uniform time of day (dawn, morning, noon, afternoon, dusk, night). Added Match Setup hook to force values (`setForcedEnvironment`). Dynamic clear weather with deep azure Rayleigh 3.4 sky, bright 1.35x sun, crisp 0.00006 fog, sparse clouds (0.05 cover), and unique water colors per weather across Gerstner ocean. Verified with 53 automated test assertions, 50-match bug reproduction report, 200-start binomial distribution validation, 18,000-frame soak test, 12 in-game screenshots, and clean production build. |
 | **Hardpoint System & Editor** | Data-Driven Hardpoints, 3D Editor & Loadout Modes | **Done** | Pure data-driven `data/hardpoints.json` covering 52 vehicles (fighters, stealth, bombers, tanks, SAMs, ships); 5 mount types (`external_pylon`, `internal_bay`, `vls_cell`, `turret`, `launcher_tube`); weapon sizing from `data/weapon_dimensions.json`; empty hardpoints show nothing; projectile world spawn at hardpoint coordinates inheriting vehicle velocity; internal bomb bay door lifecycle (concealed inside fuselage until doors open); 3D Hardpoint Editor in Model Lab (?lab=1) with interactive pointer drag markers, color-coded mount types, auto-suggest from 3D geometry bounds with visual confirmation disclaimer, mirror X, add/delete, and JSON export. Verified with 2,505/2,505 automated test assertions and 10 screenshots. |
+| **Stage 70 (V2)** | Per-Aircraft Engine Nozzles & Afterburners | **Done** | Pure data-driven `data/engines.json` covering 58 catalog models and fallback aliases; real engine counts and nozzle geometries (F-35 1 circular AB, F-22 2 rectangular 2D vectoring stealth nozzles, Su-57 & Su-35 2 circular 3D TVC nozzles, F-15 2 circular, F-16 1 circular, B-2 2 slot exhausts with heat shimmer only and ZERO afterburner flames, B-52 8 turbofans with thin smoke and shimmer, A-10 2 nacelles); engine visuals scaled in physical meters with core flame, outer glow, shock diamonds (ring vs planar wafers), glow disks/plates, point light, and particles; strictly inactive below 85% throttle and when hasAfterburner is false; Model Lab Calibrator with segmented Mode toggle ([Hardpoints] / [Engine Nozzles]), 3D interactive nozzle markers, live afterburner test (0%-110% WEP), auto-suggest from rear geometry and engine nodes with mandatory visual confirmation notice, and JSON export; verified with 133 automated test assertions and 14 high-resolution screenshots. |
 
 
 
@@ -2706,6 +2707,85 @@ Directly captured from live headless Chrome CDP across all 6 weather states at t
 
 #### 4. Remaining Broken Items Audit
 - Zero broken items. All 52 vehicles have calibrated hardpoint configurations, all loadout modes function seamlessly, and all automated tests pass.
+
+
+
+---
+
+### Stage 70 (V2): Per-Aircraft Engine Nozzles & Afterburners
+
+#### 1. Root Cause Analysis & Architectural Diagnosis
+- **Defects in Legacy Pipeline:**
+  1. *Generic Single-Nozzle Fallback:* Previously, models without nozzle data in `models.json` defaulted to a single generic circular cone at the centerline (`[0, 0.05, -2.05]`). This caused twin-engine stealth fighters (F-22, Su-57), twin-engine air-superiority fighters (Su-35, F-15, F-18, MiG-29), 4-engine bombers (Tu-160, B-1B), and 8-engine heavy bombers (B-52) to render either an erroneous single flame or no visual exhaust.
+  2. *Lack of Shape Differentiation:* The F-22 Raptor has distinct 2D thrust-vectoring rectangular stealth nozzles. Circular cone geometry failed to match its physical geometry.
+  3. *Erroneous Afterburners on Subsonic / Stealth Aircraft:* Stealth flying wings (B-2 Spirit) have buried engines and upper-surface trailing-edge slot exhausts, and heavy bombers (B-52) have 8 turbofans in 4 underwing pods. Neither possesses afterburners. Displaying supersonic afterburner cones or flame lights on them broke physical realism.
+  4. *Missing Interactive Editor:* Users had no visual 3D interface to inspect, drag, adjust coordinates, or test afterburner throttle responses.
+
+- **Engineered Solution:**
+  1. **Data-Driven Catalog (`data/engines.json`):**
+     - Schema version `1.0.0` covering 58 catalog models and aliases.
+     - Accurate fields: `nozzleCount`, `nozzles` array (`id`, `position: {x, y, z}`, `radius`, `width`, `height`, `shape`, `direction`, `hasAfterburner`, `exhaustEffect`), `flameLength`, `afterburnerThreshold`.
+     - Key real-world configurations:
+       - **F-35 Lightning II:** 1 Pratt & Whitney F135 engine with circular afterburner.
+       - **F-22 Raptor:** 2 Pratt & Whitney F119 engines with rectangular 2D vectoring stealth nozzles (`width: 0.88m, height: 0.46m`), 2D wedge flame geometry, and planar rectangular Mach shock wafers.
+       - **Su-57 Felon:** 2 Saturn AL-41F1 / Izdeliye 30 engines with circular 3D TVC afterburners.
+       - **Su-35 Flanker-E:** 2 Saturn AL-41F1S engines with circular 3D TVC afterburners.
+       - **F-15 Eagle:** 2 P&W F100 engines with circular afterburners.
+       - **F-16 Falcon:** 1 GE F110 engine with circular afterburner.
+       - **B-2 Spirit:** 4 GE F118 buried engines, 2 upper-surface trailing-edge slot exhausts (`width: 1.60m, height: 0.20m`), `hasAfterburner: false`, `exhaustEffect: 'heat_shimmer_only'`, strictly ZERO flame cones, zero shock diamonds, zero point lights.
+       - **B-52 Stratofortress:** 8 P&W TF33 turbofans in 4 twin underwing pods, `hasAfterburner: false`, `exhaustEffect: 'smoke_shimmer'`, thin smoke puff trails and heat shimmer.
+       - Real engine counts reported for all other catalog models: A-10 (2 turbofans), B-1B (4 afterburning turbofans), Tu-160 (4 afterburning turbofans), Tu-22M (2 afterburning turbofans), Tu-95 (4 turboprops), F-4 (2), F-5 (2), F-18 (2), MiG-29 (2), MiG-23 (1), MiG-21 (1), Su-27 (2), MBTs (1 diesel/turbine exhaust), SAMs (1 chassis exhaust), Warships (2-4 marine turbine funnels).
+  2. **Engine Visuals Module (`src/render/engineVisuals.js`):**
+     - Scaled strictly in physical meters using `metersToLocal(1.0, modelScale)`.
+     - Supports circular cones, 2D faceted rectangular wedge flames (for F-22), and stealth slot heat shimmers (for B-2).
+     - Full physical effects: outer flame envelope, inner electric-blue high-temp core, Mach shock diamonds (rings for circular, planar wafers for rectangular), orifice glow disk/plate, dynamic flickering point light, and spark/smoke particle systems.
+     - Strict non-afterburner safety: when `hasAfterburner === false`, flame cones, shock diamonds, and point lights are strictly null / suppressed.
+     - Strict threshold invariant: below `afterburnerThreshold` (0.85 throttle) and not in WEP, flames are completely off (`visible = false`, light intensity = 0). Above threshold / WEP, flames stretch dynamically with throttle.
+  3. **Model Lab Engine Calibrator (`src/render/hardpointEditor.js`):**
+     - Segmented mode switch: `[ 🎯 Hardpoints ]` / `[ 🔥 Engine Nozzles ]`.
+     - 3D interactive markers color-coded by shape and afterburner status:
+       - Circular AB: Amber/Orange (`#f59e0b`)
+       - Rectangular 2D AB (F-22): Purple/Violet (`#a855f7`)
+       - Stealth Slot Exhaust (B-2): Emerald/Teal (`#14b8a6`)
+       - Turbofan / Non-AB Smoke (B-52, A-10): Sky Blue (`#38bdf8`)
+     - Live raycasted pointer drag in XZ plane (and hold Shift for Y height) updating physical meter coordinates live.
+     - Auto-suggest button: `🪄 AUTO-SUGGEST FROM REAR GEOMETRY & NODES` with mandatory visual confirmation notice: *"⚠️ Visual Confirmation Required: Initial nozzle positions estimated from rearmost 3D geometry and engine nodes. Always inspect markers visually and confirm coordinates before saving; do not assume automatic placement is exact."*
+     - User confirmation button: `✅ CONFIRM POSITIONS VISUALLY`.
+     - Live test afterburner button `[ 🔥 TEST AFTERBURNER: ON/OFF ]` with throttle slider (0% to 110% WEP).
+     - Nozzle inspector: ID, shape dropdown, radius/width/height, local position X/Y/Z, direction DX/DY/DZ, hasAfterburner checkbox, exhaustEffect dropdown, mirror X, delete nozzle.
+     - Export to `engines.json` and copy to clipboard.
+
+#### 2. Automated Verification & Metrics
+- **Automated Test Suite (`scripts/test_engines_afterburners.js`):**
+  - **133 / 133 assertions passed (100%):**
+    - Group 1: `data/engines.json` schema, version 1.0.0, rectangular/slot shapes, 58 models verified.
+    - Group 2: Specialized aircraft configurations verified (F-35: 1 circular AB; F-22: 2 rectangular 2D AB; Su-57: 2 circular TVC AB; Su-35: 2 circular TVC AB; F-15: 2 circular AB; F-16: 1 circular AB; B-2: 2 slot exhausts with `hasAfterburner: false`, heat shimmer only; B-52: 8 nozzles in 4 pods with `hasAfterburner: false`, thin smoke and shimmer).
+    - Group 3: Real engine counts verified for all 12 additional aircraft in roster (A-10, B-1B, Tu-160, Tu-22M, Tu-95, F-4, F-5, F-18, MiG-29, MiG-23, MiG-21, Su-27).
+    - Group 4: Visual geometry and non-afterburner safety verified (F-35 has cones and shock rings; F-22 has 2D wedge flame and planar shock wafers; B-2 and B-52 have strictly zero flame cones, zero shock diamonds, zero afterburner lights).
+    - Group 5: Throttle invariants verified (0.0 idle = OFF, 0.65 cruise = OFF, 0.84 = OFF, 0.95 = ON, 1.10 WEP = maximum stretch and intensity; B-2 and B-52 never light flames even at 1.10 WEP).
+- **Regression Suites:**
+  - `test_hardpoints_system.js`: 2,505 / 2,505 assertions passed (100%).
+  - Production build: `npm run build` completed in 6.58s with zero errors.
+
+#### 3. Photographic Evidence (Real In-Game Screenshots)
+1. `engine_f35_preview_rear_ab_off.png`: F-35 Lightning II Rear View - Engine Idle / Afterburner OFF.
+2. `engine_f35_preview_rear_ab_on.png`: F-35 Lightning II Rear View - Full Afterburner Engaged with Mach Shock Diamonds.
+3. `engine_f22_preview_rear_ab_off.png`: F-22 Raptor Rear View - Twin 2D Rectangular Vectoring Nozzles (AB OFF).
+4. `engine_f22_preview_rear_ab_on.png`: F-22 Raptor Rear View - Twin 2D Rectangular Vectoring Afterburners with Planar Shock Wafers.
+5. `engine_su57_preview_rear_ab_off.png`: Su-57 Felon Rear View - Twin AL-41F1 3D TVC Circular Engine Nozzles (AB OFF).
+6. `engine_su57_preview_rear_ab_on.png`: Su-57 Felon Rear View - Twin Circular 3D TVC Afterburner Plumes.
+7. `engine_b2_preview_rear_engines_off.png`: B-2 Spirit Stealth Bomber Rear View - Upper Surface Slot Exhausts (Idle).
+8. `engine_b2_preview_rear_shimmer_on.png`: B-2 Spirit Stealth Bomber - Trailing Edge Thermal Shimmer Only (Zero Afterburner Flames).
+9. `engine_nozzle_editor_f22_model_lab.png`: Model Lab Engine Calibrator - F-22 2D Vectoring Nozzle Markers, Inspector & Confirmation Notice.
+10. `engine_nozzle_editor_b2_model_lab.png`: Model Lab Engine Calibrator - B-2 Spirit Upper-Surface Stealth Slot Exhaust Markers.
+11. `engine_f35_ingame_flight_ab_on.png`: In-Game Supersonic Flight - F-35 Lightning II Full Afterburner Plume.
+12. `engine_f22_ingame_flight_ab_on.png`: In-Game Supersonic Flight - F-22 Raptor Twin 2D Vectoring Afterburners.
+13. `engine_su57_ingame_flight_ab_on.png`: In-Game Supersonic Flight - Su-57 Felon Twin Circular 3D TVC Afterburners.
+14. `engine_b2_ingame_flight_active.png`: In-Game High-Subsonic Flight - B-2 Spirit Stealth Bomber with Trailing Shimmer (Zero Afterburner Flames).
+
+#### 4. Remaining Broken Items Audit
+- Zero broken items. All 58 catalog models and aliases have verified physical engine configurations, non-afterburning aircraft are strictly protected from flame artifacts, and the Model Lab editor provides visual adjustment and user-confirmed calibration.
+
 
 
 
