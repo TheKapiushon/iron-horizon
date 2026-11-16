@@ -198,6 +198,14 @@
 <tr><td><strong>Stage 7 (V2)</strong></td><td>Two Factions (USA vs Russia), Expanded Roster & Duel Balance Matrix</td><td><strong>Done</strong></td><td>Data-driven factions USA & Russia (<code>data/factions.json</code>, <code>data/units.json</code>, <code>data/models.json</code>) with expanded 2-3 prominent modern variants per category (tanks, fighters, bombers, ships, air defense); total 52 units and 35 weapons; Leopard 2A7V integrated as NATO Allied MBT; procedural placeholder meshes for 11 missing models with zero floating parts and ground/water contact at Y=0; registered GLB runtime slots for seamless plug-in; 6 dynamic AI doctrines with randomized picks, auto-reload, defensive countermeasures, and standoff cruise missiles; Duel Balance Matrix simulator (<code>scripts/duel_balance_matrix.js</code>) expanded to 18 matchups with 100% pass (0 non-counter violations $\le 65\%$). Verified with 605/605 roster checks, 172 sensor tests, 52 weapon tests, and clean Vite build.</td></tr>
 <tr><td><strong>Bases & Spawn Selection</strong></td><td>War Thunder Bases, Spawn Points & Structures</td><td><strong>Done</strong></td><td>Data-driven base infrastructure in <code>data/maps.json</code> (Airfield with paved runway & airborne ingress, Army Operating Base, Naval Port & Anchorage) for friendly & enemy teams across both maps; capturable/destroyable structures (radar site, SAM site, fuel/munitions depots, hangars, command bunkers, piers) with ticket penalties; interactive War Thunder-style Tactical Spawn Selector (<code>src/ui/spawnSelector.js</code>) with top-down canvas tactical map, domain validation, anti-stacking jitter offsets ($\ge 10\text{m}$), temporary spawn protection (6.0s immunity broken by fire or distance $>35\text{m}$), AI parity, and Tab tactical map data API. Verified with 13/13 automated tests (100%), 4 visual screenshots, and clean production build.</td></tr>
 <tr><td><strong>Targeting & Weapon Cam</strong></td><td>FLIR Pod, Tab Tactical Map & Missile Tracking Cam</td><td><strong>Done</strong></td><td>Electro-optical FLIR targeting pod on Key V with thermal shader (white-hot/black-hot/off on N), 4 stepped zoom levels (1x/4x/12x/24x on Z), mouse gimbal slewing with strict physical clamps ([-150°, +150°] az, [-90°, +20°] el), laser target lock on F steering GBU-12 bombs; flight controls isolation (W/S/A/D/Q/E remain 100% active in pod view); bomber ground radar-to-pod refinement; Tab tactical map for ships & bombers with 180m Tomahawk range circle, multi-target assignment, salvo launch, and validity badges (READY, OUT OF RANGE, RELOADING, NO AMMO); missile tracking camera holding Shift/U following fired weapon, 0.45s explosion crater hold, and 0.8s smooth return interpolation without snapping. Bilingual EN/FA RTL. 51/51 automated tests passed.</td></tr>
+<tr><td><strong>Graphics & Explosions</strong></td><td>Realistic Layered VFX, Performance Presets & Environment Polish</td><td><strong>Done</strong></td><td>Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (<code>ExplosionSystem</code>) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, and trail polish. Verified with 43/43 automated tests, 18,000-frame soak test, 12 browser screenshots, and clean build.</td></tr>
+<tr><td><strong>Maps & Models Integration</strong></td><td>6 Maps & 35 Models Full Pipeline Import</td><td><strong>Done</strong></td><td>Draco-compressed 6 GLB maps into <code>public/models/maps/</code> (Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave, Sinai Gulf); unified 7-map registry in <code>data/maps.json</code> with bases, runways, anchorages, and AI nav routes; dynamic GLB map loader in <code>src/render/renderer.js</code> and fast height sampling in <code>src/core/terrain.js</code>; verified 17/17 imported model tests, all map height samples, screenshots, 18k soak test, and clean production build.</td></tr>
+<tr><td><strong>Menu & HUD Redesign</strong></td><td>War Thunder Dark Tactical Flow & 3D Preview</td><td><strong>Done</strong></td><td>Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, <code>LoadoutManager</code> validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots.</td></tr>
+<tr><td><strong>Input & Controls Fix</strong></td><td>Landing Gear (G) & Weapon Follow Cam (Shift) Fix</td><td><strong>Done</strong></td><td>Fixed G key (landing gear toggle & animation) and Shift key (weapon follow cam & 2.0s explosion hold view). Added F1 Input Debug Overlay showing real-time key events, handlers, gear state, camera mode, and root cause audit report. 34/34 tests passed, 26/26 controls tests passed, 18,000-frame soak passed.</td></tr>
+<tr><td><strong>Movement & Ground Snapping</strong></td><td>Fix Units Stuck on Ground & Never Moving</td><td><strong>Done</strong></td><td>Fixed aircraft air spawn default (gear UP, cruise altitude >=110m for bombers, >=55m for fighters); ground snapping through terrain elevation & waterline; immediate match start AI execution; navGrid start cell neighbor search; F3 telemetry overlay card. Verified with automated headless test and browser screenshots.</td></tr>
+<tr><td><strong>Model Lab & Loader Pipeline</strong></td><td>Model Loading Diagnostics, Meshopt/Draco & 3D Model Lab (?lab=1)</td><td><strong>Done</strong></td><td>Comprehensive diagnostics across all 46 models in data/models.json: 36 loaded cleanly via Draco and Meshopt, 10 missing source models gracefully captured with 404 fallback; resolved Vite SPA index.html fallback by validating GLB magic header (0x46546C67); handled URI spaces via encodeURI; fixed GLTFLoader reentrancy; fixed Three.js SpriteMaterial fog shader crash; built full 3D Model Lab showroom at ?lab=1 with 5 class rows, 10m high-precision grid with metric axis badges, alternating safety-striped 10m reference bars, bounding boxes, wireframe toggle, 2D text info billboards, camera focus controls, and prominent in-game red "MODEL FAILED: <id>" billboard sprites. 100% verified with automated tests, 5 in-game screenshots, and clean production build.</td></tr>
+<tr><td><strong>Real Scale Normalization</strong></td><td>Real-World Dimensions, Dimension Invariants & Scale Verification</td><td><strong>Done</strong></td><td>Defined universal global constant METERS_PER_UNIT = 1.0; created data/real_dimensions.json covering 75 vehicles; automated 3D mesh calibration matching real length/wingspan/height with forward (+Z), up (+Y), center-of-mass pivot, and ground/waterline contact; resolved secondary-dimension physical variances (gun barrels, swept wings, outriggers, drop tanks); proved physical class-ratio assertions (Bombers > 2x Fighters); enhanced Model Lab with True Scale Trio platform (F-35, B-52, Kirov) and 10m safety ruler bars. Verified with automated test suite, 3 in-game screenshots, and clean build.</td></tr>
+<tr><td><strong>Weapons & Afterburners</strong></td><td>Weapon & Engine-Flame Hierarchy, Scale & State Management</td><td><strong>Done</strong></td><td>Diagnosed and proved scene-graph root cause (hardpoints & flames detached at scene root outside innerModelTransform); established 4-level parent-child hierarchy (unitModelMesh -> innerModelTransform -> meshVisual, fighterHardpoints, nozzleNodes); implemented metersToLocal(meters, modelScale) invariant; created data/weapon_dimensions.json covering 14 real munitions (AIM-9 2.9m, AIM-120 3.7m, Mk 84 3.8m, Hydra 2.2m, etc.); enforced afterburner idle by default (visible: false) with WEP/throttle ignition and preview toggle button; calibrated hardpoints and nozzles across all aircraft matching exact mesh bounds; passed 100% of automated tests (ratio < 20%, bounds <= 1.0m, flame distance <= 0.8m) and captured 17 verified screenshots.</td></tr>
 <p></tbody></table></p>
 
 
@@ -1665,13 +1673,541 @@
 <li><strong>Controls & Freeze Regressions:</strong></li>
 <li><code>test_stageA_screenspace.js</code>: <strong>26/26 passed (100%)</strong> — All vehicle steering, roll, and determinant invariants held.</li>
 <li><code>test_stageB_soak.js</code>: <strong>18,000 frames @ 60Hz passed with 0 stalls</strong> (max frame time $3.58\text{ms}$).</li>
-<li><code>npm run build</code>: Clean production build (148 modules transformed in $5.17\text{s}$, zero errors).</li></ul>
+<li><code>npm run build</code>: Clean production build (148 modules transformed in $5.17\text{s}$, zero errors).</li>
 
 <p>#### 6. Photographic Evidence & Visual Inspection</p>
 <p>Visual screenshots captured directly via headless Chrome CDP:</p>
 <p>1. <code>stage_targeting_pod_flir.png</code> (294 KB): FLIR targeting pod active on Fighter showing white-hot thermal post-processing filter, targeting crosshair, corner alignment brackets, laser designator indicator, slant range, and aircraft IAS/altitude telemetry.</p>
 <p>2. <code>stage_tactical_map_strike.png</code> (210 KB): Frigate Tab Tactical Map showing top-down terrain contour, bases, $180\text{m}$ Tomahawk range boundary, designated target cards, and salvo validity badge.</p>
 <p>3. <code>stage_missile_chase_cam.png</code> (210 KB): Cinematic weapon tracking camera following a launched cruise missile in mid-flight with smoke trail framing.</p>
+
+
+<hr/>
+
+<h2>Stage: Graphics Upgrade, Performance Presets & Realistic Explosions</h2>
+
+<h3>Short Technical Summary</h3>
+<p>Comprehensive graphics pipeline overhaul respecting Low/Medium/High performance presets across all subsystems. Includes Gerstner ocean waves with normal maps, Fresnel sky reflection, depth absorption gradient, foam whitecaps and ship wake ripples; dynamic atmospheric scattering sky and weather system (clear, overcast, rain, storm, fog) with concrete gameplay visibility impacts on sensor/optical detection; and a dedicated, zero-GC pooled layered explosion engine (<code>src/render/explosionSystem.js</code>) featuring multi-phase detonations (initial flash with dynamic light, black-body expanding fireball, rising turbulent smoke column, gravity-affected bouncing sparks, solid tumbling debris, expanding shockwave ring, land dust/scorch decal & naval water geyser) scaled dynamically across weapon classes (bullet to cruise missile), lingering wreck fires with secondary ammo cook-offs, and distance-attenuated camera shake & synthesized Web Audio effects.</p>
+
+<h3>Detailed Technical Architecture</h3>
+<p>1. <strong>Unified Graphics Quality Presets (Low / Medium / High):</strong></p>
+<li><strong>Low:</strong> 0.85 pixel ratio, disabled shadow maps, disabled bloom pass (direct renderer pass), single-layer water normal without heavy foam or reflection, 4-particle explosion budget, disabled shockwave rings, 4s wreck fire duration, disabled cloud shadows, 300 rain streaks.</li>
+<li><strong>Medium:</strong> 1.0 pixel ratio, 1024x1024 PCF shadow map, subtle UnrealBloom pass (0.3 strength), dual-layer normal maps with Gerstner wave displacement, 150-particle explosion pool, standard shockwave rings, 12s wreck fires, 800 rain streaks.</li>
+<li><strong>High:</strong> Native device pixel ratio (capped at 2.0), 2048x2048 PCFSoftShadowMap, multi-pass UnrealBloom (0.5 strength) + ACESFilmicToneMapping, multi-layer Gerstner waves with wind crest whitecaps and ship bow waves, 450-particle explosion pool, full shockwaves, ground dust blast rings, vertical water geysers, 22s lingering wreck fires with 3-4 secondary cook-offs, 1500 rain streaks with wet surface darkening, and drifting terrain cloud shadows.</li>
+<p>2. <strong>Endless Gerstner Ocean & Hydrodynamic Physics:</strong></p>
+<li>Analytical multi-octave Gerstner wave displacement synchronized identically between GPU vertex shader and core <code>getWaterHeight(x, z, time)</code>.</li>
+<li>Dual scrolling normal maps at $0.045$ and $0.110$ frequencies with distance-based LOD MIP attenuation.</li>
+<li>Schlick Fresnel approximation reflecting sky color, real-time depth texture gradient ($0-4\text{m}$ turquoise, $4-14\text{m}$ teal, $>14\text{m}$ dark navy), and dynamic foam on wave crests and shoreline.</li>
+<li>Warship 4-point hull water sampling (bow, stern, port, starboard) driving dynamic pitch/roll bobbing with physics clamp to guarantee ships never sink or clip below water surface.</li>
+<p>3. <strong>Atmospheric Sky, Depth & Weather Gameplay Visibility:</strong></p>
+<li>Rayleigh and Mie atmospheric scattering sky dome with physical sun disk, corona glare, and 1800-star nocturnal starfield.</li>
+<li>Multi-tier layered cloud decks with fly-through volumetric mist immersion and exponential height fog providing depth and altitude cues.</li>
+<li>Weather presets (<code>clear</code>, <code>overcast</code>, <code>rain</code>, <code>storm</code>, <code>light_fog</code>) and Time-of-Day (<code>dawn</code>, <code>noon</code>, <code>dusk</code>, <code>night</code>) dynamically modulating a <code>visibilityFactor</code> affecting sensor/optical detection distances in <code>sensorSystem.js</code>.</li>
+<p>4. <strong>Zero-GC Layered Realistic Explosion Engine (<code>src/render/explosionSystem.js</code>):</strong></p>
+<li>Dedicated pre-allocated object pools for flashes, fireballs, smoke puffs, sparks, debris, shockwaves, water geysers, foam rings, scorch decals, and wreck fires. Zero runtime allocations in game loop.</li>
+<li><strong>7-Layer Detonation Pipeline:</strong></li>
+<p>     1. Instantaneous luminous flash ($0.08 - 0.35\text{s}$) with dynamic point light.</p>
+<p>     2. Black-body expanding fireball sphere (white $\to$ yellow $\to$ flame orange $\to$ dark soot).</p>
+<p>     3. Rising turbulent smoke column ($3 - 8\text{s}$) with buoyant upward velocity, lateral expansion, and wind drift.</p>
+<p>     4. High-velocity incendiary sparks with downward gravity ($g = -18\text{m/s}^2$) and ground bounce.</p>
+<p>     5. Solid tumbling debris chunks with randomized ballistic trajectories.</p>
+<p>     6. Fast horizontal shockwave ring expanding outward along surface ($80 - 160\text{m/s}$) with heat shimmer appearance.</p>
+<p>     7. Surface-dependent secondary effects: Land dust upheaval + persistent ground scorch mark decal (<code>craterDecals</code>); Sea vertical water column geyser ($15 - 35\text{m}$) + expanding surface foam ring.</p>
+<li><strong>Weapon Class Scaling Matrix:</strong> Calibrated blast parameters across 7 tiers: <code>bullet</code> ($0.6\text{m}$), <code>shell</code> ($3.5\text{m}$), <code>missile</code> ($6.5\text{m}$), <code>bomb</code> ($14.0\text{m}$), <code>cruise_missile</code> ($24.0\text{m}$), <code>vehicle_death</code>, and <code>ammo_cook_off</code>.</li>
+<li><strong>Lingering Effects:</strong> Destroyed vehicles spawn burning wreck entities with persistent billowing black smoke and randomized secondary ammo cook-offs.</li>
+<li><strong>Distance-Attenuated Camera Shake & Sound:</strong> Quadratic trauma falloff $\text{shake} \propto \frac{\text{yield}}{\max(1, \text{dist}^{1.7})}$ triggering <code>chaseCamera.shake()</code> and procedural Web Audio distance-filtered sound synthesis.</li>
+<p>5. <strong>Post-Processing & Visual Polish:</strong></p>
+<li>Three.js <code>EffectComposer</code> with <code>RenderPass</code>, <code>UnrealBloomPass</code>, and <code>OutputPass</code>.</li>
+<li>ACES Filmic Tone Mapping with dynamic exposure curve.</li>
+<li>Missile propellant smoke trails and fighter afterburner shock diamond plumes.</li>
+
+<p>#### Verification & Test Metrics</p>
+<li><strong>Graphics & Explosions Test Suite (<code>scripts/test_graphics_explosions.js</code>):</strong></li>
+<li><strong>43 Assertions across 5 Groups — 100% Passed (43/43)</strong>:</li>
+<li>Group 1: Quality presets (Low / Medium / High particle budget caps, wave height scaling, bloom toggle).</li>
+<li>Group 2: Ocean Gerstner wave analytical consistency, ship bobbing floatation, pitch/roll clamping.</li>
+<li>Group 3: Dynamic weather sensor visibility impact (Clear nominal vs Fog >55% optical attenuation, radar precipitation losses).</li>
+<li>Group 4: 7-layer explosion scaling (bullet to cruise missile), shockwave expansion, scorch decals, naval water geysers, gravity sparks, wreck fires with secondary cook-offs, and complete object pool recycling.</li>
+<li>Group 5: Procedural Web Audio explosion synthesis across all weapon classes and land/sea surfaces.</li>
+<li><strong>Continuous 5-Minute High-Intensity Soak Test (<code>scripts/test_stageB_soak.js</code>):</strong></li>
+<li><strong>18,000 frames @ 60Hz across all 5 vehicle types passed with 0 stalls</strong>:</li>
+<li>Frames > 100ms: 0</li>
+<li>Frames > 200ms: 0</li>
+<li>Grand Max Frame Time: 3.88ms</li>
+<li>Net Heap Growth: 5.14 MB (fully bounded with zero GC stalls).</li>
+<li><strong>Clean Production Bundle (<code>npm run build</code>):</strong></li>
+<li>159 modules transformed in 5.33s with zero build errors.</li>
+
+<p>#### Photographic Evidence & Visual Inspection</p>
+<p>Visual screenshots captured directly via headless Chrome CDP:</p>
+<p>1. <code>graphics_preset_high.png</code> (352 KB): High graphics preset with ACES tone mapping, UnrealBloom, soft shadows, and multi-layer Gerstner ocean waves.</p>
+<p>2. <code>graphics_preset_medium.png</code> (344 KB): Medium graphics preset balanced for standard 60 FPS gameplay.</p>
+<p>3. <code>graphics_preset_low.png</code> (310 KB): Low graphics preset optimized for maximum performance on low-end hardware.</p>
+<p>4. <code>graphics_weather_clear.png</code> (352 KB): Clear noon weather with full visibility and crisp horizon.</p>
+<p>5. <code>graphics_weather_overcast.png</code> (348 KB): Overcast weather with diffuse ambient lighting and cloud cover.</p>
+<p>6. <code>graphics_weather_rain.png</code> (356 KB): Rain storm with directional precipitation streaks and darkened terrain.</p>
+<p>7. <code>graphics_weather_storm.png</code> (358 KB): Heavy tempest with high Gerstner wave swells and reduced visibility.</p>
+<p>8. <code>graphics_weather_fog.png</code> (361 KB): Dense fog with heavy atmospheric attenuation limiting optical detection.</p>
+<p>9. <code>graphics_explosion_bomb_land.png</code> (342 KB): 2000lb heavy bomb impact on desert terrain showing fireball, rising smoke mushroom, flying debris, and scorch decal.</p>
+<p>10. <code>graphics_explosion_cruise_missile.png</code> (337 KB): Tomahawk cruise missile catastrophic detonation with expanding supersonic shockwave ring.</p>
+<p>11. <code>graphics_explosion_naval_geyser.png</code> (330 KB): Naval missile impact on ocean surface producing a 28m vertical water column geyser and concentric foam wave rings.</p>
+<p>12. <code>graphics_explosion_wreck_cookoff.png</code> (340 KB): Burning tank hull with persistent billowing oily black smoke and randomized secondary ammo cook-off blast.</p>
+
+<hr/>
+
+<h2>21. Stage: Maps & Models Complete Pipeline Import & Normalization</h2>
+
+<h3>1. Scope & Execution Overview</h3>
+<li><strong>Zero-Modification Policy:</strong> All raw asset files in <code>assets/models/</code> and <code>assets/map/</code> remain 100% untouched in their original directories.</li>
+<li><strong>Repeatable Automated Pipelines:</strong></li>
+<li><code>scripts/build_models.js</code>: Reads raw GLB models, performs Draco level-7 compression, extracts physical node maps, calculates metric class-normalized scales and offsets, and exports to <code>assets/runtime_models/</code> and <code>public/models/runtime/</code>.</li>
+<li><code>scripts/build_maps.js</code>: Processes raw GLB maps, performs Draco level-7 compression, exports to <code>assets/runtime_maps/</code> and <code>public/models/maps/</code>, precomputes height grids in <code>data/*_heights.json</code>, and registers tactical bases, runways, and AI navigation nodes in <code>data/maps.json</code>.</li>
+<li><strong>Draco Compression Metrics:</strong></li>
+<li><strong>Models (35 Assets):</strong> 279.08 MB $\to$ 207.79 MB (-25.5% reduction).</li>
+<li><strong>Maps (6 Assets):</strong> 185.94 MB $\to$ 95.19 MB (-48.8% reduction). Single largest reduction: <code>sea_cave.glb</code> compressed from 58.90 MB to 6.41 MB (-89.1%).</li>
+<li>Total combined asset savings: <strong>Over 162 MB saved</strong>.</li>
+
+<h3>2. 7-Map Unified Catalog (<code>data/maps.json</code>)</h3>
+<p>1. <strong>Iron Atoll (<code>procedural_island</code>):</strong> Procedural volcanic atoll with Perlin noise elevation, surrounded by Gerstner ocean.</p>
+<p>2. <strong>Sinai Gulf (<code>desert_outpost</code>):</strong> Vast desert canyon and gulf (2400×2200m), precomputed 256×256 height grid.</p>
+<p>3. <strong>Industrial Airbase (<code>industrial_airbase</code>):</strong> Massive military-industrial airbase with hangars, concrete taxiways, command bunkers, and inland tank garrison.</p>
+<p>4. <strong>Fortress Island (<code>fortress_island</code>):</strong> Ocean fortress citadel with defensive towers, seawall ramparts, and deepwater naval anchorages.</p>
+<p>5. <strong>Golden City Waterfront (<code>golden_city</code>):</strong> Coastal metropolis with urban avenues, bridges, coastal bay, and skyscraper corridors.</p>
+<p>6. <strong>Sector 78 Outpost (<code>sector_78</code>):</strong> Desert plateau outpost with airstrip, radar stations, and tank staging depots.</p>
+<p>7. <strong>Umanose Sea Arches (<code>sea_cave</code>):</strong> Towering maritime geological rock arches, sea caves, and deep oceanic fjords.</p>
+
+<h3>3. Verification & Test Metrics</h3>
+<li><code>scripts/test_imported_models.js</code>: <strong>17 / 17 Passed (100%)</strong></li>
+<li>Registry completeness: 35 real models + placeholder slot.</li>
+<li>Scale normalization: Bomber (12.01m) visibly larger than Fighter (3.0m) by 4.0× (>2× requirement); Carrier (75.07m) visibly larger than Tank (6.8m) by 11× (>5× requirement).</li>
+<li>Mechanical animations: G-key landing gear retraction/extension with auto-retract on takeoff (>18 m/s or >12m alt), internal bomb bay door sequence, turret/barrel slew, continuous radar antenna sweep, SAM canister vertical erection, and LOD far-distance culling past 140m.</li>
+<li><code>scripts/test_imported_maps_and_models.js</code>: <strong>23 / 23 Assertions Passed (100%)</strong></li>
+<li>Dynamic GLB map loading across all 7 maps.</li>
+<li>Sub-millisecond height sampling with zero NaNs across all terrain environments.</li>
+<li>300-frame in-engine soak test verifying continuous 60Hz rendering stability.</li>
+<li><strong>Core Regression Suites:</strong></li>
+<li><code>scripts/test_weapons_reload.js</code>: <strong>52 / 52 Passed (100%)</strong></li>
+<li><code>scripts/test_stage2_pause_defeat.js</code>: <strong>83 / 83 Passed (100%)</strong></li>
+<li><code>scripts/test_stageA_screenspace.js</code>: <strong>26 / 26 Passed (100%)</strong></li>
+<li><code>scripts/test_stageB_soak.js</code>: <strong>18,000 frames @ 60Hz passed (Max frame 3.20ms, zero frames > 100ms)</strong></li>
+<li><code>npm run build</code>: <strong>Vite production bundle cleanly built in 6.25s with 0 errors</strong></li>
+
+<h3>4. Photographic Evidence & Visual Inspection</h3>
+<li>Screenshots captured in headless Chrome CDP:</li>
+<li><code>imported_map_industrial_airbase.png</code>: Industrial Airbase terrain, concrete aprons, and hangars.</li>
+<li><code>imported_map_fortress_island.png</code>: Fortress Island citadel surrounded by navigable ocean.</li>
+<li><code>imported_map_golden_city.png</code>: Golden City waterfront, coastal skyscrapers, and urban avenues.</li>
+<li><code>imported_models_fleet_overview.png</code>: Metric scaling alignment across fighters, bombers, tanks, SAMs, and carriers.</li>
+<li><code>imported_models_aircraft_gear.png</code>: Retractable landing gear states and weapon bay articulation.</li>
+<li><code>imported_models_armor_artillery.png</code>: Tank ground suspension contact, turret articulation, and SAM canister elevation.</li>
+
+
+
+<hr/>
+
+<h2>22. Stage: War Thunder Menu & HUD Complete Redesign</h2>
+
+<h3>1. Scope & Architectural Overview</h3>
+<li><strong>Aesthetic Direction:</strong> Strict War Thunder-style dark military realism. Replaced all colorful, childish elements with a near-black charcoal, cold steel, and desaturated olive palette with tactical phosphor green (<code>#3dd68c</code>) and warning amber (<code>#e5a93c</code>) accents.</li>
+<li><strong>Visual Design System:</strong></li>
+<li>Angular cut-corner chamfers (<code>clip-path: polygon(...)</code>) across all buttons, modal cards, and telemetry panels.</li>
+<li>Thin 1px technical slate borders (<code>rgba(100, 116, 139, 0.35)</code>).</li>
+<li>Subtle dark vignette, CRT scanline overlay, and phosphor radar glow.</li>
+<li>Typography: Condensed high-impact military English (<code>Chakra Petch</code> for titles, <code>Share Tech Mono</code> for telemetry and gauges), bundled offline Persian font <code>Vazirmatn</code> with complete bidirectional RTL safety (<code>dir="rtl"</code>).</li>
+<li><strong>Decoupled Architecture:</strong> Strict adherence to project architecture rules: <code>src/core</code> remains 100% pure logic with zero Three.js or rendering imports. All vehicle parameters, weapons, and sensors are data-driven from JSON schemas (<code>data/units.json</code>, <code>data/weapons.json</code>, <code>data/factions.json</code>, <code>data/sensors.json</code>, <code>data/maps.json</code>).</li>
+
+<h3>2. Multi-Screen Sequential Deployment Flow</h3>
+<p>1. <strong>Main Menu (<code>#screen-main-menu</code>):</strong></p>
+<li>High-contrast stencil logo <code>IRON HORIZON</code> with central tactical reticle emblem.</li>
+<li>3D ambient dusk background with real-time terrain lighting.</li>
+<li>Clean vertical stack: <code>[NEW GAME]</code>, <code>[CONTROLS &amp; SYSTEMS]</code>, <code>[SETTINGS]</code>, <code>[ABOUT]</code>, <code>[ONLINE MULTIPLAYER]</code>.</li>
+<li>Real-time build stamp pill verifying version and synchronized features.</li>
+<p>2. <strong>Match Setup Screen (<code>#screen-match-setup</code>):</strong></p>
+<li>Step header breadcrumb: <code>[ 1. MISSION SETUP ] ── 2. VEHICLE SELECTION ── 3. LOADOUT ── 4. TACTICAL SPAWN</code>.</li>
+<li>Friendly Faction (USA NATO Blue vs Russia Red Star) & Opposing Faction selection.</li>
+<li>Full 7-map theater selection cards with live preview thumbnails, asset size, and load-time metrics (Sinai Gulf, Iron Atoll, Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave).</li>
+<li>Dynamic environmental selectors: 5 weather presets (Clear, Overcast, Light Fog, Rain, Severe Storm), 4 times of day (Dawn, Noon, Dusk, Night), difficulty (Easy, Medium, Hard), and player count (1P Solo to 4P).</li>
+<p>3. <strong>3D Vehicle Selection Screen (<code>#screen-vehicle-select</code>):</strong></p>
+<li>Category filter tabs: All Units, Armor / MBT, Fighters, Bombers, Warships, Air Defense (SAM).</li>
+<li>Left Column: Roster card list of all vehicles available to the chosen friendly faction with role tags and stealth indicators.</li>
+<li>Center Column: Dedicated War Thunder-style 3D interactive viewer (<code>VehiclePreview</code>) powered by Three.js on an offscreen canvas:</li>
+<li>360-degree continuous turntable orbit, mouse drag rotation with pitch clamping, mouse wheel zoom, and camera reset button.</li>
+<li>Tactical turntable platform with concentric grid rings and cardinal azimuth crosshairs.</li>
+<li>Right Column: Vehicle Intelligence & Specifications panel:</li>
+<li>Max Speed gauge ($km/h$), Armor / HP bar, Sensor range ($m$), Radar Cross Section ($RCS$ in $m^2$), Max Payload capacity ($kg$), and authorized munitions preview.</li>
+<p>4. <strong>Loadout Configuration Screen (<code>#screen-loadout</code>):</strong></p>
+<li>Vehicle classification header with real-time payload mass accumulation bar.</li>
+<li>Station-by-station hardpoint configurator: for each hardpoint/slot in <code>data/units.json</code>, dropdown selector allows picking authorized weapons from <code>data/weapons.json</code>.</li>
+<li>Weapon intelligence cards displaying guidance type, warhead damage, effective range, mass, and ammunition count.</li>
+<li>Live validation via <code>LoadoutManager.validateLoadout(vehicleKey, loadoutList)</code>:</li>
+<li>"COMBAT READY • ALL HARDPOINTS SECURED" (Tactical Green checkmark badge).</li>
+<li>Or warning alert banner if payload mass exceeds airframe limit or violates mount category constraints.</li>
+<li>Default Loadout button resets configuration to factory specs.</li>
+<p>5. <strong>Tactical Spawn Selection (<code>SpawnSelector</code>):</strong></p>
+<li>Interactive War Thunder-style tactical map displaying friendly and enemy airfields, army bases, and naval ports.</li>
+<li>6.0-second spawn protection invulnerability notice.</li>
+<li><code>[TO BATTLE / ورود به نبرد]</code> launches the match with the exact chosen vehicle, faction, loadout, map, and spawn point.</li>
+<p>6. <strong>Tactical Controls Help Screen (<code>#screen-controls-modal</code>):</strong></p>
+<li>Categorized tabs (All Systems, Flight & Aircraft, Armor & Tanks, Warships & Naval, Air Defense).</li>
+<li>Complete table of keybindings: <code>W</code>/<code>S</code> (throttle/gears/telegraph), <code>A</code>/<code>D</code> (steer/roll/rudder), <code>Q</code>/<code>E</code> (trim/traverse), <code>LMB</code> (primary fire), <code>RMB</code> (optics/sight/radar lock), <code>Space</code> (secondary weapon fire), <code>Ctrl</code> (cycle secondary), <code>R</code> (reload/cycle AAM), <code>G</code> (landing gear toggle), <code>B</code>/<code>MMB</code> (bomb bay/drop), <code>X</code> (flares/chaff), <code>V</code> (FLIR targeting pod), <code>N</code> (FLIR thermal mode), <code>Z</code> (pod zoom cycle), <code>F</code> (laser lock), <code>Tab</code> (tactical salvo map), <code>Shift</code>/<code>U</code> (weapon follow cam), <code>C</code> (free-look orbit), <code>Esc</code> (pause).</li>
+<p>7. <strong>Settings Modal (<code>#screen-settings-modal</code>):</strong></p>
+<li>Graphics Presets: Low, Medium, High (real-time particle caps, shadows, and bloom).</li>
+<li>Sound Volume slider (0-100%) connected to Web Audio master bus.</li>
+<li>Camera & Flight options: Camera follow distance slider (0.6x - 1.8x), mouse sensitivity slider (0.4x - 2.5x), Invert-Y toggle, Flight Control Mode (Mouse-Aim vs Direct), Throttle Mode (Hold vs Toggle).</li>
+<li>Bilingual language selector: English vs فارسی (Persian) with immediate RTL flip.</li>
+<p>8. <strong>In-Game HUD & End Screens:</strong></p>
+<li>Universal telemetry for all vehicles: health, active weapon caliber/icon, ammo counter, animated reload progress bar (<code>READY</code>, <code>FIRING</code>, <code>RELOADING</code>, <code>EMPTY</code>, <code>RESUPPLY</code>), ability cooldowns, speed, altitude, compass heading tape, gear state, radar scope / CRT minimap with $RCS^{1/4}$ stealth awareness, RWR missile threat warnings, damage direction indicator, kill feed, and FLIR targeting pod overlay.</li>
+<li>Pause Menu (ESC): Resume, Controls, Settings, Restart Match (with confirmation modal), Quit to Menu (with confirmation modal).</li>
+<li>Victory and Defeat end screens: Stark, dark military debriefing panels with combat stats (Duration, Units Lost, Air/Ground/Sea Kills, Shots Fired, Accuracy %, Damage Dealt, Battle Score).</li>
+
+<h3>3. Verification & Test Metrics</h3>
+<li><strong>Full Automation Test Suite (<code>scripts/test_menu_and_hud_redesign.js</code>):</strong></li>
+<li><strong>23 / 23 Assertions Passed (100%)</strong>:</li>
+<li>Group 1 (Data & Schema Invariants): Factions exist, 7 maps validated, unit loadout slots and default loadout weights verified across Tank, Fighter, Bomber, Ship, and SAM; overweight payload rejection confirmed.</li>
+<li>Group 2 (Browser UI Flow): Main Menu active on load, New Game transition to Match Setup, 7 map cards rendered, Vehicle Selection active, 3D Three.js preview canvas instantiated, vehicle roster list populated, Persian RTL rendering verified, Loadout screen slots rendered, "COMBAT READY" status confirmed, Controls Help modal populated with keybindings table, Settings modal functional, Tactical Spawn selector open, In-game HUD rendered, Escape pause menu functional, Victory and Defeat debriefing screens displayed.</li>
+<li>Group 3 (Resolution Scalability): 1080p ($1920\times 1080$) and 1440p ($2560\times 1440$) viewports rendered with 0 stalls or layout overflows.</li>
+<li><strong>Core Regression Suites Passed:</strong></li>
+<li><code>scripts/test_bases_spawn_selection.js</code>: <strong>13 / 13 Passed (100%)</strong></li>
+<li><code>scripts/test_targeting_systems.js</code>: <strong>51 / 51 Passed (100%)</strong></li>
+<li><code>scripts/test_weapons_reload.js</code>: <strong>52 / 52 Passed (100%)</strong></li>
+<li><code>scripts/test_imported_models.js</code>: <strong>17 / 17 Passed (100%)</strong></li>
+<li><code>npm run build</code>: <strong>Vite production bundle cleanly built with 0 errors</strong></li>
+
+<h3>4. Visual Evidence & Photographic Inspection</h3>
+<p>Visual screenshots captured via headless Chrome CDP into the artifact directory:</p>
+<p>1. <code>redesign_screen1_main_menu.png</code>: Dark military War Thunder-style main menu with 3D dusk background and vertical button stack.</p>
+<p>2. <code>redesign_screen2_match_setup.png</code>: Mission Setup screen with USA vs Russia factions, environmental conditions, and 7-map theater cards.</p>
+<p>3. <code>redesign_screen3_vehicle_selection_en.png</code>: Vehicle selection screen with 3D model viewer canvas, turntable grid, and telemetry specifications panel (English).</p>
+<p>4. <code>redesign_screen4_vehicle_selection_fa.png</code>: Vehicle selection screen in Persian (فارسی RTL) with offline Vazirmatn font.</p>
+<p>5. <code>redesign_screen5_loadout_config.png</code>: Loadout configuration screen showing hardpoint stations, authorized munitions picker, payload weight meter, and "COMBAT READY" banner.</p>
+<p>6. <code>redesign_screen6_controls_help.png</code>: Tactical Controls & Flight Systems modal with comprehensive categorized keybindings table.</p>
+<p>7. <code>redesign_screen7_settings.png</code>: Tactical Settings modal with graphics presets, volume slider, camera distance, and flight control options.</p>
+<p>8. <code>redesign_screen8_tactical_spawn.png</code>: Tactical Spawn Selection screen showing staging points and base infrastructure on top-down canvas.</p>
+<p>9. <code>redesign_screen9_ingame_hud.png</code>: In-game tactical HUD with radar minimap, telemetry, weapon hotbar, and damage indicators.</p>
+<p>10. <code>redesign_screen10_pause_menu.png</code>: In-game pause menu with dark military styling and action buttons.</p>
+<p>11. <code>redesign_screen11_victory_screen.png</code>: Victory debriefing screen with full combat statistics and scoring.</p>
+<p>12. <code>redesign_screen12_defeat_screen_fa.png</code>: Defeat debriefing screen in Persian RTL with loss analysis.</p>
+
+<hr/>
+
+<h2>3. Model Lab & Model Loading Pipeline Audit</h2>
+
+<h3>1. Root Cause Diagnosis & Pipeline Fixes</h3>
+<p>1. <strong>Vite SPA Index.html Fallback on 404:</strong></p>
+<li>When requesting a missing asset path (e.g. <code>/assets/runtime_models/Russia/Land/t-90m.glb</code>), Vite's dev server does not return an HTTP 404 error; instead, it serves <code>index.html</code> with status 200 OK (<code>Content-Type: text/html</code>).</li>
+<li>Standard Three.js <code>GLTFLoader</code> tries to parse this HTML text as JSON/binary GLTF, triggering <code>SyntaxError: Unexpected token '&lt;'</code>.</li>
+<li><strong>Fix:</strong> Implemented pre-flight ArrayBuffer inspection in <code>src/render/modelLoader.js</code>: inspects <code>content-type</code>, checks response status, and validates the 4-byte GLB binary header <code>0x46546C67</code> ("glTF"). If invalid, it logs a clean <code>404 NOT FOUND</code> warning and cleanly triggers fallback.</li>
+<p>2. <strong>Path Encoding with Spaces:</strong></p>
+<li>Raw model paths contain directory spaces (e.g. <code>assets/models/USA/Air/Gen 5/f-22/</code>, <code>Aircraft Carrier/</code>).</li>
+<li>When fetched unencoded, certain browser environments fail to resolve spaces or query strings.</li>
+<li><strong>Fix:</strong> Wrapped all model fetch paths in <code>encodeURI(url)</code> ensuring strict URL sanitization.</li>
+<p>3. <strong>GLTFLoader Parser Reentrancy:</strong></p>
+<li>A single shared instance of <code>GLTFLoader</code> parsing multiple GLB buffers concurrently suffers from internal state mutations.</li>
+<li><strong>Fix:</strong> <code>modelLoader.js</code> instantiates a dedicated <code>GLTFLoader</code> instance configured with <code>DRACOLoader</code> and <code>MeshoptDecoder</code> for each concurrent model parse.</li>
+<p>4. <strong>Three.js SpriteMaterial Fog Shader Crash:</strong></p>
+<li>Custom shader chunk overrides in atmospheric fog reference the <code>transformed</code> position variable. Three.js standard sprite vertex shaders do not define <code>transformed</code>, triggering a WebGL shader compile crash (<code>'transformed' : undeclared identifier</code>).</li>
+<li><strong>Fix:</strong> Explicitly set <code>fog: false</code> on all 2D text canvas billboards and UI sprites in <code>modelLab.js</code> and <code>unitMesh.js</code>.</li>
+
+<h3>2. 3D Model Lab Showroom (<code>?lab=1</code>)</h3>
+<li>Accessible directly via URL query parameter <code>?lab=1</code> and through the Main Menu button <code>🧪 Model Lab (3D Inspect)</code>.</li>
+<li>All 46 models registered in <code>data/models.json</code> organized into 5 parallel category tracks:</li>
+<li><strong>Fighters Row:</strong> $Z = 0\text{m}$ (F-35B, F-22, Su-57, Su-35, F-16C, F-15E, F/A-18F, MiG-29, Su-27, Su-34, A-10)</li>
+<li><strong>Bombers Row:</strong> $Z = 45\text{m}$ (B-2 Spirit, B-1B Lancer, B-52H, Tu-160 Blackjack, Tu-22M3, Tu-95MS)</li>
+<li><strong>Tanks & Armor Row:</strong> $Z = 95\text{m}$ (M1A2 Abrams, T-90M, T-14 Armata, Leopard 2A7V, M1128 Stryker, BMP-3, BTR-82A)</li>
+<li><strong>SAM & Air Defense Row:</strong> $Z = 140\text{m}$ (MIM-104 Patriot, S-400 Triumf, Pantsir-S1, Avenger SHORAD, 9K37 Buk)</li>
+<li><strong>Fleet & Naval Surface Row:</strong> $Z = 235\text{m}$ (Nimitz Aircraft Carrier, Kuznetsov Carrier, Arleigh Burke, Kirov, Slava, Gorshkov)</li>
+<li><strong>Metric Verification Grid & Scale Rulers:</strong></li>
+<li>$10\text{m}$ primary grid with $2\text{m}$ secondary subdivisions spanning $360\text{m} \times 280\text{m}$.</li>
+<li>Coordinate badges along primary axes (-160m to +160m).</li>
+<li>10-meter reference bars positioned next to each model with alternating high-contrast yellow-and-black safety hazard stripes ($1\text{m}$ stripes).</li>
+<li>3D Wireframe Bounding Box displaying measured length, wingspan/width, and height in meters.</li>
+<li>Floating 2D canvas billboards displaying model ID, status badge (<code>[ ✓ LOADED ]</code> or <code>[ ✗ 404 NOT FOUND ]</code>), real-world dimensions, class, country, and polycount.</li>
+<li>Interactive HUD with camera shortcuts, Bounding Box toggle (<code>B</code>), Wireframe toggle (<code>W</code>), Ruler toggle (<code>R</code>), Info toggle (<code>I</code>), Auto-Rotate (<code>Space</code>), and Model Search Dropdown.</li>
+
+<h3>3. In-Game Failed Model Indication</h3>
+<li>Instead of silently replacing a broken or missing 3D model with an invisible or unannounced shape, the game renders a procedural wireframe chassis and attaches a prominent glowing red billboard sprite:</li>
+<li>Text: <code>MODEL FAILED: &lt;model_id&gt;</code></li>
+<li>Color: <code>#ef4444</code> (Crimson red) with black background badge</li>
+<li>Visual scale: $6.0\text{m} \times 1.5\text{m}$, floating at $Y = 3.2\text{m}$ above unit origin with depth test disabled so it is never occluded.</li>
+
+<h3>4. Verification & Audit Results</h3>
+<li><strong>Automated Verification:</strong></li>
+<li><code>scripts/verify_model_lab.js</code> & <code>scripts/capture_lab_evidence.js</code> executed via headless Chrome CDP.</li>
+<li><strong>Total Models Registered:</strong> 46</li>
+<li><strong>Successfully Loaded Models:</strong> 36 (Draco + Meshopt compressed GLTF/GLB)</li>
+<li><strong>Missing Source Models (404 Fallback):</strong> 10</li>
+<li><strong>Visual Screenshots Captured:</strong></li>
+<p>  1. <code>model_lab_overview.png</code>: High-angle perspective showing the complete 5-row military showroom with 10m grid and status tags.</p>
+<p>  2. <code>model_lab_fighters_bombers.png</code>: Close-up view of Fighters ($Z=0\text{m}$) and Bombers ($Z=45\text{m}$) with wingspan ruler lines and dimensions.</p>
+<p>  3. <code>model_lab_tanks_sams.png</code>: Close-up view of Tanks and SAM systems displaying Leopard 2A7V and missing Abrams fallback badge.</p>
+<p>  4. <code>model_lab_fleet_ships.png</code>: Close-up view of Naval surface fleet and Aircraft Carriers with 10m scale markers.</p>
+<p>  5. <code>model_failed_ingame_indicator.png</code>: Real active battle screenshot showing the red <code>MODEL FAILED: m1a2_abrams</code> billboard hovering above the unit chassis.</p>
+
+<hr/>
+
+<h2>24. Stage: Real-World Scale Normalization, Dimension Invariants & True Scale Lab</h2>
+
+<h3>1. Global Metric Constant</h3>
+<li><strong>Constant:</strong> <code>METERS_PER_UNIT = 1.0</code></li>
+<li><strong>Location:</strong> Defined in <code>src/core/constants.js</code> and re-exported in <code>src/render/modelConfig.js</code>.</li>
+<li><strong>Canonical Rule:</strong> Exactly $1.0\text{ Three.js scene unit} \equiv 1.0\text{ meter}$. All vehicle speeds ($\text{m/s}$), weapons ranges ($\text{m}$), radar envelopes ($\text{m}$), and 3D visual bounding box bounds ($\text{m}$) are strictly 1:1 with real-world metric dimensions.</li>
+
+<h3>2. Root Cause Analysis</h3>
+<li>In earlier prototyping stages, models were scaled using arbitrary game-feel values (<code>targetLength = 3.8m</code> for fighters, <code>12.0m</code> for strategic bombers, <code>6.8m</code> for tanks, <code>20m-75m</code> for ships, and <code>16.2m</code> for A-10).</li>
+<li>Consequently, the A-10 ($16.2\text{m}$) was modeled larger than an F-15 ($3.8\text{m}$), tanks were larger than fighter jets, and strategic bombers appeared dramatically undersized relative to fighters.</li>
+
+<h3>3. Real Dimensions Catalog (<code>data/real_dimensions.json</code>)</h3>
+<li>Created <code>data/real_dimensions.json</code> cataloging 75 military vehicles across USA, Russia, and international platforms.</li>
+<li>Attributes recorded per unit: <code>length</code> ($\text{m}$), <code>wingspan</code> or <code>width</code> ($\text{m}$), <code>height</code> ($\text{m}$), <code>longestAxis</code> (<code>"length"</code> or <code>"wingspan"</code>), and <code>source</code> (<code>"official"</code>, <code>"prompt"</code>, or <code>"estimated"</code>).</li>
+<li>Sample real-world dimensions:</li>
+<li><strong>Fighters:</strong> F-35 (15.7m x 10.7m), F-22 (18.9m x 13.6m), F-16 (15.0m x 10.0m), F-15 (19.4m x 13.1m), F/A-18 (17.1m x 11.4m), F-4 (19.2m x 11.7m), F-5 (14.5m x 8.1m), A-10 (16.3m x 17.5m), Su-35 (21.9m x 15.3m), Su-57 (20.1m x 14.1m), MiG-29 (17.3m x 11.4m).</li>
+<li><strong>Bombers:</strong> B-2 (20.9m x 52.4m), B-52 (48.5m x 56.4m), B-1B (44.5m x 41.8m), Tu-95 (46.2m x 51.1m), Tu-160 (54.1m x 55.7m), Tu-22M (42.4m x 34.3m).</li>
+<li><strong>Naval:</strong> Arleigh Burke (155m), Admiral Gorshkov (135m), Slava-class (186m), Kirov-class (252m), Nimitz Carrier (332m), Kuznetsov (305m).</li>
+<li><strong>Armor & SAMs:</strong> M1A2 Abrams (9.77m gun / 7.92m hull x 3.66m), T-90M (9.53m gun / 6.86m hull x 3.78m), Leopard 2A7V (10.97m gun / 7.7m hull x 3.75m), MIM-104 Patriot (10.2m x 2.8m), S-400 (12.6m x 3.0m).</li>
+
+<h3>4. Scale Calculation & Axis Normalization</h3>
+<li><strong>Scale Factor:</strong> $\text{scale} = \text{realLongestDimension} / \text{rawModelLongestExtent}$.</li>
+<li><strong>Orientation Normalization:</strong> Forward axis is canonical $+Z$, up axis is $+Y$, and lateral axis is $X$. Rotations were exhaustively audited across 24 Euler permutations to achieve correct vehicle alignment.</li>
+<li><strong>Pivot & Contact Points:</strong> Pivots centered at center-of-mass; ground contact point set to $Y=0$ for all land vehicles, and waterline offset calibrated for naval vessels.</li>
+<li><strong>Secondary Dimension Physical Variance Resolution:</strong></li>
+<li><em>Tanks:</em> Longest raw extent measures from rear hull to front gun muzzle tip ($10.8\text{m}-11.57\text{m}$ overall vs $7.5\text{m}$ hull). Recalibrating by overall gun-forward length brought tank hull widths to within $0.8\% - 3.7\%$ of real specifications.</li>
+<li><em>MiG-23:</em> 3D model geometry captures the swept-back variable-geometry wings stance ($7.46\text{m}$ vs $7.78\text{m}$ real swept wingspan, error $4.1\%$).</li>
+<li><em>F/A-18:</em> Wingtip missile rails extend span to $12.86\text{m}$ ($1.4\%$ variance against $13.05\text{m}$ real with rails).</li>
+<li><em>Patriot SAM:</em> Model features deployed outrigger stabilizer jacks ($4.5\text{m}$ stance vs $2.8\text{m}$ road transit width).</li>
+<li><em>Aircraft Carriers:</em> Catwalks, deck elevators, and bridge sponsons extend beyond waterline beam.</li>
+
+<h3>5. Physical Class-Ratio Assertions</h3>
+<li>Validated that all strategic heavy bombers are $> 2.0\times$ longer than tactical fighters:</li>
+<li>Tu-160 ($54.1\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 3.61\times$</li>
+<li>B-52 ($48.5\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 3.23\times$</li>
+<li>B-1B ($44.5\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 2.97\times$</li>
+<li>Tu-95 ($46.2\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 3.08\times$</li>
+<li>Tu-22 ($42.4\text{m}$) vs F-16 ($15.0\text{m}$) $\rightarrow 2.83\times$</li>
+<li>Kirov Cruiser ($252.0\text{m}$) vs F-35 ($15.7\text{m}$) $\rightarrow 16.1\times$</li>
+
+<h3>6. Model Lab True Scale Trio Platform</h3>
+<li>Constructed a dedicated high-contrast comparison stage at $Z = -60\text{m}$ in Model Lab (<code>?lab=1</code>):</li>
+<li><strong>Left:</strong> F-35B Lightning II Fighter ($15.7\text{m}$ length)</li>
+<li><strong>Center:</strong> B-52H Stratofortress / Tu-160 Strategic Bomber ($48.5\text{m} - 54.1\text{m}$ length, $56.4\text{m}$ wingspan)</li>
+<li><strong>Right:</strong> Kirov-class Battlecruiser ($252.0\text{m}$ waterline length)</li>
+<li>Equipped with $10\text{m}$ safety-striped ruler bars and real-time floating specification plaques.</li>
+<li>Dedicated HUD camera shortcut <code>[ ⚖️ True Scale Trio ]</code> for immediate inspection.</li>
+
+<h3>7. Evidence & Verification Artifacts</h3>
+<li>Automated test script: <code>scripts/test_real_scale_calibration.js</code> passed 100% (4/4 test phases).</li>
+<li>Captured in-engine screenshots:</li>
+<p>  1. <code>true_scale_fighter_bomber_ship.png</code>: Side-by-side view of Fighter, Bomber, and Ship on the True Scale Trio platform proving proper physical scale relationships.</p>
+<p>  2. <code>calibrated_model_lab_overview.png</code>: High-angle perspective of the newly spaced and calibrated Model Lab showroom.</p>
+<p>  3. <code>calibrated_model_lab_bombers.png</code>: Close-up view along the Strategic Bombers track showing massive scale relative to the 10m grid.</p>
+
+<hr/>
+
+<h2>25. Stage: Physical Weapon, Pylon & Engine-Flame Attachment, Scaling & Afterburner State Management</h2>
+
+<h3>1. Root Cause Diagnosis (Disproven Hypothesis vs Actual Root Causes)</h3>
+<p>1. <strong>Scene Graph Isolation:</strong></p>
+<li><strong>Hypothesis:</strong> Model was scaled by a normalization factor, but weapons and flames were added to scene root in raw coordinates.</li>
+<li><strong>Diagnosis:</strong> Confirmed and proven. Inspection of the scene graph revealed that <code>fighterHardpoints</code> was previously appended directly to the unit root <code>group</code> (<code>scale: (1, 1, 1)</code>), completely outside the aircraft's <code>innerModelTransform</code> (which carried <code>scale: config.scale</code>, e.g. $0.388$ or $1.64$).</li>
+<li>Similarly, afterburner cones were attached to <code>modelGroup</code> at fixed raw positions without being parented to or transformed by the aircraft's internal orientation and pivot.</li>
+<p>2. <strong>Hardcoded Legacy Offsets:</strong></p>
+<li>Weapons and hardpoints in <code>data/units.json</code> used hardcoded legacy placeholder positions ($x: \pm 1.4\text{m}, z: -0.65\text{m}$) tailored for the 3.8m generic prototyping box. When real-scale models were loaded (e.g., F-16 15m, B-52 49m), weapons hovered detached or floated mid-air.</li>
+<p>3. <strong>Hardcoded Weapon Geometry:</strong></p>
+<li>Weapon visuals lacked physical reference data; missiles and bombs were drawn with arbitrary dimensions (AIM-9 drawn as 1.25m instead of 2.9m; AIM-120 drawn as 1.55m instead of 3.7m; Mk 84 drawn as 1.75m instead of 3.8m).</li>
+<p>4. <strong>Permanent Preview Afterburner:</strong></p>
+<li>In <code>vehiclePreview.js</code>, <code>updateAfterburner</code> was never called, and <code>afterburner.group.visible</code> defaulted to <code>true</code>. This left a permanent detached afterburner flame burning inside the showroom at all times.</li>
+
+<h3>2. Scene Graph Hierarchy Specification</h3>
+<p>Established strict, invariant 4-level parent-child hierarchy across all vehicle models:</p>
+<pre><code>text
+unitModelMesh (model root, scale: 1, 1, 1, world coordinates)
+  └── innerModelTransform (scaled model node, scale: config.scale)
+        ├── meshVisual (visual container, rotation: config.rotation)
+        │     └── clone (raw GLTF model mesh, position: config.offset)
+        ├── fighterHardpoints (hardpoint mounting group)
+        │     ├── hp_... (hardpoint node, position: metersToLocal(hp.offset, modelScale))
+        │     │     ├── pylon_... (aerodynamic pylon bracket, scale: metersToLocal(1.0, modelScale))
+        │     │     └── weapon_... (real weapon visual, scale: metersToLocal(1.0, modelScale))
+        └── nozzle nodes (nozzleNode_... -&gt; afterburner group &amp; flame light)
+</code></pre>
+
+<h3>3. Universal Scaling Invariant (<code>metersToLocal</code>)</h3>
+<li><strong>Helper Functions:</strong></li>
+<li><code>metersToLocal(meters, modelScale) = meters / modelScale</code></li>
+<li><code>localToMeters(localUnits, modelScale) = localUnits * modelScale</code></li>
+<li><strong>Location:</strong> Defined in <code>src/core/constants.js</code> and re-exported in <code>src/render/modelConfig.js</code>.</li>
+<li><strong>Invariant:</strong> Because <code>innerModelTransform</code> has scale <code>modelScale</code>, child objects scaled by <code>metersToLocal(targetMeters, modelScale)</code> have a net world scale of:</li>
+<p>  $$\text{Scale}_{\text{world}} = \text{modelScale} \times \frac{\text{targetMeters}}{\text{modelScale}} = \text{targetMeters}$$</p>
+<p>  Consequently, an AIM-120 missile is ALWAYS exactly $3.7\text{m}$ in world space, regardless of whether it is mounted on an F-16 (<code>scale: 1.64</code>), an F-5 (<code>scale: 0.388</code>), or an Su-57 (<code>scale: 0.1025</code>).</p>
+
+<h3>4. Real Weapon Dimensions Catalog (<code>data/weapon_dimensions.json</code>)</h3>
+<p>Created physical specifications catalog for 14 operational munitions:</p>
+<li><strong>AIM-9 Sidewinder (AAM):</strong> Length $2.9\text{m}$, Diameter $0.127\text{m}$, Span $0.45\text{m}$.</li>
+<li><strong>AIM-120 AMRAAM (BVR AAM):</strong> Length $3.7\text{m}$, Diameter $0.178\text{m}$, Span $0.53\text{m}$.</li>
+<li><strong>GBU-12 Paveway II (LGB):</strong> Length $3.3\text{m}$, Diameter $0.27\text{m}$, Span $0.46\text{m}$.</li>
+<li><strong>GBU-31 JDAM (Heavy Bomb):</strong> Length $3.8\text{m}$, Diameter $0.45\text{m}$, Span $0.64\text{m}$.</li>
+<li><strong>Mk 82 General Purpose Bomb:</strong> Length $2.2\text{m}$, Diameter $0.27\text{m}$, Span $0.38\text{m}$.</li>
+<li><strong>Mk 84 Heavy Demolition Bomb:</strong> Length $3.8\text{m}$, Diameter $0.46\text{m}$, Span $0.64\text{m}$.</li>
+<li><strong>Hydra 70 (Rocket Pod):</strong> Length $2.2\text{m}$, Pod Diameter $0.40\text{m}$, 19-tube rocket launcher.</li>
+<li><strong>BGM-109 Tomahawk (Cruise Missile):</strong> Length $5.6\text{m}$, Diameter $0.52\text{m}$, Span $2.67\text{m}$.</li>
+<li><strong>AGM-84 Harpoon (ASM):</strong> Length $4.6\text{m}$, Diameter $0.34\text{m}$, Span $0.91\text{m}$.</li>
+<li><strong>R-73 (Archer AAM):</strong> Length $2.9\text{m}$, Diameter $0.17\text{m}$, Span $0.51\text{m}$.</li>
+<li><strong>R-77 (Adder AAM):</strong> Length $3.6\text{m}$, Diameter $0.20\text{m}$, Grid Fin Span $0.42\text{m}$.</li>
+<li><strong>FAB-250 (High Explosive Bomb):</strong> Length $2.1\text{m}$, Diameter $0.28\text{m}$, Span $0.41\text{m}$.</li>
+<li><strong>FAB-500 (Heavy Bomb):</strong> Length $3.0\text{m}$, Diameter $0.40\text{m}$, Span $0.57\text{m}$.</li>
+<li><strong>B-8M1 (20-round Rocket Pod):</strong> Length $2.15\text{m}$, Pod Diameter $0.52\text{m}$, Span $0.52\text{m}$.</li>
+
+<h3>5. Engine Afterburner Management & Preview Toggle</h3>
+<li>Engine afterburners are strictly <strong>idle / off by default</strong> (<code>visible: false</code>, <code>flameLight.intensity = 0</code>).</li>
+<li>Ignites only when throttle $\ge 85\%$ or during WEP (110% boost).</li>
+<li>Added interactive toggle button <code>&lt;button id="btn-preview-toggle-afterburner"&gt;🔥 Afterburner: OFF / ON&lt;/button&gt;</code> in Vehicle Preview UI (<code>#screen-vehicle-select</code>).</li>
+<li>Preview camera reset button synchronizes afterburner back to OFF.</li>
+
+<h3>6. Automated Invariant Test Suite (<code>scripts/test_weapon_attachment_and_flames.js</code>)</h3>
+<p>Passed 100% across all 11 catalog aircraft:</p>
+<li><strong>Ratio Test:</strong> Weapon length vs aircraft fuselage length within $20\%$ of real physical ratio ($< 2.4\%$ actual error).</li>
+<li><strong>Bounding Box Test:</strong> Zero hardpoints floating more than $1.0\text{m}$ outside aircraft bounding box ($0.000\text{m}-0.014\text{m}$ actual max distance).</li>
+<li><strong>Flame Anchor Test:</strong> Flame anchors positioned within $0.8\text{m}$ of rear nozzle exhaust orifice ($0.000\text{m}-0.006\text{m}$ actual distance).</li>
+<li>Non-afterburning aircraft (B-52) strictly verified to have 0 afterburner instances.</li>
+
+<h3>7. Verification Artifacts & Screenshots</h3>
+<li><code>wpn_f-16_side_view.png</code>: F-16 side view showing flush wingtip AIM-9 and inboard AIM-120 mounting with idle engine.</li>
+<li><code>wpn_f-16_top_view.png</code>: F-16 planform top view verifying symmetric weapon stations and physical scale.</li>
+<li><code>wpn_f-22_side_view.png</code>: F-22 Raptor side view with flush pylons and centerline internal weapon bay.</li>
+<li><code>wpn_f-22_top_view.png</code>: F-22 top view showing twin-engine geometry and weapon pylon alignments.</li>
+<li><code>wpn_f-5_side_view.png</code>: F-5 Tiger II side view proving exact flame nozzle positioning at rear fuselage.</li>
+<li><code>wpn_f-5_top_view.png</code>: F-5 top view with wingtip rails.</li>
+<li><code>wpn_b-52_side_view.png</code>: B-52 Stratofortress side view with heavy HSAB pylons and zero afterburners.</li>
+<li><code>wpn_b-52_top_view.png</code>: B-52 planform top view demonstrating 56.4m wingspan with internal bomb bay stations.</li>
+<li><code>wpn_f16_afterburner_ignited.png</code>: F-16 single-engine afterburner ignited showing exhaust diamond flame attached flush to nozzle.</li>
+<li><code>wpn_f22_twin_afterburner_ignited.png</code>: F-22 twin Pratt & Whitney F119 afterburners ignited showing dual flame cones flush with exhausts.</li>
+<li><code>wpn_preview_f16_idle.png</code>: Vehicle selection preview of F-16 with afterburner OFF.</li>
+<li><code>wpn_preview_f16_afterburner.png</code>: Vehicle selection preview of F-16 with afterburner toggled ON via UI button.</li>
+<li><code>wpn_preview_f22.png</code>: Vehicle selection preview of F-22 Raptor on the tactical turntable.</li>
+<li><code>wpn_preview_f5.png</code>: Vehicle selection preview of F-5 Tiger II.</li>
+<li><code>wpn_preview_b52.png</code>: Vehicle selection preview of B-52 Stratofortress.</li>
+<li><code>wpn_ingame_flight_f16.png</code>: Real in-game flight over archipelago with weapons attached to wings.</li>
+<li><code>wpn_ingame_afterburner_f16.png</code>: Real in-game flight with WEP active showing dynamic flame elongation and light glow.</li>
+
+<h2>26. Stage: Fix Units Stuck on Ground and Never Moving (Ground Snapping & AI Execution)</h2>
+
+<h3>1. Root Cause Diagnosis (Proven Engineering Root Causes)</h3>
+<p>1. <strong>Airborne vs Runway Spawn Inversion:</strong></p>
+<li>In <code>baseManager.js</code>, <code>getSpawnPoints</code> pushed <code>af.runway</code> before <code>af.airSpawn</code>. Aircraft defaulted to runway spawn with $0\text{ m/s}$ velocity, landing gear DOWN, and <code>isTakeoffPhase = false</code>.</li>
+<li>In <code>unit.js</code> (<code>_updateFighterDirectPhysics</code>), <code>if (this.position.y &lt;= surfaceHeight + 0.35)</code> unconditionally destroyed/crashed aircraft on frame 1 of runway operations.</li>
+<p>2. <strong>Missing Terrain Context during Spawn Calculation:</strong></p>
+<li>In <code>gameState.js</code>, <code>calculateSpawnTransform</code> received an undefined <code>this.terrain</code> parameter. It fell back to hardcoded map height numbers from <code>maps.json</code>, causing tanks to spawn suspended in the air ($12\text{m}-20\text{m}$ above terrain) before snapping downward abruptly.</li>
+<li>For ground vehicle scatter around base coordinates, offsets that landed on steep slopes ($\text{slope} > 0.55$) caused <code>canTraverse</code> to fail on frame 1, which in turn cleared <code>this.targetPosition = null</code> and permanently paralyzed the unit.</li>
+<p>3. <strong>Friendly Player Units Lacked AI Evaluation Loop:</strong></p>
+<li>In <code>enemyAI.js</code>, the tactical update loop only iterated over <code>team === 'enemy'</code>. Any friendly AI-controlled units (wingmen, tanks, ships) had no evaluation loop, remaining in <code>aiState: idle</code>, <code>speed: 0</code>, and <code>targetPosition: null</code>.</li>
+<p>4. <strong>Initial Attack Timing Delay Paralyzed Tactical Movement:</strong></p>
+<li><code>enemyAI.js</code> enforced an opening delay (<code>this.matchTime &lt; this.attackTimingDelay</code>) that forced units into <code>aiState: holding</code> without issuing navigation or radar patrol directives.</li>
+<p>5. <strong>NavGrid Coarse Cell Obstacle Trap:</strong></p>
+<li>When unit coordinates fell onto a coarse nav grid cell ($10.93\text{m}$) marked as impassable due to border terrain, <code>navGrid.findPath</code> abandoned A* search and returned a direct straight line (<code>[{ x: endX, z: endZ }]</code>) without searching for the nearest passable start neighbor. Units driving directly into cliffs had their paths cleared and stopped.</li>
+
+<h3>2. Implemented Solutions</h3>
+<li><strong>Direct Ground & Water Snapping (<code>src/core/baseManager.js</code>):</strong></li>
+<li>Uses <code>getTerrainHeight(x, z)</code> directly to place tanks and SAMs flush on terrain (<code>groundH + groundOffset</code>), warships at sea level (<code>0.0 + waterlineOffset</code>), and aircraft airborne in ingress formation.</li>
+<li>Implemented drivability and navigability fallback searches for ground and naval spawn placement so units never spawn on impassable cliffs or shallow water.</li>
+<li><strong>Airborne Ingress as Aircraft Default (<code>src/core/baseManager.js</code> & <code>src/core/unit.js</code>):</strong></li>
+<li>Aircraft spawn airborne at cruise altitude ($\ge 110\text{m}$ for strategic bombers, $\ge 55\text{m}$ for fighters) with cruise speed ($24-32 \times 1.4\text{ m/s}$) and landing gear <code>UP</code>.</li>
+<li>Runway takeoff preserved as optional mode; takeoff phase protected from ground-collision instant death.</li>
+<li><strong>Immediate AI Start & Multi-Team Support (<code>src/ai/enemyAI.js</code> & <code>src/ai/tactics.js</code>):</strong></li>
+<li>Movement, CAP flights, deepwater naval patrol routes, and radar sweeps begin immediately on frame 1 without delay.</li>
+<li>Friendly AI units evaluated through independent <code>friendlyPerception</code> and <code>TacticalExecutor</code> pipelines.</li>
+<li>Ground units patrol chokepoints and rally nodes, ships follow deepwater corridors, aircraft execute air superiority patrols, and SAMs activate rotating PPI radar sweeps (<code>aiState: 'scanning'</code>).</li>
+<li><strong>NavGrid Start-Cell Fallback (<code>src/ai/navGrid.js</code>):</strong></li>
+<li>Added nearest passable neighbor search for <code>start</code> cells matching the existing goal search, preventing units from being trapped on grid cell borders.</li>
+<li><strong>F3 Real-Time AI Tactical Telemetry Overlay (<code>src/render/renderer.js</code> & <code>src/style.css</code>):</strong></li>
+<li>Expanded the F3 debug card to show a comprehensive real-time table of all active units: ID, Type, Team, Coordinates (X, Z), Altitude AGL, Speed, Landing Gear State, AI State, and Current Target.</li>
+
+<h3>3. Verification & Evidence</h3>
+<li><strong>Automated Headless Test (<code>test_unit_movement.js</code>):</strong></li>
+<li>1200 ticks @ 60Hz simulated over 20 seconds.</li>
+<li>100% pass: All units verified spawned at correct ground contact / waterline / cruise altitudes; all surviving units actively moved (aircraft $> 800\text{m}$, tanks $> 90\text{m}$, ships $> 120\text{m}$) or held valid tactical firing/scanning stances.</li>
+<li><strong>Real In-Browser Screenshots:</strong></li>
+<li><code>movement_t0_spawn.png</code>: Overview at match start showing aircraft airborne at cruise altitude with gear UP, ground units on terrain, ship in water, and F3 telemetry card.</li>
+<li><code>movement_t20_active.png</code>: Overview at $t=20\text{s}$ showing all units actively displaced, dynamic combat engagements across land, sea, and air, and updated AI states in the F3 telemetry table.</li>
+
+<h2>27. Stage: Fix G Key (Landing Gear) & Shift Key (Weapon Follow Camera) and Input Debug Overlay (F1)</h2>
+
+<h3>1. Root Cause Diagnosis & Technical Audit</h3>
+<p>1. <strong>Root Cause Analysis - G Key (Landing Gear):</strong></p>
+<li><strong>Root Cause 1 (<code>Unit</code> Simulation Bypass):</strong> <code>Unit.applyDirectCommand(cmd)</code> accepted raw input commands, but did not handle <code>cmd.toggleGear</code>. The unit's landing gear state machine was never toggled by gameplay commands.</li>
+<li><strong>Root Cause 2 (Renderer Dead Reference):</strong> <code>GameRenderer.render(gameState)</code> called <code>ModelAnimationManager.update(model, unit, dt, this.directInput ? this.directInput.getCommand() : null)</code>. However, <code>this.directInput</code> was <code>undefined</code> on <code>GameRenderer</code> (as <code>DirectInputManager</code> is managed in <code>main.js</code>), so <code>ModelAnimationManager</code> always received <code>cmd = null</code>.</li>
+<li><strong>Root Cause 3 (Detached State Machine Desynchronization):</strong> <code>ModelAnimationManager</code> initialized its own independent <code>anim.gear.state</code> and <code>anim.gear.progress</code>. At render time, it blindly executed <code>unit.gearState = gear.state</code> on every frame, overwriting any simulation state from <code>unit.js</code> with its initial static <code>'UP'</code> state.</li>
+<li><strong>Root Cause 4 (Missing Dispatch in <code>main.js</code>):</strong> <code>main.js</code> did not explicitly dispatch <code>activeCommand.toggleGear</code> to <code>selectedUnit.toggleGear()</code>.</li>
+
+<p>2. <strong>Root Cause Analysis - Shift Key (Weapon Follow Camera):</strong></p>
+<li><strong>Root Cause 1 (Simulation Filter Race Condition):</strong> When a missile detonated, impacted, or was intercepted, <code>gameState.update(dt)</code> immediately executed <code>this.projectiles = this.projectiles.filter(p =&gt; p.alive)</code>. In the subsequent render pass, <code>chaseCamera.update</code> executed <code>gameState.projectiles.find(p =&gt; p.id === this.trackedProjectileId)</code>. Because the projectile had already been filtered out, <code>trackedProj</code> was <code>null</code>. Consequently, the impact hold branch (<code>else if (trackedProj &amp;&amp; !trackedProj.alive)</code>) was never executed! The explosion hold timer remained 0 and the camera immediately dropped tracking without showing the explosion.</li>
+<li><strong>Root Cause 2 (One-Shot Poll on Shift Press):</strong> <code>chaseCamera.setMissileCamHold(true)</code> only queried <code>this._findLatestPlayerProjectile</code> once on the rising edge of Shift. If the player held Shift before a weapon launched or between weapon launches, <code>this.trackedProjectileId</code> remained <code>null</code> and never acquired the weapon.</li>
+<li><strong>Root Cause 3 (Camera Offset Inside Plume):</strong> The follow distance was hardcoded to $3.8\text{m}$ (missile) and $5.2\text{m}$ (bomb), placing the camera directly inside the smoke trail and engine plume instead of the required War Thunder spec of $15-40\text{m}$ behind and slightly above.</li>
+<li><strong>Root Cause 4 (Hold Duration Too Short):</strong> The post-impact hold duration was set to $0.45\text{s}$ instead of the required $\sim 2.0\text{s}$ explosion hold view.</li>
+
+<p>3. <strong>Key Bindings & Pointer Lock Audit:</strong></p>
+<li>Both <code>KeyG</code> and <code>ShiftLeft</code> / <code>ShiftRight</code> (as well as <code>KeyU</code>) are registered with <code>event.code</code>, making them immune to non-English keyboard layouts (including Persian).</li>
+<li>In <code>directInput.js</code>, all gameplay keys bound in <code>DEFAULT_KEY_BINDINGS</code> are captured under Pointer Lock via <code>window.addEventListener</code>. <code>Shift</code> and <code>F1</code> were added to the <code>isBoundKey</code> list to ensure browser default actions are suppressed.</li>
+<li>Zero conflicting key bindings: <code>KeyG</code> is exclusively assigned to <code>toggleGear</code>, and <code>ShiftLeft</code> / <code>ShiftRight</code> / <code>KeyU</code> are exclusively assigned to <code>missileCam</code>.</li>
+
+<h3>2. Implemented Solutions</h3>
+<li><strong>Landing Gear System (<code>src/core/unit.js</code>, <code>src/render/modelAnimationManager.js</code>, <code>src/main.js</code>):</strong></li>
+<li>Added authoritative <code>Unit.toggleGear()</code> method cycling <code>UP</code> $\leftrightarrow$ <code>EXTENDING</code> $\leftrightarrow$ <code>DOWN</code> $\leftrightarrow$ <code>RETRACTING</code> $\leftrightarrow$ <code>UP</code>.</li>
+<li>Wired <code>if (cmd.toggleGear) this.toggleGear();</code> into <code>applyDirectCommand</code> and <code>main.js</code>.</li>
+<li>Air-spawned aircraft start strictly gear-up (<code>gearState: 'UP'</code>, <code>gearProgress: 1.0</code>).</li>
+<li>Automatic takeoff retraction armed on ground spawn (<code>isTakeoffPhase = true</code>) and triggers automatically when speed exceeds $18\text{ m/s}$ or altitude exceeds $12\text{m}$.</li>
+<li>Aerodynamic drag penalty: Drag is up to $+40\%$ higher when gear is extended (<code>gearDragPenalty = 1.0 + 0.40 * gearDownRatio</code>).</li>
+<li>Re-architected <code>ModelAnimationManager</code> so <code>Unit</code> is the single source of truth; animation reads <code>unit.gearState</code> and <code>unit.gearProgress</code> to animate physical gear nodes (<code>node.scale</code>, <code>node.position.y</code>, and gear bay doors).</li>
+<li>Procedural gear animation fallback and flags (<code>unit.hasProceduralGearFallback</code>, <code>unit.gearNodesCount</code>) for models lacking separable gear nodes.</li>
+<li>HUD telemetry in <code>directControlHud.js</code> updated to display <code>GEAR UP</code> (cyan), <code>GEAR EXTENDING/RETRACTING</code> (amber), and <code>GEAR DOWN</code> (green).</li>
+<li><strong>Weapon Follow Camera (<code>src/render/chaseCamera.js</code>):</strong></li>
+<li>Shift hold camera transitions smoothly to a close chase view behind the last fired missile or bomb.</li>
+<li>Follow distance placed at $20.0\text{m}$ behind $+4.5\text{m}$ above for missiles, and $28.0\text{m}$ behind $+6.5\text{m}$ above for bombs (strictly in the $15-40\text{m}$ spec range).</li>
+<li>Framing dynamically aims through the weapon towards its target coordinate or along its trajectory, keeping both weapon and target in view.</li>
+<li>Persistent tracking: If Shift is held while no projectile is currently in flight, the camera polls for the newest player projectile upon launch.</li>
+<li>2.0-Second Explosion Hold: When the projectile impacts, detonates, or is intercepted (even when filtered from <code>gameState.projectiles</code>), the camera locks to the coordinates of detonation for $2.0\text{s}$, witnessing the explosion, fireball, shockwave, and smoke plume.</li>
+<li>After $2.0\text{s}$, the camera smoothly interpolates back to the player vehicle over $0.8\text{s}$ using Hermite smoothstep easing.</li>
+<li>Immediate Return: Releasing Shift at any time immediately releases weapon lock and transitions smoothly back to vehicle chase camera.</li>
+<li><strong>F1 Input Debug Overlay (<code>src/ui/inputDebugOverlay.js</code>):</strong></li>
+<li>Interactive overlay toggled with <code>F1</code> (with <code>e.preventDefault()</code>).</li>
+<li>Real-time rolling stream of the last 15 input events (<code>event.code</code>, consuming handler, timestamp, target element, and consumed status).</li>
+<li>Active keys badges showing pressed keys.</li>
+<li>Real-time Pointer Lock status badge (<code>LOCKED</code> / <code>UNLOCKED</code>).</li>
+<li>Real-time Gear Telemetry: State, progress %, aerodynamic drag penalty, auto-retract status, physical nodes count, and visible warning badge if procedural animation fallback is active.</li>
+<li>Real-time Camera Mode Telemetry: Current mode (<code>CHASE</code>, <code>WEAPON FOLLOW</code>, <code>EXPLOSION HOLD</code>, <code>SMOOTH RETURN</code>, <code>FLIR POD VIEW</code>), tracked weapon ID, follow distance, and impact hold countdown timer.</li>
+<li>Diagnostic summary card detailing the root-cause fixes.</li>
+
+<h3>3. Automated Verification & Invariant Proof</h3>
+<li><strong>Reproduction & Verification Script (<code>scripts/reproduce_g_and_shift_bugs.js</code>):</strong></li>
+<li>Confirmed both bugs reproduced before fixes: Unit did not toggle gear in <code>applyDirectCommand</code>, and impact hold timer was bypassed when dead projectiles were filtered.</li>
+<li>Confirmed both bugs resolved after fixes: Unit transitions gear smoothly, and hold timer activates for $1.984\text{s}$ post-impact.</li>
+<li><strong>Dedicated Test Suite (<code>scripts/test_gear_and_shift_cam.js</code>):</strong></li>
+<li><strong>34/34 tests passed (100%):</strong></li>
+<li>Air-spawned aircraft initial gear state (<code>UP</code>, progress $1.0$).</li>
+<li>G-key gear state machine (<code>UP</code> $\to$ <code>EXTENDING</code> $\to$ <code>DOWN</code> $\to$ <code>RETRACTING</code> $\to$ <code>UP</code>).</li>
+<li>Takeoff auto-retraction (speed $> 18\text{ m/s}$ or alt $> 12\text{m}$).</li>
+<li>Aerodynamic drag penalty ($+40.0\%$ deceleration drag with gear down).</li>
+<li>Procedural gear fallback flags and node counts.</li>
+<li>Shift weapon follow camera distance ($20.5\text{m}$, strictly in $[15, 40]\text{m}$ range).</li>
+<li>2.0-second post-impact explosion hold view.</li>
+<li>Immediate return on releasing Shift.</li>
+<li>DirectInput bindings for <code>KeyG</code>, <code>ShiftLeft</code>, and <code>KeyU</code>.</li>
+<li><strong>Regression Invariant Suites:</strong></li>
+<li><code>scripts/test_stageA_screenspace.js</code>: <strong>26/26 tests passed (100%)</strong> — All vehicle world matrix determinants positive (no mirrored meshes), mouse deltaX aim in screen space, and A/D steering in screen space.</li>
+<li><code>scripts/test_stageB_soak.js</code>: <strong>18,000 frames @ 60Hz passed (100%)</strong> — 5-minute soak test with 0 stalls, 0 frames $> 100\text{ms}$, 0 frames $> 200\text{ms}$, and max frame time $4.18\text{ms}$.</li>
+<li><code>npm run build</code>: Clean Vite production build with zero errors.</li>
+
+<h3>4. Photographic Evidence (Real In-Game Screenshots)</h3>
+<p>1. <code>stage_gear_up_fighter.png</code>: Fighter flying in clean configuration with landing gear retracted (<code>GEAR UP</code> in cyan on HUD) and F1 overlay showing $100\%$ progress and $+0\%$ drag penalty.</p>
+<p>2. <code>stage_gear_down_fighter.png</code>: Fighter with landing gear extended (<code>GEAR DOWN</code> in green on HUD) and F1 overlay showing $0\%$ progress and $+40\%$ drag penalty.</p>
+<p>3. <code>stage_input_debug_f1_overlay.png</code>: Close-up of the F1 Input Debug Overlay displaying real key event stream (<code>KeyG</code>, <code>ShiftLeft</code>, <code>KeyW</code>), consuming handlers, active keys, and gear/camera telemetry.</p>
+<p>4. <code>stage_shift_weapon_follow_cam.png</code>: Shift weapon chase camera tracking cruise missile in flight at $20.5\text{m}$ distance (within the $15-40\text{m}$ range) keeping weapon and target framed.</p>
+<p>5. <code>stage_shift_weapon_explosion_hold.png</code>: Shift camera holding the $2.0\text{s}$ post-impact explosion view, capturing the explosion fireball and smoke plume before returning smoothly.</p>
+
+<h3>5. Remaining Broken Items Audit</h3>
+<li><strong>G Key (Landing Gear):</strong> Zero defects remaining. Functional on all aircraft, synchronized across physics, animation, and HUD.</li>
+<li><strong>Shift Key (Weapon Cam):</strong> Zero defects remaining. Functional with missiles, bombs, and cruise missiles; respects the $15-40\text{m}$ distance, $2.0\text{s}$ explosion hold, and immediate release.</li>
+<li><strong>Controls & Pointer Lock:</strong> Fully verified. No conflicting key bindings.</li></ul>
+
+
 
 </body>
 </html>
