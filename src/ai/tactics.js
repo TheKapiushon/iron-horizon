@@ -14,7 +14,7 @@
  * ARCHITECTURE RULE: Pure simulation logic only. NEVER import Three.js or src/render here.
  */
 
-import { getTerrainHeight } from '../core/terrain.js';
+import { getTerrainHeight, getTerrainAt, getActiveTerrainMap } from '../core/terrain.js';
 import { navGrid } from './navGrid.js';
 
 export class TacticalExecutor {
@@ -363,7 +363,7 @@ export class TacticalExecutor {
   }
 
   /**
-   * 9. Search & Reconnaissance: Patrol toward last-known target position
+   * 9. Search & Reconnaissance: Patrol toward last-known target position or map patrol route
    */
   _executeSearchPatrol(unit, perception, gameState, dt, matchTime) {
     unit.aiState = 'searching';
@@ -372,22 +372,81 @@ export class TacticalExecutor {
     let searchTargetPos = null;
     let highestConfidence = -1;
 
-    for (const [id, mem] of perception.knowledge.entries()) {
-      if (!mem.isVisible && mem.confidence > highestConfidence) {
-        highestConfidence = mem.confidence;
-        searchTargetPos = mem.lastSeenPos;
+    if (perception && perception.knowledge) {
+      for (const [id, mem] of perception.knowledge.entries()) {
+        if (!mem.isVisible && mem.confidence > highestConfidence) {
+          highestConfidence = mem.confidence;
+          searchTargetPos = mem.lastSeenPos;
+        }
       }
     }
 
     if (searchTargetPos && highestConfidence > 0) {
       this._orderMove(unit, searchTargetPos.x, searchTargetPos.z);
-    } else {
-      // General map patrol sweep
-      const angle = (matchTime * 0.25) + (unit.id.charCodeAt(unit.id.length - 1) || 0);
-      const patrolX = Math.sin(angle) * 35;
-      const patrolZ = Math.cos(angle) * 35;
-      if (unit.canTraverse(patrolX, patrolZ)) {
-        this._orderMove(unit, patrolX, patrolZ);
+      return;
+    }
+
+    // Map-aware domain patrol routes & combat air/sea patrol
+    const activeMap = getActiveTerrainMap() || {};
+    const routes = activeMap.aiNav?.navNodes || activeMap.aiNavRoutes || [];
+
+    if (unit.domain === 'sea') {
+      unit.aiState = 'patrolling';
+      const navalNodes = routes.filter(n => n.type === 'naval_transit');
+      if (navalNodes.length > 0) {
+        const charCode = (unit.id && unit.id.length > 0) ? unit.id.charCodeAt(unit.id.length - 1) : 0;
+        const nodeIdx = Math.abs(charCode) % navalNodes.length;
+        const targetNode = navalNodes[nodeIdx];
+        this._orderMove(unit, targetNode.x, targetNode.z);
+      } else {
+        // Find navigable water in heading direction or perpendicular
+        const fwdX = unit.position.x + Math.sin(unit.heading) * 80;
+        const fwdZ = unit.position.z + Math.cos(unit.heading) * 80;
+        if (unit.canTraverse(fwdX, fwdZ)) {
+          this._orderMove(unit, fwdX, fwdZ);
+        } else {
+          const turnX = unit.position.x - Math.cos(unit.heading) * 60;
+          const turnZ = unit.position.z + Math.sin(unit.heading) * 60;
+          if (unit.canTraverse(turnX, turnZ)) {
+            this._orderMove(unit, turnX, turnZ);
+          }
+        }
+      }
+      return;
+    }
+
+    if (unit.domain === 'air') {
+      unit.aiState = 'patrolling';
+      // Fly forward at cruise speed, heading toward opposing team's airspace
+      const targetBase = unit.team === 'player'
+        ? (activeMap.bases?.enemy?.airfield?.position || { x: 300, z: -300 })
+        : (activeMap.bases?.player?.airfield?.position || { x: -300, z: 300 });
+      unit.moveTo(targetBase.x, targetBase.z);
+      unit.speed = Math.max(unit.minSpeed, unit.speed);
+      return;
+    }
+
+    if (unit.domain === 'land') {
+      if (unit.isSam) {
+        // SAM scans the sky with rotating PPI radar sweep
+        unit.radarSweeping = true;
+        unit.radarSweepAngle = (unit.radarSweepAngle || 0) + (dt || 0.016) * 2.5;
+        unit.aiState = 'scanning';
+        return;
+      }
+
+      unit.aiState = 'patrolling';
+      const landNodes = routes.filter(n => n.type === 'patrol' || n.type === 'rally');
+      if (landNodes.length > 0) {
+        const charCode = (unit.id && unit.id.length > 0) ? unit.id.charCodeAt(unit.id.length - 1) : 0;
+        const nodeIdx = Math.abs(charCode) % landNodes.length;
+        const targetNode = landNodes[nodeIdx];
+        this._orderMove(unit, targetNode.x, targetNode.z);
+      } else {
+        const targetBase = unit.team === 'player'
+          ? (activeMap.bases?.enemy?.ground_base?.position || { x: 100, z: -100 })
+          : (activeMap.bases?.player?.ground_base?.position || { x: -100, z: 100 });
+        this._orderMove(unit, targetBase.x, targetBase.z);
       }
     }
   }

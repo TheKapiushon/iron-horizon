@@ -181,14 +181,20 @@ export class GameState {
         faction: this.playerFaction,
         slotId: 1,
         x: transform.x,
+        y: transform.y,
         z: transform.z,
-        heading: transform.heading
+        heading: transform.heading,
+        spawnOnGround: (transform.gearState === 'DOWN')
       });
-      if (transform.y !== undefined) unit.position.y = transform.y;
-      if (transform.speed) unit.speed = transform.speed;
+      if (transform.y !== undefined) {
+        unit.position.y = transform.y;
+        unit.hasSnappedGround = true;
+      }
+      if (transform.speed !== undefined) unit.speed = transform.speed;
       if (transform.gearState) {
         unit.gearState = transform.gearState;
         unit.gearProgress = (transform.gearState === 'UP') ? 1.0 : 0.0;
+        unit.isTakeoffPhase = (transform.gearState === 'DOWN');
       }
       if (this.baseManager) {
         this.baseManager.applySpawnProtection(unit, 6.0);
@@ -223,14 +229,20 @@ export class GameState {
         faction: this.enemyFaction,
         slotId: 2,
         x: transform.x,
+        y: transform.y,
         z: transform.z,
-        heading: transform.heading
+        heading: transform.heading,
+        spawnOnGround: (transform.gearState === 'DOWN')
       });
-      if (transform.y !== undefined) unit.position.y = transform.y;
-      if (transform.speed) unit.speed = transform.speed;
+      if (transform.y !== undefined) {
+        unit.position.y = transform.y;
+        unit.hasSnappedGround = true;
+      }
+      if (transform.speed !== undefined) unit.speed = transform.speed;
       if (transform.gearState) {
         unit.gearState = transform.gearState;
         unit.gearProgress = (transform.gearState === 'UP') ? 1.0 : 0.0;
+        unit.isTakeoffPhase = (transform.gearState === 'DOWN');
       }
       if (this.baseManager) {
         this.baseManager.applySpawnProtection(unit, 6.0);
@@ -578,20 +590,24 @@ export class GameState {
       faction: faction || this.playerFaction,
       slotId: 1,
       x: transform.x,
+      y: transform.y,
       z: transform.z,
       heading: transform.heading || 0,
+      spawnOnGround: (transform.gearState === 'DOWN'),
       loadout: loadout || null
     });
 
     if (transform.y !== undefined) {
       newUnit.position.y = transform.y;
+      newUnit.hasSnappedGround = true;
     }
-    if (transform.speed) {
+    if (transform.speed !== undefined) {
       newUnit.speed = transform.speed;
     }
     if (transform.gearState) {
       newUnit.gearState = transform.gearState;
       newUnit.gearProgress = (transform.gearState === 'UP') ? 1.0 : 0.0;
+      newUnit.isTakeoffPhase = (transform.gearState === 'DOWN');
     }
 
     if (this.baseManager) {

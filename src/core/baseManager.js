@@ -3,7 +3,8 @@
  * Strict Architecture Rule: src/core must NEVER import from Three.js or src/render.
  */
 
-import { getActiveTerrainMap } from './terrain.js';
+import { getActiveTerrainMap, getTerrainHeight, getTerrainAt } from './terrain.js';
+import unitsConfig from '../../data/units.json' assert { type: 'json' };
 
 export class BaseManager {
   constructor() {
@@ -159,33 +160,9 @@ export class BaseManager {
       return validDomains.includes(domain);
     };
 
-    // 1. Airfield Spawns (Runway & Air Ingress)
+    // 1. Airfield Spawns (Air Ingress DEFAULT & Runway Takeoff Optional)
     if (teamBases.airfield) {
       const af = teamBases.airfield;
-      if (af.runway) {
-        const isCompat = checkCompatibility(af.runway.validDomains || ['air'], af.runway.validVehicles || ['fighter', 'bomber'], vehicleType);
-        spawnPoints.push({
-          id: af.runway.id,
-          baseId: af.id,
-          baseName: af.name,
-          baseNameFa: af.nameFa,
-          name: af.runway.name,
-          nameFa: af.runway.nameFa,
-          team,
-          type: 'runway',
-          spawnMode: 'runway',
-          position: af.runway.start ? { ...af.runway.start } : { ...af.position },
-          heading: af.runway.heading || 0,
-          length: af.runway.length || 200,
-          width: af.runway.width || 24,
-          validDomains: ['air'],
-          validVehicles: ['fighter', 'bomber'],
-          isValidForVehicle: isCompat,
-          icon: '🛫',
-          description: 'Ground takeoff from designated paved runway (Landing gear DOWN)'
-        });
-      }
-
       if (af.airSpawn) {
         const isCompat = checkCompatibility(af.airSpawn.validDomains || ['air'], af.airSpawn.validVehicles || ['fighter', 'bomber'], vehicleType);
         spawnPoints.push({
@@ -207,6 +184,30 @@ export class BaseManager {
           isValidForVehicle: isCompat,
           icon: '✈️',
           description: 'Airborne ingress at cruise speed (Landing gear UP)'
+        });
+      }
+
+      if (af.runway) {
+        const isCompat = checkCompatibility(af.runway.validDomains || ['air'], af.runway.validVehicles || ['fighter', 'bomber'], vehicleType);
+        spawnPoints.push({
+          id: af.runway.id,
+          baseId: af.id,
+          baseName: af.name,
+          baseNameFa: af.nameFa,
+          name: af.runway.name,
+          nameFa: af.runway.nameFa,
+          team,
+          type: 'runway',
+          spawnMode: 'runway',
+          position: af.runway.start ? { ...af.runway.start } : { ...af.position },
+          heading: af.runway.heading || 0,
+          length: af.runway.length || 200,
+          width: af.runway.width || 24,
+          validDomains: ['air'],
+          validVehicles: ['fighter', 'bomber'],
+          isValidForVehicle: isCompat,
+          icon: '🛫',
+          description: 'Ground takeoff from designated paved runway (Landing gear DOWN)'
         });
       }
     }
@@ -316,12 +317,18 @@ export class BaseManager {
     let initialSpeed = 0;
     let gearState = 'DOWN';
 
+    const spec = (unitsConfig && unitsConfig.units && unitsConfig.units[vehicleType]) || {};
+    const worldSpeedScale = (unitsConfig && unitsConfig.worldSpeedScale) || 1.4;
+    const isBomber = (vehicleType === 'bomber' || spec.baseClass === 'bomber' || spec.type === 'bomber' || (spec.cruiseAltitude && spec.cruiseAltitude >= 90));
+
     if (spawnPoint.spawnMode === 'runway') {
       // Staggered along runway centerline (25m intervals)
       const forwardDist = stackIndex * 24.0;
       targetX += Math.cos(heading) * forwardDist;
       targetZ += Math.sin(heading) * forwardDist;
-      targetY = terrain ? terrain.getTerrainHeight(targetX, targetZ) : pos.y;
+      const runwayH = getTerrainHeight(targetX, targetZ) || 0;
+      const gearOffset = spec.groundOffset !== undefined ? spec.groundOffset : (isBomber ? 0.35 : 0.12);
+      targetY = runwayH + gearOffset;
       initialSpeed = 0;
       gearState = 'DOWN';
     } else if (spawnPoint.spawnMode === 'air') {
@@ -339,8 +346,16 @@ export class BaseManager {
 
       targetX += nx * lateral - fx * trailing;
       targetZ += nz * lateral - fz * trailing;
-      targetY = spawnPoint.altitude || 90.0;
-      initialSpeed = spawnPoint.speed || 30.0;
+      const terrainH = getTerrainHeight(targetX, targetZ) || 0;
+      if (isBomber) {
+        const bomberCruise = spec.cruiseAltitude || 110.0;
+        targetY = Math.max(terrainH + 50.0, bomberCruise);
+        initialSpeed = (spec.speed || 24.0) * worldSpeedScale;
+      } else {
+        const fighterCruise = spec.cruiseAltitude || spawnPoint.altitude || 55.0;
+        targetY = Math.max(terrainH + 30.0, fighterCruise);
+        initialSpeed = (spec.speed || 32.0) * worldSpeedScale;
+      }
       gearState = 'UP';
     } else if (spawnPoint.spawnMode === 'ground') {
       // 3-column parking grid offset (14m spacing)
@@ -355,7 +370,31 @@ export class BaseManager {
 
       targetX += nx * (col * spacing) - fx * (row * spacing);
       targetZ += nz * (col * spacing) - fz * (row * spacing);
-      targetY = terrain ? terrain.getTerrainHeight(targetX, targetZ) : pos.y;
+
+      // Verify spawn candidate is on drivable terrain (not on an impassable cliff/slope)
+      let terrainCheck = getTerrainAt(targetX, targetZ);
+      if (!terrainCheck.isDrivable) {
+        const fallbacks = [
+          { x: pos.x, z: pos.z },
+          { x: pos.x - 12, z: pos.z },
+          { x: pos.x - 20, z: pos.z },
+          { x: pos.x - 10, z: pos.z - 10 },
+          { x: pos.x, z: pos.z - 15 },
+          { x: pos.x + 10, z: pos.z - 15 }
+        ];
+        for (const fb of fallbacks) {
+          const fbT = getTerrainAt(fb.x, fb.z);
+          if (fbT.isDrivable) {
+            targetX = fb.x;
+            targetZ = fb.z;
+            break;
+          }
+        }
+      }
+
+      const groundH = getTerrainHeight(targetX, targetZ) || 0;
+      const groundOffset = spec.groundOffset !== undefined ? spec.groundOffset : (spec.baseClass === 'sam_long' || spec.baseClass === 'sam_medium' ? 0.08 : 0.08);
+      targetY = groundH + groundOffset;
       initialSpeed = 0;
       gearState = 'DOWN';
     } else if (spawnPoint.spawnMode === 'naval') {
@@ -369,7 +408,28 @@ export class BaseManager {
 
       targetX += nx * (col * spacing);
       targetZ += nz * (col * spacing) - (row * spacing * 1.5);
-      targetY = 0.0; // Sea Level
+
+      // Verify spawn candidate is navigable deep water
+      let navCheck = getTerrainAt(targetX, targetZ);
+      if (!navCheck.isNavigable) {
+        const seaFallbacks = [
+          { x: pos.x, z: pos.z },
+          { x: pos.x - 20, z: pos.z + 10 },
+          { x: pos.x - 30, z: pos.z + 20 },
+          { x: pos.x + 20, z: pos.z + 20 }
+        ];
+        for (const sfb of seaFallbacks) {
+          const sfbT = getTerrainAt(sfb.x, sfb.z);
+          if (sfbT.isNavigable) {
+            targetX = sfb.x;
+            targetZ = sfb.z;
+            break;
+          }
+        }
+      }
+
+      const waterlineOffset = spec.waterlineOffset !== undefined ? spec.waterlineOffset : 0.45;
+      targetY = 0.0 + waterlineOffset; // Waterline at sea level
       initialSpeed = 0;
       gearState = 'DOWN';
     }

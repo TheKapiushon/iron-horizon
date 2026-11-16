@@ -23,6 +23,7 @@ export class EnemyAI {
 
     this.homeBase = { x: -30, z: 15 };
     this.perception = new PerceptionManager(this.config.perception || {});
+    this.friendlyPerception = new PerceptionManager(this.config.perception || {});
     this.utilitySystem = new UtilitySystem();
     this.tacticalExecutor = new TacticalExecutor(this.homeBase);
 
@@ -102,6 +103,7 @@ export class EnemyAI {
     this.matchTime = 0;
     this.decisionTimer = 0;
     this.perception.reset();
+    if (this.friendlyPerception) this.friendlyPerception.reset();
     this.unitDebugMap.clear();
 
     // 8. If gameState is provided, reinitialize unit composition
@@ -159,6 +161,9 @@ export class EnemyAI {
     const visionMult = this.difficulty.visionRangeMultiplier || 1.0;
     const memDuration = this.difficulty.memoryDuration || 18.0;
     this.perception.update(this.matchTime, enemies, players, memDuration, visionMult);
+    if (this.friendlyPerception) {
+      this.friendlyPerception.update(this.matchTime, players, enemies, memDuration, visionMult);
+    }
 
     // 2. Throttle tactical decisions based on difficulty reaction delay
     const reactionDelay = this.difficulty.reactionDelay !== undefined ? this.difficulty.reactionDelay : 0.45;
@@ -177,27 +182,43 @@ export class EnemyAI {
 
     // 4. Retrieve known target intelligence
     const knownTargetsMap = this.perception.getKnownTargets(players);
+    const friendlyKnownTargets = this.friendlyPerception ? this.friendlyPerception.getKnownTargets(enemies) : new Map();
 
-    // Initial attack delay check
+    // Initial attack delay check (movement & scanning begins immediately at match start)
     const canAttack = this.matchTime >= this.attackTimingDelay;
 
-    // 5. Evaluate and execute decisions for each AI unit
+    // 5. Evaluate and execute decisions for ENEMY AI units
     enemies.forEach((unit, index) => {
       if (unit.isHumanControlled && !unit.aiControlled) {
         return;
       }
 
       if (!canAttack) {
-        unit.aiState = 'holding';
-        this.unitDebugMap.set(unit.id, {
+        // Immediate movement/scan at match start: patrol routes, sail sea lanes, fly CAP, scan radar
+        this.tacticalExecutor.execute(
+          'SEARCH_PATROL',
+          unit,
+          index,
+          null,
+          enemies,
+          this.perception,
+          gameState,
+          this.difficulty,
+          reactionDelay,
+          this.matchTime
+        );
+        const debugInfo = {
           unitId: unit.id,
           unitType: unit.type,
+          hpPct: Math.round((unit.health / unit.maxHp) * 100),
           plan: this.matchPlan.name,
-          goal: 'Holding Station',
-          tactic: 'HOLDING',
-          topScores: [{ action: 'HOLDING', score: 1.0 }],
-          perceptionState: 'STANDBY'
-        });
+          goal: 'Patrol / Scan',
+          tactic: unit.aiState.toUpperCase(),
+          topScores: [{ action: unit.aiState.toUpperCase(), score: 1.0 }],
+          perceptionState: 'PATROL'
+        };
+        unit._aiDebug = debugInfo;
+        this.unitDebugMap.set(unit.id, debugInfo);
         return;
       }
 
@@ -241,6 +262,67 @@ export class EnemyAI {
         tactic: evalResult.bestAction,
         topScores: evalResult.topScores,
         perceptionState
+      };
+
+      unit._aiDebug = debugInfo;
+      this.unitDebugMap.set(unit.id, debugInfo);
+    });
+
+    // 6. Evaluate and execute decisions for FRIENDLY AI units (units not currently piloted by human player)
+    const friendlyAiUnits = players.filter(u => !u.isDirectControlled && (!u.isHumanControlled || u.aiControlled));
+    friendlyAiUnits.forEach((unit, index) => {
+      let primaryTarget = null;
+      let minTargetDist = Infinity;
+
+      // Find closest known hostile or line of sight contact
+      for (const enemy of enemies) {
+        if (enemy.health <= 0) continue;
+        const d = Math.hypot(enemy.position.x - unit.position.x, enemy.position.z - unit.position.z);
+        const kMem = this.friendlyPerception ? this.friendlyPerception.getKnowledge(enemy.id) : null;
+        const isKnown = kMem ? (kMem.isVisible || kMem.confidence > 0.35) : (d < unit.sensorRange);
+        if (isKnown && d < minTargetDist) {
+          minTargetDist = d;
+          primaryTarget = enemy;
+        }
+      }
+
+      if (primaryTarget && canAttack) {
+        this.tacticalExecutor.execute(
+          'ATTACK_DIRECT',
+          unit,
+          index,
+          primaryTarget,
+          players,
+          this.friendlyPerception,
+          gameState,
+          this.difficulty,
+          reactionDelay,
+          this.matchTime
+        );
+      } else {
+        this.tacticalExecutor.execute(
+          'SEARCH_PATROL',
+          unit,
+          index,
+          null,
+          players,
+          this.friendlyPerception,
+          gameState,
+          this.difficulty,
+          reactionDelay,
+          this.matchTime
+        );
+      }
+
+      const debugInfo = {
+        unitId: unit.id,
+        unitType: unit.type,
+        hpPct: Math.round((unit.health / unit.maxHp) * 100),
+        plan: 'Friendly Escort / Support',
+        goal: primaryTarget ? `${primaryTarget.type.toUpperCase()}` : 'Patrol / Scan',
+        tactic: unit.aiState.toUpperCase(),
+        topScores: [{ action: unit.aiState.toUpperCase(), score: 1.0 }],
+        perceptionState: primaryTarget ? 'ENGAGING' : 'PATROL'
       };
 
       unit._aiDebug = debugInfo;

@@ -2031,6 +2031,52 @@ export class GameRenderer {
           </div>
           <div style="font-size: 10px; color: #94a3b8; margin-top: 4px;">* Tunable in F4 panel and data/units.json without code recompilation.</div>
         ` : ''}
+
+        <div class="debug-header" style="color: #f59e0b; margin-top: 10px; border-top: 1px solid rgba(245, 158, 11, 0.3); padding-top: 6px;">
+          [F3] BATTLEFIELD AI TACTICAL TELEMETRY
+        </div>
+        <div style="overflow-x: auto; max-width: 100%; margin-top: 4px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 10px; font-family: monospace;">
+            <thead>
+              <tr style="color: #38bdf8; border-bottom: 1px solid rgba(56, 189, 248, 0.3); text-align: left;">
+                <th style="padding: 2px 4px;">ID</th>
+                <th style="padding: 2px 4px;">Type</th>
+                <th style="padding: 2px 4px;">Team</th>
+                <th style="padding: 2px 4px;">Pos (X,Z)</th>
+                <th style="padding: 2px 4px;">AGL</th>
+                <th style="padding: 2px 4px;">Spd</th>
+                <th style="padding: 2px 4px;">Gear</th>
+                <th style="padding: 2px 4px;">AI State</th>
+                <th style="padding: 2px 4px;">Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${units.map(u => {
+                const isPl = u.team === 'player';
+                const teamColor = isPl ? '#38bdf8' : '#f87171';
+                const uT = getTerrainAt(u.position.x, u.position.z);
+                const agl = Math.max(0, u.position.y - (uT.height || 0));
+                const tgt = u.targetUnit ? u.targetUnit.name : (u.targetPosition ? `[${u.targetPosition.x.toFixed(0)},${u.targetPosition.z.toFixed(0)}]` : '-');
+                const gear = u.domain === 'air' ? (u.gearState || 'UP') : '-';
+                const state = u.isDirectControlled ? 'DIRECT' : (u.aiState || 'idle');
+                const stateColor = state === 'attacking' ? '#f87171' : state === 'DIRECT' ? '#4ade80' : state === 'scanning' ? '#38bdf8' : state === 'patrolling' ? '#facc15' : '#94a3b8';
+                return `
+                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); ${u.selected ? 'background: rgba(56,189,248,0.12);' : ''}">
+                    <td style="padding: 2px 4px; font-weight: bold;">${u.id}</td>
+                    <td style="padding: 2px 4px;">${u.type}</td>
+                    <td style="padding: 2px 4px; color: ${teamColor};">${u.team}</td>
+                    <td style="padding: 2px 4px;">${u.position.x.toFixed(0)}, ${u.position.z.toFixed(0)}</td>
+                    <td style="padding: 2px 4px;">${agl.toFixed(1)}m</td>
+                    <td style="padding: 2px 4px;">${(u.speed || 0).toFixed(1)}</td>
+                    <td style="padding: 2px 4px; color: ${gear === 'DOWN' ? '#facc15' : '#94a3b8'};">${gear}</td>
+                    <td style="padding: 2px 4px; color: ${stateColor}; font-weight: 600;">${state.toUpperCase()}</td>
+                    <td style="padding: 2px 4px; color: #94a3b8;">${tgt}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
       `;
     }
   }

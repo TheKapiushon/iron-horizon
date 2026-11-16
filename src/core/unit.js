@@ -689,8 +689,17 @@ export class Unit {
       const surfaceH = terrain ? terrain.height : 0;
       const activeMap = getActiveTerrainMap() || {};
       const ceiling = activeMap.playableBounds?.flightCeiling || (this.flightCeiling || 140.0);
-      const targetAltitude = this.airCruisingAltitude || (surfaceH + 35.0);
-      const cruiseY = Math.min(ceiling - 5.0, Math.max(surfaceH + 15.0, targetAltitude));
+
+      // If aircraft is on ground with landing gear down on runway
+      if (this.gearState === 'DOWN' && this.isTakeoffPhase) {
+        const gearOffset = (this.groundOffset !== undefined) ? this.groundOffset : (this.type === 'bomber' ? 0.35 : 0.12);
+        const targetY = surfaceH + gearOffset;
+        return { y: this.isDirectControlled ? this.position.y : targetY, pitch: this.pitch || 0, roll: this.roll || 0 };
+      }
+
+      const defaultCruise = (this.type === 'bomber' || this.baseClass === 'bomber') ? 110.0 : 55.0;
+      const targetAltitude = this.airCruisingAltitude || (surfaceH + defaultCruise);
+      const cruiseY = Math.min(ceiling - 5.0, Math.max(surfaceH + 25.0, targetAltitude));
       return { y: this.isDirectControlled ? this.position.y : cruiseY, pitch: this.pitch || 0, roll: this.roll || 0 };
     }
 
@@ -731,8 +740,9 @@ export class Unit {
 
       // Damped smoothing
       const damp = Math.min(1, dt * (waveResp.wavePitchDamping || 4.0));
-      const currentY = this.position ? this.position.y : targetY;
+      const currentY = (this.position && this.hasSnappedWater) ? this.position.y : targetY;
       const y = currentY + (targetY - currentY) * damp;
+      this.hasSnappedWater = true;
       const pitch = (this.pitch || 0) + (targetPitch - (this.pitch || 0)) * damp;
       const roll = (this.roll || 0) + (targetRoll - (this.roll || 0)) * damp;
 
@@ -747,11 +757,11 @@ export class Unit {
     }
 
     if (this.domain === 'land') {
-      // 4 points under tracks (front-left, front-right, rear-left, rear-right)
+      // 4 points under tracks/wheels (front-left, front-right, rear-left, rear-right)
       const sinH = Math.sin(this.heading);
       const cosH = Math.cos(this.heading);
-      const halfLen = 1.7;
-      const halfWid = 0.65;
+      const halfLen = this.isSam ? 5.2 : 3.8;
+      const halfWid = this.isSam ? 1.5 : 1.7;
 
       const fwdX = sinH * halfLen;
       const fwdZ = cosH * halfLen;
@@ -769,7 +779,7 @@ export class Unit {
       const hRR = getTerrainHeight(pRR.x, pRR.z);
 
       const avgH = (hFL + hFR + hRL + hRR) * 0.25;
-      const targetY = avgH + (this.groundOffset || 0);
+      const targetY = avgH + (this.groundOffset !== undefined ? this.groundOffset : 0.08);
 
       // Pitch: front vs rear height difference.
       // If front is higher than rear (frontH > rearH, climbing uphill),
@@ -788,8 +798,9 @@ export class Unit {
       const phys = this.getEffectivePhysics();
       const stiff = phys.suspensionStiffness || this.suspensionStiffness || 26.0;
       const damp = Math.min(1, dt * (stiff * 0.38));
-      const currentY = this.position ? this.position.y : targetY;
+      const currentY = (this.position && this.hasSnappedGround) ? this.position.y : targetY;
       const y = currentY + (targetY - currentY) * damp;
+      this.hasSnappedGround = true;
       const pitch = (this.pitch || 0) + (targetPitch - (this.pitch || 0)) * damp;
       const roll = (this.roll || 0) + (targetRoll - (this.roll || 0)) * damp;
 
@@ -1049,10 +1060,15 @@ export class Unit {
           slid = true;
         }
 
-        // If completely blocked and surface unit, stop moving towards this blocked point
+        // If completely blocked and surface unit, advance to next waypoint or halt
         if (!slid && this.domain !== 'air') {
           this.speed = 0;
-          this.targetPosition = null;
+          if (this.waypoints && this.waypoints.length > 1) {
+            this.waypoints.shift();
+            this.targetPosition = { ...this.waypoints[0] };
+          } else {
+            this.targetPosition = null;
+          }
         } else if (this.domain === 'air') {
           // If air unit ever approaches map bounds, gently deflect heading inward
           const activeMap = getActiveTerrainMap() || {};
@@ -2791,11 +2807,11 @@ export class Unit {
       }
     }
 
-    // 8. Surface & Water Crash Detection
+    // 8. Surface & Water Crash Detection (Safe during runway takeoff on gear)
     const terrain = getTerrainAt(this.position.x, this.position.z);
     const surfaceHeight = terrain ? terrain.height : 0;
 
-    if (this.position.y <= surfaceHeight + 0.35) {
+    if (!this.isTakeoffPhase && this.position.y <= surfaceHeight + 0.35) {
       this.position.y = surfaceHeight;
       this.health = 0;
       this.isCrashed = true;

@@ -140,9 +140,28 @@ export class NavGrid {
     const start = this.worldToGrid(startX, startZ);
     const goal = this.worldToGrid(endX, endZ);
 
+    let finalStart = start;
     if (!this.isCellPassable(domain, start.gx, start.gz)) {
-      // Start is inside obstacle, return direct goal as best effort
-      return [{ x: endX, z: endZ }];
+      let bestDist = Infinity;
+      let foundStartNeighbor = null;
+      for (let dz = -3; dz <= 3; dz++) {
+        for (let dx = -3; dx <= 3; dx++) {
+          const nx = start.gx + dx;
+          const nz = start.gz + dz;
+          if (this.isCellPassable(domain, nx, nz)) {
+            const d = Math.hypot(dx, dz);
+            if (d < bestDist) {
+              bestDist = d;
+              foundStartNeighbor = { gx: nx, gz: nz };
+            }
+          }
+        }
+      }
+      if (foundStartNeighbor) {
+        finalStart = foundStartNeighbor;
+      } else {
+        return [{ x: endX, z: endZ }];
+      }
     }
 
     // If goal is impassable, find nearest passable neighbor
@@ -166,7 +185,7 @@ export class NavGrid {
       if (foundNeighbor) finalGoal = foundNeighbor;
     }
 
-    const startKey = start.gz * this.res + start.gx;
+    const startKey = finalStart.gz * this.res + finalStart.gx;
     const goalKey = finalGoal.gz * this.res + finalGoal.gx;
 
     const openSet = new Set([startKey]);
@@ -176,7 +195,7 @@ export class NavGrid {
     gScore.set(startKey, 0);
 
     const fScore = new Map();
-    const h0 = Math.hypot(start.gx - finalGoal.gx, start.gz - finalGoal.gz);
+    const h0 = Math.hypot(finalStart.gx - finalGoal.gx, finalStart.gz - finalGoal.gz);
     fScore.set(startKey, h0);
 
     const neighbors = [

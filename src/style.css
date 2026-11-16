@@ -1949,17 +1949,20 @@ html[dir="rtl"] .tab-btn, body.rtl-layout .tab-btn {
 /* F3 Debug Overlay Card */
 .debug-overlay-card {
   position: fixed;
-  top: 215px;
+  top: 180px;
   left: 18px;
-  background: rgba(9, 14, 20, 0.92);
+  background: rgba(9, 14, 20, 0.94);
   border: 1px solid #38bdf8;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
   padding: 14px 18px;
   z-index: 10000;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: #e2e8f0;
-  min-width: 290px;
+  min-width: 320px;
+  max-width: 620px;
+  max-height: 80vh;
+  overflow-y: auto;
   backdrop-filter: blur(8px);
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
