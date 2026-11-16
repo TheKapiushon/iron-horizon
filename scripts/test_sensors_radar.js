@@ -97,13 +97,27 @@ console.log('--- SUITE 1: Sensor Catalog & Unit RCS Data Integrity ---');
   for (const sId of requiredSensors) {
     const s = sensorsData.sensors[sId];
     assert(s !== undefined, `Sensor definition exists for ${sId}`);
+    assert(['search', 'track', 'fire-control', 'search+track'].includes(s.type), `${sId} type is valid (${s.type})`);
+    assert(typeof s.range === 'number' && s.range > 0, `${sId} has positive range (${s.range}m)`);
     assert(typeof s.maxRange === 'number' && s.maxRange > 0, `${sId} has positive maxRange (${s.maxRange}m)`);
     assert(typeof s.refRcs === 'number' && s.refRcs > 0, `${sId} has positive refRcs`);
-    assert(typeof s.scanCone === 'number', `${sId} has scanCone defined`);
+    assert(typeof s.scanCone === 'number', `${sId} has scanCone defined (${s.scanCone}°)`);
+    assert(typeof s.updateRate === 'number' && s.updateRate > 0, `${sId} has positive updateRate (${s.updateRate} Hz)`);
+    assert(typeof s.canDetectAir === 'boolean', `${sId} has canDetectAir defined (${s.canDetectAir})`);
+    assert(typeof s.canDetectGround === 'boolean', `${sId} has canDetectGround defined (${s.canDetectGround})`);
   }
 
   const unitsPath = path.resolve(__dirname, '../data/units.json');
   const unitsData = JSON.parse(fs.readFileSync(unitsPath, 'utf8'));
+
+  // Verify all 4 prominent stealth aircraft
+  const stealthUnits = ['b2', 'f-22', 'f-35', 'su-57'];
+  for (const stId of stealthUnits) {
+    const st = unitsData.units[stId];
+    assert(st !== undefined, `Stealth unit ${stId} exists in units.json`);
+    assert(st.rcs < 0.1, `Stealth unit ${stId} has ultra-low RCS (${st.rcs} m^2 < 0.1)`);
+  }
+
   let unitsCount = 0;
   for (const [uId, uDef] of Object.entries(unitsData.units)) {
     assert(typeof uDef.rcs === 'number' && uDef.rcs > 0, `Unit ${uId} has valid RCS (${uDef.rcs} m^2)`);
@@ -336,6 +350,60 @@ console.log('\n--- SUITE 6: Lock-Breaking Invariants ---');
     assert(fighter.lockState === 'searching', 'Lock broken when target executes beam notch');
     assert(fighter.lockBreakReason === 'beam_notch', 'Break reason recorded as "beam_notch"');
   }
+
+  // 6D. Break on Multispectral Smoke Screen Obscuration
+  {
+    mockGameState.clear();
+    const fighter = new Unit({ id: 'f35_smoke_test', type: 'f-35', team: 'player', x: 0, y: 60, z: 0 });
+    fighter.heading = 0;
+    fighter.sensor = getSensorConfig('sensor_fighter_aesa');
+    fighter.lockState = 'locked';
+    fighter.lockedTargetId = 'tank_in_smoke';
+    mockGameState.addUnit(fighter);
+
+    const tank = new Unit({ id: 'tank_in_smoke', type: 't-90m', domain: 'land', team: 'enemy', x: 0, y: 0, z: 80 });
+    tank.rcs = 8.5;
+    mockGameState.addUnit(tank);
+
+    // Mock smoke obscuration line of sight blockage
+    mockGameState.isLineOfSightBlocked = (posA, posB) => true;
+
+    updateUnitSensors(fighter, 0.016, mockGameState);
+    updateLockStateMachine(fighter, 0.016, mockGameState, false);
+
+    assert(fighter.lockState === 'searching', 'Lock broken when tank deploys multispectral smoke');
+    assert(fighter.lockBreakReason === 'smoke_obscuration', 'Break reason recorded as "smoke_obscuration"');
+    mockGameState.isLineOfSightBlocked = null;
+  }
+
+  // 6E. Radar Lock on Ground Target & Automatic Designation
+  {
+    mockGameState.clear();
+    const striker = new Unit({ id: 'f15_strike', type: 'f-15', team: 'player', x: 0, y: 80, z: 0 });
+    striker.heading = 0;
+    striker.pitch = -0.2;
+    striker.sensor = getSensorConfig('sensor_fighter_aesa');
+    mockGameState.addUnit(striker);
+
+    const enemySam = new Unit({ id: 'enemy_s400', type: 's-400', domain: 'land', team: 'enemy', x: 0, y: 10, z: 120 });
+    enemySam.rcs = 18.0;
+    mockGameState.addUnit(enemySam);
+
+    updateUnitSensors(striker, 0.016, mockGameState);
+    assert(striker.radarTracks.length >= 1, 'Striker radar tracks enemy ground SAM');
+
+    // Player presses KeyT (radarLock = true)
+    updateLockStateMachine(striker, 0.016, mockGameState, true);
+    assert(striker.lockState === 'locking', 'Ground target acquisition begins on KeyT');
+
+    // Complete acquisition
+    for (let i = 0; i < 90; i++) {
+      updateLockStateMachine(striker, 0.02, mockGameState, false);
+    }
+    assert(striker.lockState === 'locked', 'Ground radar lock achieved on enemy SAM');
+    assert(striker.lockedTargetId === 'enemy_s400', 'Locked target ID matches enemy SAM');
+    assert(striker.designatedGroundTargetId === 'enemy_s400', 'Ground target designated automatically for precision strike');
+  }
 }
 
 // -------------------------------------------------------------
@@ -412,6 +480,29 @@ console.log('\n--- SUITE 8: AI Sensor Perception Compliance ---');
 
   assert(perceivedIds.includes('target_f16'), 'AI detects standard enemy fighter within effective range');
   assert(!perceivedIds.includes('target_f22'), 'AI DOES NOT detect stealth fighter at 90m (Strict non-cheating vision)');
+}
+
+// -------------------------------------------------------------
+// SUITE 9: Keybinding Rebindability & Default Mapping
+// -------------------------------------------------------------
+console.log('\n--- SUITE 9: Keybinding Rebindability & Mapping ---');
+{
+  const inputModule = await import('../src/render/directInput.js');
+  const defaults = inputModule.DEFAULT_KEY_BINDINGS;
+  assert(defaults !== undefined, 'DEFAULT_KEY_BINDINGS exported');
+  assert(Array.isArray(defaults.radarLock), 'radarLock is an array of keycodes');
+  assert(defaults.radarLock.includes('KeyT'), 'radarLock includes primary default KeyT');
+  assert(defaults.radarLock.includes('KeyF'), 'radarLock includes alternate KeyF');
+  assert(defaults.lockPodTarget.includes('KeyT'), 'lockPodTarget includes KeyT');
+
+  const inputMgr = new inputModule.DirectInputManager(null);
+  assert(inputMgr.bindings.radarLock.includes('KeyT'), 'DirectInputManager initializes with KeyT radarLock');
+
+  // Rebind test
+  inputMgr.setBinding('radarLock', ['KeyR', 'KeyL']);
+  assert(inputMgr.bindings.radarLock.includes('KeyR'), 'DirectInputManager rebinds radarLock to custom key');
+  inputMgr.resetBindings();
+  assert(inputMgr.bindings.radarLock.includes('KeyT'), 'DirectInputManager resets bindings to defaults');
 }
 
 console.log('\n================================================================');

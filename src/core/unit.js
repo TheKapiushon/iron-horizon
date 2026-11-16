@@ -2896,10 +2896,12 @@ export class Unit {
     // 1. Seeker acquisition & lock synchronization for guided missiles & bombs
     if (this.lockState === 'locked' && this.lockedTargetId) {
       if (activeWeapon) activeWeapon.lockedTargetId = this.lockedTargetId;
-      if (this.sensor && this.sensor.canDesignateGround) {
+      if (this.sensor && (this.sensor.canDesignateGround || this.type === 'bomber')) {
         this.designatedGroundTargetId = this.lockedTargetId;
       }
-    } else if (activeWeapon && (activeWeapon.guidance === 'heat' || activeWeapon.guidance === 'radar')) {
+    } else if (this.lockState === 'locking') {
+      // In-progress radar acquisition via updateLockStateMachine - preserve state
+    } else if (this.type !== 'bomber' && activeWeapon && (activeWeapon.guidance === 'heat' || activeWeapon.guidance === 'radar') && (!this.radarTracks || this.radarTracks.length === 0)) {
       const fovDeg = activeWeapon.seekerFov || 35;
       const maxFovRad = (fovDeg * 0.5) * (Math.PI / 180);
       const maxRange = activeWeapon.range || 60;
@@ -2952,8 +2954,8 @@ export class Unit {
         this.potentialTargetId = null;
         activeWeapon.lockedTargetId = null;
       }
-    } else {
-      this.lockState = 'idle';
+    } else if (this.lockState !== 'locking' && this.lockState !== 'locked') {
+      this.lockState = (this.radarTracks && this.radarTracks.length > 0) ? 'searching' : 'idle';
       this.lockTimer = 0;
       this.lockedTargetId = null;
       this.potentialTargetId = null;

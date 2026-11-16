@@ -69,6 +69,7 @@
 | **Hardpoint System & Editor** | Data-Driven Hardpoints, 3D Editor & Loadout Modes | **Done** | Pure data-driven `data/hardpoints.json` covering 52 vehicles (fighters, stealth, bombers, tanks, SAMs, ships); 5 mount types (`external_pylon`, `internal_bay`, `vls_cell`, `turret`, `launcher_tube`); weapon sizing from `data/weapon_dimensions.json`; empty hardpoints show nothing; projectile world spawn at hardpoint coordinates inheriting vehicle velocity; internal bomb bay door lifecycle (concealed inside fuselage until doors open); 3D Hardpoint Editor in Model Lab (?lab=1) with interactive pointer drag markers, color-coded mount types, auto-suggest from 3D geometry bounds with visual confirmation disclaimer, mirror X, add/delete, and JSON export. Verified with 2,505/2,505 automated test assertions and 10 screenshots. |
 | **Stage 70 (V2)** | Per-Aircraft Engine Nozzles & Afterburners | **Done** | Pure data-driven `data/engines.json` covering 58 catalog models and fallback aliases; real engine counts and nozzle geometries (F-35 1 circular AB, F-22 2 rectangular 2D vectoring stealth nozzles, Su-57 & Su-35 2 circular 3D TVC nozzles, F-15 2 circular, F-16 1 circular, B-2 2 slot exhausts with heat shimmer only and ZERO afterburner flames, B-52 8 turbofans with thin smoke and shimmer, A-10 2 nacelles); engine visuals scaled in physical meters with core flame, outer glow, shock diamonds (ring vs planar wafers), glow disks/plates, point light, and particles; strictly inactive below 85% throttle and when hasAfterburner is false; Model Lab Calibrator with segmented Mode toggle ([Hardpoints] / [Engine Nozzles]), 3D interactive nozzle markers, live afterburner test (0%-110% WEP), auto-suggest from rear geometry and engine nodes with mandatory visual confirmation notice, and JSON export; verified with 133 automated test assertions and 14 high-resolution screenshots. |
 | **Weapon & Loadout Expansion** | Data-Driven Weapons, Hardpoints & Presets | **Done** | Expanded data/weapons.json to 76 weapons with 14 mandatory fields; minimum options exceeded (Fighters 23, Bombers 10, Tanks 15, Ships 16, SAMs 6); 5 validated presets across all 52 units; boost/coast, proximity fuse, seeker cone, cruise missile terrain-following & dive; abilities (APS, smoke obscuration, flares/chaff, ship decoys, SAM radar toggle); 18/18 automated tests passing, 5 screenshots. |
+| **Sensor System & Radar Lock (V2)** | Radar Types, Stealth, Rebindable Key & Ground Designation | **Done** | Upgraded data/sensors.json with radar types (search, track, fire-control), ranges, cones, update rates, air/ground capabilities; 4th-root RCS scaling with stealth (B-2 0.001, F-22 0.0005, F-35 0.005, Su-57 0.05); passive RWR intercept & SAM emission toggle; rebindable radar lock key [KeyT / KeyF] for air & ground targets with lock progress, lock tone, and 5 break invariants (incl. smoke obscuration); bomber ground-search radar with automatic target designation for guided bombs; AI non-cheating sensor parity; clean sensor/track API; 230/230 automated test assertions passing; 5 screenshots. |
 
 
 
@@ -2864,6 +2865,78 @@ Directly captured from live headless Chrome CDP across all 6 weather states at t
 
 #### 4. Remaining Broken Items Audit
 - Zero broken items. All 76 weapons conform to schema, loadout presets are valid across all 52 units, and combat mechanics are fully operational.
+
+
+
+---
+
+### Stage Audit: Sensor System with Radar Lock, Stealth & Ground Designation
+
+#### 1. Technical Summary & Implementation Architecture
+- **Sensor Catalog Architecture (`data/sensors.json`):**
+  - Data-driven sensor models covering all domains: `sensor_fighter_aesa` (fire-control, 260m, 120° cone, 15 Hz, air/ground/sea), `sensor_fighter_pulse_doppler` (fire-control, 220m, 110° cone, 10 Hz, air/ground/sea), `sensor_bomber_ground_radar` (search+track, 320m, 140° cone, 4 Hz, ground/sea search & attack), `sensor_sam_long_radar` (fire-control, 380m, 360° omni, 12 Hz, air), `sensor_sam_medium_radar` (fire-control, 240m, 120° cone, 15 Hz, air), `sensor_naval_radar` (search+track, 320m, 360° omni, 6 Hz, tri-domain), and `sensor_tank_optics` (search, 100m, 90° cone, 30 Hz, ground).
+  - Explicit data schema: `type` (search, track, fire-control, search+track), `range`, `maxRange`, `scanCone`, `updateRate`, `canDetectAir`, `canDetectGround`.
+- **4th-Root RCS Scaling Law & Stealth Aircraft Modeling:**
+  - Radar detection range scaled physically via:
+    $$R_{\text{eff}} = R_{\text{base}} \times \left(\frac{\text{RCS}}{\text{RCS}_{\text{ref}}}\right)^{1/4} \times (1 - \text{clutterPenalty})$$
+  - Stealth units in `data/units.json`:
+    - **F-22 Raptor:** RCS $0.0005\text{ m}^2$ (detection range reduced by $\approx 85\%$, detected only at close burn-through $<57\text{m}$ by long-range SAM).
+    - **B-2 Spirit:** RCS $0.001\text{ m}^2$ (detection range reduced by $\approx 82\%$, detected only at $<68\text{m}$ by long-range SAM).
+    - **F-35 Lightning II:** RCS $0.005\text{ m}^2$ (detection range reduced by $\approx 73\%$).
+    - **Su-57 Felon:** RCS $0.05\text{ m}^2$ (detection range reduced by $\approx 60\%$).
+  - Standard non-stealth Gen 4 fighters ($2.0 - 4.5\text{ m}^2$) detected beyond base range ($>470\text{m}$), and heavy bombers like B-52 ($45\text{ m}^2$) detected at $>980\text{m}$.
+- **Radar Emissions & Radar Warning Receiver (RWR):**
+  - RWR passive intercept range scales up to $1.5\times$ radar maximum range based on one-way radio wave propagation.
+  - Active SAM radar reveals the SAM's exact bearing, distance, and threat level on aircraft RWR.
+  - SAM radar silence toggle (`radarSilentMode: true` via ability) completely halts RF emissions, wiping the SAM from enemy RWR displays and evading anti-radiation missiles (AGM-88 HARM / Kh-31P).
+- **Radar Lock State Machine & Rebindable Key (`KeyT` / `KeyF`):**
+  - Player locks enemy aircraft and ground targets with a rebindable key (`radarLock: ['KeyT', 'KeyF']`).
+  - Target acquisition sequence: `searching` $\to$ `locking` (with linear progress and seeker tone) $\to$ `locked` (solid lock tone, flashing red HUD reticle).
+  - Invariant lock-breaking conditions:
+    1. Target leaves radar scan cone / gimbal limits (`left_cone`).
+    2. Target exceeds maximum effective detection range (`out_of_range`).
+    3. Terrain masking behind hills or mountains (`terrain_masking`).
+    4. Countermeasures deployed: chaff bundles for aircraft (`chaff_countermeasure`) and multispectral smoke screens for tanks/ships (`smoke_obscuration`).
+    5. Doppler beam notching flying perpendicular to radar line of sight (`beam_notch`).
+  - Fighter visual and audio threat warning indicators: flashing top RWR alert banner (`⚠️ RADAR LOCK DETECTED`), 360° circular RWR scope, and distinct audio tones.
+- **Bomber Ground-Search / Attack Radar & Ground Designation:**
+  - Bombers (B-52, B-1B, B-2, Tu-160, Tu-22M, Tu-95) use specialized ground radar (`sensor_bomber_ground_radar`) scanning ground and naval targets down from altitude.
+  - Player locks ground targets (tanks, SAM batteries, bunkers) with `KeyT`, automatically storing `designatedGroundTargetId` and `designatedGroundPos` to steer precision guided bombs (GBU-12 Paveway, GBU-31 JDAM, GBU-39 SDB, KAB-500).
+- **AI Sensor Parity (Strict Non-Cheating Vision):**
+  - Enemy AI perception (`src/ai/perception.js`) strictly complies with physical radar range, 4th-root RCS scaling, scan cones, and terrain raycasting. Stealth aircraft flying at standoff ranges are completely invisible to AI.
+- **Clean Sensor / Track Query API:**
+  - `getUnitRadarTracks(unit)`: returns active tracked contacts with azimuth, elevation, distance, and RCS classification.
+  - `getUnitRwrContacts(unit)`: returns hostile emitters illuminating or locking the unit.
+  - `getUnitRadarLockInfo(unit)`: returns current lock state, progress percentage, target ID, and break reasons.
+
+#### 2. Automated Verification & Metrics
+- **Automated Sensor Test Suite (`scripts/test_sensors_radar.js`):**
+  - **230 / 230 assertions passed (100%):**
+    - Suite 1: Sensor catalog schema, valid types, ranges, scan cones, update rates, air/ground capabilities, and unit RCS values across all 52 units.
+    - Suite 2: 4th-root radar range equation physics, Gen 4 vs stealth attenuation ($>7.1\times$ reduction).
+    - Suite 3: Stealth penetration in SAM airspace (B-2 undetected at 120m, burn-through at 45m).
+    - Suite 4: RWR passive emission intercept at 320m, SAM radar silence toggle wiping RWR.
+    - Suite 5: Radar lock state machine progression, one-shot lock tone sound trigger.
+    - Suite 6: Lock-breaking invariants (leaving cone, out of range, beam notching, chaff, and multispectral smoke obscuration) and ground target locking with KeyT.
+    - Suite 7: Bomber ground-search radar detecting tanks, ground designation for guided bombs, and clean telemetry API.
+    - Suite 8: AI sensor perception non-cheating compliance.
+    - Suite 9: Keybinding rebindability and default mapping (`KeyT` / `KeyF`).
+- **Regression Suites:**
+  - `test_weapons_fire_cycles.js`: 312 / 312 assertions passed (100%).
+  - `test_unit_conversions_and_hud.js`: 15 / 15 assertions passed (100%).
+  - `test_weapon_loadout_expansion.js`: 18 / 18 assertions passed (100%).
+  - Production build: `npm run build` completed in 6.76s with zero errors.
+
+#### 3. Photographic Evidence (Real In-Game Screenshots)
+1. `sensor_fighter_radar_tracks.png`: Fighter Flight with Sensor Tracks & Telemetry Overlay ([O]), displaying active RF emission, RCS, and tracked hostiles.
+2. `sensor_radar_lock_acquired.png`: Fighter Radar Lock Acquired with KeyT, showing active target acquisition and red pulse-locked seeker reticle.
+3. `sensor_rwr_threat_warning.png`: Fighter RWR Alert Banner & 360° Circular Scope Flashing warning of incoming hostile SAM lock.
+4. `sensor_bomber_ground_radar_designation.png`: Strategic Bomber Ground-Search Radar tracking ground targets and designating lead armor for guided bomb strike.
+5. `sensor_sam_radar_scope_active.png`: SAM Air Defense Radar Scope with rotating PPI sweep, track acquisition, and emission toggle status.
+
+#### 4. Remaining Broken Items Audit
+- Zero broken items. All sensors conform to the data schema, radar locking works seamlessly on air and ground targets, countermeasures realistically break locks, and all 230 automated test assertions pass.
+
 
 
 

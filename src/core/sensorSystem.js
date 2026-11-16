@@ -53,7 +53,7 @@ export function getSensorConfig(sensorId) {
  */
 export function computeEffectiveRange(sensor, targetRcs, lookdownFactor = 0, customWeatherVis = null) {
   if (!sensor) return 60.0;
-  const maxRange = sensor.maxRange || 200.0;
+  const maxRange = sensor.range || sensor.maxRange || 200.0;
   const refRcs = sensor.refRcs || 1.0;
   const rcs = Math.max(0.0001, targetRcs !== undefined ? targetRcs : 1.0);
 
@@ -184,8 +184,8 @@ export function updateUnitSensors(unit, dt, gameState) {
   const tracks = [];
   if (isEmitting && gameState.getUnits) {
     const candidates = gameState.getUnits();
-    const forwardHeading = (unit.turretYaw !== undefined) ? unit.turretYaw : (unit.heading || 0);
-    const forwardPitch = (unit.turretPitch !== undefined) ? unit.turretPitch : (unit.pitch || 0);
+    const forwardHeading = (unit.domain !== 'air' && unit.turretYaw !== undefined) ? unit.turretYaw : (unit.heading || 0);
+    const forwardPitch = (unit.domain !== 'air' && unit.turretPitch !== undefined) ? unit.turretPitch : (unit.pitch || 0);
 
     for (const target of candidates) {
       if (target.id === unit.id || target.team === unit.team || target.health <= 0) continue;
@@ -368,6 +368,12 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
         unit.lockedTargetId = candidateTrack.id;
         unit.radarTargetId = candidateTrack.id;
         unit.justLocked = true; // One-shot trigger for lock tone sfx
+        if (sensor.canDesignateGround || unit.type === 'bomber' || candidateTrack.domain === 'land' || candidateTrack.domain === 'sea') {
+          const targetObj = gameState.getUnitById ? gameState.getUnitById(candidateTrack.id) : null;
+          if (targetObj) {
+            designateGroundTarget(unit, targetObj.id, targetObj.position);
+          }
+        }
       }
     }
   }
@@ -387,8 +393,8 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
     // BREAK CONDITION 1: Target left scan cone / seeker gimbal
     const coneResult = checkScanCone(
       unit.position,
-      (unit.turretYaw !== undefined) ? unit.turretYaw : (unit.heading || 0),
-      (unit.turretPitch !== undefined) ? unit.turretPitch : (unit.pitch || 0),
+      (unit.domain !== 'air' && unit.turretYaw !== undefined) ? unit.turretYaw : (unit.heading || 0),
+      (unit.domain !== 'air' && unit.turretPitch !== undefined) ? unit.turretPitch : (unit.pitch || 0),
       target.position,
       sensor.scanCone || 120,
       sensor.elevationCone || 60
@@ -415,7 +421,7 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
       return;
     }
 
-    // BREAK CONDITION 4: Countermeasures (Chaff / Decoys)
+    // BREAK CONDITION 4: Countermeasures (Chaff / Decoys / Multispectral Smoke)
     if (gameState.getFlares) {
       const activeFlares = gameState.getFlares();
       for (const flare of activeFlares) {
@@ -435,6 +441,13 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
             }
           }
         }
+      }
+    }
+
+    if (gameState.isLineOfSightBlocked && (target.domain === 'land' || target.domain === 'sea')) {
+      if (gameState.isLineOfSightBlocked(unit.position, target.position)) {
+        breakRadarLock(unit, 'smoke_obscuration');
+        return;
       }
     }
 
@@ -479,6 +492,10 @@ export function breakRadarLock(unit, reason = 'unknown') {
   unit.potentialTargetId = null;
   unit.radarTargetId = null;
   unit.lockBreakReason = reason;
+  if (unit.designatedGroundTargetId) {
+    unit.designatedGroundTargetId = null;
+    unit.designatedGroundPos = null;
+  }
 }
 
 /**

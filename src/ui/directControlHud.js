@@ -3210,8 +3210,7 @@ export class DirectControlHud {
       }
       if (this.airBombsEl) this.airBombsEl.textContent = `${totalBombs}`;
 
-      // Bombers don't have dogfight nose cannon or AAM dogfight seeker
-      if (this.seekerCircleEl) this.seekerCircleEl.style.display = 'none';
+      // Bombers don't have dogfight nose cannon lead reticle
       if (this.leadMarkerEl) this.leadMarkerEl.style.display = 'none';
     } else {
       if (this.gunHeatSectionEl) this.gunHeatSectionEl.style.display = 'block';
@@ -3321,21 +3320,37 @@ export class DirectControlHud {
       }
     }
 
-    // 8c. Missile Seeker Cone & Lock Tone
-    if (activeWpn && (activeWpn.guidance === 'heat' || activeWpn.guidance === 'radar')) {
+    // 8c. Missile Seeker Cone & Radar Lock Ring / Ground Designation
+    const hasLockCapability = (activeWpn && (
+      activeWpn.guidance === 'heat' || 
+      activeWpn.guidance === 'radar' || 
+      activeWpn.guidance === 'laser' || 
+      activeWpn.guidance === 'gps' || 
+      activeWpn.guidance === 'flir-tv'
+    )) || (unit.sensor && unit.sensor.canLock) || (unit.type === 'bomber');
+
+    if (hasLockCapability) {
       if (this.seekerCircleEl) {
         this.seekerCircleEl.style.display = 'flex';
-        const fov = activeWpn.seekerFov || 35;
+        const fov = (activeWpn && activeWpn.seekerFov) ? activeWpn.seekerFov : (unit.sensor?.scanCone ? Math.min(60, unit.sensor.scanCone * 0.4) : 35);
         const pxSize = Math.round(fov * 5.5);
         this.seekerCircleEl.style.width = `${pxSize}px`;
         this.seekerCircleEl.style.height = `${pxSize}px`;
+
+        const isBomber = (unit.type === 'bomber');
+        const lockKeyLabel = 'T'; // Rebindable key prompt
 
         if (unit.lockState === 'locked') {
           this.seekerCircleEl.classList.add('dc-seeker-locked');
           if (this.seekerStatusEl) {
             const tgtInfo = unit.lockedTargetId ? ` #${unit.lockedTargetId}` : '';
-            this.seekerStatusEl.textContent = (activeWpn.guidance === 'heat' ? `IR LOCKED${tgtInfo}` : `RADAR LOCKED${tgtInfo}`);
-            this.seekerStatusEl.style.color = '#ff1744';
+            if (isBomber || unit.designatedGroundTargetId) {
+              this.seekerStatusEl.textContent = `GROUND TGT${tgtInfo} DESIGNATED`;
+              this.seekerStatusEl.style.color = '#ff1744';
+            } else {
+              this.seekerStatusEl.textContent = (activeWpn?.guidance === 'heat' ? `IR LOCKED${tgtInfo}` : `RADAR LOCKED${tgtInfo}`);
+              this.seekerStatusEl.style.color = '#ff1744';
+            }
           }
           soundManager.startLockTone();
           soundManager.stopSeekerGrowl();
@@ -3343,7 +3358,7 @@ export class DirectControlHud {
           this.seekerCircleEl.classList.remove('dc-seeker-locked');
           if (this.seekerStatusEl) {
             const pct = Math.round((unit.lockProgress || 0) * 100);
-            this.seekerStatusEl.textContent = `ACQUIRING: ${pct}% [F]`;
+            this.seekerStatusEl.textContent = `ACQUIRING: ${pct}% [${lockKeyLabel}]`;
             this.seekerStatusEl.style.color = '#ffb300';
           }
           soundManager.startSeekerGrowl();
@@ -3351,7 +3366,7 @@ export class DirectControlHud {
         } else if (unit.designatedGroundTargetId) {
           this.seekerCircleEl.classList.remove('dc-seeker-locked');
           if (this.seekerStatusEl) {
-            this.seekerStatusEl.textContent = `GROUND TGT #${unit.designatedGroundTargetId} DESIGNATED`;
+            this.seekerStatusEl.textContent = `GROUND TGT #${unit.designatedGroundTargetId} DESIGNATED [B: DROP]`;
             this.seekerStatusEl.style.color = '#00e6ff';
           }
           soundManager.stopSeekerGrowl();
@@ -3359,7 +3374,12 @@ export class DirectControlHud {
         } else {
           this.seekerCircleEl.classList.remove('dc-seeker-locked');
           if (this.seekerStatusEl) {
-            this.seekerStatusEl.textContent = (activeWpn.guidance === 'heat' ? 'IR SEARCH' : 'RADAR SEARCH [F]');
+            if (isBomber) {
+              const count = unit.radarTracks ? unit.radarTracks.length : 0;
+              this.seekerStatusEl.textContent = `GND RADAR: ${count} TGTS [${lockKeyLabel}: LOCK]`;
+            } else {
+              this.seekerStatusEl.textContent = (activeWpn?.guidance === 'heat' ? 'IR SEARCH' : `RADAR SEARCH [${lockKeyLabel}]`);
+            }
             this.seekerStatusEl.style.color = '#ffb300';
           }
           soundManager.startSeekerGrowl();

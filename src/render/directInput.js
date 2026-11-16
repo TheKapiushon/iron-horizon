@@ -19,14 +19,14 @@ export const DEFAULT_KEY_BINDINGS = {
   deployFlares: ['KeyX'],
   ability1: ['KeyX'],
   ability2: ['KeyZ', 'KeyE'],
-  ability3: ['KeyT'],
-  radarLock: ['KeyF'],
+  ability3: ['KeyY'],
+  radarLock: ['KeyT', 'KeyF'],
   aimSight: ['Mouse2'],
   missileCam: ['ShiftLeft', 'ShiftRight', 'KeyU'],
   togglePod: ['KeyV'],
   toggleThermal: ['KeyN'],
   cyclePodZoom: ['KeyZ'],
-  lockPodTarget: ['KeyF'],
+  lockPodTarget: ['KeyT', 'KeyF'],
   tacticalMap: ['Tab'],
   freeLook: ['KeyC'],
   toggleGear: ['KeyG']
@@ -403,14 +403,14 @@ export class DirectInputManager {
     const switchAam = this._isActionTapped('switchAam') || this.tappedKeys.has('KeyR');
     const ability1 = this._isActionTapped('ability1') || deployFlares;
     const ability2 = this._isActionTapped('ability2') || this.tappedKeys.has('KeyZ') || this.tappedKeys.has('KeyE');
-    const ability3 = this._isActionTapped('ability3') || this.tappedKeys.has('KeyT');
-    const radarLock = this._isActionTapped('radarLock') || this.tappedKeys.has('KeyF');
+    const ability3 = this._isActionTapped('ability3') || this.tappedKeys.has('KeyY');
+    const radarLock = this._isActionTapped('radarLock') || this.tappedKeys.has('KeyT') || this.tappedKeys.has('KeyF');
     const dropAirToGround = this._isActionTapped('dropAirToGround') || this.tappedKeys.has('KeyB') || this.tappedMouseButtons.has(1);
     const toggleGear = this._isActionTapped('toggleGear') || this.tappedKeys.has('KeyG');
     const togglePod = this._isActionTapped('togglePod') || this.tappedKeys.has('KeyV');
     const toggleThermal = this._isActionTapped('toggleThermal') || this.tappedKeys.has('KeyN');
     const cyclePodZoom = this._isActionTapped('cyclePodZoom');
-    const lockPodTarget = this._isActionTapped('lockPodTarget') || this.tappedKeys.has('KeyF');
+    const lockPodTarget = this._isActionTapped('lockPodTarget') || this.tappedKeys.has('KeyT') || this.tappedKeys.has('KeyF');
     const tacticalMap = this._isActionTapped('tacticalMap') || this.tappedKeys.has('Tab');
     const holdMissileCam = this._isActionHeld('missileCam') || this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') || this.keys.has('KeyU');
     const weaponCycleDelta = this.consumeWeaponCycleDelta();
