@@ -1,46 +1,41 @@
 import { spawn } from 'child_process';
 import fs from 'fs';
-import path from 'path';
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const PORT = 5222;
+const PORT = 5197;
 const URL = `http://127.0.0.1:${PORT}/`;
-const DEBUG_PORT = 9322;
-const ARTIFACTS_DIR = 'C:\\Users\\Norozi\\.gemini\\antigravity\\brain\\641bbc20-aec2-4725-89fc-c88f03cda914';
+const DEBUG_PORT = 9251;
+const ARTIFACT_DIR = 'C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b';
 
 async function sleep(ms) {
-  return new Promise(r => setTimeout(r, ms));
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function capture() {
-  console.log('Starting Vite preview server on port', PORT);
-  const server = spawn('npx', ['vite', 'preview', '--port', PORT.toString(), '--host', '127.0.0.1'], {
+async function run() {
+  console.log(`[1/4] Starting Vite dev server on port ${PORT}...`);
+  const vite = spawn('npx.cmd', ['vite', '--port', PORT.toString(), '--strictPort'], {
     cwd: 'D:\\IronHorizon',
-    shell: true
+    stdio: 'pipe'
   });
 
-  for (let i = 0; i < 30; i++) {
-    await sleep(250);
-    try {
-      const res = await fetch(URL);
-      if (res.ok) {
-        console.log('Preview server ready at', URL);
-        break;
-      }
-    } catch (e) {}
-  }
+  await sleep(2000);
 
-  console.log('Launching headless Chrome on debug port', DEBUG_PORT);
+  console.log('[2/4] Launching headless Chrome with WebGL D3D11...');
   const chrome = spawn(CHROME_PATH, [
     '--headless=new',
     `--remote-debugging-port=${DEBUG_PORT}`,
+    '--enable-gpu',
+    '--use-gl=angle',
+    '--use-angle=d3d11',
+    '--window-size=1600,900',
+    '--hide-scrollbars',
     '--no-sandbox',
-    '--window-size=1920,1080',
+    '--disable-setuid-sandbox',
     URL
   ]);
 
   let targetList = null;
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 40; i++) {
     await sleep(250);
     try {
       const res = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`);
@@ -50,25 +45,16 @@ async function capture() {
   }
 
   if (!targetList || targetList.length === 0) {
-    throw new Error('Failed to connect to Chrome debug port');
+    console.error('Failed to connect to Chrome debugging endpoint.');
+    chrome.kill();
+    vite.kill();
+    process.exit(1);
   }
 
-  const target = targetList[0];
+  const target = targetList.find(t => t.url.includes(PORT.toString())) || targetList[0];
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   let idCounter = 1;
   const pending = new Map();
-
-  ws.onmessage = (event) => {
-    const data = JSON.parse(event.data);
-    if (data.id && pending.has(data.id)) {
-      const { resolve, reject } = pending.get(data.id);
-      pending.delete(data.id);
-      if (data.error) reject(data.error);
-      else resolve(data.result);
-    }
-  };
-
-  await new Promise(r => ws.onopen = r);
 
   function send(method, params = {}) {
     return new Promise((resolve, reject) => {
@@ -78,107 +64,113 @@ async function capture() {
     });
   }
 
+  ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(msg.error);
+      else resolve(msg.result);
+    }
+  };
+
+  await new Promise(r => ws.onopen = r);
+  console.log('[3/4] Connected to Chrome via WebSocket CDP.');
   await send('Page.enable');
   await send('Runtime.enable');
-  await send('Emulation.setDeviceMetricsOverride', {
-    width: 1920,
-    height: 1080,
-    deviceScaleFactor: 1,
-    mobile: false
-  });
 
-  console.log('Waiting 3s for game engine initialization...');
-  await sleep(3000);
+  await sleep(2500);
 
   async function takeScreenshot(filename) {
-    const res = await send('Page.captureScreenshot', { format: 'png' });
-    const buffer = Buffer.from(res.data, 'base64');
-    fs.writeFileSync(filename, buffer);
-    if (fs.existsSync(ARTIFACTS_DIR)) {
-      fs.writeFileSync(path.join(ARTIFACTS_DIR, filename), buffer);
-    }
-    console.log(`Saved screenshot: ${filename} (${buffer.length} bytes)`);
+    const shot = await send('Page.captureScreenshot', { format: 'png' });
+    const buffer = Buffer.from(shot.data, 'base64');
+    fs.writeFileSync(`${ARTIFACT_DIR}/${filename}`, buffer);
+    console.log(`  📸 Saved screenshot: ${filename} (${(buffer.length / 1024).toFixed(1)} KB)`);
   }
 
-  // 1. Capture Match Setup screen with Faction Selection
-  console.log('Scene 1: Match Setup Screen (Factions: USA vs Russia)...');
+  // 1. Capture USA Roster in Vehicle Selection
+  console.log('[4/4] Opening Vehicle Selection for USA Faction...');
   await send('Runtime.evaluate', {
     expression: `(() => {
-      const app = window.__ih_app;
-      if (app && app.menuManager) {
-        app.menuManager.showScreen('MATCH_SETUP');
+      const mm = window.__menuManager;
+      if (mm) {
+        mm.playerFaction = 'usa';
+        mm.enemyFaction = 'russia';
+        mm.chosenVehicle = 'f-22';
+        mm.showVehicleSelect();
       }
     })()`
   });
-  await sleep(1500);
-  await takeScreenshot('faction_match_setup_selection.png');
 
-  // 2. Capture Vehicle Selection: USA Roster (F-35 / F-22)
-  console.log('Scene 2: USA Vehicle Roster (F-35 / F-22)...');
+  await sleep(2000);
+  console.log('  Capturing USA Roster & F-22 3D Preview...');
+  await takeScreenshot('factions_usa_roster_select.png');
+
+  // 2. Capture Russia Roster in Vehicle Selection
+  console.log('  Switching to Russia Faction and Su-57 Felon...');
   await send('Runtime.evaluate', {
     expression: `(() => {
-      const app = window.__ih_app;
-      if (app && app.menuManager) {
-        app.menuManager.playerFaction = 'usa';
-        app.menuManager.enemyFaction = 'russia';
-        app.menuManager.chosenVehicle = 'f-35';
-        app.menuManager.showScreen('VEHICLE_SELECT');
-      }
-    })()`
-  });
-  await sleep(2500);
-  await takeScreenshot('faction_roster_vehicle_selection_usa.png');
-
-  // 3. Capture Vehicle Selection: Russia Roster (Su-57 / Su-35)
-  console.log('Scene 3: Russia Vehicle Roster (Su-57 / Su-35)...');
-  await send('Runtime.evaluate', {
-    expression: `(() => {
-      const app = window.__ih_app;
-      if (app && app.menuManager) {
-        app.menuManager.playerFaction = 'russia';
-        app.menuManager.enemyFaction = 'usa';
-        app.menuManager.chosenVehicle = 'su-57';
-        app.menuManager.renderVehicleSelect();
-        if (app.menuManager.vehiclePreview) {
-          app.menuManager.vehiclePreview.setVehicle('su-57', 'russia');
+      const mm = window.__menuManager;
+      if (mm) {
+        mm.playerFaction = 'russia';
+        mm.enemyFaction = 'usa';
+        mm.chosenVehicle = 'su-57';
+        mm.renderVehicleSelect();
+        if (mm.vehiclePreview) {
+          mm.vehiclePreview.setVehicle('su-57', 'russia');
         }
       }
     })()`
   });
-  await sleep(2500);
-  await takeScreenshot('faction_roster_vehicle_selection_russia.png');
 
-  // 4. Capture In-Game Combat View with Faction Battle & Active Doctrine
-  console.log('Scene 4: In-Game Combat View with USA vs Russia...');
+  await sleep(2000);
+  console.log('  Capturing Russia Roster & Su-57 3D Preview...');
+  await takeScreenshot('factions_russia_roster_select.png');
+
+  // 3. Launch Match with Factions & Doctrines
+  console.log('  Launching in-game match with F3 AI telemetry overlay...');
   await send('Runtime.evaluate', {
     expression: `(() => {
-      const app = window.__ih_app;
-      if (app) {
-        app.matchConfig = {
-          playerFaction: 'usa',
-          enemyFaction: 'russia',
-          selectedVehicle: 'f-22',
-          mapId: 'sinai_gulf',
-          weather: 'clear',
-          timeOfDay: 'noon',
-          difficulty: 'medium'
-        };
-        app.startMatch();
+      const mm = window.__menuManager;
+      if (mm) {
+        mm.playerFaction = 'usa';
+        mm.enemyFaction = 'russia';
+        mm.chosenVehicle = 'f-22';
+        mm.startGame();
       }
     })()`
   });
-  await sleep(3000);
-  await takeScreenshot('faction_ingame_battle_doctrine.png');
 
-  console.log('Closing browser and server...');
-  try {
-    chrome.kill();
-    server.kill();
-  } catch (e) {}
+  await sleep(2000);
+
+  // Enable F3 overlay and position camera
+  await send('Runtime.evaluate', {
+    expression: `(() => {
+      const ih = window.__ironHorizon;
+      if (ih && ih.renderer) {
+        if (!ih.renderer.debugOverlayEnabled) {
+          ih.renderer.toggleDebugOverlay();
+        }
+        ih.renderer.cameraFollow = false;
+        ih.renderer.controls.target.set(0, 30, 100);
+        ih.renderer.camera.position.set(-250, 130, 460);
+        ih.renderer.controls.update();
+      }
+    })()`
+  });
+
+  await sleep(3000);
+  console.log('  Capturing USA vs Russia live battle with F3 telemetry overlay...');
+  await takeScreenshot('factions_duel_battle.png');
+
+  console.log('\n✅ All faction evidence screenshots captured successfully.');
+
+  chrome.kill();
+  vite.kill();
   process.exit(0);
 }
 
-capture().catch(err => {
-  console.error('Error during capture:', err);
+run().catch(err => {
+  console.error('Fatal error during capture:', err);
   process.exit(1);
 });

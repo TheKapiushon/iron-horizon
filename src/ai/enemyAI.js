@@ -48,7 +48,7 @@ export class EnemyAI {
   /**
    * Start or reset a match with seeded parameters and anti-repetition memory
    */
-  startNewMatch({ seed = null, difficultyId = 'medium', personalityId = null, matchPlanId = null, doctrineId = null, compositionId = null } = {}, gameState = null) {
+  startNewMatch({ seed = null, difficultyId = 'medium', personalityId = null, matchPlanId = null, doctrineId = null, compositionId = null, randomizeRoster = true } = {}, gameState = null) {
     // 1. Determine deterministic seed
     this.seed = seed !== null ? seed : Math.floor(100000 + Math.random() * 900000);
     this.prng = createPRNG(this.seed);
@@ -106,9 +106,16 @@ export class EnemyAI {
     if (this.friendlyPerception) this.friendlyPerception.reset();
     this.unitDebugMap.clear();
 
-    // 8. If gameState is provided, reinitialize unit composition
+    // 8. If gameState is provided, reinitialize unit composition with randomized doctrine & roster
     if (gameState && gameState.resetMatch && this.composition) {
-      gameState.resetMatch(this.composition.units);
+      const shouldRandomize = randomizeRoster !== false;
+      const docId = this.matchPlan ? this.matchPlan.id : (doctrineId || null);
+      gameState.resetMatch(this.composition.units, ['fighter', 'tank', 'ship'], {
+        randomizeRoster: shouldRandomize,
+        doctrine: docId,
+        playerFaction: gameState.playerFaction || 'usa',
+        enemyFaction: gameState.enemyFaction || 'russia'
+      });
       this.applyDifficultyModifiers(gameState);
     }
 

@@ -22,14 +22,16 @@
         "bomber_strike",
         "sam_umbrella",
         "flanking",
-        "aggressive_rush"
+        "aggressive_rush",
+        "naval_bombardment"
       ],
       "doctrineDescriptions": {
         "air_first": "F-22 and F-35 stealth fighters sweep the airspace first, destroying hostile air defense and clearing safe corridors.",
         "bomber_strike": "B-52 and B-1B heavy strategic bombers execute high-altitude carpet and standoff precision bombing escorted by fighters.",
         "sam_umbrella": "MIM-104 Patriot batteries establish an overlapping air defense dome to neutralize enemy air power before ground push.",
         "flanking": "High-speed tactical units maneuver along perimeter axes to encircle and attack opposing forces from vulnerable rear sectors.",
-        "aggressive_rush": "Rapid synchronized combined-arms thrust seeking to overwhelm frontline resistance in an initial blitz."
+        "aggressive_rush": "Rapid synchronized combined-arms thrust seeking to overwhelm frontline resistance in an initial blitz.",
+        "naval_bombardment": "Arleigh Burke destroyers and strike aircraft execute standoff Tomahawk cruise missile strikes against shoreline and enemy installations."
       },
       "roster": {
         "tank": [

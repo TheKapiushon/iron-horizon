@@ -1251,8 +1251,8 @@ export class MenuManager {
     // Collect list of unit items for chosen category
     let unitItems = [];
     const catKeys = (this.selectedCategory === 'all') 
-      ? ['tank', 'fighter', 'bomber', 'ship', 'air_defense']
-      : (this.selectedCategory === 'sam' ? ['air_defense'] : [this.selectedCategory]);
+      ? ['tank', 'fighter', 'bomber', 'ship', 'sam']
+      : (this.selectedCategory === 'sam' || this.selectedCategory === 'air_defense' ? ['sam'] : [this.selectedCategory]);
 
     for (const ck of catKeys) {
       const items = roster[ck] || [];

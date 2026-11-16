@@ -156,7 +156,10 @@ export class BaseManager {
     const checkCompatibility = (validDomains, validVehicles, vType) => {
       if (!vType) return true;
       if (validVehicles && validVehicles.includes(vType)) return true;
-      const domain = (vType === 'fighter' || vType === 'bomber') ? 'air' : ((vType === 'ship') ? 'sea' : 'land');
+      const spec = (unitsConfig && unitsConfig.units && unitsConfig.units[vType]) || {};
+      const baseClass = spec.baseClass || vType;
+      if (validVehicles && validVehicles.includes(baseClass)) return true;
+      const domain = spec.domain || ((baseClass === 'fighter' || baseClass === 'bomber') ? 'air' : ((baseClass === 'ship') ? 'sea' : 'land'));
       return validDomains.includes(domain);
     };
 
