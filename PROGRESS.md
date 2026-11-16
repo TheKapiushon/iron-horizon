@@ -58,6 +58,7 @@
 | **Graphics & Explosions** | Realistic Layered VFX, Performance Presets & Environment Polish | **Done** | Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (`ExplosionSystem`) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, and trail polish. Verified with 43/43 automated tests, 18,000-frame soak test, 12 browser screenshots, and clean build. |
 | **Maps & Models Integration** | 6 Maps & 35 Models Full Pipeline Import | **Done** | Draco-compressed 6 GLB maps into `public/models/maps/` (Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave, Sinai Gulf); unified 7-map registry in `data/maps.json` with bases, runways, anchorages, and AI nav routes; dynamic GLB map loader in `src/render/renderer.js` and fast height sampling in `src/core/terrain.js`; verified 17/17 imported model tests, all map height samples, screenshots, 18k soak test, and clean production build. |
 | **Menu & HUD Redesign** | War Thunder Dark Tactical Flow & 3D Preview | **Done** | Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, `LoadoutManager` validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots. |
+| **Movement & Ground Snapping** | Fix Units Stuck on Ground & Never Moving | **Done** | Fixed aircraft air spawn default (gear UP, cruise altitude >=110m for bombers, >=55m for fighters); ground snapping through terrain elevation & waterline; immediate match start AI execution; navGrid start cell neighbor search; F3 telemetry overlay card. Verified with automated headless test and browser screenshots. |
 | **Model Lab & Loader Pipeline** | Model Loading Diagnostics, Meshopt/Draco & 3D Model Lab (?lab=1) | **Done** | Comprehensive diagnostics across all 46 models in data/models.json: 36 loaded cleanly via Draco and Meshopt, 10 missing source models gracefully captured with 404 fallback; resolved Vite SPA index.html fallback by validating GLB magic header (0x46546C67); handled URI spaces via encodeURI; fixed GLTFLoader reentrancy; fixed Three.js SpriteMaterial fog shader crash; built full 3D Model Lab showroom at ?lab=1 with 5 class rows, 10m high-precision grid with metric axis badges, alternating safety-striped 10m reference bars, bounding boxes, wireframe toggle, 2D text info billboards, camera focus controls, and prominent in-game red "MODEL FAILED: <id>" billboard sprites. 100% verified with automated tests, 5 in-game screenshots, and clean production build. |
 | **Real Scale Normalization** | Real-World Dimensions, Dimension Invariants & Scale Verification | **Done** | Defined universal global constant METERS_PER_UNIT = 1.0; created data/real_dimensions.json covering 75 vehicles; automated 3D mesh calibration matching real length/wingspan/height with forward (+Z), up (+Y), center-of-mass pivot, and ground/waterline contact; resolved secondary-dimension physical variances (gun barrels, swept wings, outriggers, drop tanks); proved physical class-ratio assertions (Bombers > 2x Fighters); enhanced Model Lab with True Scale Trio platform (F-35, B-52, Kirov) and 10m safety ruler bars. Verified with automated test suite, 3 in-game screenshots, and clean build. |
 | **Weapons & Afterburners** | Weapon & Engine-Flame Hierarchy, Scale & State Management | **Done** | Diagnosed and proved scene-graph root cause (hardpoints & flames detached at scene root outside innerModelTransform); established 4-level parent-child hierarchy (unitModelMesh -> innerModelTransform -> meshVisual, fighterHardpoints, nozzleNodes); implemented metersToLocal(meters, modelScale) invariant; created data/weapon_dimensions.json covering 14 real munitions (AIM-9 2.9m, AIM-120 3.7m, Mk 84 3.8m, Hydra 2.2m, etc.); enforced afterburner idle by default (visible: false) with WEP/throttle ignition and preview toggle button; calibrated hardpoints and nozzles across all aircraft matching exact mesh bounds; passed 100% of automated tests (ratio < 20%, bounds <= 1.0m, flame distance <= 0.8m) and captured 17 verified screenshots. |
@@ -2282,3 +2283,44 @@ Passed 100% across all 11 catalog aircraft:
 - `wpn_preview_b52.png`: Vehicle selection preview of B-52 Stratofortress.
 - `wpn_ingame_flight_f16.png`: Real in-game flight over archipelago with weapons attached to wings.
 - `wpn_ingame_afterburner_f16.png`: Real in-game flight with WEP active showing dynamic flame elongation and light glow.
+
+## 26. Stage: Fix Units Stuck on Ground and Never Moving (Ground Snapping & AI Execution)
+
+### 1. Root Cause Diagnosis (Proven Engineering Root Causes)
+1. **Airborne vs Runway Spawn Inversion:**
+   - In `baseManager.js`, `getSpawnPoints` pushed `af.runway` before `af.airSpawn`. Aircraft defaulted to runway spawn with $0\text{ m/s}$ velocity, landing gear DOWN, and `isTakeoffPhase = false`.
+   - In `unit.js` (`_updateFighterDirectPhysics`), `if (this.position.y <= surfaceHeight + 0.35)` unconditionally destroyed/crashed aircraft on frame 1 of runway operations.
+2. **Missing Terrain Context during Spawn Calculation:**
+   - In `gameState.js`, `calculateSpawnTransform` received an undefined `this.terrain` parameter. It fell back to hardcoded map height numbers from `maps.json`, causing tanks to spawn suspended in the air ($12\text{m}-20\text{m}$ above terrain) before snapping downward abruptly.
+   - For ground vehicle scatter around base coordinates, offsets that landed on steep slopes ($\text{slope} > 0.55$) caused `canTraverse` to fail on frame 1, which in turn cleared `this.targetPosition = null` and permanently paralyzed the unit.
+3. **Friendly Player Units Lacked AI Evaluation Loop:**
+   - In `enemyAI.js`, the tactical update loop only iterated over `team === 'enemy'`. Any friendly AI-controlled units (wingmen, tanks, ships) had no evaluation loop, remaining in `aiState: idle`, `speed: 0`, and `targetPosition: null`.
+4. **Initial Attack Timing Delay Paralyzed Tactical Movement:**
+   - `enemyAI.js` enforced an opening delay (`this.matchTime < this.attackTimingDelay`) that forced units into `aiState: holding` without issuing navigation or radar patrol directives.
+5. **NavGrid Coarse Cell Obstacle Trap:**
+   - When unit coordinates fell onto a coarse nav grid cell ($10.93\text{m}$) marked as impassable due to border terrain, `navGrid.findPath` abandoned A* search and returned a direct straight line (`[{ x: endX, z: endZ }]`) without searching for the nearest passable start neighbor. Units driving directly into cliffs had their paths cleared and stopped.
+
+### 2. Implemented Solutions
+- **Direct Ground & Water Snapping (`src/core/baseManager.js`):**
+  - Uses `getTerrainHeight(x, z)` directly to place tanks and SAMs flush on terrain (`groundH + groundOffset`), warships at sea level (`0.0 + waterlineOffset`), and aircraft airborne in ingress formation.
+  - Implemented drivability and navigability fallback searches for ground and naval spawn placement so units never spawn on impassable cliffs or shallow water.
+- **Airborne Ingress as Aircraft Default (`src/core/baseManager.js` & `src/core/unit.js`):**
+  - Aircraft spawn airborne at cruise altitude ($\ge 110\text{m}$ for strategic bombers, $\ge 55\text{m}$ for fighters) with cruise speed ($24-32 \times 1.4\text{ m/s}$) and landing gear `UP`.
+  - Runway takeoff preserved as optional mode; takeoff phase protected from ground-collision instant death.
+- **Immediate AI Start & Multi-Team Support (`src/ai/enemyAI.js` & `src/ai/tactics.js`):**
+  - Movement, CAP flights, deepwater naval patrol routes, and radar sweeps begin immediately on frame 1 without delay.
+  - Friendly AI units evaluated through independent `friendlyPerception` and `TacticalExecutor` pipelines.
+  - Ground units patrol chokepoints and rally nodes, ships follow deepwater corridors, aircraft execute air superiority patrols, and SAMs activate rotating PPI radar sweeps (`aiState: 'scanning'`).
+- **NavGrid Start-Cell Fallback (`src/ai/navGrid.js`):**
+  - Added nearest passable neighbor search for `start` cells matching the existing goal search, preventing units from being trapped on grid cell borders.
+- **F3 Real-Time AI Tactical Telemetry Overlay (`src/render/renderer.js` & `src/style.css`):**
+  - Expanded the F3 debug card to show a comprehensive real-time table of all active units: ID, Type, Team, Coordinates (X, Z), Altitude AGL, Speed, Landing Gear State, AI State, and Current Target.
+
+### 3. Verification & Evidence
+- **Automated Headless Test (`test_unit_movement.js`):**
+  - 1200 ticks @ 60Hz simulated over 20 seconds.
+  - 100% pass: All units verified spawned at correct ground contact / waterline / cruise altitudes; all surviving units actively moved (aircraft $> 800\text{m}$, tanks $> 90\text{m}$, ships $> 120\text{m}$) or held valid tactical firing/scanning stances.
+- **Real In-Browser Screenshots:**
+  - `movement_t0_spawn.png`: Overview at match start showing aircraft airborne at cruise altitude with gear UP, ground units on terrain, ship in water, and F3 telemetry card.
+  - `movement_t20_active.png`: Overview at $t=20\text{s}$ showing all units actively displaced, dynamic combat engagements across land, sea, and air, and updated AI states in the F3 telemetry table.
+
