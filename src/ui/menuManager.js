@@ -256,6 +256,7 @@ export class MenuManager {
             </div>
             <div class="preview-interaction-overlay">
               <span class="orbit-badge" data-i18n="orbitInstructions">Drag: 360° Orbit • Wheel: Zoom • Auto-rotation active</span>
+              <button id="btn-preview-toggle-afterburner" class="tactical-mini-btn" title="Toggle Afterburner Flame">🔥 Afterburner: OFF</button>
               <button id="btn-preview-reset-cam" class="tactical-mini-btn" title="Reset View">↺ Reset View</button>
             </div>
           </div>
@@ -863,8 +864,26 @@ export class MenuManager {
       soundManager.playClick();
       if (this.vehiclePreview) {
         this.vehiclePreview.setVehicle(this.chosenVehicle, this.playerFaction);
+        const btn = this.wrapper.querySelector('#btn-preview-toggle-afterburner');
+        if (btn) {
+          btn.textContent = '🔥 Afterburner: OFF';
+          btn.classList.remove('active');
+        }
       }
     });
+
+    // Toggle Afterburner Preview button
+    const abBtn = this.wrapper.querySelector('#btn-preview-toggle-afterburner');
+    if (abBtn) {
+      abBtn.addEventListener('click', () => {
+        soundManager.playClick();
+        if (this.vehiclePreview) {
+          const isActive = this.vehiclePreview.toggleAfterburner();
+          abBtn.textContent = isActive ? '🔥 Afterburner: ON' : '🔥 Afterburner: OFF';
+          abBtn.classList.toggle('active', isActive);
+        }
+      });
+    }
 
     // 4. Loadout Screen Navigation
     this.wrapper.querySelector('#btn-loadout-back').addEventListener('click', () => {
@@ -1168,6 +1187,11 @@ export class MenuManager {
         this.vehiclePreview = new VehiclePreview(previewContainer);
       }
       this.vehiclePreview.setVehicle(this.chosenVehicle, this.playerFaction);
+      const abBtn = this.wrapper.querySelector('#btn-preview-toggle-afterburner');
+      if (abBtn) {
+        abBtn.textContent = '🔥 Afterburner: OFF';
+        abBtn.classList.remove('active');
+      }
       this.vehiclePreview.resize();
       this.vehiclePreview.start();
     } else if (screenName === 'LOADOUT') {
@@ -1259,6 +1283,11 @@ export class MenuManager {
         this.chosenVehicle = card.getAttribute('data-unit');
         if (this.vehiclePreview) {
           this.vehiclePreview.setVehicle(this.chosenVehicle, this.playerFaction);
+      const abBtn = this.wrapper.querySelector('#btn-preview-toggle-afterburner');
+      if (abBtn) {
+        abBtn.textContent = '🔥 Afterburner: OFF';
+        abBtn.classList.remove('active');
+      }
         }
         this._renderVehicleSpecs(specsPanel);
         // Reset current loadout to default for newly selected vehicle

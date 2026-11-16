@@ -9,9 +9,10 @@
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 import modelsCatalog from '../../data/models.json' assert { type: 'json' };
 import realDimensionsCatalog from '../../data/real_dimensions.json' assert { type: 'json' };
-import { METERS_PER_UNIT } from '../core/constants.js';
+import weaponDimensionsCatalog from '../../data/weapon_dimensions.json' assert { type: 'json' };
+import { METERS_PER_UNIT, metersToLocal, localToMeters } from '../core/constants.js';
 
-export { METERS_PER_UNIT, realDimensionsCatalog };
+export { METERS_PER_UNIT, metersToLocal, localToMeters, realDimensionsCatalog, weaponDimensionsCatalog };
 
 const u = unitsConfig.units || {};
 const cat = modelsCatalog.models || {};
@@ -116,6 +117,9 @@ Object.entries(cat).forEach(([id, m]) => {
     waterlineOffset: m.waterlineOffset || 0.0,
     targetLength: m.targetLength,
     nodeMap: m.nodeMap || {},
+    nozzles: m.nozzles || [],
+    hasAfterburner: m.hasAfterburner,
+    hardpoints: m.hardpoints || [],
     hasSeparableParts: m.hasSeparableParts,
     proceduralFallback: m.proceduralFallback,
     castShadow: true,

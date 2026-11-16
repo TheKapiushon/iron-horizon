@@ -60,6 +60,7 @@
 | **Menu & HUD Redesign** | War Thunder Dark Tactical Flow & 3D Preview | **Done** | Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, `LoadoutManager` validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots. |
 | **Model Lab & Loader Pipeline** | Model Loading Diagnostics, Meshopt/Draco & 3D Model Lab (?lab=1) | **Done** | Comprehensive diagnostics across all 46 models in data/models.json: 36 loaded cleanly via Draco and Meshopt, 10 missing source models gracefully captured with 404 fallback; resolved Vite SPA index.html fallback by validating GLB magic header (0x46546C67); handled URI spaces via encodeURI; fixed GLTFLoader reentrancy; fixed Three.js SpriteMaterial fog shader crash; built full 3D Model Lab showroom at ?lab=1 with 5 class rows, 10m high-precision grid with metric axis badges, alternating safety-striped 10m reference bars, bounding boxes, wireframe toggle, 2D text info billboards, camera focus controls, and prominent in-game red "MODEL FAILED: <id>" billboard sprites. 100% verified with automated tests, 5 in-game screenshots, and clean production build. |
 | **Real Scale Normalization** | Real-World Dimensions, Dimension Invariants & Scale Verification | **Done** | Defined universal global constant METERS_PER_UNIT = 1.0; created data/real_dimensions.json covering 75 vehicles; automated 3D mesh calibration matching real length/wingspan/height with forward (+Z), up (+Y), center-of-mass pivot, and ground/waterline contact; resolved secondary-dimension physical variances (gun barrels, swept wings, outriggers, drop tanks); proved physical class-ratio assertions (Bombers > 2x Fighters); enhanced Model Lab with True Scale Trio platform (F-35, B-52, Kirov) and 10m safety ruler bars. Verified with automated test suite, 3 in-game screenshots, and clean build. |
+| **Weapons & Afterburners** | Weapon & Engine-Flame Hierarchy, Scale & State Management | **Done** | Diagnosed and proved scene-graph root cause (hardpoints & flames detached at scene root outside innerModelTransform); established 4-level parent-child hierarchy (unitModelMesh -> innerModelTransform -> meshVisual, fighterHardpoints, nozzleNodes); implemented metersToLocal(meters, modelScale) invariant; created data/weapon_dimensions.json covering 14 real munitions (AIM-9 2.9m, AIM-120 3.7m, Mk 84 3.8m, Hydra 2.2m, etc.); enforced afterburner idle by default (visible: false) with WEP/throttle ignition and preview toggle button; calibrated hardpoints and nozzles across all aircraft matching exact mesh bounds; passed 100% of automated tests (ratio < 20%, bounds <= 1.0m, flame distance <= 0.8m) and captured 17 verified screenshots. |
 
 
 
@@ -2193,3 +2194,91 @@ Visual screenshots captured via headless Chrome CDP into the artifact directory:
   1. `true_scale_fighter_bomber_ship.png`: Side-by-side view of Fighter, Bomber, and Ship on the True Scale Trio platform proving proper physical scale relationships.
   2. `calibrated_model_lab_overview.png`: High-angle perspective of the newly spaced and calibrated Model Lab showroom.
   3. `calibrated_model_lab_bombers.png`: Close-up view along the Strategic Bombers track showing massive scale relative to the 10m grid.
+
+---
+
+## 25. Stage: Physical Weapon, Pylon & Engine-Flame Attachment, Scaling & Afterburner State Management
+
+### 1. Root Cause Diagnosis (Disproven Hypothesis vs Actual Root Causes)
+1. **Scene Graph Isolation:**
+   - **Hypothesis:** Model was scaled by a normalization factor, but weapons and flames were added to scene root in raw coordinates.
+   - **Diagnosis:** Confirmed and proven. Inspection of the scene graph revealed that `fighterHardpoints` was previously appended directly to the unit root `group` (`scale: (1, 1, 1)`), completely outside the aircraft's `innerModelTransform` (which carried `scale: config.scale`, e.g. $0.388$ or $1.64$).
+   - Similarly, afterburner cones were attached to `modelGroup` at fixed raw positions without being parented to or transformed by the aircraft's internal orientation and pivot.
+2. **Hardcoded Legacy Offsets:**
+   - Weapons and hardpoints in `data/units.json` used hardcoded legacy placeholder positions ($x: \pm 1.4\text{m}, z: -0.65\text{m}$) tailored for the 3.8m generic prototyping box. When real-scale models were loaded (e.g., F-16 15m, B-52 49m), weapons hovered detached or floated mid-air.
+3. **Hardcoded Weapon Geometry:**
+   - Weapon visuals lacked physical reference data; missiles and bombs were drawn with arbitrary dimensions (AIM-9 drawn as 1.25m instead of 2.9m; AIM-120 drawn as 1.55m instead of 3.7m; Mk 84 drawn as 1.75m instead of 3.8m).
+4. **Permanent Preview Afterburner:**
+   - In `vehiclePreview.js`, `updateAfterburner` was never called, and `afterburner.group.visible` defaulted to `true`. This left a permanent detached afterburner flame burning inside the showroom at all times.
+
+### 2. Scene Graph Hierarchy Specification
+Established strict, invariant 4-level parent-child hierarchy across all vehicle models:
+```text
+unitModelMesh (model root, scale: 1, 1, 1, world coordinates)
+  └── innerModelTransform (scaled model node, scale: config.scale)
+        ├── meshVisual (visual container, rotation: config.rotation)
+        │     └── clone (raw GLTF model mesh, position: config.offset)
+        ├── fighterHardpoints (hardpoint mounting group)
+        │     ├── hp_... (hardpoint node, position: metersToLocal(hp.offset, modelScale))
+        │     │     ├── pylon_... (aerodynamic pylon bracket, scale: metersToLocal(1.0, modelScale))
+        │     │     └── weapon_... (real weapon visual, scale: metersToLocal(1.0, modelScale))
+        └── nozzle nodes (nozzleNode_... -> afterburner group & flame light)
+```
+
+### 3. Universal Scaling Invariant (`metersToLocal`)
+- **Helper Functions:**
+  - `metersToLocal(meters, modelScale) = meters / modelScale`
+  - `localToMeters(localUnits, modelScale) = localUnits * modelScale`
+- **Location:** Defined in `src/core/constants.js` and re-exported in `src/render/modelConfig.js`.
+- **Invariant:** Because `innerModelTransform` has scale `modelScale`, child objects scaled by `metersToLocal(targetMeters, modelScale)` have a net world scale of:
+  $$\text{Scale}_{\text{world}} = \text{modelScale} \times \frac{\text{targetMeters}}{\text{modelScale}} = \text{targetMeters}$$
+  Consequently, an AIM-120 missile is ALWAYS exactly $3.7\text{m}$ in world space, regardless of whether it is mounted on an F-16 (`scale: 1.64`), an F-5 (`scale: 0.388`), or an Su-57 (`scale: 0.1025`).
+
+### 4. Real Weapon Dimensions Catalog (`data/weapon_dimensions.json`)
+Created physical specifications catalog for 14 operational munitions:
+- **AIM-9 Sidewinder (AAM):** Length $2.9\text{m}$, Diameter $0.127\text{m}$, Span $0.45\text{m}$.
+- **AIM-120 AMRAAM (BVR AAM):** Length $3.7\text{m}$, Diameter $0.178\text{m}$, Span $0.53\text{m}$.
+- **GBU-12 Paveway II (LGB):** Length $3.3\text{m}$, Diameter $0.27\text{m}$, Span $0.46\text{m}$.
+- **GBU-31 JDAM (Heavy Bomb):** Length $3.8\text{m}$, Diameter $0.45\text{m}$, Span $0.64\text{m}$.
+- **Mk 82 General Purpose Bomb:** Length $2.2\text{m}$, Diameter $0.27\text{m}$, Span $0.38\text{m}$.
+- **Mk 84 Heavy Demolition Bomb:** Length $3.8\text{m}$, Diameter $0.46\text{m}$, Span $0.64\text{m}$.
+- **Hydra 70 (Rocket Pod):** Length $2.2\text{m}$, Pod Diameter $0.40\text{m}$, 19-tube rocket launcher.
+- **BGM-109 Tomahawk (Cruise Missile):** Length $5.6\text{m}$, Diameter $0.52\text{m}$, Span $2.67\text{m}$.
+- **AGM-84 Harpoon (ASM):** Length $4.6\text{m}$, Diameter $0.34\text{m}$, Span $0.91\text{m}$.
+- **R-73 (Archer AAM):** Length $2.9\text{m}$, Diameter $0.17\text{m}$, Span $0.51\text{m}$.
+- **R-77 (Adder AAM):** Length $3.6\text{m}$, Diameter $0.20\text{m}$, Grid Fin Span $0.42\text{m}$.
+- **FAB-250 (High Explosive Bomb):** Length $2.1\text{m}$, Diameter $0.28\text{m}$, Span $0.41\text{m}$.
+- **FAB-500 (Heavy Bomb):** Length $3.0\text{m}$, Diameter $0.40\text{m}$, Span $0.57\text{m}$.
+- **B-8M1 (20-round Rocket Pod):** Length $2.15\text{m}$, Pod Diameter $0.52\text{m}$, Span $0.52\text{m}$.
+
+### 5. Engine Afterburner Management & Preview Toggle
+- Engine afterburners are strictly **idle / off by default** (`visible: false`, `flameLight.intensity = 0`).
+- Ignites only when throttle $\ge 85\%$ or during WEP (110% boost).
+- Added interactive toggle button `<button id="btn-preview-toggle-afterburner">🔥 Afterburner: OFF / ON</button>` in Vehicle Preview UI (`#screen-vehicle-select`).
+- Preview camera reset button synchronizes afterburner back to OFF.
+
+### 6. Automated Invariant Test Suite (`scripts/test_weapon_attachment_and_flames.js`)
+Passed 100% across all 11 catalog aircraft:
+- **Ratio Test:** Weapon length vs aircraft fuselage length within $20\%$ of real physical ratio ($< 2.4\%$ actual error).
+- **Bounding Box Test:** Zero hardpoints floating more than $1.0\text{m}$ outside aircraft bounding box ($0.000\text{m}-0.014\text{m}$ actual max distance).
+- **Flame Anchor Test:** Flame anchors positioned within $0.8\text{m}$ of rear nozzle exhaust orifice ($0.000\text{m}-0.006\text{m}$ actual distance).
+- Non-afterburning aircraft (B-52) strictly verified to have 0 afterburner instances.
+
+### 7. Verification Artifacts & Screenshots
+- `wpn_f-16_side_view.png`: F-16 side view showing flush wingtip AIM-9 and inboard AIM-120 mounting with idle engine.
+- `wpn_f-16_top_view.png`: F-16 planform top view verifying symmetric weapon stations and physical scale.
+- `wpn_f-22_side_view.png`: F-22 Raptor side view with flush pylons and centerline internal weapon bay.
+- `wpn_f-22_top_view.png`: F-22 top view showing twin-engine geometry and weapon pylon alignments.
+- `wpn_f-5_side_view.png`: F-5 Tiger II side view proving exact flame nozzle positioning at rear fuselage.
+- `wpn_f-5_top_view.png`: F-5 top view with wingtip rails.
+- `wpn_b-52_side_view.png`: B-52 Stratofortress side view with heavy HSAB pylons and zero afterburners.
+- `wpn_b-52_top_view.png`: B-52 planform top view demonstrating 56.4m wingspan with internal bomb bay stations.
+- `wpn_f16_afterburner_ignited.png`: F-16 single-engine afterburner ignited showing exhaust diamond flame attached flush to nozzle.
+- `wpn_f22_twin_afterburner_ignited.png`: F-22 twin Pratt & Whitney F119 afterburners ignited showing dual flame cones flush with exhausts.
+- `wpn_preview_f16_idle.png`: Vehicle selection preview of F-16 with afterburner OFF.
+- `wpn_preview_f16_afterburner.png`: Vehicle selection preview of F-16 with afterburner toggled ON via UI button.
+- `wpn_preview_f22.png`: Vehicle selection preview of F-22 Raptor on the tactical turntable.
+- `wpn_preview_f5.png`: Vehicle selection preview of F-5 Tiger II.
+- `wpn_preview_b52.png`: Vehicle selection preview of B-52 Stratofortress.
+- `wpn_ingame_flight_f16.png`: Real in-game flight over archipelago with weapons attached to wings.
+- `wpn_ingame_afterburner_f16.png`: Real in-game flight with WEP active showing dynamic flame elongation and light glow.

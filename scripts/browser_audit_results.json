@@ -1,0 +1,1400 @@
+{
+  "s-400": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 421.393,
+      "y": 878.009,
+      "z": 1815.257
+    },
+    "real": {
+      "length": 13.5,
+      "width": 3.1,
+      "height": 3.8,
+      "longestAxis": "length",
+      "source": "estimated (Almaz-Antey 5P85TE2 TEL specs)"
+    },
+    "measured": {
+      "length": 13.5,
+      "width": 3.13,
+      "height": 6.53
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 1.1,
+      "height": 71.8,
+      "secondDimension": 1.1
+    },
+    "recommendedScale": 0.007437,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0.097,
+      -436.411,
+      116.952
+    ],
+    "recommendedGroundOffset": 0.019
+  },
+  "tu-160": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 237.483,
+      "y": 54.437,
+      "z": 225.777
+    },
+    "real": {
+      "length": 54.1,
+      "width": 55.7,
+      "height": 13.1,
+      "longestAxis": "width",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 52.95,
+      "width": 55.7,
+      "height": 12.77
+    },
+    "errorsPct": {
+      "length": 2.1,
+      "width": 0,
+      "height": 2.5,
+      "secondDimension": 2.1
+    },
+    "recommendedScale": 0.234543,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0.001,
+      -27.109,
+      -0.181
+    ],
+    "recommendedGroundOffset": 0.026
+  },
+  "tu-22": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 1199.729,
+      "y": 327.02,
+      "z": 1488.69
+    },
+    "real": {
+      "length": 42.4,
+      "width": 34.28,
+      "height": 11.05,
+      "longestAxis": "length",
+      "source": "estimated (Tupolev Tu-22M3 specs)"
+    },
+    "measured": {
+      "length": 42.4,
+      "width": 34.17,
+      "height": 9.31
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 0.3,
+      "height": 15.7,
+      "secondDimension": 0.3
+    },
+    "recommendedScale": 0.028481,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0.006,
+      -208.834,
+      -0.099
+    ],
+    "recommendedGroundOffset": -1.291
+  },
+  "tu-95": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 39.977,
+      "y": 12.115,
+      "z": 42.361
+    },
+    "real": {
+      "length": 46.2,
+      "width": 51.1,
+      "height": 12.1,
+      "longestAxis": "width",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 48.22,
+      "width": 51.1,
+      "height": 14.61
+    },
+    "errorsPct": {
+      "length": 4.4,
+      "width": 0,
+      "height": 20.8,
+      "secondDimension": 4.4
+    },
+    "recommendedScale": 1.206302,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      0.529,
+      -2.002,
+      0
+    ],
+    "recommendedGroundOffset": 4.892
+  },
+  "mig-21": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 161.412,
+      "y": 42.597,
+      "z": 73.498
+    },
+    "real": {
+      "length": 14.1,
+      "width": 7.15,
+      "height": 4.12,
+      "longestAxis": "length",
+      "source": "estimated (Mikoyan MiG-21 specs)"
+    },
+    "measured": {
+      "length": 14.1,
+      "width": 6.42,
+      "height": 3.72
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 10.2,
+      "height": 9.7,
+      "secondDimension": 10.2
+    },
+    "recommendedScale": 0.087354,
+    "recommendedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      0.001,
+      -5.956,
+      -5.378
+    ],
+    "recommendedGroundOffset": 1.34
+  },
+  "mig-23": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 197.72,
+      "y": 113.781,
+      "z": 442.85
+    },
+    "real": {
+      "length": 16.7,
+      "width": 13.97,
+      "height": 4.82,
+      "longestAxis": "length",
+      "source": "estimated (Mikoyan MiG-23 specs)"
+    },
+    "measured": {
+      "length": 16.7,
+      "width": 7.46,
+      "height": 4.29
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 46.6,
+      "height": 11,
+      "secondDimension": 46.6
+    },
+    "recommendedScale": 0.03771,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0.2,
+      -55.57,
+      75.198
+    ],
+    "recommendedGroundOffset": 0.05
+  },
+  "mig-29": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 176.89,
+      "y": 48.326,
+      "z": 113.783
+    },
+    "real": {
+      "length": 17.3,
+      "width": 11.4,
+      "height": 4.7,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 17.3,
+      "width": 11.13,
+      "height": 4.73
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 2.4,
+      "height": 0.6,
+      "secondDimension": 2.4
+    },
+    "recommendedScale": 0.097801,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      -0.014,
+      -4.438,
+      33.979
+    ],
+    "recommendedGroundOffset": 1.929
+  },
+  "su-27": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 15.432,
+      "y": 10.949,
+      "z": 24.41
+    },
+    "real": {
+      "length": 21.9,
+      "width": 14.7,
+      "height": 5.9,
+      "longestAxis": "length",
+      "source": "estimated (Sukhoi Design Bureau specifications)"
+    },
+    "measured": {
+      "length": 21.9,
+      "width": 13.85,
+      "height": 9.82
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 5.8,
+      "height": 66.5,
+      "secondDimension": 5.8
+    },
+    "recommendedScale": 0.897175,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      -0.012,
+      -2.274,
+      -0.646
+    ],
+    "recommendedGroundOffset": 2.871
+  },
+  "su-35": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 218.977,
+      "y": 61.576,
+      "z": 148.015
+    },
+    "real": {
+      "length": 21.9,
+      "width": 15.3,
+      "height": 5.9,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 21.9,
+      "width": 14.8,
+      "height": 6.16
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 3.2,
+      "height": 4.4,
+      "secondDimension": 3.2
+    },
+    "recommendedScale": 0.10001,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      0.024,
+      -6.427,
+      28.732
+    ],
+    "recommendedGroundOffset": 2.436
+  },
+  "su-57": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 196.088,
+      "y": 45.817,
+      "z": 141.922
+    },
+    "real": {
+      "length": 20.1,
+      "width": 14.1,
+      "height": 4.6,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 20.1,
+      "width": 14.55,
+      "height": 4.7
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 3.2,
+      "height": 2.1,
+      "secondDimension": 3.2
+    },
+    "recommendedScale": 0.102505,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      -0.013,
+      1.345,
+      10.989
+    ],
+    "recommendedGroundOffset": 2.486
+  },
+  "charles_de_gaulle_aircraft_carrier": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 17325.014,
+      "y": 16813.077,
+      "z": 55219.797
+    },
+    "real": {
+      "length": 261.5,
+      "width": 64.4,
+      "height": 60,
+      "longestAxis": "length",
+      "source": "estimated (Marine Nationale Charles de Gaulle specs)"
+    },
+    "measured": {
+      "length": 261.5,
+      "width": 82.04,
+      "height": 79.62
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 27.4,
+      "height": 32.7,
+      "secondDimension": 27.4
+    },
+    "recommendedScale": 0.004736,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "recommendedPivot": [
+      -9675.304,
+      -8438.534,
+      -679.942
+    ],
+    "recommendedGroundOffset": -0.152
+  },
+  "kirov-class_cruiser": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 0.022,
+      "y": 0.043,
+      "z": 0.174
+    },
+    "real": {
+      "length": 252,
+      "width": 28.5,
+      "height": 59,
+      "longestAxis": "length",
+      "source": "estimated (Project 1144 Orlan Kirov specs)"
+    },
+    "measured": {
+      "length": 252,
+      "width": 31.24,
+      "height": 62.77
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 9.6,
+      "height": 6.4,
+      "secondDimension": 9.6
+    },
+    "recommendedScale": 1450.398504,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      -0.022,
+      0.152
+    ],
+    "recommendedGroundOffset": 0.123
+  },
+  "sovremenny-class_destroyer": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 0.163,
+      "y": 0.266,
+      "z": 1.106
+    },
+    "real": {
+      "length": 156,
+      "width": 17.3,
+      "height": 42,
+      "longestAxis": "length",
+      "source": "estimated (Project 956 Sarych Sovremenny specs)"
+    },
+    "measured": {
+      "length": 156,
+      "width": 22.99,
+      "height": 37.48
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 32.9,
+      "height": 10.8,
+      "secondDimension": 32.9
+    },
+    "recommendedScale": 141.080633,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      -0.132,
+      -0.152
+    ],
+    "recommendedGroundOffset": 0.076
+  },
+  "steregushchiy_class_corvette": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 0.422,
+      "y": 1.033,
+      "z": 3.252
+    },
+    "real": {
+      "length": 104.5,
+      "width": 13,
+      "height": 25,
+      "longestAxis": "length",
+      "source": "estimated (Project 20380 Steregushchiy specs)"
+    },
+    "measured": {
+      "length": 104.5,
+      "width": 13.57,
+      "height": 33.2
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 4.4,
+      "height": 32.8,
+      "secondDimension": 4.4
+    },
+    "recommendedScale": 32.132507,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0.007,
+      -0.667,
+      -0.035
+    ],
+    "recommendedGroundOffset": -4.832
+  },
+  "russian_tank_kv-122_prototype": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 200.218,
+      "y": 120.798,
+      "z": 365.067
+    },
+    "real": {
+      "length": 6.75,
+      "width": 3.25,
+      "height": 2.7,
+      "longestAxis": "length",
+      "source": "estimated (ChKZ KV-122 specs)"
+    },
+    "measured": {
+      "length": 6.75,
+      "width": 3.7,
+      "height": 2.23
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 13.9,
+      "height": 17.3,
+      "secondDimension": 13.9
+    },
+    "recommendedScale": 0.01849,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      28.336,
+      -34.063,
+      -41.623
+    ],
+    "recommendedGroundOffset": 0.487
+  },
+  "russian_tank_kv-1s": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 135.625,
+      "y": 112.136,
+      "z": 283.634
+    },
+    "real": {
+      "length": 6.75,
+      "width": 3.25,
+      "height": 2.64,
+      "longestAxis": "length",
+      "source": "estimated (ChKZ KV-1S specs)"
+    },
+    "measured": {
+      "length": 6.75,
+      "width": 3.23,
+      "height": 2.67
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 0.7,
+      "height": 1.1,
+      "secondDimension": 0.7
+    },
+    "recommendedScale": 0.023798,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "recommendedPivot": [
+      -0.013,
+      -29.732,
+      4.512
+    ],
+    "recommendedGroundOffset": 0.627
+  },
+  "russian_tank_kv1_up-_armored": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 135.625,
+      "y": 113.275,
+      "z": 275.627
+    },
+    "real": {
+      "length": 6.75,
+      "width": 3.32,
+      "height": 2.71,
+      "longestAxis": "length",
+      "source": "estimated (ChKZ KV-1 Ekranami specs)"
+    },
+    "measured": {
+      "length": 6.75,
+      "width": 3.32,
+      "height": 2.77
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 0,
+      "height": 2.4,
+      "secondDimension": 0
+    },
+    "recommendedScale": 0.02449,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0.013,
+      -30.302,
+      -0.503
+    ],
+    "recommendedGroundOffset": 0.645
+  },
+  "patriot": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 22.58,
+      "y": 11.085,
+      "z": 10.25
+    },
+    "real": {
+      "length": 10,
+      "width": 2.8,
+      "height": 3.6,
+      "longestAxis": "length",
+      "source": "estimated (Raytheon M901 Launching Station specs)"
+    },
+    "measured": {
+      "length": 10,
+      "width": 4.54,
+      "height": 4.91
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 62.1,
+      "height": 36.4,
+      "secondDimension": 62.1
+    },
+    "recommendedScale": 0.442867,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      -0.002,
+      -5.488,
+      -2.424
+    ],
+    "recommendedGroundOffset": 0.024
+  },
+  "b-52": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 56.009,
+      "y": 11.472,
+      "z": 48.804
+    },
+    "real": {
+      "length": 48.5,
+      "width": 56.4,
+      "height": 12.4,
+      "longestAxis": "width",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 49.14,
+      "width": 56.4,
+      "height": 11.55
+    },
+    "errorsPct": {
+      "length": 1.3,
+      "width": 0,
+      "height": 6.8,
+      "secondDimension": 1.3
+    },
+    "recommendedScale": 1.006975,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      -2.772,
+      -3.052
+    ],
+    "recommendedGroundOffset": 2.985
+  },
+  "b1": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 40.8,
+      "y": 9.06,
+      "z": 45.442
+    },
+    "real": {
+      "length": 44.5,
+      "width": 41.8,
+      "height": 10.4,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 44.5,
+      "width": 39.95,
+      "height": 8.87
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 4.4,
+      "height": 14.7,
+      "secondDimension": 4.4
+    },
+    "recommendedScale": 0.979275,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      -6.047,
+      6.385
+    ],
+    "recommendedGroundOffset": -1.486
+  },
+  "b2": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 6.678,
+      "y": 3.006,
+      "z": 16.25
+    },
+    "real": {
+      "length": 20.9,
+      "width": 52.4,
+      "height": 5.18,
+      "longestAxis": "width",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 21.53,
+      "width": 52.4,
+      "height": 9.69
+    },
+    "errorsPct": {
+      "length": 3,
+      "width": 0,
+      "height": 87.1,
+      "secondDimension": 3
+    },
+    "recommendedScale": 3.224647,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      0.444,
+      -0.364
+    ],
+    "recommendedGroundOffset": 6.278
+  },
+  "f-4": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 191.752,
+      "y": 54.773,
+      "z": 117.915
+    },
+    "real": {
+      "length": 19.2,
+      "width": 11.7,
+      "height": 5,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 19.2,
+      "width": 11.81,
+      "height": 5.48
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 0.9,
+      "height": 9.7,
+      "secondDimension": 0.9
+    },
+    "recommendedScale": 0.10013,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      -0.001,
+      -6.796,
+      4.82
+    ],
+    "recommendedGroundOffset": 2.062
+  },
+  "f-5": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 37.368,
+      "y": 9.419,
+      "z": 32.436
+    },
+    "real": {
+      "length": 14.5,
+      "width": 8.1,
+      "height": 4,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 14.5,
+      "width": 12.59,
+      "height": 3.65
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 55.4,
+      "height": 8.6,
+      "secondDimension": 55.4
+    },
+    "recommendedScale": 0.388034,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      -2.967,
+      -4.719,
+      0.004
+    ],
+    "recommendedGroundOffset": -0.004
+  },
+  "f-15": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 218.689,
+      "y": 64.448,
+      "z": 147.394
+    },
+    "real": {
+      "length": 19.4,
+      "width": 13.1,
+      "height": 5.6,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 19.4,
+      "width": 13.08,
+      "height": 5.72
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 0.2,
+      "height": 2.1,
+      "secondDimension": 0.2
+    },
+    "recommendedScale": 0.08871,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      -0.013,
+      -7.033,
+      -0.559
+    ],
+    "recommendedGroundOffset": 2.235
+  },
+  "f-16": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 5.844,
+      "y": 2.834,
+      "z": 9.141
+    },
+    "real": {
+      "length": 15,
+      "width": 10,
+      "height": 4.9,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 15,
+      "width": 9.59,
+      "height": 4.65
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 4.1,
+      "height": 5.1,
+      "secondDimension": 4.1
+    },
+    "recommendedScale": 1.641034,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "recommendedPivot": [
+      -0.003,
+      -10.828,
+      -0.806
+    ],
+    "recommendedGroundOffset": -15.444
+  },
+  "f-18": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 185.459,
+      "y": 51.164,
+      "z": 139.479
+    },
+    "real": {
+      "length": 17.1,
+      "width": 11.4,
+      "height": 4.7,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 17.1,
+      "width": 12.86,
+      "height": 4.72
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 12.8,
+      "height": 0.4,
+      "secondDimension": 12.8
+    },
+    "recommendedScale": 0.092204,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      0.008,
+      -5.516,
+      3.178
+    ],
+    "recommendedGroundOffset": 1.85
+  },
+  "f-22": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 13.662,
+      "y": 5.396,
+      "z": 18.916
+    },
+    "real": {
+      "length": 18.9,
+      "width": 13.6,
+      "height": 5.1,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 18.9,
+      "width": 13.65,
+      "height": 5.39
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 0.4,
+      "height": 5.7,
+      "secondDimension": 0.4
+    },
+    "recommendedScale": 0.999133,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      -1.112,
+      0.815
+    ],
+    "recommendedGroundOffset": 1.585
+  },
+  "f-35": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 18.492,
+      "y": 5.983,
+      "z": 13.119
+    },
+    "real": {
+      "length": 15.7,
+      "width": 10.7,
+      "height": 4.4,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "measured": {
+      "length": 15.7,
+      "width": 11.14,
+      "height": 5.08
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 4.1,
+      "height": 15.5,
+      "secondDimension": 4.1
+    },
+    "recommendedScale": 0.849028,
+    "recommendedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      -0.488,
+      -0.136
+    ],
+    "recommendedGroundOffset": 2.125
+  },
+  "uss_nimitz_cvn-68_aircraft_carrier": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 13334.62,
+      "y": 2925.102,
+      "z": 3613.288
+    },
+    "real": {
+      "length": 332.8,
+      "width": 76.8,
+      "height": 73,
+      "longestAxis": "length",
+      "source": "estimated (US Navy Nimitz-class CVN-68 official specs)"
+    },
+    "measured": {
+      "length": 332.8,
+      "width": 90.18,
+      "height": 73
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 17.4,
+      "height": 0,
+      "secondDimension": 17.4
+    },
+    "recommendedScale": 0.024958,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      469.103,
+      -1002.114,
+      6361.251
+    ],
+    "recommendedGroundOffset": 11.491
+  },
+  "brandenburg_class_frigate": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 4.174,
+      "y": 1.131,
+      "z": 0.511
+    },
+    "real": {
+      "length": 139,
+      "width": 16.7,
+      "height": 35,
+      "longestAxis": "length",
+      "source": "estimated (Deutsche Marine F123 Brandenburg specs)"
+    },
+    "measured": {
+      "length": 139,
+      "width": 17.03,
+      "height": 37.65
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 2,
+      "height": 7.6,
+      "secondDimension": 2
+    },
+    "recommendedScale": 33.301021,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "recommendedPivot": [
+      0.022,
+      -0.6,
+      -0.277
+    ],
+    "recommendedGroundOffset": -1.14
+  },
+  "makin-island": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 0.224,
+      "y": 0.468,
+      "z": 1.695
+    },
+    "real": {
+      "length": 257,
+      "width": 32,
+      "height": 56,
+      "longestAxis": "length",
+      "source": "estimated (US Navy Wasp-class LHD-8 Makin Island specs)"
+    },
+    "measured": {
+      "length": 257,
+      "width": 34.03,
+      "height": 70.91
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 6.3,
+      "height": 26.6,
+      "secondDimension": 6.3
+    },
+    "recommendedScale": 151.650055,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0.026,
+      -0.174,
+      0
+    ],
+    "recommendedGroundOffset": 9.096
+  },
+  "roose-type-054a_class_frigate": {
+    "status": "PASS",
+    "rawSize": {
+      "x": 17.756,
+      "y": 34.309,
+      "z": 135.493
+    },
+    "real": {
+      "length": 134,
+      "width": 16,
+      "height": 35,
+      "longestAxis": "length",
+      "source": "estimated (Type 054A Jiangkai II specs)"
+    },
+    "measured": {
+      "length": 134,
+      "width": 17.56,
+      "height": 33.93
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 9.7,
+      "height": 3.1,
+      "secondDimension": 9.7
+    },
+    "recommendedScale": 0.988983,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "recommendedPivot": [
+      0.002,
+      -13.184,
+      5.323
+    ],
+    "recommendedGroundOffset": 3.927
+  },
+  "chieftain_mk-5": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 154.414,
+      "y": 167.507,
+      "z": 460.193
+    },
+    "real": {
+      "length": 7.5,
+      "width": 3.5,
+      "height": 2.9,
+      "longestAxis": "length",
+      "source": "estimated (Royal Ordnance Chieftain specs)"
+    },
+    "measured": {
+      "length": 7.5,
+      "width": 2.52,
+      "height": 2.73
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 28.1,
+      "height": 5.9,
+      "secondDimension": 28.1
+    },
+    "recommendedScale": 0.016298,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "recommendedPivot": [
+      -0.034,
+      -83.734,
+      -0.019
+    ],
+    "recommendedGroundOffset": 0
+  },
+  "is-7_heavy_tank": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 0.75,
+      "y": 0.834,
+      "z": 2.502
+    },
+    "real": {
+      "length": 7.4,
+      "width": 3.44,
+      "height": 2.48,
+      "longestAxis": "length",
+      "source": "estimated (Kirov Factory IS-7 specs)"
+    },
+    "measured": {
+      "length": 7.4,
+      "width": 2.22,
+      "height": 2.47
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 35.5,
+      "height": 0.6,
+      "secondDimension": 35.5
+    },
+    "recommendedScale": 2.957111,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      0,
+      0
+    ],
+    "recommendedGroundOffset": 1.232
+  },
+  "t29_heavy_tank": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 0.844,
+      "y": 0.966,
+      "z": 2.502
+    },
+    "real": {
+      "length": 7.6,
+      "width": 3.8,
+      "height": 3.2,
+      "longestAxis": "length",
+      "source": "estimated (Pressed Steel Car T29 specs)"
+    },
+    "measured": {
+      "length": 7.6,
+      "width": 2.56,
+      "height": 2.93
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 32.6,
+      "height": 8.3,
+      "secondDimension": 32.6
+    },
+    "recommendedScale": 3.037033,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "recommendedPivot": [
+      0,
+      0,
+      0
+    ],
+    "recommendedGroundOffset": 1.467
+  },
+  "m1a2_abrams": {
+    "status": "MISSING_SOURCE"
+  },
+  "m1128_stryker": {
+    "status": "MISSING_SOURCE"
+  },
+  "leopard_2a7v": {
+    "status": "FLAGGED_SECOND_DIM",
+    "rawSize": {
+      "x": 2.501,
+      "y": 3.473,
+      "z": 7.408
+    },
+    "real": {
+      "length": 9.7,
+      "width": 3.75,
+      "height": 2.5,
+      "longestAxis": "length",
+      "source": "estimated (Krauss-Maffei Wegmann Leopard 2A7V specs)"
+    },
+    "measured": {
+      "length": 9.7,
+      "width": 4.55,
+      "height": 3.27
+    },
+    "errorsPct": {
+      "length": 0,
+      "width": 21.3,
+      "height": 31,
+      "secondDimension": 21.3
+    },
+    "recommendedScale": 1.309461,
+    "recommendedRotation": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "recommendedPivot": [
+      0.817,
+      -0.012,
+      -0.749
+    ],
+    "recommendedGroundOffset": 1.622
+  },
+  "a-10": {
+    "status": "MISSING_SOURCE"
+  },
+  "arleigh_burke_destroyer": {
+    "status": "MISSING_SOURCE"
+  },
+  "avenger_shorad": {
+    "status": "MISSING_SOURCE"
+  },
+  "t-90m": {
+    "status": "MISSING_SOURCE"
+  },
+  "t-14_armata": {
+    "status": "MISSING_SOURCE"
+  },
+  "admiral_gorshkov_frigate": {
+    "status": "MISSING_SOURCE"
+  },
+  "slava_class_cruiser": {
+    "status": "MISSING_SOURCE"
+  },
+  "pantsir_s1": {
+    "status": "MISSING_SOURCE"
+  }
+}

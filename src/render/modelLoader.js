@@ -2,26 +2,33 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { MODEL_CONFIG, getModelConfig } from './modelConfig.js';
+import { MODEL_CONFIG, getModelConfig, metersToLocal } from './modelConfig.js';
 import { ModelAnimationManager } from './modelAnimationManager.js';
+import { createFighterHardpointsVisual } from './weaponVisuals.js';
 
 /**
- * Creates dynamic afterburner effect attached to Fighter jet nozzle.
+ * Creates dynamic afterburner effect attached to Jet nozzle.
  * Features:
+ * - Scaled to exact physical meters via metersToLocal(1.0, modelScale)
  * - Stretched emissive cones (outer flame + high-temp blue inner core)
- * - Mach shock diamonds along the exhaust plume
- * - Heat shimmer glow disk
+ * - Mach shock diamonds along the supersonic exhaust plume
+ * - Heat shimmer glow disk at nozzle orifice
  * - Dynamic flickering point light
  * - Animated spark/exhaust particle stream
+ * - Default state: IDLE / OFF (visible = false, light intensity = 0)
  */
-function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
+export function createAfterburnerEffect(nozzleOffset = [0, 0, 0], nozzleDiameter = 0.85, flameLength = 4.5, modelScale = 1.0) {
   const abGroup = new THREE.Group();
   abGroup.name = 'afterburner';
   abGroup.position.set(nozzleOffset[0], nozzleOffset[1], nozzleOffset[2]);
+  abGroup.scale.setScalar(metersToLocal(1.0, modelScale));
+  // Idle by default in preview and game spawn
+  abGroup.visible = false;
 
   // 1. Outer Flame Cone (bright luminous orange/yellow)
-  const outerLength = 1.8;
-  const outerGeo = new THREE.ConeGeometry(0.24, outerLength, 16, 1, true);
+  const outerLength = flameLength;
+  const outerRadius = Math.max(0.18, nozzleDiameter * 0.48);
+  const outerGeo = new THREE.ConeGeometry(outerRadius, outerLength, 16, 1, true);
   outerGeo.rotateX(-Math.PI * 0.5); // Tip points backward along -Z
   outerGeo.translate(0, 0, -outerLength * 0.5);
 
@@ -38,8 +45,9 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
   abGroup.add(outerCone);
 
   // 2. Inner Core Cone (electric blue/cyan high-temperature core)
-  const innerLength = 1.2;
-  const innerGeo = new THREE.ConeGeometry(0.12, innerLength, 16, 1, true);
+  const innerLength = flameLength * 0.65;
+  const innerRadius = outerRadius * 0.5;
+  const innerGeo = new THREE.ConeGeometry(innerRadius, innerLength, 16, 1, true);
   innerGeo.rotateX(-Math.PI * 0.5);
   innerGeo.translate(0, 0, -innerLength * 0.5);
 
@@ -57,7 +65,7 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
 
   // 3. Shock Diamonds (Mach Disks inside supersonic jet exhaust)
   const shockDisks = [];
-  const diskGeo = new THREE.RingGeometry(0.02, 0.08, 12);
+  const diskGeo = new THREE.RingGeometry(innerRadius * 0.2, innerRadius * 0.85, 12);
   diskGeo.rotateX(Math.PI * 0.5);
   const diskMat = new THREE.MeshBasicMaterial({
     color: 0xccffff,
@@ -67,7 +75,7 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
     side: THREE.DoubleSide,
     depthWrite: false
   });
-  [-0.35, -0.75, -1.15].forEach(zPos => {
+  [-flameLength * 0.18, -flameLength * 0.38, -flameLength * 0.58, -flameLength * 0.78].forEach(zPos => {
     const disk = new THREE.Mesh(diskGeo, diskMat);
     disk.position.set(0, 0, zPos);
     abGroup.add(disk);
@@ -75,7 +83,7 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
   });
 
   // 4. Heat Shimmer Glow Disk at nozzle orifice
-  const glowGeo = new THREE.CircleGeometry(0.35, 16);
+  const glowGeo = new THREE.CircleGeometry(nozzleDiameter * 0.5, 16);
   glowGeo.rotateX(Math.PI);
   const glowMat = new THREE.MeshBasicMaterial({
     color: 0xffaa00,
@@ -88,10 +96,10 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
   glowDisk.position.set(0, 0, -0.05);
   abGroup.add(glowDisk);
 
-  // 5. Dynamic Flickering Point Light
-  const flameLight = new THREE.PointLight(0xff7722, 1.8, 10.0);
+  // 5. Dynamic Flickering Point Light (idle = 0 intensity)
+  const flameLight = new THREE.PointLight(0xff7722, 0.0, 15.0);
   flameLight.name = 'flameLight';
-  flameLight.position.set(0, 0, -0.6);
+  flameLight.position.set(0, 0, -flameLength * 0.35);
   abGroup.add(flameLight);
 
   // 6. Particle System (embers / exhaust sparks)
@@ -101,9 +109,9 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
   const pVelocities = [];
 
   for (let i = 0; i < particleCount; i++) {
-    pPositions[i * 3] = (Math.random() - 0.5) * 0.1;
-    pPositions[i * 3 + 1] = (Math.random() - 0.5) * 0.1;
-    pPositions[i * 3 + 2] = -Math.random() * 2.0;
+    pPositions[i * 3] = (Math.random() - 0.5) * 0.15;
+    pPositions[i * 3 + 1] = (Math.random() - 0.5) * 0.15;
+    pPositions[i * 3 + 2] = -Math.random() * flameLength;
 
     pVelocities.push({
       vx: (Math.random() - 0.5) * 0.4,
@@ -117,7 +125,7 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
   const pMat = new THREE.PointsMaterial({
     color: 0xffbb44,
-    size: 0.2,
+    size: 0.25,
     transparent: true,
     opacity: 0.8,
     blending: THREE.AdditiveBlending,
@@ -135,7 +143,8 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
     flameLight,
     particles,
     pPositions,
-    pVelocities
+    pVelocities,
+    flameLength
   };
 }
 
@@ -145,12 +154,12 @@ function createAfterburnerEffect(nozzleOffset = [0, 0.12, -2.05]) {
 export function updateAfterburner(abData, throttle, isWep, dt = 0.016) {
   if (!abData || !abData.group) return;
 
-  const clampedThrottle = Math.max(0, Math.min(1.1, throttle !== undefined ? throttle : 0.8));
+  const clampedThrottle = Math.max(0, Math.min(1.1, throttle !== undefined ? throttle : 0.0));
 
-  // Below 20% throttle (taxiing / idle / low power), afterburner is off
-  if (clampedThrottle < 0.2) {
+  // Below 85% throttle and not in WEP (idle / cruise), afterburner flame is completely off
+  if (clampedThrottle < 0.85 && !isWep) {
     abData.group.visible = false;
-    abData.flameLight.intensity = 0;
+    if (abData.flameLight) abData.flameLight.intensity = 0;
     return;
   }
 
@@ -410,34 +419,93 @@ class ModelLoader {
   /**
    * Instantiates a cloned instance of the 3D model configured for a specific unit.
    * Returns a THREE.Group or null if model is not loaded yet.
+   * 
+   * HIERARCHY INVARIANT:
+   * model root (unitModelMesh)
+   *   └── scaled model node (innerModelTransform) [scale: config.scale]
+   *         ├── meshVisual [rotation: config.rotation]
+   *         │     └── clone [position: config.offset]
+   *         ├── hardpoint nodes (fighterHardpoints -> hp_... -> pylon_... & weapon_...)
+   *         └── nozzle nodes (nozzleNode_... -> afterburner)
    */
-  createInstance(key, team = 'player') {
+  createInstance(key, team = 'player', options = {}) {
     const template = this.modelsCache.get(key);
     if (!template) return null;
 
     const config = getModelConfig(key) || {};
     const clone = template.clone(true);
 
+    // 1. Model Root (Level 1 in hierarchy)
     const modelGroup = new THREE.Group();
     modelGroup.name = 'unitModelMesh';
     modelGroup.userData.modelKey = key;
     modelGroup.userData.config = config;
 
-    const innerGroup = new THREE.Group();
-    innerGroup.name = 'innerModelTransform';
+    // 2. Scaled Model Node (Level 2 in hierarchy)
+    const scaledModelNode = new THREE.Group();
+    scaledModelNode.name = 'innerModelTransform'; // Retain backward-compatible name
+    const modelScale = config.scale || 1.0;
+    scaledModelNode.scale.setScalar(modelScale);
 
-    if (config.scale) {
-      innerGroup.scale.setScalar(config.scale);
-    }
+    // Visual Mesh Container with model-specific orientation and pivot offset
+    const meshVisual = new THREE.Group();
+    meshVisual.name = 'meshVisual';
     if (config.rotation) {
-      innerGroup.rotation.set(config.rotation[0], config.rotation[1], config.rotation[2]);
+      meshVisual.rotation.set(config.rotation[0], config.rotation[1], config.rotation[2]);
     }
     if (config.offset) {
       clone.position.set(config.offset[0], config.offset[1], config.offset[2]);
     }
+    meshVisual.add(clone);
+    scaledModelNode.add(meshVisual);
 
-    innerGroup.add(clone);
-    modelGroup.add(innerGroup);
+    // 3. Hardpoint and Nozzle Nodes (Level 3 & 4 in hierarchy)
+    const isAir = (config.force === 'air') || config.category === 'fighter' || config.category === 'bomber' || key === 'fighter' || key === 'bomber';
+    if (isAir) {
+      // Weapons and hardpoints
+      const unitSpec = options.unitSpec || config.unitSpec || config;
+      const hpVisual = createFighterHardpointsVisual(unitSpec, modelScale);
+      if (hpVisual) {
+        scaledModelNode.add(hpVisual);
+      }
+
+      // Nozzles and afterburner
+      const hasAb = (config.hasAfterburner !== false) && (config.category === 'fighter' || key === 'fighter' || (config.nozzles && config.nozzles.length > 0));
+      const abInstances = [];
+      if (hasAb) {
+        const nozzles = (config.nozzles && config.nozzles.length > 0) ? config.nozzles : [
+          { id: 'nozzle_c', offset: [0, 0.05, -(config.targetLength ? config.targetLength * 0.48 : 2.05)], diameter: 0.95 }
+        ];
+
+        nozzles.forEach((nz, idx) => {
+          const nozzleNode = new THREE.Group();
+          nozzleNode.name = `nozzleNode_${nz.id || idx}`;
+          // Offsets are stored in model-local space via metersToLocal
+          nozzleNode.position.set(
+            metersToLocal(nz.offset[0], modelScale),
+            metersToLocal(nz.offset[1], modelScale),
+            metersToLocal(nz.offset[2], modelScale)
+          );
+
+          // Engine effects are children of nozzle nodes and use metersToLocal
+          const abData = createAfterburnerEffect([0, 0, 0], nz.diameter || 0.85, 4.5, modelScale);
+          // Engines idle with no afterburner by default
+          abData.group.visible = false;
+          abData.flameLight.intensity = 0;
+          nozzleNode.add(abData.group);
+
+          scaledModelNode.add(nozzleNode);
+          abInstances.push(abData);
+        });
+      }
+
+      modelGroup.userData.afterburners = abInstances;
+      if (abInstances.length > 0) {
+        modelGroup.userData.afterburner = abInstances[0];
+      }
+    }
+
+    modelGroup.add(scaledModelNode);
 
     // Initialize animation manager nodes (landing gear, bay doors, turret, barrel, radar, canisters)
     ModelAnimationManager.initAnimations(modelGroup, config);
@@ -456,14 +524,6 @@ class ModelLoader {
     indicatorMesh.name = 'teamIndicator';
     indicatorMesh.position.set(0, 0.05, 0);
     modelGroup.add(indicatorMesh);
-
-    // Afterburner for jet aircraft
-    const isJet = (config.force === 'air' && config.category === 'fighter') || key === 'fighter';
-    if (isJet) {
-      const abData = createAfterburnerEffect([0, 0.12, -config.targetLength ? -config.targetLength * 0.5 : -2.05]);
-      modelGroup.add(abData.group);
-      modelGroup.userData.afterburner = abData;
-    }
 
     return modelGroup;
   }

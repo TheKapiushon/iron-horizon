@@ -13,6 +13,27 @@
  */
 export const METERS_PER_UNIT = 1.0;
 
+/**
+ * Helper to convert real-world meters to local units inside a scaled node.
+ * Used to guarantee that weapons (e.g. 3.7m AIM-120) and effects maintain exact
+ * real-world dimensions regardless of the model parent scale factor.
+ * 
+ * @param {number} meters 
+ * @param {number} modelScale 
+ * @returns {number}
+ */
+export function metersToLocal(meters, modelScale = 1.0) {
+  if (!modelScale || modelScale === 0) return meters;
+  return meters / modelScale;
+}
+
+export function localToMeters(localUnits, modelScale = 1.0) {
+  if (!modelScale) return localUnits;
+  return localUnits * modelScale;
+}
+
 export default {
-  METERS_PER_UNIT
+  METERS_PER_UNIT,
+  metersToLocal,
+  localToMeters
 };

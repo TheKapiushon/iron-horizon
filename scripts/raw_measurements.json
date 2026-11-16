@@ -1,0 +1,176 @@
+{
+  "s-400": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-AntiAirs\\s-400.glb"
+  },
+  "tu-160": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Bombers\\tu-160.glb"
+  },
+  "tu-22": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Bombers\\tu-22.glb"
+  },
+  "tu-95": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Bombers\\tu-95.glb"
+  },
+  "mig-21": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Fighters\\Gen 3\\mig-21.glb"
+  },
+  "mig-23": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Fighters\\Gen 3\\mig-23.glb"
+  },
+  "mig-29": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Fighters\\Gen 4\\Mig-29.glb"
+  },
+  "su-27": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Fighters\\Gen 4\\Su-27.glb"
+  },
+  "su-35": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Fighters\\Gen 5\\Su-35.glb"
+  },
+  "su-57": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Fighters\\Gen 5\\Su-57.glb"
+  },
+  "charles_de_gaulle_aircraft_carrier": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Navy\\Aircraft Carrier\\charles_de_gaulle_aircraft_carrier.glb"
+  },
+  "kirov-class_cruiser": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Navy\\Ships\\kirov-class_cruiser.glb"
+  },
+  "sovremenny-class_destroyer": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Navy\\Ships\\sovremenny-class_destroyer.glb"
+  },
+  "steregushchiy_class_corvette": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Navy\\Ships\\steregushchiy_class_corvette.glb"
+  },
+  "russian_tank_kv-122_prototype": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Tanks\\russian_tank_kv-122_prototype.glb"
+  },
+  "russian_tank_kv-1s": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Tanks\\russian_tank_kv-1s.glb"
+  },
+  "russian_tank_kv1_up-_armored": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\Russia\\Russia-Tanks\\russian_tank_kv1_up-_armored.glb"
+  },
+  "patriot": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-AntiAirs\\Patriot.glb"
+  },
+  "b-52": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Bombers\\b-52.glb"
+  },
+  "b1": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Bombers\\B1.glb"
+  },
+  "b2": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Bombers\\B2.glb"
+  },
+  "f-4": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Fighters\\Gen 3\\F-4.glb"
+  },
+  "f-5": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Fighters\\Gen 3\\F-5.glb"
+  },
+  "f-15": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Fighters\\Gen 4\\F-15.glb"
+  },
+  "f-16": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Fighters\\Gen 4\\F-16.glb"
+  },
+  "f-18": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Fighters\\Gen 4\\F-18.glb"
+  },
+  "f-22": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Fighters\\Gen 5\\F-22.glb"
+  },
+  "f-35": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Fighters\\Gen 5\\F-35.glb"
+  },
+  "uss_nimitz_cvn-68_aircraft_carrier": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Navy\\Aircraft Carrier\\uss_nimitz_cvn-68_aircraft_carrier.glb"
+  },
+  "brandenburg_class_frigate": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Navy\\Ships\\Brandenburg_class_frigate.glb"
+  },
+  "makin-island": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Navy\\Ships\\Makin-Island.glb"
+  },
+  "roose-type-054a_class_frigate": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Navy\\Ships\\Roose-type-054a_class_frigate.glb"
+  },
+  "chieftain_mk-5": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Tanks\\chieftain_mk-5.glb"
+  },
+  "is-7_heavy_tank": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Tanks\\is-7_heavy_tank.glb"
+  },
+  "t29_heavy_tank": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Tanks\\t29_heavy_tank.glb"
+  },
+  "m1a2_abrams": {
+    "status": "MISSING_SOURCE"
+  },
+  "m1128_stryker": {
+    "status": "MISSING_SOURCE"
+  },
+  "leopard_2a7v": {
+    "status": "FILE_NOT_FOUND",
+    "path": "D:\\IronHorizon\\models\\runtime\\USA\\USA-Tanks\\leopard_2a7v.glb"
+  },
+  "a-10": {
+    "status": "MISSING_SOURCE"
+  },
+  "arleigh_burke_destroyer": {
+    "status": "MISSING_SOURCE"
+  },
+  "avenger_shorad": {
+    "status": "MISSING_SOURCE"
+  },
+  "t-90m": {
+    "status": "MISSING_SOURCE"
+  },
+  "t-14_armata": {
+    "status": "MISSING_SOURCE"
+  },
+  "admiral_gorshkov_frigate": {
+    "status": "MISSING_SOURCE"
+  },
+  "slava_class_cruiser": {
+    "status": "MISSING_SOURCE"
+  },
+  "pantsir_s1": {
+    "status": "MISSING_SOURCE"
+  }
+}

@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "s-400",
+    "name": "S-400 Triumf TEL (5P85TE2)",
+    "country": "Russia",
+    "category": "sam",
+    "targetLength": 7.8,
+    "scale": 0.0043,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      -436.281,
+      116.86
+    ],
+    "modelDims": {
+      "dx": 420.31,
+      "dy": 876.47,
+      "dz": 1814.16
+    },
+    "realDims": {
+      "length": 13.5,
+      "width": 3.1,
+      "height": 3.8
+    }
+  },
+  {
+    "id": "tu-160",
+    "name": "Tupolev Tu-160 Blackjack",
+    "country": "Russia",
+    "category": "bomber",
+    "targetLength": 12,
+    "scale": 1.652308,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      0,
+      0.006,
+      -0.312
+    ],
+    "modelDims": {
+      "dx": 7.26,
+      "dy": 6.9,
+      "dz": 1.66
+    },
+    "realDims": {
+      "length": 54.1,
+      "width": 55.7,
+      "height": 13.1
+    }
+  },
+  {
+    "id": "tu-22",
+    "name": "Tupolev Tu-22M3 Backfire",
+    "country": "Russia",
+    "category": "bomber",
+    "targetLength": 12,
+    "scale": 0.008065,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.016,
+      -208.895
+    ],
+    "modelDims": {
+      "dx": 1198.67,
+      "dy": 1487.83,
+      "dz": 326.12
+    },
+    "realDims": {
+      "length": 42.4,
+      "width": 34.3,
+      "height": 11.1
+    }
+  },
+  {
+    "id": "tu-95",
+    "name": "Tupolev Tu-95 Bear",
+    "country": "Russia",
+    "category": "bomber",
+    "targetLength": 12,
+    "scale": 0.158322,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      -3.939,
+      -3.366
+    ],
+    "modelDims": {
+      "dx": 75.79,
+      "dy": 33.26,
+      "dz": 36
+    },
+    "realDims": {
+      "length": 46.2,
+      "width": 50.1,
+      "height": 12.1
+    }
+  },
+  {
+    "id": "mig-21",
+    "name": "MiG-21bis Fishbed",
+    "country": "Russia",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.001144,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      -110.831,
+      0,
+      -122.078
+    ],
+    "modelDims": {
+      "dx": 3323.09,
+      "dy": 1511.34,
+      "dz": 875.18
+    },
+    "realDims": {
+      "length": 14.1,
+      "width": 7.2,
+      "height": 4.1
+    }
+  },
+  {
+    "id": "mig-23",
+    "name": "MiG-23UB Flogger",
+    "country": "Russia",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.008582,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0.001,
+      76.474,
+      -11.425
+    ],
+    "modelDims": {
+      "dx": 197.61,
+      "dy": 442.76,
+      "dz": 113.61
+    },
+    "realDims": {
+      "length": 16.7,
+      "width": 14,
+      "height": 4.8
+    }
+  },
+  {
+    "id": "mig-29",
+    "name": "MiG-29 Fulcrum",
+    "country": "Russia",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.021503,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      -33.979,
+      0,
+      4.403
+    ],
+    "modelDims": {
+      "dx": 176.72,
+      "dy": 113.58,
+      "dz": 48.22
+    },
+    "realDims": {
+      "length": 17.3,
+      "width": 11.4,
+      "height": 4.7
+    }
+  },
+  {
+    "id": "su-27",
+    "name": "Su-27 Flanker",
+    "country": "Russia",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.159997,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      -0.303,
+      -0.952
+    ],
+    "modelDims": {
+      "dx": 14.7,
+      "dy": 23.75,
+      "dz": 7
+    },
+    "realDims": {
+      "length": 21.9,
+      "width": 14.7,
+      "height": 5.9
+    }
+  },
+  {
+    "id": "su-35",
+    "name": "Su-35 Flanker-E",
+    "country": "Russia",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.01737,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      -28.732,
+      0,
+      6.389
+    ],
+    "modelDims": {
+      "dx": 218.76,
+      "dy": 147.85,
+      "dz": 61.44
+    },
+    "realDims": {
+      "length": 21.9,
+      "width": 15.3,
+      "height": 5.9
+    }
+  },
+  {
+    "id": "su-57",
+    "name": "Su-57 Felon",
+    "country": "Russia",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.019398,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      -10.989,
+      0,
+      -1.368
+    ],
+    "modelDims": {
+      "dx": 195.9,
+      "dy": 141.7,
+      "dz": 45.67
+    },
+    "realDims": {
+      "length": 20.1,
+      "width": 14.1,
+      "height": 4.6
+    }
+  },
+  {
+    "id": "charles_de_gaulle_aircraft_carrier",
+    "name": "Charles de Gaulle Aircraft Carrier",
+    "country": "Russia",
+    "category": "carrier",
+    "targetLength": 75,
+    "scale": 0.00136,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      -27583.098,
+      -8378.188,
+      -8641.306
+    ],
+    "modelDims": {
+      "dx": 55166.2,
+      "dy": 16756.38,
+      "dz": 17282.61
+    },
+    "realDims": {
+      "length": 261.5,
+      "width": 64.4,
+      "height": 60
+    }
+  },
+  {
+    "id": "kirov-class_cruiser",
+    "name": "Kirov-class Battlecruiser",
+    "country": "Russia",
+    "category": "cruiser",
+    "targetLength": 52,
+    "scale": 299.580952,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      -0.152,
+      -0.022
+    ],
+    "modelDims": {
+      "dx": 0.02,
+      "dy": 0.17,
+      "dz": 0.04
+    },
+    "realDims": {
+      "length": 252,
+      "width": 28.5,
+      "height": 59
+    }
+  },
+  {
+    "id": "sovremenny-class_destroyer",
+    "name": "Sovremenny-class Destroyer",
+    "country": "Russia",
+    "category": "destroyer",
+    "targetLength": 32,
+    "scale": 28.954095,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      -0.207,
+      -1.473,
+      -0.133
+    ],
+    "modelDims": {
+      "dx": 0.16,
+      "dy": 1.11,
+      "dz": 0.27
+    },
+    "realDims": {
+      "length": 156,
+      "width": 17.3,
+      "height": 42
+    }
+  },
+  {
+    "id": "steregushchiy_class_corvette",
+    "name": "Steregushchiy-class Corvette",
+    "country": "Russia",
+    "category": "corvette",
+    "targetLength": 20,
+    "scale": 6.155771,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0.007,
+      0.035,
+      -0.667
+    ],
+    "modelDims": {
+      "dx": 0.42,
+      "dy": 3.25,
+      "dz": 1.03
+    },
+    "realDims": {
+      "length": 104.5,
+      "width": 13,
+      "height": 25
+    }
+  },
+  {
+    "id": "russian_tank_kv-122_prototype",
+    "name": "KV-122 Heavy Tank Prototype",
+    "country": "Russia",
+    "category": "tank",
+    "targetLength": 6.8,
+    "scale": 0.018923,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      27.075,
+      42.44,
+      -34.049
+    ],
+    "modelDims": {
+      "dx": 189.53,
+      "dy": 359.35,
+      "dz": 120.5
+    },
+    "realDims": {
+      "length": 6.75,
+      "width": 3.25,
+      "height": 2.7
+    }
+  },
+  {
+    "id": "russian_tank_kv-1s",
+    "name": "KV-1S Heavy Tank",
+    "country": "Russia",
+    "category": "tank",
+    "targetLength": 6.8,
+    "scale": 0.023998,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      4.512,
+      -29.746
+    ],
+    "modelDims": {
+      "dx": 135.38,
+      "dy": 283.36,
+      "dz": 111.9
+    },
+    "realDims": {
+      "length": 6.75,
+      "width": 3.25,
+      "height": 2.64
+    }
+  },
+  {
+    "id": "russian_tank_kv1_up-_armored",
+    "name": "KV-1 Ekranami Heavy Tank",
+    "country": "Russia",
+    "category": "tank",
+    "targetLength": 6.8,
+    "scale": 0.024695,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.503,
+      -30.332
+    ],
+    "modelDims": {
+      "dx": 135.38,
+      "dy": 275.36,
+      "dz": 113.07
+    },
+    "realDims": {
+      "length": 6.75,
+      "width": 3.32,
+      "height": 2.71
+    }
+  },
+  {
+    "id": "patriot",
+    "name": "MIM-104 Patriot M901 TEL",
+    "country": "USA",
+    "category": "sam",
+    "targetLength": 7.8,
+    "scale": 0.345636,
+    "rotation": [
+      -1.5707963267948966,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      2.423,
+      0,
+      -5.489
+    ],
+    "modelDims": {
+      "dx": 22.57,
+      "dy": 10.24,
+      "dz": 11.07
+    },
+    "realDims": {
+      "length": 10,
+      "width": 2.8,
+      "height": 3.6
+    }
+  },
+  {
+    "id": "b-52",
+    "name": "B-52H Stratofortress",
+    "country": "USA",
+    "category": "bomber",
+    "targetLength": 12,
+    "scale": 0.214354,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      0,
+      -2.513,
+      -3.062
+    ],
+    "modelDims": {
+      "dx": 55.98,
+      "dy": 11.98,
+      "dz": 48.78
+    },
+    "realDims": {
+      "length": 48.5,
+      "width": 56.4,
+      "height": 12.4
+    }
+  },
+  {
+    "id": "b1",
+    "name": "B-1B Lancer",
+    "country": "USA",
+    "category": "bomber",
+    "targetLength": 12,
+    "scale": 0.269779,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.46,
+      0.173
+    ],
+    "modelDims": {
+      "dx": 40.78,
+      "dy": 5.71,
+      "dz": 44.48
+    },
+    "realDims": {
+      "length": 44.5,
+      "width": 41.8,
+      "height": 10.4
+    }
+  },
+  {
+    "id": "b2",
+    "name": "B-2 Spirit",
+    "country": "USA",
+    "category": "bomber",
+    "targetLength": 12,
+    "scale": 0.022913,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      11.783,
+      0,
+      22.995
+    ],
+    "modelDims": {
+      "dx": 214.86,
+      "dy": 523.72,
+      "dz": 112.96
+    },
+    "realDims": {
+      "length": 21,
+      "width": 52.4,
+      "height": 5.2
+    }
+  },
+  {
+    "id": "f-4",
+    "name": "F-4 Phantom II",
+    "country": "USA",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.019837,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      -4.82,
+      0,
+      6.773
+    ],
+    "modelDims": {
+      "dx": 191.56,
+      "dy": 117.72,
+      "dz": 54.63
+    },
+    "realDims": {
+      "length": 19.2,
+      "width": 11.7,
+      "height": 5
+    }
+  },
+  {
+    "id": "f-5",
+    "name": "F-5 Tiger II",
+    "country": "USA",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.113592,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      -1.595,
+      -6.711
+    ],
+    "modelDims": {
+      "dx": 18.03,
+      "dy": 9.4,
+      "dz": 33.45
+    },
+    "realDims": {
+      "length": 14.4,
+      "width": 8.1,
+      "height": 4
+    }
+  },
+  {
+    "id": "f-15",
+    "name": "F-15 Eagle",
+    "country": "USA",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.000897,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      10.831,
+      0,
+      -135.737
+    ],
+    "modelDims": {
+      "dx": 4234.36,
+      "dy": 2852.06,
+      "dz": 1246.58
+    },
+    "realDims": {
+      "length": 19.4,
+      "width": 13,
+      "height": 5.6
+    }
+  },
+  {
+    "id": "f-16",
+    "name": "F-16 Fighting Falcon",
+    "country": "USA",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.253753,
+    "rotation": [
+      1.5707963267948966,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      -1.318,
+      -1.069
+    ],
+    "modelDims": {
+      "dx": 9.56,
+      "dy": 14.98,
+      "dz": 4.63
+    },
+    "realDims": {
+      "length": 15,
+      "width": 10,
+      "height": 4.9
+    }
+  },
+  {
+    "id": "f-18",
+    "name": "F/A-18 Hornet",
+    "country": "USA",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.000984,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      -66.237,
+      0.126,
+      -114.893
+    ],
+    "modelDims": {
+      "dx": 3862.14,
+      "dy": 2903.76,
+      "dz": 1064.58
+    },
+    "realDims": {
+      "length": 17.1,
+      "width": 12.3,
+      "height": 4.7
+    }
+  },
+  {
+    "id": "f-22",
+    "name": "F-22 Raptor",
+    "country": "USA",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.201005,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      -1.245,
+      0.812
+    ],
+    "modelDims": {
+      "dx": 13.66,
+      "dy": 5.12,
+      "dz": 18.91
+    },
+    "realDims": {
+      "length": 18.9,
+      "width": 13.6,
+      "height": 5.1
+    }
+  },
+  {
+    "id": "f-35",
+    "name": "F-35 Lightning II",
+    "country": "USA",
+    "category": "fighter",
+    "targetLength": 3.8,
+    "scale": 0.137638,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      -0.05,
+      -6.509,
+      -3.624
+    ],
+    "modelDims": {
+      "dx": 12.9,
+      "dy": 27.61,
+      "dz": 25.99
+    },
+    "realDims": {
+      "length": 15.7,
+      "width": 10.7,
+      "height": 4.4
+    }
+  },
+  {
+    "id": "uss_nimitz_cvn-68_aircraft_carrier",
+    "name": "USS Nimitz (CVN-68)",
+    "country": "USA",
+    "category": "carrier",
+    "targetLength": 75,
+    "scale": 0.00563,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      -6361.251,
+      -469.307,
+      -1001.146
+    ],
+    "modelDims": {
+      "dx": 13321.6,
+      "dy": 3600.68,
+      "dz": 2910.27
+    },
+    "realDims": {
+      "length": 332.8,
+      "width": 76.8,
+      "height": 73
+    }
+  },
+  {
+    "id": "brandenburg_class_frigate",
+    "name": "Brandenburg-class Frigate",
+    "country": "USA",
+    "category": "frigate",
+    "targetLength": 26,
+    "scale": 6.235054,
+    "rotation": [
+      -1.5707963267948966,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      0.277,
+      -0.022,
+      -0.599
+    ],
+    "modelDims": {
+      "dx": 4.17,
+      "dy": 0.51,
+      "dz": 1.13
+    },
+    "realDims": {
+      "length": 139,
+      "width": 16.7,
+      "height": 35
+    }
+  },
+  {
+    "id": "makin-island",
+    "name": "USS Makin Island (Duplicate Destroyer)",
+    "country": "USA",
+    "category": "destroyer",
+    "targetLength": 32,
+    "scale": 0.480005,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      1.046,
+      0,
+      -6.826
+    ],
+    "modelDims": {
+      "dx": 8.8,
+      "dy": 66.67,
+      "dz": 18.37
+    },
+    "realDims": {
+      "length": 110,
+      "width": 11,
+      "height": 28
+    }
+  },
+  {
+    "id": "roose-type-054a_class_frigate",
+    "name": "Type 054A Frigate",
+    "country": "USA",
+    "category": "frigate",
+    "targetLength": 26,
+    "scale": 0.191937,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      -5.316,
+      -13.192
+    ],
+    "modelDims": {
+      "dx": 17.74,
+      "dy": 135.46,
+      "dz": 34.25
+    },
+    "realDims": {
+      "length": 134,
+      "width": 16,
+      "height": 35
+    }
+  },
+  {
+    "id": "chieftain_mk-5",
+    "name": "Chieftain Mk 5 Main Battle Tank",
+    "country": "USA",
+    "category": "tank",
+    "targetLength": 6.8,
+    "scale": 0.014785,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      83.78,
+      0
+    ],
+    "modelDims": {
+      "dx": 154.17,
+      "dy": 167.32,
+      "dz": 459.92
+    },
+    "realDims": {
+      "length": 7.5,
+      "width": 3.5,
+      "height": 2.9
+    }
+  },
+  {
+    "id": "is-7_heavy_tank",
+    "name": "IS-7 Heavy Tank",
+    "country": "USA",
+    "category": "tank",
+    "targetLength": 6.8,
+    "scale": 2.72,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "modelDims": {
+      "dx": 0.75,
+      "dy": 2.5,
+      "dz": 0.83
+    },
+    "realDims": {
+      "length": 7.4,
+      "width": 3.44,
+      "height": 2.48
+    }
+  },
+  {
+    "id": "t29_heavy_tank",
+    "name": "T29 Heavy Tank",
+    "country": "USA",
+    "category": "tank",
+    "targetLength": 6.8,
+    "scale": 2.72,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "modelDims": {
+      "dx": 0.84,
+      "dy": 2.5,
+      "dz": 0.96
+    },
+    "realDims": {
+      "length": 7.6,
+      "width": 3.8,
+      "height": 3.2
+    }
+  },
+  {
+    "id": "m1a2_abrams",
+    "name": "M1A2 Abrams Main Battle Tank",
+    "country": "USA",
+    "category": "tank",
+    "targetLength": 9.7,
+    "scale": 0.55,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.5,
+      0
+    ],
+    "realDims": {
+      "length": 9.7,
+      "width": 3.66,
+      "height": 2.44
+    }
+  },
+  {
+    "id": "m1128_stryker",
+    "name": "M1128 Stryker Mobile Gun System",
+    "country": "USA",
+    "category": "tank",
+    "targetLength": 7,
+    "scale": 0.55,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.45,
+      0
+    ],
+    "realDims": {
+      "length": 6.95,
+      "width": 2.72,
+      "height": 2.64
+    }
+  },
+  {
+    "id": "leopard_2a7v",
+    "name": "Leopard 2A7V Main Battle Tank (Allied NATO)",
+    "country": "USA",
+    "category": "tank",
+    "targetLength": 9.7,
+    "scale": 0.55,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.5,
+      0
+    ],
+    "realDims": {
+      "length": 9.67,
+      "width": 3.75,
+      "height": 2.5
+    }
+  },
+  {
+    "id": "a-10",
+    "name": "A-10C Thunderbolt II Warthog",
+    "country": "USA",
+    "category": "fighter",
+    "targetLength": 16.2,
+    "scale": 0.22,
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "realDims": {
+      "length": 16.26,
+      "width": 17.53,
+      "height": 4.47
+    }
+  },
+  {
+    "id": "arleigh_burke_destroyer",
+    "name": "Arleigh Burke Guided Missile Destroyer (DDG)",
+    "country": "USA",
+    "category": "ship",
+    "targetLength": 15,
+    "scale": 1,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "realDims": {
+      "length": 155,
+      "width": 20,
+      "height": 45
+    }
+  },
+  {
+    "id": "avenger_shorad",
+    "name": "AN/TWQ-1 Avenger SHORAD Air Defense System",
+    "country": "USA",
+    "category": "sam",
+    "targetLength": 4.95,
+    "scale": 0.45,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.4,
+      0
+    ],
+    "realDims": {
+      "length": 4.95,
+      "width": 2.18,
+      "height": 2.64
+    }
+  },
+  {
+    "id": "t-90m",
+    "name": "T-90M Proryv Main Battle Tank",
+    "country": "Russia",
+    "category": "tank",
+    "targetLength": 9.53,
+    "scale": 0.55,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.5,
+      0
+    ],
+    "realDims": {
+      "length": 9.53,
+      "width": 3.78,
+      "height": 2.22
+    }
+  },
+  {
+    "id": "t-14_armata",
+    "name": "T-14 Armata Next-Gen Main Battle Tank",
+    "country": "Russia",
+    "category": "tank",
+    "targetLength": 10.8,
+    "scale": 0.55,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.5,
+      0
+    ],
+    "realDims": {
+      "length": 10.8,
+      "width": 3.5,
+      "height": 3.3
+    }
+  },
+  {
+    "id": "admiral_gorshkov_frigate",
+    "name": "Admiral Gorshkov Guided Missile Frigate",
+    "country": "Russia",
+    "category": "ship",
+    "targetLength": 13.5,
+    "scale": 1,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "realDims": {
+      "length": 135,
+      "width": 16,
+      "height": 35
+    }
+  },
+  {
+    "id": "slava_class_cruiser",
+    "name": "Slava-class Guided Missile Cruiser",
+    "country": "Russia",
+    "category": "ship",
+    "targetLength": 18,
+    "scale": 1,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "realDims": {
+      "length": 186.4,
+      "width": 20.8,
+      "height": 42
+    }
+  },
+  {
+    "id": "pantsir_s1",
+    "name": "Pantsir-S1 SPAAG/SAM Air Defense System",
+    "country": "Russia",
+    "category": "sam",
+    "targetLength": 8.5,
+    "scale": 0.45,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "pivot": [
+      0,
+      0.45,
+      0
+    ],
+    "realDims": {
+      "length": 8.5,
+      "width": 2.5,
+      "height": 3.8
+    }
+  }
+]

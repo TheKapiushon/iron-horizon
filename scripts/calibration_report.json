@@ -1,0 +1,186 @@
+{
+  "s-400": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "tu-160": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "tu-22": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "tu-95": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "mig-21": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "mig-23": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "mig-29": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "su-27": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "su-35": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "su-57": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "charles_de_gaulle_aircraft_carrier": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "kirov-class_cruiser": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "sovremenny-class_destroyer": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "steregushchiy_class_corvette": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "russian_tank_kv-122_prototype": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "russian_tank_kv-1s": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "russian_tank_kv1_up-_armored": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "patriot": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "b-52": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "b1": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "b2": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "f-4": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "f-5": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "f-15": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "f-16": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "f-18": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "f-22": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "f-35": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "uss_nimitz_cvn-68_aircraft_carrier": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "brandenburg_class_frigate": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "makin-island": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "roose-type-054a_class_frigate": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "chieftain_mk-5": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "is-7_heavy_tank": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "t29_heavy_tank": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "m1a2_abrams": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "m1128_stryker": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "leopard_2a7v": {
+    "status": "ERROR",
+    "error": "THREE.GLTFLoader: No DRACOLoader instance provided."
+  },
+  "a-10": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "arleigh_burke_destroyer": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "avenger_shorad": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "t-90m": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "t-14_armata": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "admiral_gorshkov_frigate": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "slava_class_cruiser": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  },
+  "pantsir_s1": {
+    "status": "MISSING_SOURCE",
+    "reason": "File not provided in assets/models"
+  }
+}

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createUnitMesh } from '../render/unitMesh.js';
+import { updateAfterburner } from '../render/modelLoader.js';
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 
 /**
@@ -68,6 +69,7 @@ export class VehiclePreview {
     this.isDragging = false;
     this.previousMouse = { x: 0, y: 0 };
     this.autoRotate = true;
+    this.afterburnerActive = false;
 
     this._bindInteractions();
     this.resize();
@@ -238,7 +240,43 @@ export class VehiclePreview {
     const tableScale = Math.max(1.0, maxDim / 6.0);
     this.turntable.scale.set(tableScale, 1, tableScale);
 
+    // Engines idle with no afterburner by default
+    this.afterburnerActive = false;
+    this.updateAfterburnerState();
+
     this.render();
+  }
+
+  toggleAfterburner() {
+    this.afterburnerActive = !this.afterburnerActive;
+    this.updateAfterburnerState();
+    return this.afterburnerActive;
+  }
+
+  isAfterburnerActive() {
+    return this.afterburnerActive;
+  }
+
+  updateAfterburnerState() {
+    if (!this.currentMesh) return;
+    const modelMesh = this.currentMesh.getObjectByName('unitModelMesh');
+    const afterburners = modelMesh?.userData?.afterburners || (modelMesh?.userData?.afterburner ? [modelMesh.userData.afterburner] : []);
+
+    afterburners.forEach(ab => {
+      if (this.afterburnerActive) {
+        ab.group.visible = true;
+        updateAfterburner(ab, 1.1, true, 0.016);
+      } else {
+        ab.group.visible = false;
+        updateAfterburner(ab, 0.0, false, 0.016);
+      }
+    });
+
+    this.currentMesh.traverse(child => {
+      if (child.name === 'afterburner') {
+        child.visible = this.afterburnerActive;
+      }
+    });
   }
 
   resize() {
@@ -292,6 +330,10 @@ export class VehiclePreview {
     const targetCenter = new THREE.Vector3(0, this.orbitDistance * 0.08, 0);
     this.camera.position.set(x, y, z);
     this.camera.lookAt(targetCenter);
+
+    if (this.afterburnerActive) {
+      this.updateAfterburnerState();
+    }
   }
 
   render() {

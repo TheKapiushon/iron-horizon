@@ -50,12 +50,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "M61A1 Vulcan 20mm Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 0.85,
+            "y": 0.35,
+            "z": 2.4
           },
           "rotation": [
             0,
@@ -65,13 +65,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Station 1: Left Wingtip (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 4.8,
+            "y": 0.12,
+            "z": -1.35
           },
           "rotation": [
             0,
@@ -81,13 +81,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Station 9: Right Wingtip (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -4.8,
+            "y": 0.12,
+            "z": -1.35
           },
           "rotation": [
             0,
@@ -97,13 +97,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Station 3: Left Inboard (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 1.85,
+            "y": -0.15,
+            "z": -0.8
           },
           "rotation": [
             0,
@@ -113,13 +113,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Station 7: Right Inboard (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -1.85,
+            "y": -0.15,
+            "z": -0.8
           },
           "rotation": [
             0,
@@ -129,13 +129,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Station 5: Centerline Pylon (Bombs/Pods)",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.55,
+            "z": 0.2
           },
           "rotation": [
             0,
@@ -336,7 +336,8 @@
       ],
       "faction": "neutral",
       "rcs": 2.5,
-      "sensorId": "sensor_fighter_aesa"
+      "sensorId": "sensor_fighter_aesa",
+      "hasAfterburner": true
     },
     "tank": {
       "id": "tank",
@@ -1291,8 +1292,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": 0.8
+            "y": -1.65,
+            "z": 6
           },
           "rotation": [
             0,
@@ -1306,7 +1307,7 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
+            "y": -1.75,
             "z": 0
           },
           "rotation": [
@@ -1321,8 +1322,40 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": -0.8
+            "y": -1.65,
+            "z": -6
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_wing_l_in",
+          "name": "Left Heavy HSAB Wing Pylon",
+          "type": "pylon",
+          "pylonHeight": 0.25,
+          "offset": {
+            "x": 6.2,
+            "y": -0.85,
+            "z": -1.5
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_wing_r_in",
+          "name": "Right Heavy HSAB Wing Pylon",
+          "type": "pylon",
+          "pylonHeight": 0.25,
+          "offset": {
+            "x": -6.2,
+            "y": -0.85,
+            "z": -1.5
           },
           "rotation": [
             0,
@@ -1454,7 +1487,8 @@
       },
       "faction": "neutral",
       "rcs": 35,
-      "sensorId": "sensor_bomber_ground_radar"
+      "sensorId": "sensor_bomber_ground_radar",
+      "hasAfterburner": false
     },
     "f-22": {
       "id": "f-22",
@@ -1501,12 +1535,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "M61A2 Vulcan 20mm Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": -1.25,
+            "y": 0.45,
+            "z": 3.2
           },
           "rotation": [
             0,
@@ -1516,13 +1550,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Outboard Station (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 5.15,
+            "y": -0.15,
+            "z": -2.4
           },
           "rotation": [
             0,
@@ -1532,13 +1566,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Outboard Station (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -5.15,
+            "y": -0.15,
+            "z": -2.4
           },
           "rotation": [
             0,
@@ -1548,13 +1582,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Inboard Station (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 2.85,
+            "y": -0.22,
+            "z": -1.1
           },
           "rotation": [
             0,
@@ -1564,13 +1598,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Inboard Station (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -2.85,
+            "y": -0.22,
+            "z": -1.1
           },
           "rotation": [
             0,
@@ -1580,13 +1614,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Main Internal Weapons Bay (GBU/AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.16,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.5,
+            "z": 0.6
           },
           "rotation": [
             0,
@@ -1799,7 +1833,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 0.0005,
-      "sensorId": "sensor_fighter_aesa"
+      "sensorId": "sensor_fighter_aesa",
+      "hasAfterburner": true
     },
     "f-35": {
       "id": "f-35",
@@ -1846,12 +1881,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "GAU-22/A 25mm Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 0.95,
+            "y": 0.4,
+            "z": 2.6
           },
           "rotation": [
             0,
@@ -1861,13 +1896,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Outboard Station (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 4.95,
+            "y": -0.1,
+            "z": -1.6
           },
           "rotation": [
             0,
@@ -1877,13 +1912,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Outboard Station (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -4.95,
+            "y": -0.1,
+            "z": -1.6
           },
           "rotation": [
             0,
@@ -1893,13 +1928,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Inboard Station (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 2.25,
+            "y": -0.18,
+            "z": -0.9
           },
           "rotation": [
             0,
@@ -1909,13 +1944,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Inboard Station (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -2.25,
+            "y": -0.18,
+            "z": -0.9
           },
           "rotation": [
             0,
@@ -1925,13 +1960,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Internal Weapon Bay",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.16,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.52,
+            "z": 0.4
           },
           "rotation": [
             0,
@@ -2144,7 +2179,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 0.005,
-      "sensorId": "sensor_fighter_aesa"
+      "sensorId": "sensor_fighter_aesa",
+      "hasAfterburner": true
     },
     "f-15": {
       "id": "f-15",
@@ -2191,12 +2227,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "M61A1 Vulcan 20mm Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": -1.15,
+            "y": 0.45,
+            "z": 3.2
           },
           "rotation": [
             0,
@@ -2206,13 +2242,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Station 2: Left Wing Outboard (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.08,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 5.65,
+            "y": -0.15,
+            "z": -1.8
           },
           "rotation": [
             0,
@@ -2222,13 +2258,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Station 8: Right Wing Outboard (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.08,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -5.65,
+            "y": -0.15,
+            "z": -1.8
           },
           "rotation": [
             0,
@@ -2238,13 +2274,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Station 1: Left Wing Inboard (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.14,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 2.65,
+            "y": -0.22,
+            "z": -0.9
           },
           "rotation": [
             0,
@@ -2254,13 +2290,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Station 7: Right Wing Inboard (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.14,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -2.65,
+            "y": -0.22,
+            "z": -0.9
           },
           "rotation": [
             0,
@@ -2270,13 +2306,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Station 5: Centerline Pylon",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.58,
+            "z": 0.2
           },
           "rotation": [
             0,
@@ -2487,7 +2523,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 2.5,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "f-16": {
       "id": "f-16",
@@ -2534,12 +2571,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "M61A1 Vulcan 20mm Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 0.85,
+            "y": 0.35,
+            "z": 2.4
           },
           "rotation": [
             0,
@@ -2549,13 +2586,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Station 1: Left Wingtip (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 4.8,
+            "y": 0.12,
+            "z": -1.35
           },
           "rotation": [
             0,
@@ -2565,13 +2602,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Station 9: Right Wingtip (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -4.8,
+            "y": 0.12,
+            "z": -1.35
           },
           "rotation": [
             0,
@@ -2581,13 +2618,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Station 3: Left Inboard (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 1.85,
+            "y": -0.15,
+            "z": -0.8
           },
           "rotation": [
             0,
@@ -2597,13 +2634,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Station 7: Right Inboard (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -1.85,
+            "y": -0.15,
+            "z": -0.8
           },
           "rotation": [
             0,
@@ -2613,13 +2650,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Station 5: Centerline Pylon (Bombs/Pods)",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.55,
+            "z": 0.2
           },
           "rotation": [
             0,
@@ -2830,7 +2867,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 2.2,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "f-18": {
       "id": "f-18",
@@ -2877,12 +2915,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "M61A2 Vulcan 20mm Cannon",
           "type": "gun",
           "offset": {
             "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "y": 0.35,
+            "z": 4.8
           },
           "rotation": [
             0,
@@ -2892,13 +2930,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Station 1: Left Wingtip (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 5.55,
+            "y": 0.1,
+            "z": -1.85
           },
           "rotation": [
             0,
@@ -2908,13 +2946,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Station 9: Right Wingtip (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -5.55,
+            "y": 0.1,
+            "z": -1.85
           },
           "rotation": [
             0,
@@ -2924,13 +2962,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Station 3: Left Inboard (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 2.15,
+            "y": -0.15,
+            "z": -0.95
           },
           "rotation": [
             0,
@@ -2940,13 +2978,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Station 7: Right Inboard (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -2.15,
+            "y": -0.15,
+            "z": -0.95
           },
           "rotation": [
             0,
@@ -2956,13 +2994,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Station 5: Centerline Pylon",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.52,
+            "z": 0.2
           },
           "rotation": [
             0,
@@ -3173,7 +3211,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 2.4,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "f-4": {
       "id": "f-4",
@@ -3220,12 +3259,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 0.9359999999999999,
+            "y": 0.4,
+            "z": 3.456
           },
           "rotation": [
             0,
@@ -3235,13 +3274,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 5.382,
+            "y": -0.1,
+            "z": -2.304
           },
           "rotation": [
             0,
@@ -3251,13 +3290,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -5.382,
+            "y": -0.1,
+            "z": -2.304
           },
           "rotation": [
             0,
@@ -3267,13 +3306,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 2.574,
+            "y": -0.25,
+            "z": -1.152
           },
           "rotation": [
             0,
@@ -3283,13 +3322,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -2.574,
+            "y": -0.25,
+            "z": -1.152
           },
           "rotation": [
             0,
@@ -3299,13 +3338,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Centerline Station",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.6,
+            "z": 0.384
           },
           "rotation": [
             0,
@@ -3516,7 +3555,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 4.5,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "f-5": {
       "id": "f-5",
@@ -3563,12 +3603,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "Twin M39A2 20mm Cannons",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 0.25,
+            "y": 0.3,
+            "z": 4.2
           },
           "rotation": [
             0,
@@ -3578,13 +3618,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Wingtip Rail (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 3.95,
+            "y": 0.08,
+            "z": -1.45
           },
           "rotation": [
             0,
@@ -3594,13 +3634,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Wingtip Rail (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -3.95,
+            "y": 0.08,
+            "z": -1.45
           },
           "rotation": [
             0,
@@ -3610,13 +3650,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Inboard Underwing (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 1.65,
+            "y": -0.12,
+            "z": -0.75
           },
           "rotation": [
             0,
@@ -3626,13 +3666,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Inboard Underwing (AIM-120)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -1.65,
+            "y": -0.12,
+            "z": -0.75
           },
           "rotation": [
             0,
@@ -3642,13 +3682,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Centerline Drop Tank / Bomb Station",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.42,
+            "z": 0.3
           },
           "rotation": [
             0,
@@ -3858,7 +3898,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 4,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "b-52": {
       "id": "b-52",
@@ -3911,8 +3952,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": 0.8
+            "y": -1.65,
+            "z": 6
           },
           "rotation": [
             0,
@@ -3926,7 +3967,7 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
+            "y": -1.75,
             "z": 0
           },
           "rotation": [
@@ -3941,8 +3982,40 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": -0.8
+            "y": -1.65,
+            "z": -6
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_wing_l_in",
+          "name": "Left Heavy HSAB Wing Pylon",
+          "type": "pylon",
+          "pylonHeight": 0.25,
+          "offset": {
+            "x": 6.2,
+            "y": -0.85,
+            "z": -1.5
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_wing_r_in",
+          "name": "Right Heavy HSAB Wing Pylon",
+          "type": "pylon",
+          "pylonHeight": 0.25,
+          "offset": {
+            "x": -6.2,
+            "y": -0.85,
+            "z": -1.5
           },
           "rotation": [
             0,
@@ -4083,7 +4156,8 @@
       "waterlineOffset": 0,
       "targetLength": 12,
       "rcs": 45,
-      "sensorId": "sensor_bomber_ground_radar"
+      "sensorId": "sensor_bomber_ground_radar",
+      "hasAfterburner": false
     },
     "b1": {
       "id": "b1",
@@ -4136,8 +4210,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": 0.8
+            "y": -1.56,
+            "z": 5.34
           },
           "rotation": [
             0,
@@ -4151,7 +4225,7 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
+            "y": -1.6640000000000001,
             "z": 0
           },
           "rotation": [
@@ -4166,8 +4240,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": -0.8
+            "y": -1.56,
+            "z": -5.34
           },
           "rotation": [
             0,
@@ -4308,7 +4382,8 @@
       "waterlineOffset": 0,
       "targetLength": 12,
       "rcs": 1,
-      "sensorId": "sensor_bomber_ground_radar"
+      "sensorId": "sensor_bomber_ground_radar",
+      "hasAfterburner": true
     },
     "b2": {
       "id": "b2",
@@ -4361,8 +4436,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": 0.8
+            "y": -0.7769999999999999,
+            "z": 2.5079999999999996
           },
           "rotation": [
             0,
@@ -4376,7 +4451,7 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
+            "y": -0.8288,
             "z": 0
           },
           "rotation": [
@@ -4391,8 +4466,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": -0.8
+            "y": -0.7769999999999999,
+            "z": -2.5079999999999996
           },
           "rotation": [
             0,
@@ -4535,7 +4610,8 @@
       "waterlineOffset": 0,
       "targetLength": 12,
       "rcs": 0.001,
-      "sensorId": "sensor_bomber_ground_radar"
+      "sensorId": "sensor_bomber_ground_radar",
+      "hasAfterburner": false
     },
     "patriot": {
       "id": "patriot",
@@ -7249,12 +7325,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "GSh-30-1 30mm Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": -1.15,
+            "y": 0.4,
+            "z": 3.4
           },
           "rotation": [
             0,
@@ -7264,13 +7340,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Wing Outboard (R-73)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 5.65,
+            "y": -0.15,
+            "z": -2.6
           },
           "rotation": [
             0,
@@ -7280,13 +7356,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Wing Outboard (R-73)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -5.65,
+            "y": -0.15,
+            "z": -2.6
           },
           "rotation": [
             0,
@@ -7296,13 +7372,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Wing Inboard (R-77)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 2.95,
+            "y": -0.22,
+            "z": -1.2
           },
           "rotation": [
             0,
@@ -7312,13 +7388,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Wing Inboard (R-77)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -2.95,
+            "y": -0.22,
+            "z": -1.2
           },
           "rotation": [
             0,
@@ -7328,13 +7404,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Tandem Internal Weapons Bay",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.16,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.48,
+            "z": 0.5
           },
           "rotation": [
             0,
@@ -7547,7 +7623,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 0.05,
-      "sensorId": "sensor_fighter_aesa"
+      "sensorId": "sensor_fighter_aesa",
+      "hasAfterburner": true
     },
     "su-35": {
       "id": "su-35",
@@ -7594,12 +7671,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "GSh-30-1 30mm Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": -1.25,
+            "y": 0.45,
+            "z": 3.8
           },
           "rotation": [
             0,
@@ -7609,13 +7686,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Station 1: Left Wingtip (R-73)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 7.25,
+            "y": 0.12,
+            "z": -2.85
           },
           "rotation": [
             0,
@@ -7625,13 +7702,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Station 12: Right Wingtip (R-73)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -7.25,
+            "y": 0.12,
+            "z": -2.85
           },
           "rotation": [
             0,
@@ -7641,13 +7718,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Station 3: Left Inboard (R-77)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.14,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 3.15,
+            "y": -0.22,
+            "z": -1.15
           },
           "rotation": [
             0,
@@ -7657,13 +7734,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Station 10: Right Inboard (R-77)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.14,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -3.15,
+            "y": -0.22,
+            "z": -1.15
           },
           "rotation": [
             0,
@@ -7673,13 +7750,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Station 6: Centerline Belly Station",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.62,
+            "z": 0.2
           },
           "rotation": [
             0,
@@ -7890,7 +7967,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 1.2,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "su-27": {
       "id": "su-27",
@@ -7937,12 +8015,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 1.176,
+            "y": 0.47200000000000003,
+            "z": 3.9419999999999997
           },
           "rotation": [
             0,
@@ -7952,13 +8030,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 6.762,
+            "y": -0.11800000000000001,
+            "z": -2.6279999999999997
           },
           "rotation": [
             0,
@@ -7968,13 +8046,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -6.762,
+            "y": -0.11800000000000001,
+            "z": -2.6279999999999997
           },
           "rotation": [
             0,
@@ -7984,13 +8062,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 3.234,
+            "y": -0.29500000000000004,
+            "z": -1.3139999999999998
           },
           "rotation": [
             0,
@@ -8000,13 +8078,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -3.234,
+            "y": -0.29500000000000004,
+            "z": -1.3139999999999998
           },
           "rotation": [
             0,
@@ -8016,13 +8094,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Centerline Station",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.708,
+            "z": 0.438
           },
           "rotation": [
             0,
@@ -8233,7 +8311,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 3,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "mig-29": {
       "id": "mig-29",
@@ -8280,12 +8359,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "GSh-30-1 30mm Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 0.95,
+            "y": 0.4,
+            "z": 3.2
           },
           "rotation": [
             0,
@@ -8295,13 +8374,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Outboard Station (R-73)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 4.85,
+            "y": -0.12,
+            "z": -1.95
           },
           "rotation": [
             0,
@@ -8311,13 +8390,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Outboard Station (R-73)",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -4.85,
+            "y": -0.12,
+            "z": -1.95
           },
           "rotation": [
             0,
@@ -8327,13 +8406,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Inboard Station (R-77)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 2.15,
+            "y": -0.18,
+            "z": -0.85
           },
           "rotation": [
             0,
@@ -8343,13 +8422,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Inboard Station (R-77)",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -2.15,
+            "y": -0.18,
+            "z": -0.85
           },
           "rotation": [
             0,
@@ -8359,13 +8438,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Centerline Drop Tank / Bomb Station",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.52,
+            "z": 0.2
           },
           "rotation": [
             0,
@@ -8576,7 +8655,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 2.8,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "mig-23": {
       "id": "mig-23",
@@ -8623,12 +8703,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 1.1176000000000001,
+            "y": 0.38560000000000005,
+            "z": 3.006
           },
           "rotation": [
             0,
@@ -8638,13 +8718,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 6.426200000000001,
+            "y": -0.09640000000000001,
+            "z": -2.004
           },
           "rotation": [
             0,
@@ -8654,13 +8734,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -6.426200000000001,
+            "y": -0.09640000000000001,
+            "z": -2.004
           },
           "rotation": [
             0,
@@ -8670,13 +8750,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 3.0734000000000004,
+            "y": -0.24100000000000002,
+            "z": -1.002
           },
           "rotation": [
             0,
@@ -8686,13 +8766,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -3.0734000000000004,
+            "y": -0.24100000000000002,
+            "z": -1.002
           },
           "rotation": [
             0,
@@ -8702,13 +8782,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Centerline Station",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.5784,
+            "z": 0.334
           },
           "rotation": [
             0,
@@ -8919,7 +8999,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 4.2,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "mig-21": {
       "id": "mig-21",
@@ -8966,12 +9047,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 0.5720000000000001,
+            "y": 0.3296,
+            "z": 2.538
           },
           "rotation": [
             0,
@@ -8981,13 +9062,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 3.289,
+            "y": -0.0824,
+            "z": -1.692
           },
           "rotation": [
             0,
@@ -8997,13 +9078,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -3.289,
+            "y": -0.0824,
+            "z": -1.692
           },
           "rotation": [
             0,
@@ -9013,13 +9094,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 1.5730000000000002,
+            "y": -0.20600000000000002,
+            "z": -0.846
           },
           "rotation": [
             0,
@@ -9029,13 +9110,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -1.5730000000000002,
+            "y": -0.20600000000000002,
+            "z": -0.846
           },
           "rotation": [
             0,
@@ -9045,13 +9126,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Centerline Station",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.4944,
+            "z": 0.282
           },
           "rotation": [
             0,
@@ -9261,7 +9342,8 @@
       "waterlineOffset": 0,
       "targetLength": 3.8,
       "rcs": 3.8,
-      "sensorId": "sensor_fighter_pulse_doppler"
+      "sensorId": "sensor_fighter_pulse_doppler",
+      "hasAfterburner": true
     },
     "tu-160": {
       "id": "tu-160",
@@ -9314,8 +9396,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": 0.8
+            "y": -1.9649999999999999,
+            "z": 6.492
           },
           "rotation": [
             0,
@@ -9329,7 +9411,7 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
+            "y": -2.096,
             "z": 0
           },
           "rotation": [
@@ -9344,8 +9426,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": -0.8
+            "y": -1.9649999999999999,
+            "z": -6.492
           },
           "rotation": [
             0,
@@ -9486,7 +9568,8 @@
       "waterlineOffset": 0,
       "targetLength": 12,
       "rcs": 35,
-      "sensorId": "sensor_bomber_ground_radar"
+      "sensorId": "sensor_bomber_ground_radar",
+      "hasAfterburner": true
     },
     "tu-22": {
       "id": "tu-22",
@@ -9539,8 +9622,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": 0.8
+            "y": -1.6575,
+            "z": 5.088
           },
           "rotation": [
             0,
@@ -9554,7 +9637,7 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
+            "y": -1.7680000000000002,
             "z": 0
           },
           "rotation": [
@@ -9569,8 +9652,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": -0.8
+            "y": -1.6575,
+            "z": -5.088
           },
           "rotation": [
             0,
@@ -9711,7 +9794,8 @@
       "waterlineOffset": 0,
       "targetLength": 12,
       "rcs": 28,
-      "sensorId": "sensor_bomber_ground_radar"
+      "sensorId": "sensor_bomber_ground_radar",
+      "hasAfterburner": true
     },
     "tu-95": {
       "id": "tu-95",
@@ -9764,8 +9848,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": 0.8
+            "y": -1.815,
+            "z": 5.5440000000000005
           },
           "rotation": [
             0,
@@ -9779,7 +9863,7 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
+            "y": -1.936,
             "z": 0
           },
           "rotation": [
@@ -9794,8 +9878,8 @@
           "type": "bay",
           "offset": {
             "x": 0,
-            "y": -0.3,
-            "z": -0.8
+            "y": -1.815,
+            "z": -5.5440000000000005
           },
           "rotation": [
             0,
@@ -9936,7 +10020,8 @@
       "waterlineOffset": 0,
       "targetLength": 12,
       "rcs": 50,
-      "sensorId": "sensor_bomber_ground_radar"
+      "sensorId": "sensor_bomber_ground_radar",
+      "hasAfterburner": false
     },
     "s-400": {
       "id": "s-400",
@@ -13348,12 +13433,12 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Nose Cannon (20mm M61A1)",
+          "name": "Cannon",
           "type": "gun",
           "offset": {
-            "x": 0,
-            "y": 0.08,
-            "z": 2.05
+            "x": 1.4000000000000001,
+            "y": 0.36,
+            "z": 2.934
           },
           "rotation": [
             0,
@@ -13363,13 +13448,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Wingtip (AIM-9)",
+          "name": "Left Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": 8.05,
+            "y": -0.09,
+            "z": -1.956
           },
           "rotation": [
             0,
@@ -13379,13 +13464,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Wingtip (AIM-9)",
+          "name": "Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.04,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -1.4,
-            "y": 0.02,
-            "z": -0.65
+            "x": -8.05,
+            "y": -0.09,
+            "z": -1.956
           },
           "rotation": [
             0,
@@ -13395,13 +13480,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Wing (AIM-120)",
+          "name": "Left Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": 3.85,
+            "y": -0.225,
+            "z": -0.978
           },
           "rotation": [
             0,
@@ -13411,13 +13496,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Wing (AIM-120)",
+          "name": "Right Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.08,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -0.85,
-            "y": -0.01,
-            "z": -0.48
+            "x": -3.85,
+            "y": -0.225,
+            "z": -0.978
           },
           "rotation": [
             0,
@@ -13427,13 +13512,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Fuselage Pylon (Bombs / Rockets)",
+          "name": "Centerline Station",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.21,
-            "z": -0.35
+            "y": -0.54,
+            "z": 0.326
           },
           "rotation": [
             0,
@@ -13612,7 +13697,8 @@
       "abilities": [
         "flares",
         "titanium_bathtub"
-      ]
+      ],
+      "hasAfterburner": false
     },
     "arleigh_burke_destroyer": {
       "id": "arleigh_burke_destroyer",

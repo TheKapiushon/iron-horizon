@@ -1,0 +1,1200 @@
+[
+  {
+    "id": "s-400",
+    "category": "sam",
+    "modelDims": {
+      "dx": 420.31,
+      "dy": 876.47,
+      "dz": 1814.16
+    },
+    "currentScale": 0.0043,
+    "targetLength": 7.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -436.281,
+      116.86
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 13.5,
+    "realWidth": 3.1,
+    "realHeight": 3.8,
+    "longestAxis": "length"
+  },
+  {
+    "id": "tu-160",
+    "category": "bomber",
+    "modelDims": {
+      "dx": 7.26,
+      "dy": 6.9,
+      "dz": 1.66
+    },
+    "currentScale": 1.652308,
+    "targetLength": 12,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.006,
+      -0.312
+    ],
+    "groundOffset": 0.35,
+    "waterlineOffset": 0,
+    "realLength": 54.1,
+    "realWidth": 55.7,
+    "realHeight": 13.1,
+    "longestAxis": "width"
+  },
+  {
+    "id": "tu-22",
+    "category": "bomber",
+    "modelDims": {
+      "dx": 1198.67,
+      "dy": 1487.83,
+      "dz": 326.12
+    },
+    "currentScale": 0.008065,
+    "targetLength": 12,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.016,
+      -208.895
+    ],
+    "groundOffset": 0.35,
+    "waterlineOffset": 0,
+    "realLength": 42.4,
+    "realWidth": 34.28,
+    "realHeight": 11.05,
+    "longestAxis": "length"
+  },
+  {
+    "id": "tu-95",
+    "category": "bomber",
+    "modelDims": {
+      "dx": 75.79,
+      "dy": 33.26,
+      "dz": 36
+    },
+    "currentScale": 0.158322,
+    "targetLength": 12,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -3.939,
+      -3.366
+    ],
+    "groundOffset": 0.35,
+    "waterlineOffset": 0,
+    "realLength": 46.2,
+    "realWidth": 51.1,
+    "realHeight": 12.1,
+    "longestAxis": "width"
+  },
+  {
+    "id": "mig-21",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 3323.09,
+      "dy": 1511.34,
+      "dz": 875.18
+    },
+    "currentScale": 0.001144,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      -110.831,
+      0,
+      -122.078
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 14.1,
+    "realWidth": 7.15,
+    "realHeight": 4.12,
+    "longestAxis": "length"
+  },
+  {
+    "id": "mig-23",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 197.61,
+      "dy": 442.76,
+      "dz": 113.61
+    },
+    "currentScale": 0.008582,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0.001,
+      76.474,
+      -11.425
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 16.7,
+    "realWidth": 13.97,
+    "realHeight": 4.82,
+    "longestAxis": "length"
+  },
+  {
+    "id": "mig-29",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 176.72,
+      "dy": 113.58,
+      "dz": 48.22
+    },
+    "currentScale": 0.021503,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      -33.979,
+      0,
+      4.403
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 17.3,
+    "realWidth": 11.4,
+    "realHeight": 4.7,
+    "longestAxis": "length"
+  },
+  {
+    "id": "su-27",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 14.7,
+      "dy": 23.75,
+      "dz": 7
+    },
+    "currentScale": 0.159997,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -0.303,
+      -0.952
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 21.9,
+    "realWidth": 14.7,
+    "realHeight": 5.9,
+    "longestAxis": "length"
+  },
+  {
+    "id": "su-35",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 218.76,
+      "dy": 147.85,
+      "dz": 61.44
+    },
+    "currentScale": 0.01737,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      -28.732,
+      0,
+      6.389
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 21.9,
+    "realWidth": 15.3,
+    "realHeight": 5.9,
+    "longestAxis": "length"
+  },
+  {
+    "id": "su-57",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 195.9,
+      "dy": 141.7,
+      "dz": 45.67
+    },
+    "currentScale": 0.019398,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      -10.989,
+      0,
+      -1.368
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 20.1,
+    "realWidth": 14.1,
+    "realHeight": 4.6,
+    "longestAxis": "length"
+  },
+  {
+    "id": "charles_de_gaulle_aircraft_carrier",
+    "category": "carrier",
+    "modelDims": {
+      "dx": 55166.2,
+      "dy": 16756.38,
+      "dz": 17282.61
+    },
+    "currentScale": 0.00136,
+    "targetLength": 75,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      -27583.098,
+      -8378.188,
+      -8641.306
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 1.2,
+    "realLength": 261.5,
+    "realWidth": 64.4,
+    "realHeight": 60,
+    "longestAxis": "length"
+  },
+  {
+    "id": "kirov-class_cruiser",
+    "category": "cruiser",
+    "modelDims": {
+      "dx": 0.02,
+      "dy": 0.17,
+      "dz": 0.04
+    },
+    "currentScale": 299.580952,
+    "targetLength": 52,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -0.152,
+      -0.022
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.8,
+    "realLength": 252,
+    "realWidth": 28.5,
+    "realHeight": 59,
+    "longestAxis": "length"
+  },
+  {
+    "id": "sovremenny-class_destroyer",
+    "category": "destroyer",
+    "modelDims": {
+      "dx": 0.16,
+      "dy": 1.11,
+      "dz": 0.27
+    },
+    "currentScale": 28.954095,
+    "targetLength": 32,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      -0.207,
+      -1.473,
+      -0.133
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.45,
+    "realLength": 156,
+    "realWidth": 17.3,
+    "realHeight": 42,
+    "longestAxis": "length"
+  },
+  {
+    "id": "steregushchiy_class_corvette",
+    "category": "corvette",
+    "modelDims": {
+      "dx": 0.42,
+      "dy": 3.25,
+      "dz": 1.03
+    },
+    "currentScale": 6.155771,
+    "targetLength": 20,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0.007,
+      0.035,
+      -0.667
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.35,
+    "realLength": 104.5,
+    "realWidth": 13,
+    "realHeight": 25,
+    "longestAxis": "length"
+  },
+  {
+    "id": "russian_tank_kv-122_prototype",
+    "category": "tank",
+    "modelDims": {
+      "dx": 189.53,
+      "dy": 359.35,
+      "dz": 120.5
+    },
+    "currentScale": 0.018923,
+    "targetLength": 6.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      27.075,
+      42.44,
+      -34.049
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 6.75,
+    "realWidth": 3.25,
+    "realHeight": 2.7,
+    "longestAxis": "length"
+  },
+  {
+    "id": "russian_tank_kv-1s",
+    "category": "tank",
+    "modelDims": {
+      "dx": 135.38,
+      "dy": 283.36,
+      "dz": 111.9
+    },
+    "currentScale": 0.023998,
+    "targetLength": 6.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      4.512,
+      -29.746
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 6.75,
+    "realWidth": 3.25,
+    "realHeight": 2.64,
+    "longestAxis": "length"
+  },
+  {
+    "id": "russian_tank_kv1_up-_armored",
+    "category": "tank",
+    "modelDims": {
+      "dx": 135.38,
+      "dy": 275.36,
+      "dz": 113.07
+    },
+    "currentScale": 0.024695,
+    "targetLength": 6.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.503,
+      -30.332
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 6.75,
+    "realWidth": 3.32,
+    "realHeight": 2.71,
+    "longestAxis": "length"
+  },
+  {
+    "id": "patriot",
+    "category": "sam",
+    "modelDims": {
+      "dx": 22.57,
+      "dy": 10.24,
+      "dz": 11.07
+    },
+    "currentScale": 0.345636,
+    "targetLength": 7.8,
+    "currentRotation": [
+      -1.5707963267948966,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      2.423,
+      0,
+      -5.489
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 10,
+    "realWidth": 2.8,
+    "realHeight": 3.6,
+    "longestAxis": "length"
+  },
+  {
+    "id": "b-52",
+    "category": "bomber",
+    "modelDims": {
+      "dx": 55.98,
+      "dy": 11.98,
+      "dz": 48.78
+    },
+    "currentScale": 0.214354,
+    "targetLength": 12,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -2.513,
+      -3.062
+    ],
+    "groundOffset": 0.35,
+    "waterlineOffset": 0,
+    "realLength": 48.5,
+    "realWidth": 56.4,
+    "realHeight": 12.4,
+    "longestAxis": "width"
+  },
+  {
+    "id": "b1",
+    "category": "bomber",
+    "modelDims": {
+      "dx": 40.78,
+      "dy": 5.71,
+      "dz": 44.48
+    },
+    "currentScale": 0.269779,
+    "targetLength": 12,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.46,
+      0.173
+    ],
+    "groundOffset": 0.35,
+    "waterlineOffset": 0,
+    "realLength": 44.5,
+    "realWidth": 41.8,
+    "realHeight": 10.4,
+    "longestAxis": "length"
+  },
+  {
+    "id": "b2",
+    "category": "bomber",
+    "modelDims": {
+      "dx": 214.86,
+      "dy": 523.72,
+      "dz": 112.96
+    },
+    "currentScale": 0.022913,
+    "targetLength": 12,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      11.783,
+      0,
+      22.995
+    ],
+    "groundOffset": 0.35,
+    "waterlineOffset": 0,
+    "realLength": 20.9,
+    "realWidth": 52.4,
+    "realHeight": 5.18,
+    "longestAxis": "width"
+  },
+  {
+    "id": "f-4",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 191.56,
+      "dy": 117.72,
+      "dz": 54.63
+    },
+    "currentScale": 0.019837,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      -4.82,
+      0,
+      6.773
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 19.2,
+    "realWidth": 11.7,
+    "realHeight": 5,
+    "longestAxis": "length"
+  },
+  {
+    "id": "f-5",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 18.03,
+      "dy": 9.4,
+      "dz": 33.45
+    },
+    "currentScale": 0.113592,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -1.595,
+      -6.711
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 14.5,
+    "realWidth": 8.1,
+    "realHeight": 4,
+    "longestAxis": "length"
+  },
+  {
+    "id": "f-15",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 4234.36,
+      "dy": 2852.06,
+      "dz": 1246.58
+    },
+    "currentScale": 0.000897,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      10.831,
+      0,
+      -135.737
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 19.4,
+    "realWidth": 13.1,
+    "realHeight": 5.6,
+    "longestAxis": "length"
+  },
+  {
+    "id": "f-16",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 9.56,
+      "dy": 14.98,
+      "dz": 4.63
+    },
+    "currentScale": 0.253753,
+    "targetLength": 3.8,
+    "currentRotation": [
+      1.5707963267948966,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -1.318,
+      -1.069
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 15,
+    "realWidth": 10,
+    "realHeight": 4.9,
+    "longestAxis": "length"
+  },
+  {
+    "id": "f-18",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 3862.14,
+      "dy": 2903.76,
+      "dz": 1064.58
+    },
+    "currentScale": 0.000984,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      -66.237,
+      0.126,
+      -114.893
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 17.1,
+    "realWidth": 11.4,
+    "realHeight": 4.7,
+    "longestAxis": "length"
+  },
+  {
+    "id": "f-22",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 13.66,
+      "dy": 5.12,
+      "dz": 18.91
+    },
+    "currentScale": 0.201005,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -1.245,
+      0.812
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 18.9,
+    "realWidth": 13.6,
+    "realHeight": 5.1,
+    "longestAxis": "length"
+  },
+  {
+    "id": "f-35",
+    "category": "fighter",
+    "modelDims": {
+      "dx": 12.9,
+      "dy": 27.61,
+      "dz": 25.99
+    },
+    "currentScale": 0.137638,
+    "targetLength": 3.8,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      -0.05,
+      -6.509,
+      -3.624
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 15.7,
+    "realWidth": 10.7,
+    "realHeight": 4.4,
+    "longestAxis": "length"
+  },
+  {
+    "id": "uss_nimitz_cvn-68_aircraft_carrier",
+    "category": "carrier",
+    "modelDims": {
+      "dx": 13321.6,
+      "dy": 3600.68,
+      "dz": 2910.27
+    },
+    "currentScale": 0.00563,
+    "targetLength": 75,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      -6361.251,
+      -469.307,
+      -1001.146
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 1.2,
+    "realLength": 332.8,
+    "realWidth": 76.8,
+    "realHeight": 73,
+    "longestAxis": "length"
+  },
+  {
+    "id": "brandenburg_class_frigate",
+    "category": "frigate",
+    "modelDims": {
+      "dx": 4.17,
+      "dy": 0.51,
+      "dz": 1.13
+    },
+    "currentScale": 6.235054,
+    "targetLength": 26,
+    "currentRotation": [
+      -1.5707963267948966,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      0.277,
+      -0.022,
+      -0.599
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.4,
+    "realLength": 139,
+    "realWidth": 16.7,
+    "realHeight": 35,
+    "longestAxis": "length"
+  },
+  {
+    "id": "makin-island",
+    "category": "destroyer",
+    "modelDims": {
+      "dx": 8.8,
+      "dy": 66.67,
+      "dz": 18.37
+    },
+    "currentScale": 0.480005,
+    "targetLength": 32,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      1.046,
+      0,
+      -6.826
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.45,
+    "realLength": 257,
+    "realWidth": 32,
+    "realHeight": 56,
+    "longestAxis": "length"
+  },
+  {
+    "id": "roose-type-054a_class_frigate",
+    "category": "frigate",
+    "modelDims": {
+      "dx": 17.74,
+      "dy": 135.46,
+      "dz": 34.25
+    },
+    "currentScale": 0.191937,
+    "targetLength": 26,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      -5.316,
+      -13.192
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.4,
+    "realLength": 134,
+    "realWidth": 16,
+    "realHeight": 35,
+    "longestAxis": "length"
+  },
+  {
+    "id": "chieftain_mk-5",
+    "category": "tank",
+    "modelDims": {
+      "dx": 154.17,
+      "dy": 167.32,
+      "dz": 459.92
+    },
+    "currentScale": 0.014785,
+    "targetLength": 6.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      83.78,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 7.5,
+    "realWidth": 3.5,
+    "realHeight": 2.9,
+    "longestAxis": "length"
+  },
+  {
+    "id": "is-7_heavy_tank",
+    "category": "tank",
+    "modelDims": {
+      "dx": 0.75,
+      "dy": 2.5,
+      "dz": 0.83
+    },
+    "currentScale": 2.72,
+    "targetLength": 6.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 7.4,
+    "realWidth": 3.44,
+    "realHeight": 2.48,
+    "longestAxis": "length"
+  },
+  {
+    "id": "t29_heavy_tank",
+    "category": "tank",
+    "modelDims": {
+      "dx": 0.84,
+      "dy": 2.5,
+      "dz": 0.96
+    },
+    "currentScale": 2.72,
+    "targetLength": 6.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 7.6,
+    "realWidth": 3.8,
+    "realHeight": 3.2,
+    "longestAxis": "length"
+  },
+  {
+    "id": "m1a2_abrams",
+    "category": "tank",
+    "modelDims": null,
+    "currentScale": 0.55,
+    "targetLength": 9.7,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.5,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 9.8,
+    "realWidth": 3.66,
+    "realHeight": 2.44,
+    "longestAxis": "length"
+  },
+  {
+    "id": "m1128_stryker",
+    "category": "tank",
+    "modelDims": null,
+    "currentScale": 0.55,
+    "targetLength": 7,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.45,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 6.95,
+    "realWidth": 2.72,
+    "realHeight": 2.64,
+    "longestAxis": "length"
+  },
+  {
+    "id": "leopard_2a7v",
+    "category": "tank",
+    "modelDims": null,
+    "currentScale": 0.55,
+    "targetLength": 9.7,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.5,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 9.7,
+    "realWidth": 3.75,
+    "realHeight": 2.5,
+    "longestAxis": "length"
+  },
+  {
+    "id": "a-10",
+    "category": "fighter",
+    "modelDims": null,
+    "currentScale": 0.22,
+    "targetLength": 16.2,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0,
+      0
+    ],
+    "groundOffset": 0.12,
+    "waterlineOffset": 0,
+    "realLength": 16.3,
+    "realWidth": 17.5,
+    "realHeight": 4.5,
+    "longestAxis": "width"
+  },
+  {
+    "id": "arleigh_burke_destroyer",
+    "category": "ship",
+    "modelDims": null,
+    "currentScale": 1,
+    "targetLength": 15,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0,
+      0
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.45,
+    "realLength": 155,
+    "realWidth": 20,
+    "realHeight": 45,
+    "longestAxis": "length"
+  },
+  {
+    "id": "avenger_shorad",
+    "category": "sam",
+    "modelDims": null,
+    "currentScale": 0.45,
+    "targetLength": 4.95,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.4,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 4.95,
+    "realWidth": 2.18,
+    "realHeight": 2.64,
+    "longestAxis": "length"
+  },
+  {
+    "id": "t-90m",
+    "category": "tank",
+    "modelDims": null,
+    "currentScale": 0.55,
+    "targetLength": 9.53,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.5,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 9.5,
+    "realWidth": 3.78,
+    "realHeight": 2.22,
+    "longestAxis": "length"
+  },
+  {
+    "id": "t-14_armata",
+    "category": "tank",
+    "modelDims": null,
+    "currentScale": 0.55,
+    "targetLength": 10.8,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.5,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 10.8,
+    "realWidth": 3.5,
+    "realHeight": 3.3,
+    "longestAxis": "length"
+  },
+  {
+    "id": "admiral_gorshkov_frigate",
+    "category": "ship",
+    "modelDims": null,
+    "currentScale": 1,
+    "targetLength": 13.5,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0,
+      0
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.45,
+    "realLength": 135,
+    "realWidth": 16,
+    "realHeight": 35,
+    "longestAxis": "length"
+  },
+  {
+    "id": "slava_class_cruiser",
+    "category": "ship",
+    "modelDims": null,
+    "currentScale": 1,
+    "targetLength": 18,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0,
+      0
+    ],
+    "groundOffset": 0,
+    "waterlineOffset": 0.45,
+    "realLength": 186,
+    "realWidth": 20.8,
+    "realHeight": 42,
+    "longestAxis": "length"
+  },
+  {
+    "id": "pantsir_s1",
+    "category": "sam",
+    "modelDims": null,
+    "currentScale": 0.45,
+    "targetLength": 8.5,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "currentPivot": [
+      0,
+      0.45,
+      0
+    ],
+    "groundOffset": 0.08,
+    "waterlineOffset": 0,
+    "realLength": 8.5,
+    "realWidth": 2.5,
+    "realHeight": 3.8,
+    "longestAxis": "length"
+  }
+]
