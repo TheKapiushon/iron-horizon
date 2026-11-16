@@ -58,6 +58,7 @@
 | **Graphics & Explosions** | Realistic Layered VFX, Performance Presets & Environment Polish | **Done** | Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (`ExplosionSystem`) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, and trail polish. Verified with 43/43 automated tests, 18,000-frame soak test, 12 browser screenshots, and clean build. |
 | **Maps & Models Integration** | 6 Maps & 35 Models Full Pipeline Import | **Done** | Draco-compressed 6 GLB maps into `public/models/maps/` (Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave, Sinai Gulf); unified 7-map registry in `data/maps.json` with bases, runways, anchorages, and AI nav routes; dynamic GLB map loader in `src/render/renderer.js` and fast height sampling in `src/core/terrain.js`; verified 17/17 imported model tests, all map height samples, screenshots, 18k soak test, and clean production build. |
 | **Menu & HUD Redesign** | War Thunder Dark Tactical Flow & 3D Preview | **Done** | Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, `LoadoutManager` validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots. |
+| **Model Lab & Loader Pipeline** | Model Loading Diagnostics, Meshopt/Draco & 3D Model Lab (?lab=1) | **Done** | Comprehensive diagnostics across all 46 models in data/models.json: 36 loaded cleanly via Draco and Meshopt, 10 missing source models gracefully captured with 404 fallback; resolved Vite SPA index.html fallback by validating GLB magic header (0x46546C67); handled URI spaces via encodeURI; fixed GLTFLoader reentrancy; fixed Three.js SpriteMaterial fog shader crash; built full 3D Model Lab showroom at ?lab=1 with 5 class rows, 10m high-precision grid with metric axis badges, alternating safety-striped 10m reference bars, bounding boxes, wireframe toggle, 2D text info billboards, camera focus controls, and prominent in-game red "MODEL FAILED: <id>" billboard sprites. 100% verified with automated tests, 5 in-game screenshots, and clean production build. |
 
 
 
@@ -2079,3 +2080,58 @@ Visual screenshots captured via headless Chrome CDP into the artifact directory:
 10. `redesign_screen10_pause_menu.png`: In-game pause menu with dark military styling and action buttons.
 11. `redesign_screen11_victory_screen.png`: Victory debriefing screen with full combat statistics and scoring.
 12. `redesign_screen12_defeat_screen_fa.png`: Defeat debriefing screen in Persian RTL with loss analysis.
+
+---
+
+## 3. Model Lab & Model Loading Pipeline Audit
+
+### 1. Root Cause Diagnosis & Pipeline Fixes
+1. **Vite SPA Index.html Fallback on 404:**
+   - When requesting a missing asset path (e.g. `/assets/runtime_models/Russia/Land/t-90m.glb`), Vite's dev server does not return an HTTP 404 error; instead, it serves `index.html` with status 200 OK (`Content-Type: text/html`).
+   - Standard Three.js `GLTFLoader` tries to parse this HTML text as JSON/binary GLTF, triggering `SyntaxError: Unexpected token '<'`.
+   - **Fix:** Implemented pre-flight ArrayBuffer inspection in `src/render/modelLoader.js`: inspects `content-type`, checks response status, and validates the 4-byte GLB binary header `0x46546C67` ("glTF"). If invalid, it logs a clean `404 NOT FOUND` warning and cleanly triggers fallback.
+2. **Path Encoding with Spaces:**
+   - Raw model paths contain directory spaces (e.g. `assets/models/USA/Air/Gen 5/f-22/`, `Aircraft Carrier/`).
+   - When fetched unencoded, certain browser environments fail to resolve spaces or query strings.
+   - **Fix:** Wrapped all model fetch paths in `encodeURI(url)` ensuring strict URL sanitization.
+3. **GLTFLoader Parser Reentrancy:**
+   - A single shared instance of `GLTFLoader` parsing multiple GLB buffers concurrently suffers from internal state mutations.
+   - **Fix:** `modelLoader.js` instantiates a dedicated `GLTFLoader` instance configured with `DRACOLoader` and `MeshoptDecoder` for each concurrent model parse.
+4. **Three.js SpriteMaterial Fog Shader Crash:**
+   - Custom shader chunk overrides in atmospheric fog reference the `transformed` position variable. Three.js standard sprite vertex shaders do not define `transformed`, triggering a WebGL shader compile crash (`'transformed' : undeclared identifier`).
+   - **Fix:** Explicitly set `fog: false` on all 2D text canvas billboards and UI sprites in `modelLab.js` and `unitMesh.js`.
+
+### 2. 3D Model Lab Showroom (`?lab=1`)
+- Accessible directly via URL query parameter `?lab=1` and through the Main Menu button `🧪 Model Lab (3D Inspect)`.
+- All 46 models registered in `data/models.json` organized into 5 parallel category tracks:
+  - **Fighters Row:** $Z = 0\text{m}$ (F-35B, F-22, Su-57, Su-35, F-16C, F-15E, F/A-18F, MiG-29, Su-27, Su-34, A-10)
+  - **Bombers Row:** $Z = 45\text{m}$ (B-2 Spirit, B-1B Lancer, B-52H, Tu-160 Blackjack, Tu-22M3, Tu-95MS)
+  - **Tanks & Armor Row:** $Z = 95\text{m}$ (M1A2 Abrams, T-90M, T-14 Armata, Leopard 2A7V, M1128 Stryker, BMP-3, BTR-82A)
+  - **SAM & Air Defense Row:** $Z = 140\text{m}$ (MIM-104 Patriot, S-400 Triumf, Pantsir-S1, Avenger SHORAD, 9K37 Buk)
+  - **Fleet & Naval Surface Row:** $Z = 235\text{m}$ (Nimitz Aircraft Carrier, Kuznetsov Carrier, Arleigh Burke, Kirov, Slava, Gorshkov)
+- **Metric Verification Grid & Scale Rulers:**
+  - $10\text{m}$ primary grid with $2\text{m}$ secondary subdivisions spanning $360\text{m} \times 280\text{m}$.
+  - Coordinate badges along primary axes (-160m to +160m).
+  - 10-meter reference bars positioned next to each model with alternating high-contrast yellow-and-black safety hazard stripes ($1\text{m}$ stripes).
+  - 3D Wireframe Bounding Box displaying measured length, wingspan/width, and height in meters.
+  - Floating 2D canvas billboards displaying model ID, status badge (`[ ✓ LOADED ]` or `[ ✗ 404 NOT FOUND ]`), real-world dimensions, class, country, and polycount.
+  - Interactive HUD with camera shortcuts, Bounding Box toggle (`B`), Wireframe toggle (`W`), Ruler toggle (`R`), Info toggle (`I`), Auto-Rotate (`Space`), and Model Search Dropdown.
+
+### 3. In-Game Failed Model Indication
+- Instead of silently replacing a broken or missing 3D model with an invisible or unannounced shape, the game renders a procedural wireframe chassis and attaches a prominent glowing red billboard sprite:
+  - Text: `MODEL FAILED: <model_id>`
+  - Color: `#ef4444` (Crimson red) with black background badge
+  - Visual scale: $6.0\text{m} \times 1.5\text{m}$, floating at $Y = 3.2\text{m}$ above unit origin with depth test disabled so it is never occluded.
+
+### 4. Verification & Audit Results
+- **Automated Verification:**
+  - `scripts/verify_model_lab.js` & `scripts/capture_lab_evidence.js` executed via headless Chrome CDP.
+  - **Total Models Registered:** 46
+  - **Successfully Loaded Models:** 36 (Draco + Meshopt compressed GLTF/GLB)
+  - **Missing Source Models (404 Fallback):** 10
+- **Visual Screenshots Captured:**
+  1. `model_lab_overview.png`: High-angle perspective showing the complete 5-row military showroom with 10m grid and status tags.
+  2. `model_lab_fighters_bombers.png`: Close-up view of Fighters ($Z=0\text{m}$) and Bombers ($Z=45\text{m}$) with wingspan ruler lines and dimensions.
+  3. `model_lab_tanks_sams.png`: Close-up view of Tanks and SAM systems displaying Leopard 2A7V and missing Abrams fallback badge.
+  4. `model_lab_fleet_ships.png`: Close-up view of Naval surface fleet and Aircraft Carriers with 10m scale markers.
+  5. `model_failed_ingame_indicator.png`: Real active battle screenshot showing the red `MODEL FAILED: m1a2_abrams` billboard hovering above the unit chassis.

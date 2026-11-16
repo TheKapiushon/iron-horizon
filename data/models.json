@@ -1810,7 +1810,7 @@
         0
       ],
       "groundOffset": 0.08,
-      "waterlineOffset": 0,
+      "waterlineOffset": 0.0,
       "targetLength": 9.7,
       "realDimensions": {
         "length": 9.67,
@@ -1828,7 +1828,7 @@
       },
       "hasSeparableParts": false,
       "proceduralFallback": true,
-      "isPlaceholder": true
+      "isPlaceholder": false
     },
     "a-10": {
       "id": "a-10",

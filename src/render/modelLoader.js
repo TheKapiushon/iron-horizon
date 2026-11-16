@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { MODEL_CONFIG, getModelConfig } from './modelConfig.js';
 import { ModelAnimationManager } from './modelAnimationManager.js';
 
@@ -232,6 +233,7 @@ class ModelLoader {
     this.modelsCache = new Map();
     this.loadingPromises = new Map();
     this.loadMetrics = new Map();
+    this.failedModels = new Map(); // Tracks failed models: key -> { key, path, error, status }
 
     // Set up DRACOLoader for decompressing Draco-encoded GLBs
     this.dracoLoader = new DRACOLoader();
@@ -239,6 +241,9 @@ class ModelLoader {
 
     this.gltfLoader = new GLTFLoader();
     this.gltfLoader.setDRACOLoader(this.dracoLoader);
+    if (typeof MeshoptDecoder !== 'undefined') {
+      this.gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    }
 
     // Register plugin to gracefully handle legacy KHR_materials_pbrSpecularGlossiness in GLTF models
     this.gltfLoader.register((parser) => ({
@@ -266,27 +271,61 @@ class ModelLoader {
   }
 
   /**
-   * Loads an arbitrary GLTF/GLB by direct path/URL with Draco decompression support.
+   * Loads an arbitrary GLTF/GLB by direct path/URL with Draco and Meshopt decompression support.
+   * Catches 404 / HTML SPA fallbacks cleanly before parsing.
    */
   async loadGLB(url) {
-    return new Promise((resolve, reject) => {
-      this.gltfLoader.load(
-        url,
-        (gltf) => resolve(gltf),
-        undefined,
-        (error) => {
-          console.error(`[ModelLoader] Failed to load GLB from ${url}:`, error);
-          reject(error);
+    try {
+      // Ensure spaces in folder paths (e.g. 'Aircraft Carrier', 'Gen 3') are cleanly encoded
+      const cleanUrl = encodeURI(url);
+
+      // Fetch binary data directly to intercept 404s and SPA HTML responses cleanly
+      const resp = await fetch(cleanUrl);
+      if (!resp.ok) {
+        throw new Error(`404 NOT FOUND: Server returned status ${resp.status} for "${url}"`);
+      }
+      const contentType = resp.headers.get('content-type') || '';
+      if (contentType.includes('text/html')) {
+        throw new Error(`404 NOT FOUND: "${url}" does not exist on server (received SPA fallback HTML)`);
+      }
+
+      const buffer = await resp.arrayBuffer();
+      if (buffer.byteLength < 20) {
+        throw new Error(`PARSE ERROR: "${url}" file size is too small (${buffer.byteLength} bytes)`);
+      }
+
+      const magic = new DataView(buffer).getUint32(0, true);
+      if (magic !== 0x46546C67) { // 0x46546C67 = 'glTF'
+        throw new Error(`PARSE ERROR: "${url}" is not a valid GLB container (invalid magic header)`);
+      }
+
+      return new Promise((resolve, reject) => {
+        const loader = new GLTFLoader();
+        loader.setDRACOLoader(this.dracoLoader);
+        if (typeof MeshoptDecoder !== 'undefined') {
+          loader.setMeshoptDecoder(MeshoptDecoder);
         }
-      );
-    });
+        loader.parse(
+          buffer,
+          cleanUrl,
+          (gltf) => resolve(gltf),
+          (err) => {
+            console.error(`[ModelLoader] GLTF parse error for ${url}:`, err);
+            reject(err);
+          }
+        );
+      });
+    } catch (err) {
+      console.error(`[ModelLoader] Failed to load GLB from ${url}:`, err.message || err);
+      throw err;
+    }
   }
 
   /**
    * Asynchronously loads a model by unit type ('fighter', 'tank', 'ship')
    * or by specific model ID ('f-16', 'tu-160', 's-400', etc.).
    * Implements strict match-level lazy-loading: cached after first load.
-   * Returns null if loading fails.
+   * Returns null if loading fails, registering failure details.
    */
   async loadModel(key) {
     if (this.modelsCache.has(key)) {
@@ -300,60 +339,72 @@ class ModelLoader {
     const config = getModelConfig(key);
     if (!config || !config.path) {
       console.warn(`[ModelLoader] No config or path found for model key: "${key}"`);
+      this.failedModels.set(key, { key, path: null, error: 'NO_CONFIG_OR_PATH', status: 'FAILED' });
       return null;
     }
 
     const tStart = performance.now();
 
-    const promise = new Promise((resolve) => {
-      this.gltfLoader.load(
-        config.path,
-        (gltf) => {
-          const root = gltf.scene;
-          root.name = `${key}_template`;
+    const promise = (async () => {
+      try {
+        const gltf = await this.loadGLB(config.path);
+        const root = gltf.scene;
+        root.name = `${key}_template`;
 
-          // Optimize shadows: only enable castShadow for major geometry
-          root.traverse((node) => {
-            if (node.isMesh) {
-              node.castShadow = config.castShadow !== false;
-              node.receiveShadow = config.receiveShadow !== false;
-              if (node.geometry) {
-                node.geometry.computeBoundingSphere();
-              }
+        // Optimize shadows: only enable castShadow for major geometry
+        root.traverse((node) => {
+          if (node.isMesh) {
+            node.castShadow = config.castShadow !== false;
+            node.receiveShadow = config.receiveShadow !== false;
+            if (node.geometry) {
+              node.geometry.computeBoundingSphere();
             }
-          });
-
-          // Specific orientation fixup for S-400 sub-objects if present
-          if (key === 'sam_long' || key === 's-400') {
-            const truckSub = root.getObjectByName('SM_S400_VarA_01_01_Truck_1001_2');
-            if (truckSub) truckSub.rotation.set(0, 0, 0);
-            const rocketsSub = root.getObjectByName('SM_S400_VarA_01_01_Rockets_4001_0');
-            if (rocketsSub) rocketsSub.rotation.set(0, 0, 0);
           }
+        });
 
-          const tElapsed = performance.now() - tStart;
-          this.loadMetrics.set(key, {
-            key,
-            path: config.path,
-            loadTimeMs: Number(tElapsed.toFixed(2)),
-            triangles: config.triangles || 0
-          });
-
-          this.modelsCache.set(key, root);
-          this.loadingPromises.delete(key);
-          resolve(root);
-        },
-        undefined,
-        (error) => {
-          console.warn(`[ModelLoader] Failed to load model for "${key}" at ${config.path}. Using fallback.`, error);
-          this.loadingPromises.delete(key);
-          resolve(null); // Fallback to placeholder
+        // Specific orientation fixup for S-400 sub-objects if present
+        if (key === 'sam_long' || key === 's-400') {
+          const truckSub = root.getObjectByName('SM_S400_VarA_01_01_Truck_1001_2');
+          if (truckSub) truckSub.rotation.set(0, 0, 0);
+          const rocketsSub = root.getObjectByName('SM_S400_VarA_01_01_Rockets_4001_0');
+          if (rocketsSub) rocketsSub.rotation.set(0, 0, 0);
         }
-      );
-    });
+
+        const tElapsed = performance.now() - tStart;
+        this.loadMetrics.set(key, {
+          key,
+          path: config.path,
+          loadTimeMs: Number(tElapsed.toFixed(2)),
+          triangles: config.triangles || 0
+        });
+
+        this.modelsCache.set(key, root);
+        this.failedModels.delete(key);
+        this.loadingPromises.delete(key);
+        return root;
+      } catch (error) {
+        console.warn(`[ModelLoader] Failed to load model for "${key}" at ${config.path}: ${error.message}`);
+        this.failedModels.set(key, {
+          key,
+          path: config.path,
+          error: error.message || String(error),
+          status: 'FAILED'
+        });
+        this.loadingPromises.delete(key);
+        return null; // Return null so unitMesh renders the failure indicator
+      }
+    })();
 
     this.loadingPromises.set(key, promise);
     return promise;
+  }
+
+  isModelFailed(key) {
+    return this.failedModels.has(key);
+  }
+
+  getModelFailure(key) {
+    return this.failedModels.get(key) || null;
   }
 
   /**

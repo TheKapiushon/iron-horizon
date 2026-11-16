@@ -7,7 +7,7 @@ import unitsConfig from '../../data/units.json' assert { type: 'json' };
  * Creates the procedural fallback mesh representation for a unit.
  * Used when 3D models are loading or fail to load.
  */
-function createPlaceholderVisual(unit) {
+export function createPlaceholderVisual(unit) {
   const container = new THREE.Group();
   container.name = 'placeholderVisual';
 
@@ -641,14 +641,77 @@ export function createUnitMesh(unit) {
         placeholder.visible = false;
         group.remove(placeholder);
         group.add(modelInstance);
+        return;
       }
     }
-    // If modelTemplate is null, placeholder stays visible as fallback
+    // If modelTemplate is null or failed, placeholder stays visible AND show red failure label
+    attachFailedModelLabel(group, modelKey);
   }).catch((err) => {
     console.warn(`[unitMesh] Fallback activated for ${modelKey}:`, err);
+    attachFailedModelLabel(group, modelKey);
   });
 
   return group;
+}
+
+/**
+ * Creates a high-visibility 3D red billboard label for models that failed to load.
+ * Displays "MODEL FAILED: <id>" floating above the unit.
+ *
+ * @param {string} modelKey
+ * @returns {THREE.Sprite}
+ */
+export function createFailedModelLabel(modelKey) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+
+  // Background rounded box with vibrant red alert style
+  ctx.fillStyle = 'rgba(180, 10, 10, 0.90)';
+  if (ctx.roundRect) {
+    ctx.roundRect(12, 12, 488, 104, 18);
+  } else {
+    ctx.rect(12, 12, 488, 104);
+  }
+  ctx.fill();
+
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#ff3333';
+  ctx.stroke();
+
+  // Alert icon and text
+  ctx.font = 'bold 36px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = '#000000';
+  ctx.shadowBlur = 8;
+  ctx.fillText(`MODEL FAILED: ${modelKey}`, 256, 64);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.minFilter = THREE.LinearFilter;
+  const spriteMat = new THREE.SpriteMaterial({
+    map: texture,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    fog: false
+  });
+  const sprite = new THREE.Sprite(spriteMat);
+  sprite.name = 'failedModelIndicator';
+  sprite.scale.set(6.0, 1.5, 1.0);
+  sprite.position.set(0, 3.8, 0); // Floats above unit
+  return sprite;
+}
+
+/**
+ * Attaches the red failure billboard label to a unit group if not already present.
+ */
+export function attachFailedModelLabel(group, modelKey) {
+  if (!group || group.getObjectByName('failedModelIndicator')) return;
+  const sprite = createFailedModelLabel(modelKey);
+  group.add(sprite);
 }
 
 /**

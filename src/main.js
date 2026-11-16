@@ -20,6 +20,29 @@ import { MODEL_CONFIG, MODEL_CATALOG } from './render/modelConfig.js';
 // Initialize Game Engine Architecture & Freeze Flight Data Recorder
 freezeBlackBox.init();
 
+const urlParams = new URLSearchParams(window.location.search);
+const isModelLab = urlParams.get('lab') === '1' || urlParams.has('lab');
+
+if (isModelLab) {
+  const container = document.getElementById('game-container');
+  const uiContainer = document.getElementById('ui-container');
+  if (uiContainer) uiContainer.style.display = 'none';
+
+  import('./render/modelLab.js').then(({ initModelLab }) => {
+    const lab = initModelLab(container);
+    window.__ironHorizon = {
+      modelLoader,
+      modelAnimationManager: ModelAnimationManager,
+      modelConfig: MODEL_CONFIG,
+      modelCatalog: MODEL_CATALOG,
+      modelLab: lab
+    };
+  });
+} else {
+  runGame();
+}
+
+function runGame() {
 const gameState = new GameState();
 const container = document.getElementById('game-container');
 const uiContainer = document.getElementById('ui-container');
@@ -683,3 +706,4 @@ function gameLoop(currentTime) {
 
 requestAnimationFrame(gameLoop);
 console.log('Iron Horizon - Stage 6 Multiplayer (PeerJS WebRTC 20Hz) initialized successfully.');
+}

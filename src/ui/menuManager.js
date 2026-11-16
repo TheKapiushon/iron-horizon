@@ -105,6 +105,7 @@ export class MenuManager {
           <button id="btn-open-settings" class="menu-secondary-btn" data-i18n="settings">Settings</button>
           <button id="btn-open-about" class="menu-secondary-btn" data-i18n="about">About</button>
           <button id="btn-open-multiplayer" class="menu-accent-btn" data-i18n="multiplayer">Online Multiplayer</button>
+          <a id="btn-open-model-lab" class="menu-secondary-btn" href="?lab=1" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:#38bdf8;border-color:#0284c7;font-weight:600;">🧪 Model Lab (3D Inspect)</a>
         </div>
 
         <div class="menu-footer-badge">
