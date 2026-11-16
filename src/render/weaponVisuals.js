@@ -411,25 +411,189 @@ export function createHarpoonMesh(modelScale = 1.0) {
  * @param {number} [modelScale=1.0]
  * @returns {THREE.Group}
  */
-export function createFighterHardpointsVisual(unitSpec = null, modelScale = 1.0) {
+/**
+ * 8. R-73 Archer (Short-Range Infrared AAM - Russian)
+ * Real Dimensions: Length 2.9m, Diameter 0.17m, Fin Span 0.51m
+ */
+export function createR73Mesh(modelScale = 1.0) {
+  const m = new THREE.Group();
+  m.name = 'mesh_r73';
+  const data = weaponsData.r73 || { length: 2.9, diameter: 0.17, span: 0.51 };
+  const length = data.length;
+  const radius = data.diameter * 0.5;
+  const span = data.span;
+
+  // Missile Body Cylinder
+  const bodyGeo = new THREE.CylinderGeometry(radius, radius, length * 0.88, 12);
+  bodyGeo.rotateX(Math.PI * 0.5);
+  const body = new THREE.Mesh(bodyGeo, missileMat);
+  body.castShadow = true;
+  m.add(body);
+
+  // Seeker Dome
+  const noseGeo = new THREE.SphereGeometry(radius * 0.98, 10, 8);
+  const nose = new THREE.Mesh(noseGeo, finMat);
+  nose.position.set(0, 0, length * 0.44);
+  m.add(nose);
+
+  // Forward canards
+  const canardGeo = new THREE.BoxGeometry(span * 0.55, 0.015, 0.22);
+  const c1 = new THREE.Mesh(canardGeo, finMat);
+  c1.position.set(0, 0, length * 0.32);
+  m.add(c1);
+  const c2 = new THREE.Mesh(new THREE.BoxGeometry(0.015, span * 0.55, 0.22), finMat);
+  c2.position.set(0, 0, length * 0.32);
+  m.add(c2);
+
+  // Rear control fins
+  const finGeoX = new THREE.BoxGeometry(span, 0.02, 0.42);
+  const f1 = new THREE.Mesh(finGeoX, finMat);
+  f1.position.set(0, 0, -length * 0.38);
+  m.add(f1);
+  const finGeoY = new THREE.BoxGeometry(0.02, span, 0.42);
+  const f2 = new THREE.Mesh(finGeoY, finMat);
+  f2.position.set(0, 0, -length * 0.38);
+  m.add(f2);
+
+  m.scale.setScalar(metersToLocal(1.0, modelScale));
+  m.userData = { weaponId: 'r73', length, radius };
+  return m;
+}
+
+/**
+ * 9. R-77 Adder (Medium-Range Active Radar AAM - Russian)
+ * Real Dimensions: Length 3.6m, Diameter 0.20m, Grid Fin Span 0.42m
+ */
+export function createR77Mesh(modelScale = 1.0) {
+  const m = new THREE.Group();
+  m.name = 'mesh_r77';
+  const data = weaponsData.r77 || { length: 3.6, diameter: 0.20, span: 0.42 };
+  const length = data.length;
+  const radius = data.diameter * 0.5;
+  const span = data.span;
+
+  // Main Cylinder
+  const bodyGeo = new THREE.CylinderGeometry(radius, radius, length * 0.88, 12);
+  bodyGeo.rotateX(Math.PI * 0.5);
+  const body = new THREE.Mesh(bodyGeo, missileMat);
+  body.castShadow = true;
+  m.add(body);
+
+  // Radome Conical Nose
+  const noseGeo = new THREE.ConeGeometry(radius, 0.45, 12);
+  noseGeo.rotateX(Math.PI * 0.5);
+  const nose = new THREE.Mesh(noseGeo, finMat);
+  nose.position.set(0, 0, length * 0.44 + 0.225);
+  m.add(nose);
+
+  // Mid-body strakes
+  const midFin1 = new THREE.Mesh(new THREE.BoxGeometry(span * 0.5, 0.015, 0.85), finMat);
+  midFin1.position.set(0, 0, 0.15);
+  m.add(midFin1);
+  const midFin2 = new THREE.Mesh(new THREE.BoxGeometry(0.015, span * 0.5, 0.85), finMat);
+  midFin2.position.set(0, 0, 0.15);
+  m.add(midFin2);
+
+  // Rear Grid Fins
+  const gridMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.3 });
+  const rearFin1 = new THREE.Mesh(new THREE.BoxGeometry(span, 0.04, 0.28), gridMat);
+  rearFin1.position.set(0, 0, -length * 0.40);
+  m.add(rearFin1);
+  const rearFin2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, span, 0.28), gridMat);
+  rearFin2.position.set(0, 0, -length * 0.40);
+  m.add(rearFin2);
+
+  m.scale.setScalar(metersToLocal(1.0, modelScale));
+  m.userData = { weaponId: 'r77', length, radius };
+  return m;
+}
+
+/**
+ * 10. Heavy SAM / Naval Surface-to-Air Missile (S-400 48N6 / MIM-104 Patriot)
+ * Real Dimensions: Length 7.5m, Diameter 0.52m
+ */
+export function createSamMissileMesh(modelScale = 1.0) {
+  const m = new THREE.Group();
+  m.name = 'mesh_sam_missile';
+  const length = 7.5;
+  const radius = 0.26;
+  const span = 0.85;
+
+  const bodyGeo = new THREE.CylinderGeometry(radius, radius, length * 0.88, 12);
+  bodyGeo.rotateX(Math.PI * 0.5);
+  const body = new THREE.Mesh(bodyGeo, missileMat);
+  body.castShadow = true;
+  m.add(body);
+
+  const noseGeo = new THREE.ConeGeometry(radius, 0.85, 12);
+  noseGeo.rotateX(Math.PI * 0.5);
+  const nose = new THREE.Mesh(noseGeo, finMat);
+  nose.position.set(0, 0, length * 0.44 + 0.425);
+  m.add(nose);
+
+  const finX = new THREE.Mesh(new THREE.BoxGeometry(span, 0.03, 0.75), finMat);
+  finX.position.set(0, 0, -length * 0.40);
+  m.add(finX);
+  const finY = new THREE.Mesh(new THREE.BoxGeometry(0.03, span, 0.75), finMat);
+  finY.position.set(0, 0, -length * 0.40);
+  m.add(finY);
+
+  m.scale.setScalar(metersToLocal(1.0, modelScale));
+  m.userData = { weaponId: 'sam_missile', length, radius };
+  return m;
+}
+
+/**
+ * Creates visual pylons, internal bays, and mounted weapons for aircraft, ships, tanks, and SAMs.
+ * 
+ * INVARIANT RULES:
+ * 1. Hardpoints are positioned in model-local coordinates via metersToLocal.
+ * 2. Weapon visuals are children of their hardpoint and scaled via metersToLocal(1.0, modelScale).
+ * 3. Empty hardpoints show NOTHING (weaponVisual = null).
+ * 4. Internal bays (B-52, B-2, B-1B, Tu-160, F-22, F-35) have no external pylon and are
+ *    hidden inside until bay doors open. Bombers carry only bombs.
+ * 5. Ships have deck missile cells; tanks have gun muzzle; SAMs have launcher tubes.
+ *
+ * @param {Object} [unitSpec]
+ * @param {number} [modelScale=1.0]
+ * @param {Object} [options={}]
+ * @returns {THREE.Group}
+ */
+export function createFighterHardpointsVisual(unitSpec = null, modelScale = 1.0, options = {}) {
   const hpGroup = new THREE.Group();
   hpGroup.name = 'fighterHardpoints';
 
-  const hardpoints = (unitSpec && unitSpec.hardpoints) || [];
+  const hardpoints = (options.hardpoints && options.hardpoints.length > 0)
+    ? options.hardpoints
+    : ((unitSpec && unitSpec.hardpoints) || []);
+
   if (hardpoints.length === 0) return hpGroup;
 
+  const loadoutMode = options.loadoutMode || 'full'; // 'full', 'partial', 'empty'
+  const loadoutMap = options.loadoutMap || null;
+  const isBomber = (unitSpec && (unitSpec.category === 'bomber' || unitSpec.type === 'bomber' || (unitSpec.id && unitSpec.id.includes('b-')) || (unitSpec.id && unitSpec.id.includes('tu-'))));
+  const isStealth = (unitSpec && (unitSpec.id === 'f-22' || unitSpec.id === 'f-35' || unitSpec.id === 'su-57' || unitSpec.id === 'b-2'));
+
   for (const hp of hardpoints) {
-    if (hp.type === 'gun' || hp.id === 'hp_internal_gun') {
+    const mountType = hp.mountType || (hp.type === 'gun' ? 'turret' : (hp.type === 'bay' ? 'internal_bay' : 'external_pylon'));
+
+    // Gun / Turret mount (internal gun, tank muzzle, naval main gun)
+    if (mountType === 'turret' || hp.type === 'gun' || hp.id === 'hp_internal_gun' || hp.id === 'gun_main') {
       const gunNode = new THREE.Group();
       gunNode.name = hp.id;
-      const ox = hp.offset ? hp.offset.x : 0;
-      const oy = hp.offset ? hp.offset.y : 0;
-      const oz = hp.offset ? hp.offset.z : 0;
+      gunNode.userData = { hardpoint: hp, mountType: 'turret' };
+      const ox = (hp.localPosition ? hp.localPosition.x : (hp.offset ? hp.offset.x : 0));
+      const oy = (hp.localPosition ? hp.localPosition.y : (hp.offset ? hp.offset.y : 0));
+      const oz = (hp.localPosition ? hp.localPosition.z : (hp.offset ? hp.offset.z : 0));
       gunNode.position.set(
         metersToLocal(ox, modelScale),
         metersToLocal(oy, modelScale),
         metersToLocal(oz, modelScale)
       );
+      if (hp.localOrientation || hp.rotation) {
+        const rot = hp.localOrientation || hp.rotation;
+        gunNode.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0);
+      }
 
       const gunAnchor = new THREE.Group();
       gunAnchor.name = `weapon_${hp.id}`;
@@ -438,77 +602,146 @@ export function createFighterHardpointsVisual(unitSpec = null, modelScale = 1.0)
       continue;
     }
 
-    const ox = hp.offset ? hp.offset.x : 0;
-    const oy = hp.offset ? hp.offset.y : 0;
-    const oz = hp.offset ? hp.offset.z : 0;
+    const ox = (hp.localPosition ? hp.localPosition.x : (hp.offset ? hp.offset.x : 0));
+    const oy = (hp.localPosition ? hp.localPosition.y : (hp.offset ? hp.offset.y : 0));
+    const oz = (hp.localPosition ? hp.localPosition.z : (hp.offset ? hp.offset.z : 0));
     const pylonH = hp.pylonHeight !== undefined ? hp.pylonHeight : 0.12;
 
     const hpNode = new THREE.Group();
     hpNode.name = hp.id;
-    // Hardpoint node positioned in model-local space via metersToLocal
+    hpNode.userData = { hardpoint: hp, mountType };
     hpNode.position.set(
       metersToLocal(ox, modelScale),
       metersToLocal(oy, modelScale),
       metersToLocal(oz, modelScale)
     );
-    if (hp.rotation) {
-      hpNode.rotation.set(hp.rotation[0], hp.rotation[1], hp.rotation[2]);
+    if (hp.localOrientation || hp.rotation) {
+      const rot = hp.localOrientation || hp.rotation;
+      hpNode.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0);
     }
 
-    // 1. Aerodynamic mounting pylon bracket connecting flush to wing/belly
-    const isCenterline = hp.id === 'hp_fuselage_c' || hp.type === 'bay';
-    const isOutboard = hp.id.includes('out') || hp.id.includes('tip');
-    const pylonW = isCenterline ? 0.12 : (isOutboard ? 0.05 : 0.08);
-    const pylonL = isCenterline ? 1.6 : (isOutboard ? 0.95 : 1.3);
+    const isCenterline = hp.id === 'hp_fuselage_c' || hp.id.includes('fuselage') || hp.id.includes('belly') || hp.id.includes('bay');
+    const isOutboard = hp.id.includes('outboard') || hp.id.includes('tip') || hp.id.endsWith('_out') || hp.id.includes('_out_') || hp.id.includes('station_1') || hp.id.includes('station_9') || hp.id.includes('station_12');
+    const isInboard = !isOutboard && (hp.id.includes('inboard') || hp.id.endsWith('_in') || hp.id.includes('_in_') || hp.id.includes('station_3') || hp.id.includes('station_7') || hp.id.includes('station_10'));
 
-    const pylonGeo = new THREE.BoxGeometry(pylonW, pylonH, pylonL);
-    const pylonMesh = new THREE.Mesh(pylonGeo, pylonMat);
-    pylonMesh.name = `pylon_${hp.id}`;
-    pylonMesh.scale.setScalar(metersToLocal(1.0, modelScale));
-    pylonMesh.position.set(0, metersToLocal(-pylonH * 0.5, modelScale), 0);
-    pylonMesh.castShadow = true;
-    hpNode.add(pylonMesh);
+    // 1. Aerodynamic mounting pylon bracket (ONLY for external pylons!)
+    if (mountType === 'external_pylon') {
+      const pylonW = isCenterline ? 0.12 : (isOutboard ? 0.05 : 0.08);
+      const pylonL = isCenterline ? 1.6 : (isOutboard ? 0.95 : 1.3);
 
-    // 2. Attach Weapon Visual underneath pylon rail
-    let weaponVisual = null;
-    let weaponRadius = 0.08;
-
-    if (isOutboard) {
-      // Outboard stations: Short-range AAM (AIM-9 Sidewinder / R-73)
-      weaponVisual = createAim9Mesh(modelScale);
-      weaponRadius = 0.0635;
-    } else if (hp.id === 'hp_wing_l_in' || hp.id === 'hp_wing_r_in') {
-      // Inboard stations: Medium-range AAM (AIM-120 AMRAAM / R-77)
-      weaponVisual = createAim120Mesh(modelScale);
-      weaponRadius = 0.089;
-    } else if (isCenterline || hp.type === 'bay') {
-      // Centerline or Bomb Bay: Multi-weapon group
-      const bellyGroup = new THREE.Group();
-      bellyGroup.name = `weapon_${hp.id}`;
-
-      const b2000 = createBomb2000Mesh(modelScale);
-      b2000.position.set(0, metersToLocal(-0.23, modelScale), 0);
-      const b500 = createBomb500Mesh(modelScale);
-      b500.position.set(0, metersToLocal(-0.14, modelScale), 0);
-      const rpod = createRocketPodMesh(modelScale);
-      rpod.position.set(0, metersToLocal(-0.20, modelScale), 0);
-
-      // Default: heavy bomb visible
-      b2000.visible = true;
-      b500.visible = false;
-      rpod.visible = false;
-
-      bellyGroup.add(b2000);
-      bellyGroup.add(b500);
-      bellyGroup.add(rpod);
-      weaponVisual = bellyGroup;
-      weaponRadius = 0.23;
+      const pylonGeo = new THREE.BoxGeometry(pylonW, pylonH, pylonL);
+      const pylonMesh = new THREE.Mesh(pylonGeo, pylonMat);
+      pylonMesh.name = `pylon_${hp.id}`;
+      pylonMesh.scale.setScalar(metersToLocal(1.0, modelScale));
+      pylonMesh.position.set(0, metersToLocal(-pylonH * 0.5, modelScale), 0);
+      pylonMesh.castShadow = true;
+      hpNode.add(pylonMesh);
+    } else if (mountType === 'vls_cell') {
+      // Flush VLS armored hatch collar on deck
+      const collarGeo = new THREE.BoxGeometry(1.4, 0.12, 1.4);
+      const collarMesh = new THREE.Mesh(collarGeo, pylonMat);
+      collarMesh.name = `collar_${hp.id}`;
+      collarMesh.scale.setScalar(metersToLocal(1.0, modelScale));
+      hpNode.add(collarMesh);
+    } else if (mountType === 'launcher_tube') {
+      // SAM missile launch canister tube
+      const tubeGeo = new THREE.CylinderGeometry(0.38, 0.38, 7.2, 16);
+      tubeGeo.rotateX(Math.PI * 0.5);
+      const tubeMesh = new THREE.Mesh(tubeGeo, podMat);
+      tubeMesh.name = `tube_${hp.id}`;
+      tubeMesh.scale.setScalar(metersToLocal(1.0, modelScale));
+      hpNode.add(tubeMesh);
     }
 
-    if (weaponVisual) {
-      weaponVisual.name = `weapon_${hp.id}`;
-      weaponVisual.position.set(0, metersToLocal(-pylonH - weaponRadius, modelScale), 0);
-      hpNode.add(weaponVisual);
+    // 2. Determine whether this hardpoint is loaded with a weapon
+    let isLoaded = false;
+    let assignedWeaponType = null;
+
+    if (loadoutMap && loadoutMap[hp.id] !== undefined) {
+      if (loadoutMap[hp.id] !== null && loadoutMap[hp.id] !== 'empty') {
+        isLoaded = true;
+        assignedWeaponType = loadoutMap[hp.id];
+      }
+    } else if (loadoutMode === 'full') {
+      isLoaded = true;
+    } else if (loadoutMode === 'partial') {
+      // Partial loadout rules:
+      // Fighters: wingtips only; inboard and belly are clean/empty
+      // Stealth: internal bay only; external ferry pylons are clean/empty
+      // Bombers: forward internal bay only; aft bay and external wings are empty
+      if (isBomber) {
+        isLoaded = (hp.id === 'hp_bay_fwd' || hp.id === 'hp_bay_l' || hp.id === 'hp_bay_mid');
+      } else if (isStealth) {
+        isLoaded = (mountType === 'internal_bay' && (hp.id === 'hp_fuselage_c' || hp.id.includes('bay')));
+      } else {
+        isLoaded = isOutboard;
+      }
+    } else if (loadoutMode === 'empty') {
+      isLoaded = false;
+    }
+
+    // 3. Attach Weapon Visual (if loaded). Empty hardpoints show NOTHING!
+    if (isLoaded) {
+      let weaponVisual = null;
+      let weaponRadius = 0.08;
+
+      if (mountType === 'internal_bay') {
+        // Bombers carry ONLY bombs
+        const bayGroup = new THREE.Group();
+        bayGroup.name = `weapon_${hp.id}`;
+        bayGroup.userData = { isInternalBay: true, hasAmmo: true };
+
+        const b2000 = createBomb2000Mesh(modelScale);
+        b2000.position.set(0, 0, 0);
+        bayGroup.add(b2000);
+        weaponVisual = bayGroup;
+        weaponRadius = 0.23;
+
+        // Internal bay weapons are concealed inside fuselage until doors open
+        weaponVisual.visible = (options.doorsOpen === true);
+      } else if (mountType === 'vls_cell') {
+        // Naval VLS missile (Tomahawk or Harpoon)
+        const isCruise = hp.id.includes('bow') || hp.id.includes('vls');
+        weaponVisual = isCruise ? createTomahawkMesh(modelScale) : createHarpoonMesh(modelScale);
+        weaponVisual.userData = { isVls: true, hasAmmo: true };
+        weaponRadius = 0.26;
+      } else if (mountType === 'launcher_tube') {
+        // SAM missile inside tube
+        weaponVisual = createSamMissileMesh(modelScale);
+        weaponVisual.userData = { isTube: true, hasAmmo: true };
+        weaponRadius = 0.26;
+      } else {
+        // External Pylon Stations
+        if (isOutboard) {
+          // Outboard rail: AIM-9 or R-73
+          const isRussian = unitSpec && (unitSpec.country === 'Russia' || unitSpec.faction === 'russia' || (unitSpec.id && unitSpec.id.includes('su-')) || (unitSpec.id && unitSpec.id.includes('mig-')));
+          weaponVisual = isRussian ? createR73Mesh(modelScale) : createAim9Mesh(modelScale);
+          weaponRadius = 0.0635;
+        } else if (isInboard) {
+          // Inboard pylon: AIM-120 or R-77
+          const isRussian = unitSpec && (unitSpec.country === 'Russia' || unitSpec.faction === 'russia' || (unitSpec.id && unitSpec.id.includes('su-')) || (unitSpec.id && unitSpec.id.includes('mig-')));
+          weaponVisual = isRussian ? createR77Mesh(modelScale) : createAim120Mesh(modelScale);
+          weaponRadius = 0.089;
+        } else if (isCenterline) {
+          const bellyGroup = new THREE.Group();
+          bellyGroup.name = `weapon_${hp.id}`;
+          const b2000 = createBomb2000Mesh(modelScale);
+          b2000.position.set(0, metersToLocal(-0.23, modelScale), 0);
+          bellyGroup.add(b2000);
+          weaponVisual = bellyGroup;
+          weaponRadius = 0.23;
+        }
+      }
+
+      if (weaponVisual) {
+        weaponVisual.name = `weapon_${hp.id}`;
+        if (mountType === 'external_pylon') {
+          weaponVisual.position.set(0, metersToLocal(-pylonH - weaponRadius, modelScale), 0);
+        } else {
+          weaponVisual.position.set(0, 0, 0);
+        }
+        hpNode.add(weaponVisual);
+      }
     }
 
     hpGroup.add(hpNode);

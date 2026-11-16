@@ -1514,16 +1514,25 @@ export class Unit {
     }
 
     if (gameState && gameState.addProjectile) {
+      let startPos = {
+        x: this.position.x,
+        y: this.position.y + (this.type === 'sam_long' ? 4.2 : (this.type === 'sam_medium' ? 2.8 : (this.domain === 'air' ? 0.2 : 1.2))),
+        z: this.position.z
+      };
+      if (this.hardpoints && this.hardpoints.length > 0) {
+        const activeHp = this.hardpoints.find(h => h.mountType === 'launcher_tube' || h.mountType === 'vls_cell' || h.mountType === 'turret');
+        if (activeHp) {
+          const hpOffset = activeHp.localPosition || activeHp.offset || { x: 0, y: 2.8, z: 0 };
+          startPos = this.transformLocalOffsetToWorld(hpOffset);
+        }
+      }
+
       const proj = new Projectile({
         sourceUnitId: this.id,
         sourceType: this.type,
         targetUnitId: target.id,
         team: this.team,
-        startPosition: {
-          x: this.position.x,
-          y: this.position.y + (this.type === 'sam_long' ? 4.2 : (this.type === 'sam_medium' ? 2.8 : (this.domain === 'air' ? 0.2 : 1.2))),
-          z: this.position.z
-        },
+        startPosition: startPos,
         targetPosition: {
           x: target.position.x,
           y: target.position.y + (target.domain === 'air' ? 0.2 : 1.0),
@@ -2506,7 +2515,7 @@ export class Unit {
         ? activeLpList[(this._shipCanisterCycle - 1) % activeLpList.length]
         : null;
 
-      const lpOffset = activeLp ? activeLp.offset : { x: 0, y: 0.38, z: isCruise ? 2.45 : -1.09 };
+      const lpOffset = activeLp ? (activeLp.localPosition || activeLp.offset) : { x: 0, y: 0.38, z: isCruise ? 2.45 : -1.09 };
       const startPos = this.transformLocalOffsetToWorld(lpOffset);
 
       const cosP = Math.cos(this.turretPitch || 0);
@@ -3014,9 +3023,10 @@ export class Unit {
         z: acVz + dirZ * pSpeed
       };
 
-      const gunHp = (this.hardpoints && this.hardpoints.find(h => h.id === 'hp_internal_gun')) ||
+      const gunHp = (this.hardpoints && this.hardpoints.find(h => h.id === 'hp_internal_gun' || h.id === 'gun_main' || h.mountType === 'turret')) ||
                     { offset: { x: 0, y: 0.08, z: 2.35 } };
-      const startPos = this.transformLocalOffsetToWorld(gunHp.offset);
+      const gunOffset = gunHp.localPosition || gunHp.offset || { x: 0, y: 0.08, z: 2.35 };
+      const startPos = this.transformLocalOffsetToWorld(gunOffset);
 
       const pDamage = cannonWpn ? cannonWpn.damage : (cfg.cannonDamage || 18);
       const vfxKey = cannonWpn ? cannonWpn.vfxKey : 'vfx_tracer_yellow';
@@ -3104,8 +3114,10 @@ export class Unit {
       secWeapon._hpCycle++;
 
       const activeHp = (this.hardpoints && this.hardpoints.find(h => h.id === activeHpId)) ||
+                       (this.hardpoints && this.hardpoints.find(h => h.mountType !== 'turret')) ||
                        { offset: { x: 0, y: -0.22, z: -0.35 } };
-      const startPos = this.transformLocalOffsetToWorld(activeHp.offset);
+      const hpOffset = activeHp.localPosition || activeHp.offset || { x: 0, y: -0.22, z: -0.35 };
+      const startPos = this.transformLocalOffsetToWorld(hpOffset);
 
       let bGravity = 0;
       let velocity = null;

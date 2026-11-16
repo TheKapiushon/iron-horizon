@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { modelLoader } from './modelLoader.js';
 import { MODEL_CONFIG, MODEL_CATALOG } from './modelConfig.js';
 import { createUnitMesh, attachFailedModelLabel, createFailedModelLabel, createPlaceholderVisual } from './unitMesh.js';
+import { HardpointEditor } from './hardpointEditor.js';
 
 /**
  * Model Lab for Iron Horizon (?lab=1).
@@ -93,6 +94,10 @@ export class ModelLab {
 
     // 8. Build DOM UI Overlay
     this.buildUIOverlay();
+
+    // 8b. Initialize Hardpoint Editor & Calibrator
+    this.hardpointEditor = new HardpointEditor(this);
+    window.modelLab = this;
 
     // 9. Populate Models
     this.loadAllModels();
@@ -634,6 +639,7 @@ export class ModelLab {
           <button class="lab-nav-btn" data-cat="sam" style="cursor: pointer; background: #1e293b; color: #f472b6; border: 1px solid #db2777; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 13px;">🎯 SAMs</button>
           <button class="lab-nav-btn" data-cat="ship" style="cursor: pointer; background: #1e293b; color: #818cf8; border: 1px solid #4f46e5; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 13px;">⚓ Navy Fleet</button>
           <button class="lab-nav-btn" data-cat="scale_trio" style="cursor: pointer; background: #6d28d9; color: #ffffff; border: 1px solid #8b5cf6; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px;">⚖️ True Scale Trio</button>
+          <button id="btn-open-hardpoint-editor" style="cursor: pointer; background: #0284c7; color: #ffffff; border: 1px solid #0369a1; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">🎯 Hardpoint Editor</button>
           <a href="/" style="text-decoration: none; background: #dc2626; color: #ffffff; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">⬅ Return to Battle</a>
         </div>
       </div>
@@ -647,6 +653,7 @@ export class ModelLab {
           <button id="toggle-info" class="lab-toggle active" style="cursor: pointer; background: #0369a1; color: #ffffff; border: 1px solid #0284c7; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[I] Info Badges</button>
           <button id="toggle-ruler" class="lab-toggle active" style="cursor: pointer; background: #0369a1; color: #ffffff; border: 1px solid #0284c7; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[R] 10m Rulers</button>
           <button id="toggle-rotate" class="lab-toggle" style="cursor: pointer; background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[Space] Rotate</button>
+          <button id="toggle-hp-editor" class="lab-toggle" style="cursor: pointer; background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[H] Hardpoints</button>
         </div>
 
         <!-- Quick Jump to Model Dropdown -->
@@ -702,6 +709,28 @@ export class ModelLab {
       const modelId = e.target.value;
       if (modelId) this.focusModel(modelId);
     });
+
+    // Wire Hardpoint Editor Toggle Buttons
+    const openHpBtn = ui.querySelector('#btn-open-hardpoint-editor');
+    const toggleHpBtn = ui.querySelector('#toggle-hp-editor');
+    const toggleEditor = () => {
+      const currentSelected = select.value || 'f-16';
+      if (this.hardpointEditor.isActive) {
+        this.hardpointEditor.close();
+        if (toggleHpBtn) {
+          toggleHpBtn.style.background = '#1e293b';
+          toggleHpBtn.style.color = '#38bdf8';
+        }
+      } else {
+        this.hardpointEditor.open(currentSelected);
+        if (toggleHpBtn) {
+          toggleHpBtn.style.background = '#0284c7';
+          toggleHpBtn.style.color = '#ffffff';
+        }
+      }
+    };
+    if (openHpBtn) openHpBtn.addEventListener('click', toggleEditor);
+    if (toggleHpBtn) toggleHpBtn.addEventListener('click', toggleEditor);
   }
 
   updateStatsUI() {
@@ -755,6 +784,10 @@ export class ModelLab {
     const camPos = new THREE.Vector3(item.posX, item.size.y + dist * 0.4, item.posZ - dist);
 
     this.smoothMoveCamera(camPos, targetPos);
+
+    if (this.hardpointEditor && this.hardpointEditor.isActive) {
+      this.hardpointEditor.open(id);
+    }
   }
 
   smoothMoveCamera(targetCamPos, targetFocusPos) {
@@ -839,6 +872,23 @@ export class ModelLab {
     } else if (e.key === 'r' || e.key === 'R') {
       const btn = document.getElementById('toggle-ruler');
       this.setToggleRuler(!this.showRuler, btn);
+    } else if (e.key === 'h' || e.key === 'H') {
+      const select = document.getElementById('lab-model-select');
+      const currentSelected = select?.value || 'f-16';
+      const toggleHpBtn = document.getElementById('toggle-hp-editor');
+      if (this.hardpointEditor.isActive) {
+        this.hardpointEditor.close();
+        if (toggleHpBtn) {
+          toggleHpBtn.style.background = '#1e293b';
+          toggleHpBtn.style.color = '#38bdf8';
+        }
+      } else {
+        this.hardpointEditor.open(currentSelected);
+        if (toggleHpBtn) {
+          toggleHpBtn.style.background = '#0284c7';
+          toggleHpBtn.style.color = '#ffffff';
+        }
+      }
     } else if (e.code === 'Space') {
       e.preventDefault();
       const btn = document.getElementById('toggle-rotate');

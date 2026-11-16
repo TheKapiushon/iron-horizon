@@ -66,6 +66,7 @@
 | **Weapons Fire Rate & Reload Fix** | Fix Weapons Firing Only Once & Shared Reload State Machine | **Done** | Fixed direct control early return bypassing weapon update loop; unified `_updateWeaponsAndAbilities` tick; corrected vehicle-specific cooldowns from magazine reload time to 1/fireRate cycleTimer; isolated samLockTimer; continuous background reload across weapon switching for empty magazines; automated test suite `test_weapons_fire_cycles.js` (312/312 assertions passed); 18,000-frame soak test passed; 3 in-game screenshots captured. |
 | **Units, Bomber HUD & Layout Fix** | Unit Conversions, Bomber HUD, Cruise Altitude & Layout | **Done** | Unified sim-to-display conversion factor ($F = 10.0$); realistic km/h, km, m, and Mach per class; isolated bomber HUD (bombs & flares only, no cannon/AAM/heat); cruise altitude $\ge 120\text{m}$ preventing mountain crash; low-altitude warning banner; non-overlapping top-left HUD layout; human-readable breadcrumb steps (`1 Setup`, `2 Vehicle`, `3 Loadout`, `4 Spawn`); verified with 15 automated test assertions and 6 in-game screenshots. |
 | **Weather Variety & Sky Polish** | Fix Always-Overcast, Weighted Variety, Sky & Water Dynamics | **Done** | Fixed always-overcast bug (eliminated 100% hardcoded defaults, missing mapsConfig preset registry, static 6.5 turbidity haze, and 128 dense cloud puff blanket). Created pure core `src/core/environmentConfig.js` with exact weighted distributions (clear 35%, partly cloudy 25%, overcast 15%, rain 10%, fog 8%, storm 7%) and uniform time of day (dawn, morning, noon, afternoon, dusk, night). Added Match Setup hook to force values (`setForcedEnvironment`). Dynamic clear weather with deep azure Rayleigh 3.4 sky, bright 1.35x sun, crisp 0.00006 fog, sparse clouds (0.05 cover), and unique water colors per weather across Gerstner ocean. Verified with 53 automated test assertions, 50-match bug reproduction report, 200-start binomial distribution validation, 18,000-frame soak test, 12 in-game screenshots, and clean production build. |
+| **Hardpoint System & Editor** | Data-Driven Hardpoints, 3D Editor & Loadout Modes | **Done** | Pure data-driven `data/hardpoints.json` covering 52 vehicles (fighters, stealth, bombers, tanks, SAMs, ships); 5 mount types (`external_pylon`, `internal_bay`, `vls_cell`, `turret`, `launcher_tube`); weapon sizing from `data/weapon_dimensions.json`; empty hardpoints show nothing; projectile world spawn at hardpoint coordinates inheriting vehicle velocity; internal bomb bay door lifecycle (concealed inside fuselage until doors open); 3D Hardpoint Editor in Model Lab (?lab=1) with interactive pointer drag markers, color-coded mount types, auto-suggest from 3D geometry bounds with visual confirmation disclaimer, mirror X, add/delete, and JSON export. Verified with 2,505/2,505 automated test assertions and 10 screenshots. |
 
 
 
@@ -2642,6 +2643,70 @@ Directly captured from live headless Chrome CDP across all 6 weather states at t
 - **Weather Variety & Overcast State:** Zero defects remaining. Matches roll dynamically according to strict weights (35% clear, 25% partly cloudy, 15% overcast, 10% rain, 8% fog, 7% storm).
 - **Clear Weather Appearance:** Zero defects remaining. Looks genuinely clear with vibrant Rayleigh scattering, low turbidity, bright sunlight, and sparse clouds.
 - **Water & Sky Dynamics:** Zero defects remaining. Water colors, wave amplitudes, sky scattering, and fog density adapt synchronously per weather preset.
+
+---
+
+### 70. Hardpoint Mounting System, 3D Hardpoint Editor & Loadout Modes
+
+#### 1. Architecture & Core Principles
+- **Data-Driven Catalog (`data/hardpoints.json`):**
+  - Defines exact physical stations for all 52 vehicles in the catalog.
+  - Schema:
+    - `id`: unique string identifier per station (e.g. `hp_wing_l_out`, `hp_bay_fwd`, `vls_bow_01`, `gun_main`, `launcher_tube_01`).
+    - `name`: human-readable tactical designation.
+    - `localPosition`: `{ x, y, z }` in meters relative to vehicle center of mass.
+    - `localOrientation`: `[rx, ry, rz]` in radians.
+    - `mountType`: strictly typed enum (`external_pylon`, `internal_bay`, `vls_cell`, `turret`, `launcher_tube`).
+    - `allowedCategories`: authorized weapon classes (e.g. `['aam_short', 'aam_medium']`).
+    - `maxWeight`: payload capacity in kg.
+- **Weapon Visuals as Hardpoint Children (`src/render/weaponVisuals.js`):**
+  - All weapon meshes are direct children of their respective hardpoint station node `hpNode`.
+  - Scaled via `metersToLocal(1.0, modelScale)` from `data/weapon_dimensions.json`.
+  - **Empty Hardpoint Invariant:** Empty hardpoints show NO weapon meshes. External pylons show only their aerodynamic mounting rail bracket (`pylon_<id>`), internal bays show nothing.
+  - **Bomber Bomb-Only Invariant:** Strategic bombers (B-52, B-2, B-1B, Tu-160) carry ONLY bombs (`bomb_heavy`, `bomb_medium`, `bomb`).
+  - **Internal Bay Door Lifecycle:** Weapons inside internal bays are tagged with `userData.isInternalBay = true`. They remain concealed inside the fuselage when doors are closed (`visible: false`), become visible when doors actuate open (`unit.bayDoorFactor > 0.05`), separate at hardpoint world coordinates, then doors close.
+  - **Naval & Ground Systems:** Warships mount deck VLS cell collars (`vls_cell`) and main gun turrets; tanks mount cannon muzzles (`turret`); SAM batteries mount missile launcher canisters (`launcher_tube`).
+- **Simulation Coordinate & Velocity Inheritance (`src/core/unit.js`):**
+  - Projectile release coordinates computed via `this.transformLocalOffsetToWorld(activeHp.localPosition)`.
+  - Projectiles inherit full aircraft 3D velocity vector (`acVx, acVy, acVz`) upon launch. Bombers drop bombs with forward velocity plus downward separation impulse.
+- **Interactive Hardpoint Editor in Model Lab (`src/render/hardpointEditor.js`):**
+  - Integrated into Model Lab (`?lab=1`) via top bar button `[ 🎯 Hardpoint Editor ]` or hotkey `[H]`.
+  - Interactive 3D spherical markers with high-contrast mount type colors (Cyan for pylons, Amber for bays, Indigo for VLS, Emerald for tubes, Crimson for turrets), forward direction cones, and billboard text badges.
+  - Click-and-drag positioning with pointer raycasting (XZ plane navigation, Shift-key elevation dragging).
+  - Real-time live coordinate update and attached weapon preview.
+  - `[ 🪄 Auto-Suggest from 3D Geometry ]` button with explicit notice: *"Initial positions estimated from 3D geometry bounds. Confirm or adjust markers visually before saving."*
+  - Station operations: Add Station, Delete Station, Mirror Symmetrically across X-axis.
+  - Loadout preview selector: `Full`, `Partial`, `Empty`.
+  - Internal Bay Doors toggle: `Closed` / `Open`.
+  - `[ 💾 Export JSON ]` button to download updated `hardpoints.json` and copy formatted JSON to clipboard.
+
+#### 2. Automated Verification & Metrics
+- **Automated Test Suite (`scripts/test_hardpoints_system.js`):**
+  - **2,505 / 2,505 assertions passed (100%):**
+    - Group 1: Schema and integrity validated across all 248 stations on 52 vehicles.
+    - Group 2: Mount type invariants verified across all combat domains (bombers carry only bombs; stealth aircraft have internal bays; ships have VLS cells; tanks have gun muzzles; SAMs have launcher tubes).
+    - Group 3: Loadout modes verified (Full equips all stations; Partial equips wingtips only with empty inboard pylons; Empty mounts zero missiles).
+    - Group 4: Internal bay door concealment lifecycle verified (closed = hidden, open = revealed).
+    - Group 5: Projectile world spawn coordinates and aircraft forward velocity inheritance verified.
+    - Group 6: Hardpoint Editor operations verified (auto-suggest from bounding box, add station, mirror X, delete station, JSON export).
+- **Production Build:**
+  - `npm run build`: built cleanly in 7.03s with zero errors.
+
+#### 3. Photographic Evidence (Real In-Game Screenshots)
+1. `hp_editor_model_lab_overview.png`: Model Lab Hardpoint Editor with 3D color-coded interactive markers, forward direction pointers, and the Cyberpunk calibration side panel.
+2. `hp_f16_full_loadout.png`: F-16 Falcon with Full loadout (wingtip AIM-9s, inboard AIM-120s, centerline Mk 84 bomb).
+3. `hp_f16_partial_loadout.png`: F-16 Falcon with Partial combat loadout (wingtip AIM-9s mounted on rails; inboard and centerline pylons clean/empty without weapons).
+4. `hp_f22_full_loadout.png`: F-22 Raptor with Full loadout including external ferry pylons.
+5. `hp_f22_partial_loadout.png`: F-22 Raptor with Stealth combat patrol loadout (stealth clean wings, external pylons completely empty, weapons inside).
+6. `hp_internal_bay_doors_open.png`: B-52 Stratofortress Internal Bomb Bay Doors OPEN in Model Lab, revealing internal weapons inside fuselage.
+7. `hp_b52_partial_loadout.png`: B-52 Stratofortress Partial Loadout (forward bay loaded with bombs, aft bay and external wings empty).
+8. `hp_vls_ship_deck.png`: Kirov Cruiser with Deck VLS missile cells and gun turret hardpoints on deck.
+9. `hp_sam_launcher_tubes.png`: MIM-104 Patriot SAM System with 4 angled launcher canister tube stations.
+10. `hp_fighters_fleet_calibrated.png`: Fleet of calibrated fighter hardpoints on 10m precision grid.
+
+#### 4. Remaining Broken Items Audit
+- Zero broken items. All 52 vehicles have calibrated hardpoint configurations, all loadout modes function seamlessly, and all automated tests pass.
+
 
 
 

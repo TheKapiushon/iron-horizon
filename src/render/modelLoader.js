@@ -460,15 +460,14 @@ class ModelLoader {
     scaledModelNode.add(meshVisual);
 
     // 3. Hardpoint and Nozzle Nodes (Level 3 & 4 in hierarchy)
+    const unitSpec = options.unitSpec || config.unitSpec || config;
+    const hpVisual = createFighterHardpointsVisual(unitSpec, modelScale, options);
+    if (hpVisual && hpVisual.children.length > 0) {
+      scaledModelNode.add(hpVisual);
+    }
+
     const isAir = (config.force === 'air') || config.category === 'fighter' || config.category === 'bomber' || key === 'fighter' || key === 'bomber';
     if (isAir) {
-      // Weapons and hardpoints
-      const unitSpec = options.unitSpec || config.unitSpec || config;
-      const hpVisual = createFighterHardpointsVisual(unitSpec, modelScale);
-      if (hpVisual) {
-        scaledModelNode.add(hpVisual);
-      }
-
       // Nozzles and afterburner
       const hasAb = (config.hasAfterburner !== false) && (config.category === 'fighter' || key === 'fighter' || (config.nozzles && config.nozzles.length > 0));
       const abInstances = [];

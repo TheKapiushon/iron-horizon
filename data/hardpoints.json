@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-11-16T10:25:05.322Z",
+    "generatedAt": "2026-11-16T11:41:43.874Z",
     "schemaVersion": "1.0.0",
     "description": "Physical hardpoint specifications per model (local position, local orientation, mount type, allowed categories, max weight)",
     "mountTypes": [
@@ -19,78 +19,82 @@
       "category": "sam",
       "hardpoints": [
         {
-          "id": "tube_01",
-          "name": "VLS Canister 1 (48N6E2)",
+          "id": "launcher_tube_01",
+          "name": "5P85 Tube 1 (48N6E2)",
           "localPosition": {
             "x": 0.65,
-            "y": 4.2,
-            "z": -1.2
+            "y": 3.23,
+            "z": -2.025
           },
           "localOrientation": [
-            -1.5707963267948966,
+            -0.65,
             0,
             0
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_heavy"
+            "sam",
+            "sam_missile"
           ],
           "maxWeight": 2000
         },
         {
-          "id": "tube_02",
-          "name": "VLS Canister 2 (48N6E2)",
+          "id": "launcher_tube_02",
+          "name": "5P85 Tube 2 (48N6E2)",
           "localPosition": {
             "x": -0.65,
-            "y": 4.2,
-            "z": -1.2
+            "y": 3.23,
+            "z": -2.025
           },
           "localOrientation": [
-            -1.5707963267948966,
+            -0.65,
             0,
             0
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_heavy"
+            "sam",
+            "sam_missile"
           ],
           "maxWeight": 2000
         },
         {
-          "id": "tube_03",
-          "name": "VLS Canister 3 (48N6E2)",
+          "id": "launcher_tube_03",
+          "name": "5P85 Tube 3 (48N6E2)",
           "localPosition": {
             "x": 0.65,
-            "y": 4.2,
-            "z": -2.6
+            "y": 3.23,
+            "z": -4.725
           },
           "localOrientation": [
-            -1.5707963267948966,
+            -0.65,
             0,
             0
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_heavy"
+            "sam",
+            "sam_missile"
           ],
           "maxWeight": 2000
         },
         {
-          "id": "tube_04",
-          "name": "VLS Canister 4 (48N6E2)",
+          "id": "launcher_tube_04",
+          "name": "5P85 Tube 4 (48N6E2)",
           "localPosition": {
             "x": -0.65,
-            "y": 4.2,
-            "z": -2.6
+            "y": 3.23,
+            "z": -4.725
           },
           "localOrientation": [
-            -1.5707963267948966,
+            -0.65,
             0,
             0
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_heavy"
+            "sam",
+            "sam_missile"
           ],
           "maxWeight": 2000
         }
@@ -104,11 +108,11 @@
       "hardpoints": [
         {
           "id": "hp_bay_fwd",
-          "name": "Forward Tandem Weapon Bay",
+          "name": "Forward Rotary Weapons Bay (MKU-6-5U)",
           "localPosition": {
             "x": 0,
-            "y": -1.55,
-            "z": 5.5
+            "y": -1.45,
+            "z": 6.5
           },
           "localOrientation": [
             0,
@@ -119,40 +123,18 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 12000
-        },
-        {
-          "id": "hp_bay_mid",
-          "name": "Center Rotary Launcher Station",
-          "localPosition": {
-            "x": 0,
-            "y": -1.6,
-            "z": 0
-          },
-          "localOrientation": [
-            0,
-            0,
-            0
-          ],
-          "mountType": "internal_bay",
-          "allowedCategories": [
-            "bomb_heavy",
-            "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
-          ],
-          "maxWeight": 12000
+          "maxWeight": 10000
         },
         {
           "id": "hp_bay_aft",
-          "name": "Aft Tandem Weapon Bay",
+          "name": "Aft Rotary Weapons Bay (MKU-6-5U)",
           "localPosition": {
             "x": 0,
-            "y": -1.55,
-            "z": -5.5
+            "y": -1.45,
+            "z": -6.5
           },
           "localOrientation": [
             0,
@@ -163,10 +145,10 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 12000
+          "maxWeight": 10000
         }
       ]
     },
@@ -178,11 +160,11 @@
       "hardpoints": [
         {
           "id": "hp_bay_fwd",
-          "name": "Forward Rotary Bomb Bay",
+          "name": "Forward Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.35,
-            "z": 3.8
+            "y": -3.0940000000000003,
+            "z": 5.936
           },
           "localOrientation": [
             0,
@@ -193,17 +175,17 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 6000
+          "maxWeight": 8000
         },
         {
           "id": "hp_bay_mid",
-          "name": "Centerline Heavy ASM Recess",
+          "name": "Mid Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.4,
+            "y": -3.315,
             "z": 0
           },
           "localOrientation": [
@@ -214,18 +196,19 @@
           "mountType": "internal_bay",
           "allowedCategories": [
             "bomb_heavy",
-            "anti_ship",
-            "cruise_missile"
+            "bomb_medium",
+            "bomb",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 6000
+          "maxWeight": 8000
         },
         {
           "id": "hp_bay_aft",
           "name": "Aft Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.35,
-            "z": -3.8
+            "y": -3.0940000000000003,
+            "z": -5.936
           },
           "localOrientation": [
             0,
@@ -236,9 +219,10 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light"
+            "bomb",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 6000
+          "maxWeight": 8000
         }
       ]
     },
@@ -250,11 +234,11 @@
       "hardpoints": [
         {
           "id": "hp_bay_fwd",
-          "name": "Forward Heavy Bomb Bay",
+          "name": "Forward Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.5,
-            "z": 4.5
+            "y": -3.3880000000000003,
+            "z": 6.468000000000001
           },
           "localOrientation": [
             0,
@@ -265,17 +249,17 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 8000
         },
         {
           "id": "hp_bay_mid",
-          "name": "Centerline Bomb Bay Section",
+          "name": "Mid Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.55,
+            "y": -3.63,
             "z": 0
           },
           "localOrientation": [
@@ -287,18 +271,18 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 8000
         },
         {
           "id": "hp_bay_aft",
-          "name": "Aft Bomb Bay Section",
+          "name": "Aft Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.5,
-            "z": -4.5
+            "y": -3.3880000000000003,
+            "z": -6.468000000000001
           },
           "localOrientation": [
             0,
@@ -309,8 +293,8 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 8000
         }
@@ -337,13 +321,14 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard Rail",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
             "x": 3.289,
             "y": -0.0824,
@@ -355,14 +340,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard Rail",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
             "x": -3.289,
             "y": -0.0824,
@@ -374,14 +361,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard Pylon",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
             "x": 1.5730000000000002,
             "y": -0.20600000000000002,
@@ -393,16 +382,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard Pylon",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
             "x": -1.5730000000000002,
             "y": -0.20600000000000002,
@@ -414,16 +405,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
             "y": -0.4944,
@@ -435,11 +428,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1500
         }
       ]
     },
@@ -464,13 +459,14 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard Rail",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
             "x": 6.426200000000001,
             "y": -0.09640000000000001,
@@ -482,14 +478,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard Rail",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
             "x": -6.426200000000001,
             "y": -0.09640000000000001,
@@ -501,14 +499,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard Pylon",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
             "x": 3.0734000000000004,
             "y": -0.24100000000000002,
@@ -520,16 +520,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard Pylon",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
             "x": -3.0734000000000004,
             "y": -0.24100000000000002,
@@ -541,16 +543,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
             "y": -0.5784,
@@ -562,11 +566,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1500
         }
       ]
     },
@@ -578,11 +584,11 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "GSh-30-1 30mm Cannon Port",
+          "name": "Internal Gun Port",
           "localPosition": {
-            "x": 0.95,
-            "y": 0.4,
-            "z": 3.2
+            "x": 0.912,
+            "y": 0.376,
+            "z": 3.114
           },
           "localOrientation": [
             0,
@@ -591,17 +597,18 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Station 1: Left Wing Outboard (R-73)",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
-            "x": 4.85,
-            "y": -0.12,
-            "z": -1.95
+            "x": 5.244000000000001,
+            "y": -0.094,
+            "z": -2.076
           },
           "localOrientation": [
             0,
@@ -609,18 +616,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Station 6: Right Wing Outboard (R-73)",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
-            "x": -4.85,
-            "y": -0.12,
-            "z": -1.95
+            "x": -5.244000000000001,
+            "y": -0.094,
+            "z": -2.076
           },
           "localOrientation": [
             0,
@@ -628,18 +637,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station 2: Left Wing Inboard (R-77)",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
-            "x": 2.15,
-            "y": -0.18,
-            "z": -0.85
+            "x": 2.508,
+            "y": -0.23500000000000001,
+            "z": -1.038
           },
           "localOrientation": [
             0,
@@ -647,20 +658,22 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
             "bomb_medium",
-            "rocket"
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station 5: Right Wing Inboard (R-77)",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
-            "x": -2.15,
-            "y": -0.18,
-            "z": -0.85
+            "x": -2.508,
+            "y": -0.23500000000000001,
+            "z": -1.038
           },
           "localOrientation": [
             0,
@@ -668,20 +681,22 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
             "bomb_medium",
-            "rocket"
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Station 4: Centerline Station",
+          "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
-            "y": -0.52,
-            "z": 0.2
+            "y": -0.564,
+            "z": 0.34600000000000003
           },
           "localOrientation": [
             0,
@@ -689,11 +704,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1500
         }
       ]
     },
@@ -718,13 +735,14 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard Rail",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
             "x": 6.762,
             "y": -0.11800000000000001,
@@ -736,14 +754,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard Rail",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
             "x": -6.762,
             "y": -0.11800000000000001,
@@ -755,14 +775,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard Pylon",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
             "x": 3.234,
             "y": -0.29500000000000004,
@@ -774,16 +796,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard Pylon",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
             "x": -3.234,
             "y": -0.29500000000000004,
@@ -795,16 +819,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
             "y": -0.708,
@@ -816,11 +842,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1500
         }
       ]
     },
@@ -832,11 +860,11 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "GSh-30-1 30mm Cannon Port",
+          "name": "Internal Gun Port",
           "localPosition": {
-            "x": -1.25,
-            "y": 0.45,
-            "z": 3.8
+            "x": 1.224,
+            "y": 0.47200000000000003,
+            "z": 3.9419999999999997
           },
           "localOrientation": [
             0,
@@ -845,17 +873,18 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Station 1: Left Wingtip Rail (R-73)",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
-            "x": 7.25,
-            "y": 0.12,
-            "z": -2.85
+            "x": 7.038,
+            "y": -0.11800000000000001,
+            "z": -2.6279999999999997
           },
           "localOrientation": [
             0,
@@ -863,18 +892,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 180
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Station 12: Right Wingtip Rail (R-73)",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
-            "x": -7.25,
-            "y": 0.12,
-            "z": -2.85
+            "x": -7.038,
+            "y": -0.11800000000000001,
+            "z": -2.6279999999999997
           },
           "localOrientation": [
             0,
@@ -882,18 +913,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 180
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station 3: Left Inboard Pylon (R-77)",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
-            "x": 3.15,
-            "y": -0.22,
-            "z": -1.15
+            "x": 3.366,
+            "y": -0.29500000000000004,
+            "z": -1.3139999999999998
           },
           "localOrientation": [
             0,
@@ -901,20 +934,22 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station 10: Right Inboard Pylon (R-77)",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
-            "x": -3.15,
-            "y": -0.22,
-            "z": -1.15
+            "x": -3.366,
+            "y": -0.29500000000000004,
+            "z": -1.3139999999999998
           },
           "localOrientation": [
             0,
@@ -922,20 +957,22 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Station 6: Centerline Belly Station",
+          "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
-            "y": -0.62,
-            "z": 0.2
+            "y": -0.708,
+            "z": 0.438
           },
           "localOrientation": [
             0,
@@ -943,9 +980,11 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1500
         }
@@ -961,8 +1000,8 @@
           "id": "hp_internal_gun",
           "name": "GSh-30-1 30mm Cannon Port",
           "localPosition": {
-            "x": -1.15,
-            "y": 0.4,
+            "x": 1.15,
+            "y": 0.35,
             "z": 3.4
           },
           "localOrientation": [
@@ -972,17 +1011,18 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
-          "id": "hp_fuselage_c",
-          "name": "Main Tandem Internal Weapon Bay",
+          "id": "hp_bay_main_fwd",
+          "name": "Forward Tandem Internal Bay (R-77M)",
           "localPosition": {
             "x": 0,
-            "y": -0.48,
-            "z": 0.5
+            "y": -0.45,
+            "z": 1.2
           },
           "localOrientation": [
             0,
@@ -992,18 +1032,79 @@
           "mountType": "internal_bay",
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
+            "air-to-air missile",
             "bomb_medium"
           ],
-          "maxWeight": 2000
+          "maxWeight": 1500
+        },
+        {
+          "id": "hp_bay_main_aft",
+          "name": "Aft Tandem Internal Bay (R-77M)",
+          "localPosition": {
+            "x": 0,
+            "y": -0.45,
+            "z": -1.2
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "internal_bay",
+          "allowedCategories": [
+            "aam_medium",
+            "air-to-air missile",
+            "bomb_medium"
+          ],
+          "maxWeight": 1500
+        },
+        {
+          "id": "hp_bay_side_l",
+          "name": "Left Wing-Root Quick-Reaction Bay (R-73)",
+          "localPosition": {
+            "x": 2.1,
+            "y": -0.05,
+            "z": 0.5
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "internal_bay",
+          "allowedCategories": [
+            "aam_short",
+            "air-to-air missile"
+          ],
+          "maxWeight": 200
+        },
+        {
+          "id": "hp_bay_side_r",
+          "name": "Right Wing-Root Quick-Reaction Bay (R-73)",
+          "localPosition": {
+            "x": -2.1,
+            "y": -0.05,
+            "z": 0.5
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "internal_bay",
+          "allowedCategories": [
+            "aam_short",
+            "air-to-air missile"
+          ],
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard Pylon (R-73)",
+          "name": "Left Wing Outboard Pylon",
           "localPosition": {
-            "x": 5.65,
-            "y": -0.15,
-            "z": -2.6
+            "x": 5.6,
+            "y": -0.12,
+            "z": -2.1
           },
           "localOrientation": [
             0,
@@ -1011,18 +1112,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.08,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 200
+          "maxWeight": 400
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard Pylon (R-73)",
+          "name": "Right Wing Outboard Pylon",
           "localPosition": {
-            "x": -5.65,
-            "y": -0.15,
-            "z": -2.6
+            "x": -5.6,
+            "y": -0.12,
+            "z": -2.1
           },
           "localOrientation": [
             0,
@@ -1030,52 +1133,12 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.08,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 200
-        },
-        {
-          "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard Pylon (R-77)",
-          "localPosition": {
-            "x": 2.95,
-            "y": -0.22,
-            "z": -1.2
-          },
-          "localOrientation": [
-            0,
-            0,
-            0
-          ],
-          "mountType": "external_pylon",
-          "allowedCategories": [
-            "aam_medium",
-            "bomb_heavy",
-            "rocket"
-          ],
-          "maxWeight": 1200
-        },
-        {
-          "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard Pylon (R-77)",
-          "localPosition": {
-            "x": -2.95,
-            "y": -0.22,
-            "z": -1.2
-          },
-          "localOrientation": [
-            0,
-            0,
-            0
-          ],
-          "mountType": "external_pylon",
-          "allowedCategories": [
-            "aam_medium",
-            "bomb_heavy",
-            "rocket"
-          ],
-          "maxWeight": 1200
+          "maxWeight": 400
         }
       ]
     },
@@ -1100,6 +1163,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -1120,8 +1184,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -1141,8 +1205,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -1227,6 +1291,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -1247,8 +1312,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -1268,8 +1333,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -1354,6 +1419,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -1374,8 +1440,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -1395,8 +1461,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -1481,6 +1547,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -1501,8 +1568,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -1522,8 +1589,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -1598,8 +1665,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 3.105
+            "y": 1.944,
+            "z": 3.5100000000000002
           },
           "localOrientation": [
             0,
@@ -1608,18 +1675,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.2149999999999999
+            "x": 0.22,
+            "y": 1.998,
+            "z": 1.35
           },
           "localOrientation": [
             0,
@@ -1628,9 +1696,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.565,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -1645,8 +1732,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 3.105
+            "y": 1.9008,
+            "z": 3.5100000000000002
           },
           "localOrientation": [
             0,
@@ -1655,18 +1742,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.2149999999999999
+            "x": 0.22,
+            "y": 1.9536,
+            "z": 1.35
           },
           "localOrientation": [
             0,
@@ -1675,9 +1763,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.508,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -1692,8 +1799,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 3.105
+            "y": 1.9511999999999998,
+            "z": 3.5100000000000002
           },
           "localOrientation": [
             0,
@@ -1702,18 +1809,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.2149999999999999
+            "x": 0.22,
+            "y": 2.0054,
+            "z": 1.35
           },
           "localOrientation": [
             0,
@@ -1722,9 +1830,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.5745,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -1735,12 +1862,12 @@
       "category": "sam",
       "hardpoints": [
         {
-          "id": "tube_01",
-          "name": "Canister Tube 1 (MIM-104)",
+          "id": "launcher_tube_01",
+          "name": "M901 Canister 1 (MIM-104)",
           "localPosition": {
-            "x": 0.6,
-            "y": 2.8,
-            "z": 0.8
+            "x": 0.65,
+            "y": 3.06,
+            "z": -1.5
           },
           "localOrientation": [
             -0.65,
@@ -1749,17 +1876,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_02",
-          "name": "Canister Tube 2 (MIM-104)",
+          "id": "launcher_tube_02",
+          "name": "M901 Canister 2 (MIM-104)",
           "localPosition": {
-            "x": -0.6,
-            "y": 2.8,
-            "z": 0.8
+            "x": -0.65,
+            "y": 3.06,
+            "z": -1.5
           },
           "localOrientation": [
             -0.65,
@@ -1768,17 +1896,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_03",
-          "name": "Canister Tube 3 (MIM-104)",
+          "id": "launcher_tube_03",
+          "name": "M901 Canister 3 (MIM-104)",
           "localPosition": {
-            "x": 0.6,
-            "y": 3.4,
-            "z": 0.8
+            "x": 0.65,
+            "y": 3.06,
+            "z": -3.5
           },
           "localOrientation": [
             -0.65,
@@ -1787,17 +1916,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_04",
-          "name": "Canister Tube 4 (MIM-104)",
+          "id": "launcher_tube_04",
+          "name": "M901 Canister 4 (MIM-104)",
           "localPosition": {
-            "x": -0.6,
-            "y": 3.4,
-            "z": 0.8
+            "x": -0.65,
+            "y": 3.06,
+            "z": -3.5
           },
           "localOrientation": [
             -0.65,
@@ -1806,9 +1936,10 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         }
       ]
     },
@@ -1835,14 +1966,14 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 9000
         },
         {
           "id": "hp_bay_mid",
-          "name": "Mid Internal Bomb Bay",
+          "name": "Center Internal Bomb Bay (CSRL Rotary Launcher)",
           "localPosition": {
             "x": 0,
             "y": -1.75,
@@ -1857,8 +1988,8 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 9000
         },
@@ -1879,8 +2010,8 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 9000
         },
@@ -1898,11 +2029,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.25,
           "allowedCategories": [
             "bomb_heavy",
-            "cruise_missile"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 5000
+          "maxWeight": 4500
         },
         {
           "id": "hp_wing_r_in",
@@ -1918,11 +2051,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.25,
           "allowedCategories": [
             "bomb_heavy",
-            "cruise_missile"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 5000
+          "maxWeight": 4500
         }
       ]
     },
@@ -1937,8 +2072,8 @@
           "name": "Forward Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.25,
-            "z": 4.8
+            "y": -2.9120000000000004,
+            "z": 6.23
           },
           "localOrientation": [
             0,
@@ -1949,8 +2084,8 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 8000
         },
@@ -1959,7 +2094,7 @@
           "name": "Mid Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.3,
+            "y": -3.12,
             "z": 0
           },
           "localOrientation": [
@@ -1971,8 +2106,8 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 8000
         },
@@ -1981,8 +2116,8 @@
           "name": "Aft Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.25,
-            "z": -4.8
+            "y": -2.9120000000000004,
+            "z": -6.23
           },
           "localOrientation": [
             0,
@@ -1993,8 +2128,8 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 8000
         }
@@ -2008,11 +2143,11 @@
       "hardpoints": [
         {
           "id": "hp_bay_fwd",
-          "name": "Left Internal Rotary Launcher Bay",
+          "name": "Forward Internal Bomb Bay",
           "localPosition": {
-            "x": 1.8,
-            "y": -0.9,
-            "z": 0.5
+            "x": 0,
+            "y": -1.4504000000000001,
+            "z": 2.926
           },
           "localOrientation": [
             0,
@@ -2023,17 +2158,17 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 10000
+          "maxWeight": 8000
         },
         {
           "id": "hp_bay_mid",
-          "name": "Center Internal Rotary Launcher Bay",
+          "name": "Mid Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -0.95,
+            "y": -1.5539999999999998,
             "z": 0
           },
           "localOrientation": [
@@ -2045,18 +2180,18 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 10000
+          "maxWeight": 8000
         },
         {
           "id": "hp_bay_aft",
-          "name": "Right Internal Rotary Launcher Bay",
+          "name": "Aft Internal Bomb Bay",
           "localPosition": {
-            "x": -1.8,
-            "y": -0.9,
-            "z": 0.5
+            "x": 0,
+            "y": -1.4504000000000001,
+            "z": -2.926
           },
           "localOrientation": [
             0,
@@ -2067,10 +2202,10 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 10000
+          "maxWeight": 8000
         }
       ]
     },
@@ -2095,13 +2230,14 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard Rail",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
             "x": 5.382,
             "y": -0.1,
@@ -2113,14 +2249,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard Rail",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
             "x": -5.382,
             "y": -0.1,
@@ -2132,14 +2270,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard Pylon",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
             "x": 2.574,
             "y": -0.25,
@@ -2151,16 +2291,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard Pylon",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
             "x": -2.574,
             "y": -0.25,
@@ -2172,16 +2314,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
             "y": -0.6,
@@ -2193,11 +2337,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1500
         }
       ]
     },
@@ -2222,9 +2368,10 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
-          "maxWeight": 180
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_out",
@@ -2240,8 +2387,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.05,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
           "maxWeight": 150
         },
@@ -2259,8 +2408,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.05,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
           "maxWeight": 150
         },
@@ -2278,12 +2429,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
             "bomb_medium",
             "rocket"
           ],
-          "maxWeight": 800
+          "maxWeight": 600
         },
         {
           "id": "hp_wing_r_in",
@@ -2299,16 +2451,17 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
             "bomb_medium",
             "rocket"
           ],
-          "maxWeight": 800
+          "maxWeight": 600
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station (Drop Tank / Bomb)",
+          "name": "Centerline Drop Tank / Bomb Station",
           "localPosition": {
             "x": 0,
             "y": -0.42,
@@ -2320,11 +2473,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1000
+          "maxWeight": 800
         }
       ]
     },
@@ -2336,11 +2491,11 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "M61A1 Vulcan 20mm Cannon",
+          "name": "Internal Gun Port",
           "localPosition": {
-            "x": -1.15,
-            "y": 0.45,
-            "z": 3.2
+            "x": 1.048,
+            "y": 0.44799999999999995,
+            "z": 3.4919999999999995
           },
           "localOrientation": [
             0,
@@ -2349,17 +2504,18 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Station 2: Left Wing Outboard (AIM-9)",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
-            "x": 5.65,
-            "y": -0.15,
-            "z": -1.8
+            "x": 6.026,
+            "y": -0.11199999999999999,
+            "z": -2.328
           },
           "localOrientation": [
             0,
@@ -2367,18 +2523,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 180
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Station 8: Right Wing Outboard (AIM-9)",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
-            "x": -5.65,
-            "y": -0.15,
-            "z": -1.8
+            "x": -6.026,
+            "y": -0.11199999999999999,
+            "z": -2.328
           },
           "localOrientation": [
             0,
@@ -2386,18 +2544,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 180
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station 1: Left Wing Inboard (AIM-120)",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
-            "x": 2.65,
-            "y": -0.22,
-            "z": -0.9
+            "x": 2.882,
+            "y": -0.27999999999999997,
+            "z": -1.164
           },
           "localOrientation": [
             0,
@@ -2405,19 +2565,22 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station 7: Right Wing Inboard (AIM-120)",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
-            "x": -2.65,
-            "y": -0.22,
-            "z": -0.9
+            "x": -2.882,
+            "y": -0.27999999999999997,
+            "z": -1.164
           },
           "localOrientation": [
             0,
@@ -2425,19 +2588,22 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
           "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
-            "y": -0.58,
-            "z": 0.2
+            "y": -0.6719999999999999,
+            "z": 0.38799999999999996
           },
           "localOrientation": [
             0,
@@ -2445,9 +2611,11 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1500
         }
@@ -2474,6 +2642,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
@@ -2492,8 +2661,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.05,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
           "maxWeight": 150
         },
@@ -2511,8 +2682,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.05,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
           "maxWeight": 150
         },
@@ -2530,8 +2703,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
+            "air-to-air missile",
             "bomb_medium",
             "rocket"
           ],
@@ -2551,8 +2726,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
+            "air-to-air missile",
             "bomb_medium",
             "rocket"
           ],
@@ -2572,9 +2749,11 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
+            "air-to-ground bomb",
             "rocket"
           ],
           "maxWeight": 1200
@@ -2589,11 +2768,11 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "M61A2 Vulcan 20mm Cannon Nose",
+          "name": "Internal Gun Port",
           "localPosition": {
-            "x": 0,
-            "y": 0.35,
-            "z": 4.8
+            "x": 0.912,
+            "y": 0.376,
+            "z": 3.0780000000000003
           },
           "localOrientation": [
             0,
@@ -2602,17 +2781,18 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Station 1: Left Wingtip Rail (AIM-9)",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
-            "x": 5.55,
-            "y": 0.1,
-            "z": -1.85
+            "x": 5.244000000000001,
+            "y": -0.094,
+            "z": -2.052
           },
           "localOrientation": [
             0,
@@ -2620,18 +2800,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Station 9: Right Wingtip Rail (AIM-9)",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
-            "x": -5.55,
-            "y": 0.1,
-            "z": -1.85
+            "x": -5.244000000000001,
+            "y": -0.094,
+            "z": -2.052
           },
           "localOrientation": [
             0,
@@ -2639,18 +2821,20 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station 3: Left Inboard Pylon (AIM-120)",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
-            "x": 2.15,
-            "y": -0.15,
-            "z": -0.95
+            "x": 2.508,
+            "y": -0.23500000000000001,
+            "z": -1.026
           },
           "localOrientation": [
             0,
@@ -2658,20 +2842,22 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1100
+          "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station 7: Right Inboard Pylon (AIM-120)",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
-            "x": -2.15,
-            "y": -0.15,
-            "z": -0.95
+            "x": -2.508,
+            "y": -0.23500000000000001,
+            "z": -1.026
           },
           "localOrientation": [
             0,
@@ -2679,20 +2865,22 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1100
+          "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
           "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
-            "y": -0.52,
-            "z": 0.2
+            "y": -0.564,
+            "z": 0.342
           },
           "localOrientation": [
             0,
@@ -2700,11 +2888,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1300
+          "maxWeight": 1500
         }
       ]
     },
@@ -2729,6 +2919,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
@@ -2748,7 +2939,8 @@
           ],
           "mountType": "internal_bay",
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
           "maxWeight": 200
         },
@@ -2767,7 +2959,8 @@
           ],
           "mountType": "internal_bay",
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
           "maxWeight": 200
         },
@@ -2788,7 +2981,9 @@
           "allowedCategories": [
             "aam_medium",
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 2000
         },
@@ -2806,9 +3001,11 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.08,
           "allowedCategories": [
             "aam_short",
-            "aam_medium"
+            "aam_medium",
+            "air-to-air missile"
           ],
           "maxWeight": 600
         },
@@ -2826,9 +3023,11 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.08,
           "allowedCategories": [
             "aam_short",
-            "aam_medium"
+            "aam_medium",
+            "air-to-air missile"
           ],
           "maxWeight": 600
         },
@@ -2846,9 +3045,11 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy"
+            "bomb_heavy",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1200
         },
@@ -2866,9 +3067,11 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy"
+            "bomb_heavy",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1200
         }
@@ -2895,6 +3098,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
@@ -2916,13 +3120,15 @@
           "allowedCategories": [
             "aam_medium",
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb",
+            "air-to-air missile"
           ],
-          "maxWeight": 1800
+          "maxWeight": 2000
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Station 1: Left Wing Outboard Rail (AIM-9X)",
+          "name": "Left Wing Outboard Pylon",
           "localPosition": {
             "x": 4.95,
             "y": -0.1,
@@ -2934,14 +3140,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 150
+          "maxWeight": 300
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Station 11: Right Wing Outboard Rail (AIM-9X)",
+          "name": "Right Wing Outboard Pylon",
           "localPosition": {
             "x": -4.95,
             "y": -0.1,
@@ -2953,14 +3161,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 150
+          "maxWeight": 300
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station 3: Left Wing Inboard Pylon (AIM-120)",
+          "name": "Left Wing Inboard Pylon",
           "localPosition": {
             "x": 2.25,
             "y": -0.18,
@@ -2972,16 +3182,17 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
             "bomb_heavy",
-            "rocket"
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1100
+          "maxWeight": 1200
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station 9: Right Wing Inboard Pylon (AIM-120)",
+          "name": "Right Wing Inboard Pylon",
           "localPosition": {
             "x": -2.25,
             "y": -0.18,
@@ -2993,12 +3204,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
             "bomb_heavy",
-            "rocket"
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1100
+          "maxWeight": 1200
         }
       ]
     },
@@ -3023,6 +3235,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -3043,8 +3256,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3064,8 +3277,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3150,6 +3363,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -3170,8 +3384,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3191,8 +3405,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3277,6 +3491,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -3297,8 +3512,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3318,8 +3533,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3404,6 +3619,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -3424,8 +3640,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3445,8 +3661,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3521,8 +3737,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 3.45
+            "y": 2.088,
+            "z": 3.9000000000000004
           },
           "localOrientation": [
             0,
@@ -3531,18 +3747,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.3499999999999999
+            "x": 0.22,
+            "y": 2.146,
+            "z": 1.5
           },
           "localOrientation": [
             0,
@@ -3551,9 +3768,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.755,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -3568,8 +3804,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 3.4040000000000004
+            "y": 1.7855999999999999,
+            "z": 3.8480000000000003
           },
           "localOrientation": [
             0,
@@ -3578,18 +3814,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.332
+            "x": 0.22,
+            "y": 1.8352,
+            "z": 1.4800000000000002
           },
           "localOrientation": [
             0,
@@ -3598,9 +3835,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.356,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -3615,8 +3871,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 3.496
+            "y": 2.304,
+            "z": 3.952
           },
           "localOrientation": [
             0,
@@ -3625,18 +3881,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.3679999999999999
+            "x": 0.22,
+            "y": 2.368,
+            "z": 1.52
           },
           "localOrientation": [
             0,
@@ -3645,9 +3902,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 3.04,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -3662,8 +3938,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 4.508000000000001
+            "y": 1.7568,
+            "z": 5.096000000000001
           },
           "localOrientation": [
             0,
@@ -3672,18 +3948,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.764
+            "x": 0.22,
+            "y": 1.8055999999999999,
+            "z": 1.9600000000000002
           },
           "localOrientation": [
             0,
@@ -3692,9 +3969,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.318,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -3709,8 +4005,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 3.197
+            "y": 1.9008,
+            "z": 3.6140000000000003
           },
           "localOrientation": [
             0,
@@ -3719,18 +4015,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.251
+            "x": 0.22,
+            "y": 1.9536,
+            "z": 1.3900000000000001
           },
           "localOrientation": [
             0,
@@ -3739,9 +4036,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.508,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -3756,8 +4072,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 4.462
+            "y": 1.7999999999999998,
+            "z": 5.044
           },
           "localOrientation": [
             0,
@@ -3766,18 +4082,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.7459999999999998
+            "x": 0.22,
+            "y": 1.85,
+            "z": 1.94
           },
           "localOrientation": [
             0,
@@ -3786,9 +4103,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.375,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -3813,13 +4149,14 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard Rail",
+          "name": "Station 1: Left Wing Outboard",
           "localPosition": {
             "x": 8.05,
             "y": -0.09,
@@ -3831,14 +4168,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard Rail",
+          "name": "Station 9: Right Wing Outboard",
           "localPosition": {
             "x": -8.05,
             "y": -0.09,
@@ -3850,14 +4189,16 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.06,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
-          "maxWeight": 160
+          "maxWeight": 200
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard Pylon",
+          "name": "Station 3: Left Wing Inboard",
           "localPosition": {
             "x": 3.85,
             "y": -0.225,
@@ -3869,16 +4210,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard Pylon",
+          "name": "Station 7: Right Wing Inboard",
           "localPosition": {
             "x": -3.85,
             "y": -0.225,
@@ -3890,16 +4233,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
-            "bomb_heavy",
-            "rocket"
+            "bomb_medium",
+            "air-to-air missile",
+            "air-to-ground bomb"
           ],
           "maxWeight": 1000
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "localPosition": {
             "x": 0,
             "y": -0.54,
@@ -3911,11 +4256,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
-            "bomb_medium"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 1200
+          "maxWeight": 1500
         }
       ]
     },
@@ -3940,6 +4287,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -3960,8 +4308,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -3981,8 +4329,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -4053,12 +4401,12 @@
       "category": "sam",
       "hardpoints": [
         {
-          "id": "tube_01",
-          "name": "Canister Tube 1 (MIM-104)",
+          "id": "launcher_tube_01",
+          "name": "5P85 Tube 1 (48N6E2)",
           "localPosition": {
-            "x": 0.6,
-            "y": 2.8,
-            "z": 0.8
+            "x": 0.65,
+            "y": 2.244,
+            "z": -0.7425
           },
           "localOrientation": [
             -0.65,
@@ -4067,17 +4415,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_02",
-          "name": "Canister Tube 2 (MIM-104)",
+          "id": "launcher_tube_02",
+          "name": "5P85 Tube 2 (48N6E2)",
           "localPosition": {
-            "x": -0.6,
-            "y": 2.8,
-            "z": 0.8
+            "x": -0.65,
+            "y": 2.244,
+            "z": -0.7425
           },
           "localOrientation": [
             -0.65,
@@ -4086,17 +4435,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_03",
-          "name": "Canister Tube 3 (MIM-104)",
+          "id": "launcher_tube_03",
+          "name": "5P85 Tube 3 (48N6E2)",
           "localPosition": {
-            "x": 0.6,
-            "y": 3.4,
-            "z": 0.8
+            "x": 0.65,
+            "y": 2.244,
+            "z": -1.7325
           },
           "localOrientation": [
             -0.65,
@@ -4105,17 +4455,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_04",
-          "name": "Canister Tube 4 (MIM-104)",
+          "id": "launcher_tube_04",
+          "name": "5P85 Tube 4 (48N6E2)",
           "localPosition": {
-            "x": -0.6,
-            "y": 3.4,
-            "z": 0.8
+            "x": -0.65,
+            "y": 2.244,
+            "z": -1.7325
           },
           "localOrientation": [
             -0.65,
@@ -4124,9 +4475,10 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         }
       ]
     },
@@ -4141,8 +4493,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 4.37
+            "y": 1.5984,
+            "z": 4.94
           },
           "localOrientation": [
             0,
@@ -4151,18 +4503,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.71
+            "x": 0.22,
+            "y": 1.6428,
+            "z": 1.9000000000000001
           },
           "localOrientation": [
             0,
@@ -4171,9 +4524,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.109,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -4188,8 +4560,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 4.968000000000001
+            "y": 2.376,
+            "z": 5.6160000000000005
           },
           "localOrientation": [
             0,
@@ -4198,18 +4570,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.944
+            "x": 0.22,
+            "y": 2.4419999999999997,
+            "z": 2.16
           },
           "localOrientation": [
             0,
@@ -4218,9 +4591,28 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 3.135,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
@@ -4245,6 +4637,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -4265,8 +4658,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -4286,8 +4679,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -4372,6 +4765,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -4392,8 +4786,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -4413,8 +4807,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -4485,12 +4879,12 @@
       "category": "sam",
       "hardpoints": [
         {
-          "id": "tube_01",
-          "name": "Canister Tube 1 (MIM-104)",
+          "id": "launcher_tube_01",
+          "name": "5P85 Tube 1 (48N6E2)",
           "localPosition": {
-            "x": 0.6,
-            "y": 2.8,
-            "z": 0.8
+            "x": 0.65,
+            "y": 3.23,
+            "z": -1.275
           },
           "localOrientation": [
             -0.65,
@@ -4499,17 +4893,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_02",
-          "name": "Canister Tube 2 (MIM-104)",
+          "id": "launcher_tube_02",
+          "name": "5P85 Tube 2 (48N6E2)",
           "localPosition": {
-            "x": -0.6,
-            "y": 2.8,
-            "z": 0.8
+            "x": -0.65,
+            "y": 3.23,
+            "z": -1.275
           },
           "localOrientation": [
             -0.65,
@@ -4518,17 +4913,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_03",
-          "name": "Canister Tube 3 (MIM-104)",
+          "id": "launcher_tube_03",
+          "name": "5P85 Tube 3 (48N6E2)",
           "localPosition": {
-            "x": 0.6,
-            "y": 3.4,
-            "z": 0.8
+            "x": 0.65,
+            "y": 3.23,
+            "z": -2.9749999999999996
           },
           "localOrientation": [
             -0.65,
@@ -4537,17 +4933,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_04",
-          "name": "Canister Tube 4 (MIM-104)",
+          "id": "launcher_tube_04",
+          "name": "5P85 Tube 4 (48N6E2)",
           "localPosition": {
-            "x": -0.6,
-            "y": 3.4,
-            "z": 0.8
+            "x": -0.65,
+            "y": 3.23,
+            "z": -2.9749999999999996
           },
           "localOrientation": [
             -0.65,
@@ -4556,14 +4953,15 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         }
       ]
     },
     "fighter": {
-      "modelId": "f-16",
+      "modelId": "fighter",
       "name": "F-16 Fighting Falcon",
       "force": "air",
       "category": "fighter",
@@ -4583,6 +4981,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "cannon",
             "cannon_auto"
           ],
           "maxWeight": 250
@@ -4601,8 +5000,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.05,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
           "maxWeight": 150
         },
@@ -4620,8 +5021,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.05,
           "allowedCategories": [
-            "aam_short"
+            "aam_short",
+            "air-to-air missile"
           ],
           "maxWeight": 150
         },
@@ -4639,8 +5042,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
+            "air-to-air missile",
             "bomb_medium",
             "rocket"
           ],
@@ -4660,8 +5065,10 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.12,
           "allowedCategories": [
             "aam_medium",
+            "air-to-air missile",
             "bomb_medium",
             "rocket"
           ],
@@ -4681,9 +5088,11 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.18,
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
+            "air-to-ground bomb",
             "rocket"
           ],
           "maxWeight": 1200
@@ -4691,7 +5100,7 @@
       ]
     },
     "bomber": {
-      "modelId": "b-52",
+      "modelId": "bomber",
       "name": "B-52H Stratofortress",
       "force": "air",
       "category": "bomber",
@@ -4713,14 +5122,14 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 9000
         },
         {
           "id": "hp_bay_mid",
-          "name": "Mid Internal Bomb Bay",
+          "name": "Center Internal Bomb Bay (CSRL Rotary Launcher)",
           "localPosition": {
             "x": 0,
             "y": -1.75,
@@ -4735,8 +5144,8 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 9000
         },
@@ -4757,8 +5166,8 @@
           "allowedCategories": [
             "bomb_heavy",
             "bomb_medium",
-            "bomb_light",
-            "cruise_missile"
+            "bomb",
+            "air-to-ground bomb"
           ],
           "maxWeight": 9000
         },
@@ -4776,11 +5185,13 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.25,
           "allowedCategories": [
             "bomb_heavy",
-            "cruise_missile"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 5000
+          "maxWeight": 4500
         },
         {
           "id": "hp_wing_r_in",
@@ -4796,16 +5207,18 @@
             0
           ],
           "mountType": "external_pylon",
+          "pylonHeight": 0.25,
           "allowedCategories": [
             "bomb_heavy",
-            "cruise_missile"
+            "bomb_medium",
+            "air-to-ground bomb"
           ],
-          "maxWeight": 5000
+          "maxWeight": 4500
         }
       ]
     },
     "tank": {
-      "modelId": "m1a2_abrams",
+      "modelId": "tank",
       "name": "M1A2 Abrams Main Battle Tank",
       "force": "land",
       "category": "tank",
@@ -4815,8 +5228,8 @@
           "name": "120mm/125mm Smoothbore Main Gun Muzzle",
           "localPosition": {
             "x": 0,
-            "y": 1.45,
-            "z": 4.508000000000001
+            "y": 1.7568,
+            "z": 5.096000000000001
           },
           "localOrientation": [
             0,
@@ -4825,18 +5238,19 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "shell_ap",
+            "tank_cannon",
+            "shell_apfsds",
             "shell_he"
           ],
-          "maxWeight": 2500
+          "maxWeight": 3500
         },
         {
-          "id": "gun_coax",
-          "name": "Coaxial Machine Gun (7.62mm)",
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
           "localPosition": {
-            "x": 0.25,
-            "y": 1.45,
-            "z": 1.764
+            "x": 0.22,
+            "y": 1.8055999999999999,
+            "z": 1.9600000000000002
           },
           "localOrientation": [
             0,
@@ -4845,109 +5259,132 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
-            "bullet_coax"
+            "coaxial_mg"
           ],
-          "maxWeight": 80
+          "maxWeight": 50
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "localPosition": {
+            "x": -0.45,
+            "y": 2.318,
+            "z": 0.1
+          },
+          "localOrientation": [
+            0,
+            0,
+            0
+          ],
+          "mountType": "turret",
+          "allowedCategories": [
+            "coaxial_mg"
+          ],
+          "maxWeight": 120
         }
       ]
     },
     "sam_long": {
-      "modelId": "s-400",
+      "modelId": "sam_long",
       "name": "S-400 Triumf TEL (5P85TE2)",
       "force": "air_defense",
       "category": "sam",
       "hardpoints": [
         {
-          "id": "tube_01",
-          "name": "VLS Canister 1 (48N6E2)",
+          "id": "launcher_tube_01",
+          "name": "5P85 Tube 1 (48N6E2)",
           "localPosition": {
             "x": 0.65,
-            "y": 4.2,
-            "z": -1.2
+            "y": 3.23,
+            "z": -2.025
           },
           "localOrientation": [
-            -1.5707963267948966,
+            -0.65,
             0,
             0
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_heavy"
+            "sam",
+            "sam_missile"
           ],
           "maxWeight": 2000
         },
         {
-          "id": "tube_02",
-          "name": "VLS Canister 2 (48N6E2)",
+          "id": "launcher_tube_02",
+          "name": "5P85 Tube 2 (48N6E2)",
           "localPosition": {
             "x": -0.65,
-            "y": 4.2,
-            "z": -1.2
+            "y": 3.23,
+            "z": -2.025
           },
           "localOrientation": [
-            -1.5707963267948966,
+            -0.65,
             0,
             0
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_heavy"
+            "sam",
+            "sam_missile"
           ],
           "maxWeight": 2000
         },
         {
-          "id": "tube_03",
-          "name": "VLS Canister 3 (48N6E2)",
+          "id": "launcher_tube_03",
+          "name": "5P85 Tube 3 (48N6E2)",
           "localPosition": {
             "x": 0.65,
-            "y": 4.2,
-            "z": -2.6
+            "y": 3.23,
+            "z": -4.725
           },
           "localOrientation": [
-            -1.5707963267948966,
+            -0.65,
             0,
             0
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_heavy"
+            "sam",
+            "sam_missile"
           ],
           "maxWeight": 2000
         },
         {
-          "id": "tube_04",
-          "name": "VLS Canister 4 (48N6E2)",
+          "id": "launcher_tube_04",
+          "name": "5P85 Tube 4 (48N6E2)",
           "localPosition": {
             "x": -0.65,
-            "y": 4.2,
-            "z": -2.6
+            "y": 3.23,
+            "z": -4.725
           },
           "localOrientation": [
-            -1.5707963267948966,
+            -0.65,
             0,
             0
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_heavy"
+            "sam",
+            "sam_missile"
           ],
           "maxWeight": 2000
         }
       ]
     },
     "sam_medium": {
-      "modelId": "patriot",
+      "modelId": "sam_medium",
       "name": "MIM-104 Patriot M901 TEL",
       "force": "air_defense",
       "category": "sam",
       "hardpoints": [
         {
-          "id": "tube_01",
-          "name": "Canister Tube 1 (MIM-104)",
+          "id": "launcher_tube_01",
+          "name": "M901 Canister 1 (MIM-104)",
           "localPosition": {
-            "x": 0.6,
-            "y": 2.8,
-            "z": 0.8
+            "x": 0.65,
+            "y": 3.06,
+            "z": -1.5
           },
           "localOrientation": [
             -0.65,
@@ -4956,17 +5393,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_02",
-          "name": "Canister Tube 2 (MIM-104)",
+          "id": "launcher_tube_02",
+          "name": "M901 Canister 2 (MIM-104)",
           "localPosition": {
-            "x": -0.6,
-            "y": 2.8,
-            "z": 0.8
+            "x": -0.65,
+            "y": 3.06,
+            "z": -1.5
           },
           "localOrientation": [
             -0.65,
@@ -4975,17 +5413,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_03",
-          "name": "Canister Tube 3 (MIM-104)",
+          "id": "launcher_tube_03",
+          "name": "M901 Canister 3 (MIM-104)",
           "localPosition": {
-            "x": 0.6,
-            "y": 3.4,
-            "z": 0.8
+            "x": 0.65,
+            "y": 3.06,
+            "z": -3.5
           },
           "localOrientation": [
             -0.65,
@@ -4994,17 +5433,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         },
         {
-          "id": "tube_04",
-          "name": "Canister Tube 4 (MIM-104)",
+          "id": "launcher_tube_04",
+          "name": "M901 Canister 4 (MIM-104)",
           "localPosition": {
-            "x": -0.6,
-            "y": 3.4,
-            "z": 0.8
+            "x": -0.65,
+            "y": 3.06,
+            "z": -3.5
           },
           "localOrientation": [
             -0.65,
@@ -5013,17 +5453,18 @@
           ],
           "mountType": "launcher_tube",
           "allowedCategories": [
-            "sam_medium"
+            "sam",
+            "sam_missile"
           ],
-          "maxWeight": 1000
+          "maxWeight": 2000
         }
       ]
     },
     "ship": {
-      "modelId": "arleigh_burke_destroyer",
-      "name": "Arleigh Burke Guided Missile Destroyer (DDG)",
+      "modelId": "ship",
+      "name": "Kirov-class Battlecruiser",
       "force": "sea",
-      "category": "ship",
+      "category": "cruiser",
       "hardpoints": [
         {
           "id": "turret_main",
@@ -5031,7 +5472,7 @@
           "localPosition": {
             "x": 0,
             "y": 6.5,
-            "z": 54.25
+            "z": 88.19999999999999
           },
           "localOrientation": [
             0,
@@ -5040,6 +5481,7 @@
           ],
           "mountType": "turret",
           "allowedCategories": [
+            "naval_gun",
             "shell_he"
           ],
           "maxWeight": 15000
@@ -5050,7 +5492,7 @@
           "localPosition": {
             "x": 2.8,
             "y": 5.8,
-            "z": 34.1
+            "z": 55.44
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -5060,8 +5502,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -5071,7 +5513,7 @@
           "localPosition": {
             "x": -2.8,
             "y": 5.8,
-            "z": 34.1
+            "z": 55.44
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -5081,8 +5523,8 @@
           "mountType": "vls_cell",
           "allowedCategories": [
             "cruise_missile",
-            "sam_heavy",
-            "anti_ship"
+            "anti_ship",
+            "sam_heavy"
           ],
           "maxWeight": 2000
         },
@@ -5090,9 +5532,9 @@
           "id": "deck_launcher_port",
           "name": "Midships Angled ASM Canisters Port",
           "localPosition": {
-            "x": 7.6,
+            "x": 10.83,
             "y": 7.2,
-            "z": -7.75
+            "z": -12.600000000000001
           },
           "localOrientation": [
             -0.45,
@@ -5109,9 +5551,9 @@
           "id": "deck_launcher_stbd",
           "name": "Midships Angled ASM Canisters Starboard",
           "localPosition": {
-            "x": -7.6,
+            "x": -10.83,
             "y": 7.2,
-            "z": -7.75
+            "z": -12.600000000000001
           },
           "localOrientation": [
             -0.45,
@@ -5130,7 +5572,7 @@
           "localPosition": {
             "x": 0,
             "y": 5.2,
-            "z": -43.400000000000006
+            "z": -70.56
           },
           "localOrientation": [
             -1.5707963267948966,

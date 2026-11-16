@@ -354,6 +354,14 @@ export class ModelAnimationManager {
           bay.proceduralBay.doorR.rotation.z = -openFactor * 1.35;
         }
       }
+
+      // Sync internal bay weapon visibility: weapons concealed inside fuselage until doors open
+      const isDoorOpen = Boolean(unit.bayDoorOpen || (unit.bayDoorFactor && unit.bayDoorFactor > 0.05));
+      mesh.traverse((node) => {
+        if (node.userData && node.userData.isInternalBay) {
+          node.visible = isDoorOpen;
+        }
+      });
     }
 
     // -------------------------------------------------------------------------
