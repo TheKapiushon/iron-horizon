@@ -431,6 +431,24 @@ export class Sea {
     if (color) this.uniforms.uSkyColor.value.copy(color);
   }
 
+  setWaterColors(colors = {}) {
+    if (!colors) return;
+    if (colors.deepColorHex !== undefined) this.uniforms.uDeepColor.value.setHex(colors.deepColorHex);
+    else if (colors.deepColor) this.uniforms.uDeepColor.value.copy(colors.deepColor);
+
+    if (colors.shallowColorHex !== undefined) this.uniforms.uShallowColor.value.setHex(colors.shallowColorHex);
+    else if (colors.shallowColor) this.uniforms.uShallowColor.value.copy(colors.shallowColor);
+
+    if (colors.turquoiseColorHex !== undefined) this.uniforms.uTurquoiseColor.value.setHex(colors.turquoiseColorHex);
+    else if (colors.turquoiseColor) this.uniforms.uTurquoiseColor.value.copy(colors.turquoiseColor);
+
+    if (colors.skyColorHex !== undefined) this.uniforms.uSkyColor.value.setHex(colors.skyColorHex);
+    else if (colors.skyColor) this.uniforms.uSkyColor.value.copy(colors.skyColor);
+
+    if (colors.foamColorHex !== undefined) this.uniforms.uFoamColor.value.setHex(colors.foamColorHex);
+    else if (colors.foamColor) this.uniforms.uFoamColor.value.copy(colors.foamColor);
+  }
+
   setWeather(weatherConfig) {
     if (!weatherConfig) return;
     if (weatherConfig.waveHeightMult !== undefined) {
@@ -441,6 +459,9 @@ export class Sea {
     }
     if (weatherConfig.rainStrength !== undefined) {
       this.uniforms.uRainStrength.value = weatherConfig.rainStrength;
+    }
+    if (weatherConfig.water) {
+      this.setWaterColors(weatherConfig.water);
     }
   }
 

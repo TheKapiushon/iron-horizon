@@ -215,10 +215,37 @@ export class AltitudeCues {
     this.windSpeed = weatherConfig.windSpeed !== undefined ? weatherConfig.windSpeed : 1.0;
     this.windDirection = weatherConfig.windDirection || [0.707, 0.707];
 
-    // Adjust deck opacity based on cloud cover
-    for (const mesh of this.deckMeshes) {
-      if (mesh.userData && mesh.material) {
-        mesh.material.opacity = mesh.userData.baseOpacity * Math.min(1.2, this.cloudCover * 1.6);
+    const isClear = Boolean(weatherConfig.sparseCloudsOnly || this.cloudCover <= 0.1);
+    const isPartly = (this.cloudCover > 0.1 && this.cloudCover <= 0.45);
+    const isStormy = (weatherConfig.id === 'storm' || weatherConfig.id === 'rain');
+
+    // Adjust deck visibility, opacity and color based on cloud cover & weather
+    for (let idx = 0; idx < this.deckMeshes.length; idx++) {
+      const mesh = this.deckMeshes[idx];
+      if (!mesh || !mesh.userData || !mesh.material) continue;
+
+      if (isClear) {
+        // Clear: only the lowest deck has a few sparse wisps, upper dense decks hidden
+        mesh.visible = (idx === 0);
+        mesh.material.opacity = Math.max(0.04, mesh.userData.baseOpacity * 0.18);
+        mesh.material.color.setHex(0xffffff);
+      } else if (isPartly) {
+        // Partly cloudy: low & mid decks active with crisp white cumulus
+        mesh.visible = (idx < 2);
+        mesh.material.opacity = mesh.userData.baseOpacity * 0.70;
+        mesh.material.color.setHex(0xf8fafc);
+      } else {
+        // Overcast / Rain / Fog / Storm: all decks visible
+        mesh.visible = true;
+        const opacMult = weatherConfig.cloudOpacityMult || 0.90;
+        mesh.material.opacity = Math.min(0.92, mesh.userData.baseOpacity * opacMult * 1.3);
+        if (isStormy) {
+          mesh.material.color.setHex(0x788490); // Dark stormy underbellies
+        } else if (weatherConfig.id === 'overcast') {
+          mesh.material.color.setHex(0xa8b4c0); // Cool overcast gray
+        } else {
+          mesh.material.color.setHex(0xe2e8f0);
+        }
       }
     }
   }

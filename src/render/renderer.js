@@ -19,6 +19,7 @@ import { ExplosionSystem } from './explosionSystem.js';
 import { getTerrainHeight, getWaterHeight, getActiveTerrainMap, getTerrainAt, setTerrainWeather } from '../core/terrain.js';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import mapsConfig from '../../data/maps.json' assert { type: 'json' };
+import { WEATHER_PRESETS, TIME_OF_DAY_PRESETS } from '../core/environmentConfig.js';
 
 // Install Three-Mesh-BVH accelerated raycasting extensions globally
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -491,38 +492,20 @@ export class GameRenderer {
    * Controls Time of Day (dawn, noon, dusk, night) and Weather (clear, overcast, light_fog, rain, storm).
    */
   setEnvironment(timeOfDayKey = 'noon', weatherKey = 'clear') {
-    this.currentTimeOfDay = timeOfDayKey;
-    this.currentWeather = weatherKey;
+    // Normalize aliases (e.g. 'light_fog' -> 'fog')
+    const normalizedWeather = (weatherKey === 'light_fog') ? 'fog' : (weatherKey || 'clear');
+    const normalizedTod = timeOfDayKey || 'noon';
 
-    const tod = (mapsConfig.timeOfDayPresets && mapsConfig.timeOfDayPresets[timeOfDayKey]) ||
-                mapsConfig.timeOfDayPresets?.noon || {
-                  sunOffset: { x: 65, y: 95, z: 45 },
-                  sunColor: '0xfff6dc',
-                  sunIntensity: 2.3,
-                  hemiSkyColor: '0x7bb4eb',
-                  hemiGroundColor: '0x273620',
-                  hemiIntensity: 0.70,
-                  fogColor: '0xa6c2dc',
-                  skyTurbidity: 6.5,
-                  skyRayleigh: 1.4,
-                  skyMieCoeff: 0.0035,
-                  skyMieG: 0.82,
-                  starsOpacity: 0.0,
-                  exposure: 1.05
-                };
+    this.currentTimeOfDay = normalizedTod;
+    this.currentWeather = normalizedWeather;
 
-    const weather = (mapsConfig.weatherPresets && mapsConfig.weatherPresets[weatherKey]) ||
-                    mapsConfig.weatherPresets?.clear || {
-                      sunIntensityMult: 1.0,
-                      fogDensityBase: 0.00035,
-                      waveHeightMult: 1.0,
-                      windSpeed: 1.0,
-                      windDirection: [0.707, 0.707],
-                      cloudCover: 0.35,
-                      rainStrength: 0.0,
-                      wetDarkening: 1.0,
-                      lightning: false
-                    };
+    const tod = (mapsConfig.timeOfDayPresets && mapsConfig.timeOfDayPresets[normalizedTod]) ||
+                TIME_OF_DAY_PRESETS[normalizedTod] ||
+                TIME_OF_DAY_PRESETS.noon;
+
+    const weather = (mapsConfig.weatherPresets && mapsConfig.weatherPresets[normalizedWeather]) ||
+                    WEATHER_PRESETS[normalizedWeather] ||
+                    WEATHER_PRESETS.clear;
 
     // 1. Sun light & soft directional shadows
     if (!this.sunOffset) this.sunOffset = new THREE.Vector3();
@@ -539,7 +522,7 @@ export class GameRenderer {
     if (this.hemiLight) {
       this.hemiLight.color.setHex(parseInt(tod.hemiSkyColor));
       this.hemiLight.groundColor.setHex(parseInt(tod.hemiGroundColor));
-      this.hemiLight.intensity = tod.hemiIntensity * Math.max(0.4, weather.sunIntensityMult);
+      this.hemiLight.intensity = tod.hemiIntensity * Math.max(0.35, (weather.hemiIntensityMult || weather.sunIntensityMult || 1.0));
     }
 
     // 3. ACES Filmic Tone Mapping Exposure
@@ -547,16 +530,21 @@ export class GameRenderer {
 
     // 4. Exponential Height Fog
     if (this.scene.fog) {
-      this.scene.fog.color.setHex(parseInt(tod.fogColor));
+      const fogHex = (weather.fogColorHex !== undefined) ? weather.fogColorHex : parseInt(tod.fogColor);
+      this.scene.fog.color.setHex(fogHex);
       const isGlb = (this.currentMapId === 'desert_outpost');
-      const densityScale = isGlb ? 1.0 : 4.0;
+      const densityScale = isGlb ? 1.0 : 2.5;
       this.scene.fog.density = weather.fogDensityBase * densityScale;
     }
 
     // 5. Preetham Sky Model, Sun Disk Glare, and Night Stars
     if (this.skyObject) {
-      if (this.skyObject.applyTimeOfDay) this.skyObject.applyTimeOfDay(tod);
-      const skySunPos = (timeOfDayKey === 'night')
+      if (this.skyObject.applyAtmosphere) {
+        this.skyObject.applyAtmosphere(tod, weather);
+      } else if (this.skyObject.applyTimeOfDay) {
+        this.skyObject.applyTimeOfDay(tod);
+      }
+      const skySunPos = (normalizedTod === 'night')
         ? new THREE.Vector3(this.sunOffset.x, -Math.abs(this.sunOffset.y) * 0.35, this.sunOffset.z)
         : this.sunOffset;
       if (this.skyObject.updateSun) this.skyObject.updateSun(skySunPos);
@@ -579,7 +567,7 @@ export class GameRenderer {
 
     // 9. Weather FX System (Rain particles, Thunder/Lightning, Audio)
     if (this.weatherSystem) {
-      this.weatherSystem.setWeather(weatherKey, weather);
+      this.weatherSystem.setWeather(normalizedWeather, weather);
       this.weatherSystem.setBaseAtmosphere(baseIntensity, this.scene.fog.color);
     }
 

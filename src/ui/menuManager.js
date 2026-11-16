@@ -10,6 +10,7 @@ import factionsConfig from '../../data/factions.json' assert { type: 'json' };
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 import weaponsConfig from '../../data/weapons.json' assert { type: 'json' };
 import mapsConfig from '../../data/maps.json' assert { type: 'json' };
+import { rollMatchEnvironment } from '../core/environmentConfig.js';
 
 /**
  * MenuManager - War Thunder-style Tactical UI and Multi-Screen Flow Manager.
@@ -35,8 +36,12 @@ export class MenuManager {
     this.playerFaction = 'usa';
     this.enemyFaction = 'russia';
     this.selectedMapId = 'desert_outpost';
-    this.selectedTimeOfDay = 'noon';
-    this.selectedWeather = 'clear';
+    this.selectedTimeOfDay = 'auto'; // 'auto' (random per match) or explicit preset key
+    this.selectedWeather = 'auto';     // 'auto' (weighted random per match) or explicit preset key
+    this.forcedWeather = null;        // Hook to force specific weather
+    this.forcedTimeOfDay = null;      // Hook to force specific time of day
+    this.activeMatchWeather = 'clear';
+    this.activeMatchTimeOfDay = 'noon';
     this.difficulty = 'medium';
     this.playerCount = 1;
 
@@ -163,17 +168,22 @@ export class MenuManager {
             <div class="setup-section-card">
               <h3 class="setup-section-heading" data-i18n="timeOfDayLabel">Time of Day</h3>
               <div class="selector-btn-group" id="setup-tod-group">
+                <button class="select-chip active" data-val="auto" data-i18n="todAuto">Random (Auto)</button>
                 <button class="select-chip" data-val="dawn" data-i18n="todDawn">Dawn</button>
-                <button class="select-chip active" data-val="noon" data-i18n="todNoon">Noon</button>
+                <button class="select-chip" data-val="morning" data-i18n="todMorning">Morning</button>
+                <button class="select-chip" data-val="noon" data-i18n="todNoon">Noon</button>
+                <button class="select-chip" data-val="afternoon" data-i18n="todAfternoon">Afternoon</button>
                 <button class="select-chip" data-val="dusk" data-i18n="todDusk">Dusk</button>
                 <button class="select-chip" data-val="night" data-i18n="todNight">Night</button>
               </div>
 
               <h3 class="setup-section-heading" style="margin-top: 14px;" data-i18n="weatherLabel">Weather</h3>
               <div class="selector-btn-group" id="setup-weather-group">
-                <button class="select-chip active" data-val="clear" data-i18n="weatherClear">Clear</button>
+                <button class="select-chip active" data-val="auto" data-i18n="weatherAuto">Random (Auto)</button>
+                <button class="select-chip" data-val="clear" data-i18n="weatherClear">Clear</button>
+                <button class="select-chip" data-val="partly_cloudy" data-i18n="weatherPartlyCloudy">Partly Cloudy</button>
                 <button class="select-chip" data-val="overcast" data-i18n="weatherOvercast">Overcast</button>
-                <button class="select-chip" data-val="light_fog" data-i18n="weatherFog">Light Fog</button>
+                <button class="select-chip" data-val="fog" data-i18n="weatherFog">Dense Fog</button>
                 <button class="select-chip" data-val="rain" data-i18n="weatherRain">Rain</button>
                 <button class="select-chip" data-val="storm" data-i18n="weatherStorm">Severe Storm</button>
               </div>
@@ -1664,12 +1674,33 @@ export class MenuManager {
     });
   }
 
+  setForcedEnvironment({ weather = null, timeOfDay = null } = {}) {
+    this.forcedWeather = weather;
+    this.forcedTimeOfDay = timeOfDay;
+    if (weather) {
+      this.selectedWeather = weather;
+      this._highlightChips('#setup-weather-group', weather);
+    }
+    if (timeOfDay) {
+      this.selectedTimeOfDay = timeOfDay;
+      this._highlightChips('#setup-tod-group', timeOfDay);
+    }
+  }
+
   startGame() {
     this.switchScreen('GAME');
     this.endScreenShown = false;
     if (this.modalPause) this.modalPause.classList.add('hidden');
     if (this.modalEnd) this.modalEnd.classList.add('hidden');
     if (this.spawnSelector) this.spawnSelector.hide();
+
+    // Resolve environment (weighted random per match unless forced by hook or selection)
+    const env = rollMatchEnvironment({
+      forceWeather: (this.forcedWeather || (this.selectedWeather !== 'auto' && this.selectedWeather !== 'random' ? this.selectedWeather : null)),
+      forceTimeOfDay: (this.forcedTimeOfDay || (this.selectedTimeOfDay !== 'auto' && this.selectedTimeOfDay !== 'random' ? this.selectedTimeOfDay : null))
+    });
+    this.activeMatchWeather = env.weather;
+    this.activeMatchTimeOfDay = env.timeOfDay;
 
     if (this.callbacks.onStartGame) {
       this.callbacks.onStartGame({
@@ -1683,8 +1714,8 @@ export class MenuManager {
         spawnPointId: this.selectedSpawnPointId,
         spawnMode: this.selectedSpawnMode,
         mapId: this.selectedMapId,
-        timeOfDay: this.selectedTimeOfDay,
-        weather: this.selectedWeather
+        timeOfDay: env.timeOfDay,
+        weather: env.weather
       });
     }
   }
@@ -1699,6 +1730,14 @@ export class MenuManager {
     if (this.modalDestroyed) this.modalDestroyed.classList.add('hidden');
     if (this.modalSettings) this.modalSettings.classList.add('hidden');
 
+    // Re-roll environment on match restart if set to auto/random
+    const env = rollMatchEnvironment({
+      forceWeather: (this.forcedWeather || (this.selectedWeather !== 'auto' && this.selectedWeather !== 'random' ? this.selectedWeather : null)),
+      forceTimeOfDay: (this.forcedTimeOfDay || (this.selectedTimeOfDay !== 'auto' && this.selectedTimeOfDay !== 'random' ? this.selectedTimeOfDay : null))
+    });
+    this.activeMatchWeather = env.weather;
+    this.activeMatchTimeOfDay = env.timeOfDay;
+
     if (this.callbacks.onRestart) {
       this.callbacks.onRestart({
         playerCount: this.playerCount,
@@ -1708,8 +1747,8 @@ export class MenuManager {
         enemyFaction: this.enemyFaction,
         loadout: this.currentLoadout,
         mapId: this.selectedMapId,
-        timeOfDay: this.selectedTimeOfDay,
-        weather: this.selectedWeather
+        timeOfDay: env.timeOfDay,
+        weather: env.weather
       });
     }
   }

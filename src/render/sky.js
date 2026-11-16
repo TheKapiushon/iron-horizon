@@ -187,6 +187,30 @@ export function createPhysicalSky(sunPosition) {
         starField.material.uniforms.uOpacity.value = todConfig.starsOpacity;
       }
     },
+    applyAtmosphere: (todConfig, weatherConfig) => {
+      const turbidity = (weatherConfig && weatherConfig.skyTurbidity !== undefined)
+        ? weatherConfig.skyTurbidity
+        : (todConfig?.skyTurbidity ?? 3.5);
+      const rayleigh = (weatherConfig && weatherConfig.skyRayleigh !== undefined)
+        ? weatherConfig.skyRayleigh
+        : (todConfig?.skyRayleigh ?? 2.0);
+      const mieCoeff = (weatherConfig && weatherConfig.skyMieCoeff !== undefined)
+        ? weatherConfig.skyMieCoeff
+        : (todConfig?.skyMieCoeff ?? 0.0035);
+      const mieG = (weatherConfig && weatherConfig.skyMieG !== undefined)
+        ? weatherConfig.skyMieG
+        : (todConfig?.skyMieG ?? 0.82);
+
+      uniforms['turbidity'].value = turbidity;
+      uniforms['rayleigh'].value = rayleigh;
+      uniforms['mieCoefficient'].value = mieCoeff;
+      uniforms['mieDirectionalG'].value = mieG;
+
+      if (todConfig && todConfig.starsOpacity !== undefined) {
+        const starsMult = (weatherConfig && weatherConfig.id && weatherConfig.id !== 'clear' && weatherConfig.id !== 'partly_cloudy') ? 0.15 : 1.0;
+        starField.material.uniforms.uOpacity.value = todConfig.starsOpacity * starsMult;
+      }
+    },
     update: (time, cameraPos) => {
       if (starField && starField.material.uniforms.uTime) {
         starField.material.uniforms.uTime.value = time;

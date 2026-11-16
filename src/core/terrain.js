@@ -225,10 +225,11 @@ export function setTerrainWeather(weatherConfig) {
   if (!weatherConfig) return;
   const key = weatherConfig.id || weatherConfig.presetKey || 'clear';
   let vis = 1.0;
-  if (key === 'overcast') vis = 0.90;
-  else if (key === 'rain') vis = 0.75;
-  else if (key === 'storm') vis = 0.55;
-  else if (key === 'light_fog' || key === 'fog') vis = 0.40;
+  if (key === 'partly_cloudy') vis = 0.95;
+  else if (key === 'overcast') vis = 0.85;
+  else if (key === 'rain') vis = 0.70;
+  else if (key === 'storm') vis = 0.50;
+  else if (key === 'light_fog' || key === 'fog') vis = 0.35;
 
   currentWeather = {
     presetKey: key,
