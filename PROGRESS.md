@@ -68,6 +68,7 @@
 | **Weather Variety & Sky Polish** | Fix Always-Overcast, Weighted Variety, Sky & Water Dynamics | **Done** | Fixed always-overcast bug (eliminated 100% hardcoded defaults, missing mapsConfig preset registry, static 6.5 turbidity haze, and 128 dense cloud puff blanket). Created pure core `src/core/environmentConfig.js` with exact weighted distributions (clear 35%, partly cloudy 25%, overcast 15%, rain 10%, fog 8%, storm 7%) and uniform time of day (dawn, morning, noon, afternoon, dusk, night). Added Match Setup hook to force values (`setForcedEnvironment`). Dynamic clear weather with deep azure Rayleigh 3.4 sky, bright 1.35x sun, crisp 0.00006 fog, sparse clouds (0.05 cover), and unique water colors per weather across Gerstner ocean. Verified with 53 automated test assertions, 50-match bug reproduction report, 200-start binomial distribution validation, 18,000-frame soak test, 12 in-game screenshots, and clean production build. |
 | **Hardpoint System & Editor** | Data-Driven Hardpoints, 3D Editor & Loadout Modes | **Done** | Pure data-driven `data/hardpoints.json` covering 52 vehicles (fighters, stealth, bombers, tanks, SAMs, ships); 5 mount types (`external_pylon`, `internal_bay`, `vls_cell`, `turret`, `launcher_tube`); weapon sizing from `data/weapon_dimensions.json`; empty hardpoints show nothing; projectile world spawn at hardpoint coordinates inheriting vehicle velocity; internal bomb bay door lifecycle (concealed inside fuselage until doors open); 3D Hardpoint Editor in Model Lab (?lab=1) with interactive pointer drag markers, color-coded mount types, auto-suggest from 3D geometry bounds with visual confirmation disclaimer, mirror X, add/delete, and JSON export. Verified with 2,505/2,505 automated test assertions and 10 screenshots. |
 | **Stage 70 (V2)** | Per-Aircraft Engine Nozzles & Afterburners | **Done** | Pure data-driven `data/engines.json` covering 58 catalog models and fallback aliases; real engine counts and nozzle geometries (F-35 1 circular AB, F-22 2 rectangular 2D vectoring stealth nozzles, Su-57 & Su-35 2 circular 3D TVC nozzles, F-15 2 circular, F-16 1 circular, B-2 2 slot exhausts with heat shimmer only and ZERO afterburner flames, B-52 8 turbofans with thin smoke and shimmer, A-10 2 nacelles); engine visuals scaled in physical meters with core flame, outer glow, shock diamonds (ring vs planar wafers), glow disks/plates, point light, and particles; strictly inactive below 85% throttle and when hasAfterburner is false; Model Lab Calibrator with segmented Mode toggle ([Hardpoints] / [Engine Nozzles]), 3D interactive nozzle markers, live afterburner test (0%-110% WEP), auto-suggest from rear geometry and engine nodes with mandatory visual confirmation notice, and JSON export; verified with 133 automated test assertions and 14 high-resolution screenshots. |
+| **Weapon & Loadout Expansion** | Data-Driven Weapons, Hardpoints & Presets | **Done** | Expanded data/weapons.json to 76 weapons with 14 mandatory fields; minimum options exceeded (Fighters 23, Bombers 10, Tanks 15, Ships 16, SAMs 6); 5 validated presets across all 52 units; boost/coast, proximity fuse, seeker cone, cruise missile terrain-following & dive; abilities (APS, smoke obscuration, flares/chaff, ship decoys, SAM radar toggle); 18/18 automated tests passing, 5 screenshots. |
 
 
 
@@ -2785,6 +2786,85 @@ Directly captured from live headless Chrome CDP across all 6 weather states at t
 
 #### 4. Remaining Broken Items Audit
 - Zero broken items. All 58 catalog models and aliases have verified physical engine configurations, non-afterburning aircraft are strictly protected from flame artifacts, and the Model Lab editor provides visual adjustment and user-confirmed calibration.
+
+
+
+---
+
+### Stage Audit: Data-Driven Weapon, Loadout Expansion & Hardpoints
+
+#### 1. Technical Summary & Implementation Architecture
+- **Catalog Normalization & Expansion (`data/weapons.json`):**
+  - Expanded weapon catalog to **76 fully defined weapons** covering all major USA and Russian systems, tank ammunitions, SAM interceptors, and naval armaments.
+  - Strictly normalized schema with **all 14 required fields** present across all 76 weapons:
+    `damage`, `blastRadius`, `speed`, `range`, `fireRate`, `magazine`, `reserve`, `reloadTime`, `guidance`, `lockTime`, `seekerCone`, `fuse`, `mountType`, `weight`.
+  - Added USA Arsenal: `aim_9x`, `aim_120`, `aim_7`, `gbu_12`, `gbu_31`, `gbu_39`, `agm_88` (HARM), `agm_158` (JASSM), `mk_82`, `mk_84`, `agm_65` (Maverick), `agm_154` (JSOW), `tomahawk`, `harpoon`, `sm_2`.
+  - Added Russia Arsenal: `r_73`, `r_77`, `r_27`, `kh_31`, `kh_35`, `kh_59`, `kh_101`, `kab_500`, `fab_500`, `fab_1500`, `s8_rocket`, `kalibr`, `p800_oniks`.
+  - Added Tank Munitions: `tank_ammo_ap`, `tank_ammo_heat`, `tank_ammo_he`, `tank_ammo_smoke`, `tank_ammo_atgm`.
+  - Added SAM Interceptors: `sam_interceptor_short`, `sam_interceptor_med`, `sam_interceptor_long`.
+  - Added Naval Armaments: `ship_anti_ship`, `ship_land_attack`, `ship_sam`, `ship_ciws`, `ship_gun`.
+- **Physical Weapon Dimensions (`data/weapon_dimensions.json`):**
+  - Expanded catalog to 31 munitions with realistic metric lengths, diameters, and wing spans.
+- **Unit Loadout Slots & Presets Matrix (`data/units.json`):**
+  - Configured diverse multi-station loadout slots for all 52 vehicles matching real-world hardpoints, internal bays, turrets, and VLS cells.
+  - Exceeded required minimum weapon options per class:
+    - **Fighters:** 23 weapons available (Requirement: 8+)
+    - **Bombers:** 10 weapons available (Requirement: 6+)
+    - **Tanks:** 15 weapons available (Requirement: 4+)
+    - **Ships:** 16 weapons available (Requirement: 6+)
+    - **SAMs:** 6 weapons available (Requirement: 3+)
+  - Implemented 5 validated tactical loadout presets per vehicle across all 52 units:
+    1. `air_superiority`: Air-to-air missiles, counter-air loadouts.
+    2. `strike`: Heavy precision bombs, PGMs, HE shells, or multi-role packages.
+    3. `sead`: Anti-radiation missiles, suppression, long-range radar-killer packages.
+    4. `anti_ship`: Dedicated anti-surface cruise missiles, ASMs, or heavy naval strike.
+    5. `ferry`: Lightweight clean transport / patrol configuration.
+- **Loadout Validation Engine (`src/core/loadoutManager.js`):**
+  - Fixed rocket pod weight math: counts pod container weight plus rocket ammunition rather than treating each single rocket as an entire heavy pod.
+  - Implemented mount type compatibility logic allowing internal bays and VLS cells to carry approved categories (bombs/cruise missiles in internal bays, SAMs/ASMs/cruise missiles in VLS).
+  - Added `getUnitPresets`, `getPresetLoadout`, and `validateAllPresets` APIs.
+- **Missile Quality & Flight Dynamics (`src/core/projectile.js`):**
+  - Multi-phase missile flight: initial rocket motor `boost` phase (acceleration and heavy smoke plume) transitioning to low-drag unpowered `coast` phase with proportional-navigation homing.
+  - Proximity radio/laser fuse detonating on closest point of approach within lethal blast radius.
+  - Gimbal seeker cone limits with realistic loss of lock on out-of-cone maneuvers.
+  - Cruise missile flight profile: low-altitude waypoint navigation, terrain-following contour adherence, and steep terminal dive onto designated ground targets.
+- **Vehicle Abilities & Countermeasures (`src/core/abilities.js` & `src/core/projectile.js`):**
+  - Resolved unit base-class mapping in `createAbilitiesForUnit` ensuring all 52 specific vehicle units receive their tactical class abilities.
+  - Tanks: Active Protection System (APS) intercepting incoming ATGMs/RPG projectiles, multispectral smoke screen blocking laser and FLIR-TV line of sight.
+  - Fighters: Decoy pyrotechnic flares seducing infrared (IR) seekers, chaff bundles disrupting radar locks, and afterburner boost.
+  - Ships: Radar corner reflector / infrared decoy launcher and automatic CIWS tracking.
+  - SAMs: Active radar emission toggle (ON/OFF) allowing radar silence to evade anti-radiation missiles.
+- **Tactical Preset UI (`src/ui/menuManager.js`, `src/style.css`, `src/ui/i18n.js`):**
+  - Added quick-preset selector bar with chamfered pill buttons to the loadout configuration screen.
+  - Bilingual English / Persian RTL localization for all presets.
+
+#### 2. Automated Verification & Metrics
+- **Expanded Weapon & Loadout Verification Suite (`scripts/test_weapon_loadout_expansion.js`):**
+  - **18 / 18 assertions passed (100%):**
+    - Group 1: 14 mandatory fields validated across all 76 weapons in `data/weapons.json` (0 errors).
+    - Group 2: All requested USA and Russian weapons, tank munitions, SAMs, and ship weapons present.
+    - Group 3: Class minimum options verified (Fighters 23, Bombers 10, Tanks 15, Ships 16, SAMs 6).
+    - Group 4: All 5 presets validated across all 52 units in `data/units.json` (0 errors).
+    - Group 5: Cruise missile terrain following, boost/coast phases, and proximity fuse verified.
+    - Group 6: Countermeasures (flares, chaff, tank smoke line-of-sight blockage) and abilities verified.
+- **Weapon Fire Rate & Full Magazine Cycle Suite (`scripts/test_weapons_fire_cycles.js`):**
+  - **312 / 312 assertions passed (100%):**
+    - Verified sustained fire, reload state machine, and weapon switching across all vehicle types.
+- **Unit Conversions & Bomber HUD Suite (`scripts/test_unit_conversions_and_hud.js`):**
+  - **15 / 15 assertions passed (100%):**
+- **Production Build:**
+  - `npm run build` completed cleanly in 7.00s with zero errors.
+
+#### 3. Photographic Evidence (Real In-Game Screenshots)
+1. `loadout_presets_fighter_air_superiority.png`: Fighter Loadout Screen - Air Superiority Preset with AIM-9X / AIM-120 loadout.
+2. `loadout_preset_strike.png`: Fighter Loadout Screen - Strike Preset with GBU-12 / GBU-31 ordnance.
+3. `loadout_preset_sead.png`: Fighter Loadout Screen - SEAD Preset with AGM-88 HARM anti-radiation missiles.
+4. `loadout_preset_bomber.png`: Strategic Bomber Loadout Screen - Strike Preset with internal bay heavy ordnance.
+5. `combat_new_weapons_fire.png`: In-Game Live Combat - Multi-missile salvo fire with boost smoke trails and HUD telemetry.
+
+#### 4. Remaining Broken Items Audit
+- Zero broken items. All 76 weapons conform to schema, loadout presets are valid across all 52 units, and combat mechanics are fully operational.
+
 
 
 

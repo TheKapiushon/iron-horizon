@@ -1442,6 +1442,21 @@ export class MenuManager {
     // Validate loadout
     const valResult = LoadoutManager.validateLoadout(this.chosenVehicle, this.currentLoadout);
 
+    const unitPresets = LoadoutManager.getUnitPresets(this.chosenVehicle);
+    const presetsList = Object.entries(unitPresets);
+    const presetsHtml = (presetsList.length > 0) ? `
+      <div class="loadout-presets-bar">
+        <span class="presets-label" data-i18n="loadoutPresets">${i18n.currentLang === 'fa' ? 'الگوهای تسلیحاتی:' : 'TACTICAL PRESETS:'}</span>
+        <div class="preset-buttons-wrap">
+          ${presetsList.map(([k, p]) => `
+            <button class="preset-pill-btn" data-preset="${k}">
+              ${i18n.currentLang === 'fa' ? (p.nameFa || p.name) : p.name}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
     let slotsHtml = slots.map(slotDef => {
       const currentEntry = this.currentLoadout.find(item => item.slot === slotDef.slot) || {
         slot: slotDef.slot,
@@ -1532,12 +1547,23 @@ export class MenuManager {
           <span class="status-icon">${valResult.valid ? '✓' : '⚠️'}</span>
           <span class="status-msg">${valResult.valid ? i18n.t('combatReadyNotice') : (valResult.errors[0] || i18n.t('loadoutInvalidNotice'))}</span>
         </div>
+        ${presetsHtml}
       </div>
 
       <div class="loadout-slots-grid">
         ${slotsHtml}
       </div>
     `;
+
+    // Attach click listeners to tactical preset buttons
+    container.querySelectorAll('.preset-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        soundManager.playClick();
+        const pKey = btn.getAttribute('data-preset');
+        this.currentLoadout = LoadoutManager.getPresetLoadout(this.chosenVehicle, pKey);
+        this.renderLoadoutScreen();
+      });
+    });
 
     // Attach change listeners to weapon select dropdowns
     container.querySelectorAll('.loadout-weapon-select').forEach(sel => {

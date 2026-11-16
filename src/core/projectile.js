@@ -437,6 +437,12 @@ export class Projectile {
             const halfConeRad = ((this.seekerCone || 60) * 0.5) * (Math.PI / 180);
             const angle = Math.acos(Math.max(-1, Math.min(1, dot)));
 
+            // Laser & FLIR-TV Smoke Obscuration Check
+            if ((this.guidance === 'laser' || this.guidance === 'FLIR-TV') && gameState.isLineOfSightBlocked && gameState.isLineOfSightBlocked(this.position, target.position)) {
+              this.guidance = 'none'; // Laser designator beam obscured by aerosol smoke
+              this.lossOfLock = true;
+            }
+
             const isInitialPitchover = (this.category === 'SAM' || this.isVls || this.initialVelocitySet || this.projectileType === 'bomb' || this.category === 'guided bomb') && this.lifetime < 1.5;
             if (angle > halfConeRad && !isInitialPitchover) {
               // Target maneuvered outside seeker cone -> Loss of Lock

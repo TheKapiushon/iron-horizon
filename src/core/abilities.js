@@ -348,7 +348,11 @@ export class AbilityInstance {
  * @returns {AbilityInstance[]}
  */
 export function createAbilitiesForUnit(unit) {
-  const type = unit.type || 'fighter';
+  const isAirDefense = (unit.baseClass === 'sam_long' || unit.baseClass === 'sam_medium' || (unit.id && (unit.id.includes('sam') || unit.id.includes('s-400') || unit.id.includes('patriot') || unit.id.includes('pantsir') || unit.id.includes('avenger') || unit.id.includes('shorad'))));
+  const baseClass = isAirDefense 
+    ? (unit.id && (unit.id.includes('long') || unit.id.includes('s-400')) ? 'sam_long' : 'sam_medium')
+    : (unit.baseClass || (unit.domain === 'air' ? (unit.cruiseAltitude >= 90 ? 'bomber' : 'fighter') : (unit.domain === 'sea' ? 'ship' : 'tank')));
+  const type = baseClass || unit.type || 'fighter';
   const abilities = [];
 
   switch (type) {
@@ -358,9 +362,11 @@ export function createAbilitiesForUnit(unit) {
       abilities.push(new AbilityInstance(ABILITY_DEFINITIONS.tank_thermal_zoom, unit));
       break;
     case 'fighter':
-    case 'bomber':
       abilities.push(new AbilityInstance(ABILITY_DEFINITIONS.fighter_flares_chaff, unit));
       abilities.push(new AbilityInstance(ABILITY_DEFINITIONS.fighter_afterburner, unit));
+      break;
+    case 'bomber':
+      abilities.push(new AbilityInstance(ABILITY_DEFINITIONS.fighter_flares_chaff, unit));
       break;
     case 'sam_long':
     case 'sam_medium':

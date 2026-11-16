@@ -12,7 +12,7 @@
       "length": 2.9,
       "diameter": 0.127,
       "span": 0.45,
-      "scale": 1.0
+      "scale": 1
     },
     "aim120": {
       "id": "aim120",
@@ -21,7 +21,7 @@
       "length": 3.7,
       "diameter": 0.178,
       "span": 0.53,
-      "scale": 1.0
+      "scale": 1
     },
     "gbu12": {
       "id": "gbu12",
@@ -30,7 +30,7 @@
       "length": 3.3,
       "diameter": 0.27,
       "span": 0.46,
-      "scale": 1.0
+      "scale": 1
     },
     "gbu31": {
       "id": "gbu31",
@@ -39,7 +39,7 @@
       "length": 3.8,
       "diameter": 0.45,
       "span": 0.64,
-      "scale": 1.0
+      "scale": 1
     },
     "mk82": {
       "id": "mk82",
@@ -48,7 +48,7 @@
       "length": 2.2,
       "diameter": 0.27,
       "span": 0.38,
-      "scale": 1.0
+      "scale": 1
     },
     "mk84": {
       "id": "mk84",
@@ -57,16 +57,16 @@
       "length": 3.8,
       "diameter": 0.46,
       "span": 0.64,
-      "scale": 1.0
+      "scale": 1
     },
     "hydra70": {
       "id": "hydra70",
       "name": "Hydra 70 19-Tube Rocket Pod",
       "type": "rocket_pod",
       "length": 2.2,
-      "diameter": 0.40,
-      "span": 0.40,
-      "scale": 1.0
+      "diameter": 0.4,
+      "span": 0.4,
+      "scale": 1
     },
     "tomahawk": {
       "id": "tomahawk",
@@ -75,7 +75,7 @@
       "length": 5.6,
       "diameter": 0.52,
       "span": 2.67,
-      "scale": 1.0
+      "scale": 1
     },
     "harpoon": {
       "id": "harpoon",
@@ -84,7 +84,7 @@
       "length": 4.6,
       "diameter": 0.34,
       "span": 0.91,
-      "scale": 1.0
+      "scale": 1
     },
     "r73": {
       "id": "r73",
@@ -93,16 +93,16 @@
       "length": 2.9,
       "diameter": 0.17,
       "span": 0.51,
-      "scale": 1.0
+      "scale": 1
     },
     "r77": {
       "id": "r77",
       "name": "R-77 (AA-12 Adder)",
       "type": "aam_med",
       "length": 3.6,
-      "diameter": 0.20,
-      "span": 0.70,
-      "scale": 1.0
+      "diameter": 0.2,
+      "span": 0.7,
+      "scale": 1
     },
     "fab250": {
       "id": "fab250",
@@ -111,16 +111,16 @@
       "length": 2.1,
       "diameter": 0.28,
       "span": 0.35,
-      "scale": 1.0
+      "scale": 1
     },
     "fab500": {
       "id": "fab500",
       "name": "FAB-500",
       "type": "bomb_dumb",
-      "length": 3.0,
-      "diameter": 0.40,
-      "span": 0.50,
-      "scale": 1.0
+      "length": 3,
+      "diameter": 0.4,
+      "span": 0.5,
+      "scale": 1
     },
     "b8m1": {
       "id": "b8m1",
@@ -129,7 +129,160 @@
       "length": 2.15,
       "diameter": 0.52,
       "span": 0.52,
-      "scale": 1.0
+      "scale": 1
+    },
+    "aim7": {
+      "id": "aim7",
+      "name": "AIM-7 Sparrow",
+      "type": "aam_med",
+      "length": 3.66,
+      "diameter": 0.203,
+      "span": 1.02,
+      "scale": 1
+    },
+    "gbu39": {
+      "id": "gbu39",
+      "name": "GBU-39 SDB",
+      "type": "bomb_guided",
+      "length": 1.8,
+      "diameter": 0.19,
+      "span": 1.61,
+      "scale": 1
+    },
+    "agm88": {
+      "id": "agm88",
+      "name": "AGM-88 HARM",
+      "type": "arm",
+      "length": 4.17,
+      "diameter": 0.254,
+      "span": 1.13,
+      "scale": 1
+    },
+    "agm158": {
+      "id": "agm158",
+      "name": "AGM-158 JASSM",
+      "type": "cruise_missile",
+      "length": 4.27,
+      "diameter": 0.55,
+      "span": 2.7,
+      "scale": 1
+    },
+    "agm65": {
+      "id": "agm65",
+      "name": "AGM-65 Maverick",
+      "type": "agm",
+      "length": 2.49,
+      "diameter": 0.305,
+      "span": 0.72,
+      "scale": 1
+    },
+    "agm154": {
+      "id": "agm154",
+      "name": "AGM-154 JSOW",
+      "type": "bomb_guided",
+      "length": 4.06,
+      "diameter": 0.33,
+      "span": 2.69,
+      "scale": 1
+    },
+    "sm2": {
+      "id": "sm2",
+      "name": "RIM-66 SM-2",
+      "type": "sam",
+      "length": 4.72,
+      "diameter": 0.34,
+      "span": 1.08,
+      "scale": 1
+    },
+    "r27": {
+      "id": "r27",
+      "name": "R-27 (AA-10 Alamo)",
+      "type": "aam_med",
+      "length": 4.78,
+      "diameter": 0.26,
+      "span": 0.97,
+      "scale": 1
+    },
+    "kh31": {
+      "id": "kh31",
+      "name": "Kh-31 Krypton",
+      "type": "arm",
+      "length": 4.7,
+      "diameter": 0.36,
+      "span": 1.15,
+      "scale": 1
+    },
+    "kh35": {
+      "id": "kh35",
+      "name": "Kh-35 Uran",
+      "type": "anti_ship_missile",
+      "length": 4.4,
+      "diameter": 0.42,
+      "span": 1.33,
+      "scale": 1
+    },
+    "kh59": {
+      "id": "kh59",
+      "name": "Kh-59 Ovod",
+      "type": "agm",
+      "length": 5.37,
+      "diameter": 0.38,
+      "span": 1.3,
+      "scale": 1
+    },
+    "kh101": {
+      "id": "kh101",
+      "name": "Kh-101 Cruise",
+      "type": "cruise_missile",
+      "length": 7.45,
+      "diameter": 0.74,
+      "span": 3,
+      "scale": 1
+    },
+    "kab500": {
+      "id": "kab500",
+      "name": "KAB-500Kr",
+      "type": "bomb_guided",
+      "length": 3.05,
+      "diameter": 0.4,
+      "span": 0.85,
+      "scale": 1
+    },
+    "fab1500": {
+      "id": "fab1500",
+      "name": "FAB-1500",
+      "type": "bomb_dumb",
+      "length": 4.5,
+      "diameter": 0.63,
+      "span": 0.82,
+      "scale": 1
+    },
+    "s8": {
+      "id": "s8",
+      "name": "S-8 Rocket Pod",
+      "type": "rocket_pod",
+      "length": 2.1,
+      "diameter": 0.35,
+      "span": 0.35,
+      "scale": 1
+    },
+    "kalibr": {
+      "id": "kalibr",
+      "name": "3M-54 Kalibr",
+      "type": "cruise_missile",
+      "length": 6.2,
+      "diameter": 0.53,
+      "span": 2.5,
+      "scale": 1
+    },
+    "p800_oniks": {
+      "id": "p800_oniks",
+      "name": "P-800 Oniks",
+      "type": "anti_ship_missile",
+      "length": 8.9,
+      "diameter": 0.7,
+      "span": 1.7,
+      "scale": 1
     }
   }
 }

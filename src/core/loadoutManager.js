@@ -86,6 +86,10 @@ export class LoadoutManager {
       if (wpn.category === 'cannon' || wpn.category === 'MG' || wpn.category === 'CIWS') {
         const ammoWeight = (wpn.ammoWeight || 0.25) * count;
         totalWeight += unitWeight + ammoWeight;
+      } else if (wpn.category === 'rocket') {
+        const podCount = Math.max(1, Math.ceil(count / (wpn.magazineSize || 20)));
+        const rocketAmmoWeight = (wpn.ammoWeight || 4.0) * count;
+        totalWeight += (unitWeight * podCount) + rocketAmmoWeight;
       } else {
         totalWeight += unitWeight * count;
       }
@@ -170,10 +174,24 @@ export class LoadoutManager {
       }
 
       // Check mountType compatibility if specified
-      if (slotDef.mountType && wpn.mountType && slotDef.mountType !== wpn.mountType) {
-        // Internal bay can only take internal bay weapons, VLS only VLS
-        if ((slotDef.mountType === 'internal bay' && wpn.mountType !== 'internal bay') ||
-            (slotDef.mountType === 'VLS' && wpn.mountType !== 'VLS')) {
+      if (slotDef.mountType && wpn.mountType) {
+        const slotMount = slotDef.mountType.toLowerCase();
+        const wpnMount = wpn.mountType.toLowerCase();
+        
+        let compatible = (slotMount === wpnMount) || wpnMount.includes(slotMount) || slotMount.includes(wpnMount);
+        if (!compatible) {
+          if (slotMount === 'internal bay') {
+            compatible = wpn.category === 'free-fall bomb' || wpn.category === 'guided bomb' || wpn.category === 'land-attack cruise missile';
+          } else if (slotMount === 'vls') {
+            compatible = wpn.category === 'VLS' || wpn.category === 'SAM' || wpn.category === 'land-attack cruise missile' || wpn.category === 'anti-ship missile';
+          } else if (slotMount === 'external pylon') {
+            compatible = wpnMount !== 'internal bay' || wpn.category === 'free-fall bomb' || wpn.category === 'guided bomb' || wpn.category === 'air-to-air missile' || wpn.category === 'anti-radiation missile' || wpn.category === 'anti-ship missile' || wpn.category === 'rocket' || wpn.category === 'air-to-ground missile';
+          } else if (slotMount === 'turret' || slotMount === 'launcher tube') {
+            compatible = wpn.category === 'cannon' || wpn.category === 'MG' || wpn.category === 'CIWS' || wpn.category === 'SAM' || wpn.category === 'anti-tank missile' || wpn.type === 'smoke';
+          }
+        }
+
+        if (!compatible) {
           errors.push(`Mount type mismatch for slot ${item.slot}: requires "${slotDef.mountType}" but weapon is "${wpn.mountType}".`);
         }
       }
@@ -224,5 +242,55 @@ export class LoadoutManager {
     }
 
     return eligible;
+  }
+
+  /**
+   * Get presets available for a unit type
+   * @param {string} unitType
+   * @returns {Object<string, Object>}
+   */
+  static getUnitPresets(unitType) {
+    const unit = (unitsConfig.units || {})[unitType];
+    if (!unit) return {};
+    if (unit.presets && Object.keys(unit.presets).length > 0) {
+      return JSON.parse(JSON.stringify(unit.presets));
+    }
+    if (unit.baseClass && unit.baseClass !== unitType) {
+      return this.getUnitPresets(unit.baseClass);
+    }
+    return {};
+  }
+
+  /**
+   * Get loadout array for a specific preset
+   * @param {string} unitType
+   * @param {string} presetKey
+   * @returns {Array<Object>}
+   */
+  static getPresetLoadout(unitType, presetKey) {
+    const presets = this.getUnitPresets(unitType);
+    if (presets && presets[presetKey] && Array.isArray(presets[presetKey].loadout)) {
+      return JSON.parse(JSON.stringify(presets[presetKey].loadout));
+    }
+    return this.getDefaultLoadout(unitType);
+  }
+
+  /**
+   * Validate all presets defined on a unit
+   * @param {string} unitType
+   * @returns {{ allValid: boolean, results: Object<string, Object> }}
+   */
+  static validateAllPresets(unitType) {
+    const presets = this.getUnitPresets(unitType);
+    const results = {};
+    let allValid = true;
+
+    for (const [key, preset] of Object.entries(presets)) {
+      const res = this.validateLoadout(unitType, preset.loadout);
+      results[key] = res;
+      if (!res.valid) allValid = false;
+    }
+
+    return { allValid, results };
   }
 }

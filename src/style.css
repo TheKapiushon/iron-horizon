@@ -3264,6 +3264,61 @@ html[dir="rtl"] .loadout-validation-banner {
   color: #f87171;
 }
 
+.loadout-presets-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--military-border);
+  border-radius: 2px;
+  margin-top: 10px;
+}
+
+.presets-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html[dir="rtl"] .presets-label {
+  font-family: var(--font-persian);
+  letter-spacing: normal;
+}
+
+.preset-buttons-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-pill-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--military-border);
+  color: var(--text-main);
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s ease-in-out;
+}
+
+html[dir="rtl"] .preset-pill-btn {
+  font-family: var(--font-persian);
+  letter-spacing: normal;
+}
+
+.preset-pill-btn:hover {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan-bright);
+}
+
 .loadout-slots-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
