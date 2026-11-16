@@ -143,34 +143,66 @@
             },
             "structures": [
               {
-                "id": "struct_isl_p_radar",
-                "name": "Early Warning Radar Tower",
-                "nameFa": "دکل رادار هشدار زودهنگام",
+                "id": "struct_procedural_island_p_radar",
+                "name": "Airbase EW Radar Tower",
+                "nameFa": "دکل رادار هشدار هوایی آلفا",
                 "type": "radar",
                 "position": {
-                  "x": -15,
-                  "y": 6,
-                  "z": 12
+                  "x": -25,
+                  "y": 7.2,
+                  "z": 30
                 },
-                "hp": 250,
-                "maxHp": 250,
+                "hp": 350,
+                "maxHp": 350,
                 "points": 50,
                 "isCapturable": false,
                 "isDestroyed": false
               },
               {
-                "id": "struct_isl_p_depot",
-                "name": "Fuel Storage Bunkers",
-                "nameFa": "مخازن سوخت جزیره",
-                "type": "depot",
+                "id": "struct_procedural_island_p_sam",
+                "name": "Airfield Defense SAM Battery",
+                "nameFa": "سامانه موشکی پدافند فرودگاه",
+                "type": "sam",
                 "position": {
-                  "x": 15,
-                  "y": 5.5,
-                  "z": 12
+                  "x": 28,
+                  "y": 6.2,
+                  "z": -35
                 },
                 "hp": 300,
                 "maxHp": 300,
                 "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_p_fuel",
+                "name": "Aviation Fuel Storage Depot",
+                "nameFa": "مخزن سوخت هوانوردی و مهمات",
+                "type": "depot",
+                "position": {
+                  "x": -40,
+                  "y": 5.7,
+                  "z": 10
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_p_hangar",
+                "name": "Aircraft Maintenance Hangar",
+                "nameFa": "آشیانه تعمیرات و نگهداری جنگنده",
+                "type": "hangar",
+                "position": {
+                  "x": 45,
+                  "y": 5.2,
+                  "z": 25
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -210,19 +242,35 @@
             },
             "structures": [
               {
-                "id": "struct_isl_p_hq",
-                "name": "Command Post Bunker",
-                "nameFa": "سنگر فرماندهی مقر اصلی",
+                "id": "struct_procedural_island_p_hq",
+                "name": "Forward Command Bunker HQ",
+                "nameFa": "پناهگاه فرماندهی تاکتیکی پیشرو",
                 "type": "bunker",
                 "position": {
-                  "x": 8,
+                  "x": -5,
                   "y": 5.5,
-                  "z": 22
+                  "z": -5
+                },
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
+                "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_p_gdepot",
+                "name": "Armor Logistics & Ammo Depot",
+                "nameFa": "انبار آماد و مهمات زرهی",
+                "type": "depot",
+                "position": {
+                  "x": 32,
+                  "y": 5,
+                  "z": 33
                 },
                 "hp": 400,
                 "maxHp": 400,
-                "points": 80,
-                "isCapturable": true,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -260,17 +308,33 @@
             },
             "structures": [
               {
-                "id": "struct_isl_p_pier",
-                "name": "Lagoon Dock Pier",
-                "nameFa": "اسکله بارگیری دریایی",
-                "type": "pier",
+                "id": "struct_procedural_island_p_nradar",
+                "name": "Coastal Surveillance Radar",
+                "nameFa": "رادار پایش و مراقبت ساحلی",
+                "type": "radar",
                 "position": {
-                  "x": -72,
-                  "y": 1.5,
-                  "z": -35
+                  "x": -105,
+                  "y": 4,
+                  "z": -60
                 },
                 "hp": 350,
                 "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_p_pier",
+                "name": "Deepwater Naval Mooring Pier",
+                "nameFa": "اسکله بارگیری و سوخت‌رسانی ناوشکن",
+                "type": "pier",
+                "position": {
+                  "x": -70,
+                  "y": 1,
+                  "z": -25
+                },
+                "hp": 450,
+                "maxHp": 450,
                 "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
@@ -339,18 +403,66 @@
             },
             "structures": [
               {
-                "id": "struct_isl_e_radar",
-                "name": "Hostile Island Radar",
-                "nameFa": "رادار جزیره‌ای متخاصم",
+                "id": "struct_procedural_island_e_radar",
+                "name": "Hostile EW Radar Array",
+                "nameFa": "رادار هشدار زودهنگام متخاصم",
                 "type": "radar",
                 "position": {
-                  "x": 45,
-                  "y": 7.5,
-                  "z": -52
+                  "x": 65,
+                  "y": 8.8,
+                  "z": -70
                 },
-                "hp": 250,
-                "maxHp": 250,
+                "hp": 350,
+                "maxHp": 350,
                 "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_e_sam",
+                "name": "Hostile Airfield SAM Site",
+                "nameFa": "سایت پدافند موشکی هوایی دشمن",
+                "type": "sam",
+                "position": {
+                  "x": 12,
+                  "y": 7.8,
+                  "z": -5
+                },
+                "hp": 300,
+                "maxHp": 300,
+                "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_e_fuel",
+                "name": "Enemy Jet Fuel Depots",
+                "nameFa": "انبار سوخت جت و تجهیزات متخاصم",
+                "type": "depot",
+                "position": {
+                  "x": 80,
+                  "y": 7.3,
+                  "z": -50
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_e_hangar",
+                "name": "Hostile Flight Line Hangar",
+                "nameFa": "آشیانه تسلیحات پروازی دشمن",
+                "type": "hangar",
+                "position": {
+                  "x": -5,
+                  "y": 6.8,
+                  "z": -65
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -390,19 +502,35 @@
             },
             "structures": [
               {
-                "id": "struct_isl_e_hq",
-                "name": "Hostile Bunker HQ",
-                "nameFa": "سنگر فرماندهی متخاصم",
+                "id": "struct_procedural_island_e_hq",
+                "name": "Enemy Tactical Command Post",
+                "nameFa": "پست فرماندهی و ستاد دشمن",
                 "type": "bunker",
                 "position": {
-                  "x": 50,
+                  "x": 60,
                   "y": 7.5,
-                  "z": -18
+                  "z": -5
+                },
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
+                "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_e_gdepot",
+                "name": "Enemy Munitions Staging Depot",
+                "nameFa": "زاغه مهمات و لجستیک دشمن",
+                "type": "depot",
+                "position": {
+                  "x": 23,
+                  "y": 7,
+                  "z": -43
                 },
                 "hp": 400,
                 "maxHp": 400,
-                "points": 80,
-                "isCapturable": true,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -440,17 +568,33 @@
             },
             "structures": [
               {
-                "id": "struct_isl_e_pier",
-                "name": "Hostile Harbor Pier",
-                "nameFa": "اسکله بندری متخاصم",
-                "type": "pier",
+                "id": "struct_procedural_island_e_nradar",
+                "name": "Hostile Coastal Radar Tower",
+                "nameFa": "دکل رادار ساحلی متخاصم",
+                "type": "radar",
                 "position": {
-                  "x": 72,
-                  "y": 1.5,
-                  "z": 55
+                  "x": 100,
+                  "y": 4,
+                  "z": 85
                 },
                 "hp": 350,
                 "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_procedural_island_e_pier",
+                "name": "Hostile Naval Docking Pier",
+                "nameFa": "اسکله پهلوگیری ناوگان متخاصم",
+                "type": "pier",
+                "position": {
+                  "x": 65,
+                  "y": 1,
+                  "z": 50
+                },
+                "hp": 450,
+                "maxHp": 450,
                 "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
@@ -507,7 +651,23 @@
             "label": "Central Strategic Sector"
           }
         ]
-      }
+      },
+      "environment": "tropical_atoll",
+      "environmentFa": "آب‌سنگ استوایی",
+      "envIcon": "🌴",
+      "supportedVehicles": [
+        "fighter",
+        "bomber",
+        "tank",
+        "sam_medium",
+        "sam_long",
+        "ship"
+      ],
+      "supportedDomains": [
+        "air",
+        "land",
+        "sea"
+      ]
     },
     {
       "id": "desert_outpost",
@@ -666,14 +826,14 @@
             },
             "structures": [
               {
-                "id": "struct_sinai_p_radar",
-                "name": "Early Warning Radar Tower",
-                "nameFa": "دکل رادار هشدار زودهنگام",
+                "id": "struct_desert_outpost_p_radar",
+                "name": "Airbase EW Radar Tower",
+                "nameFa": "دکل رادار هشدار هوایی آلفا",
                 "type": "radar",
                 "position": {
-                  "x": -450,
+                  "x": -445,
                   "y": 44,
-                  "z": 160
+                  "z": 150
                 },
                 "hp": 350,
                 "maxHp": 350,
@@ -682,14 +842,14 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_p_sam",
-                "name": "Airfield Point-Defense SAM",
-                "nameFa": "سامانه پدافند موشکی دفاع پایگاه",
+                "id": "struct_desert_outpost_p_sam",
+                "name": "Airfield Defense SAM Battery",
+                "nameFa": "سامانه موشکی پدافند فرودگاه",
                 "type": "sam",
                 "position": {
-                  "x": -390,
+                  "x": -392,
                   "y": 43,
-                  "z": 80
+                  "z": 85
                 },
                 "hp": 300,
                 "maxHp": 300,
@@ -698,14 +858,14 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_p_fuel",
-                "name": "Aviation Fuel Storage Tank",
-                "nameFa": "مخزن سوخت هوانوردی",
+                "id": "struct_desert_outpost_p_fuel",
+                "name": "Aviation Fuel Storage Depot",
+                "nameFa": "مخزن سوخت هوانوردی و مهمات",
                 "type": "depot",
                 "position": {
-                  "x": -480,
+                  "x": -460,
                   "y": 42.5,
-                  "z": 150
+                  "z": 130
                 },
                 "hp": 400,
                 "maxHp": 400,
@@ -714,14 +874,14 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_p_hangar",
-                "name": "Primary Maintenance Hangar",
-                "nameFa": "آشیانه اصلی تعمیر و نگهداری جنگنده",
+                "id": "struct_desert_outpost_p_hangar",
+                "name": "Aircraft Maintenance Hangar",
+                "nameFa": "آشیانه تعمیرات و نگهداری جنگنده",
                 "type": "hangar",
                 "position": {
-                  "x": -360,
+                  "x": -375,
                   "y": 42,
-                  "z": 155
+                  "z": 145
                 },
                 "hp": 500,
                 "maxHp": 500,
@@ -765,14 +925,14 @@
             },
             "structures": [
               {
-                "id": "struct_sinai_p_hq",
-                "name": "Tactical Operations Command Post",
-                "nameFa": "مقر فرماندهی عملیات تاکتیکی",
+                "id": "struct_desert_outpost_p_hq",
+                "name": "Forward Command Bunker HQ",
+                "nameFa": "پناهگاه فرماندهی تاکتیکی پیشرو",
                 "type": "bunker",
                 "position": {
                   "x": -315,
                   "y": 42,
-                  "z": -45
+                  "z": -40
                 },
                 "hp": 600,
                 "maxHp": 600,
@@ -781,17 +941,17 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_p_gdepot",
-                "name": "Munitions & Repair Depot",
-                "nameFa": "انبار مهمات و تعمیرگاه زرهی",
+                "id": "struct_desert_outpost_p_gdepot",
+                "name": "Armor Logistics & Ammo Depot",
+                "nameFa": "انبار آماد و مهمات زرهی",
                 "type": "depot",
                 "position": {
-                  "x": -275,
-                  "y": 41,
-                  "z": -10
+                  "x": -278,
+                  "y": 41.5,
+                  "z": -2
                 },
-                "hp": 450,
-                "maxHp": 450,
+                "hp": 400,
+                "maxHp": 400,
                 "points": 70,
                 "isCapturable": false,
                 "isDestroyed": false
@@ -831,14 +991,14 @@
             },
             "structures": [
               {
-                "id": "struct_sinai_p_nradar",
+                "id": "struct_desert_outpost_p_nradar",
                 "name": "Coastal Surveillance Radar",
-                "nameFa": "سایت رادار نظارت ساحلی و سطحی",
+                "nameFa": "رادار پایش و مراقبت ساحلی",
                 "type": "radar",
                 "position": {
-                  "x": 230,
-                  "y": 8,
-                  "z": 490
+                  "x": 260,
+                  "y": 4,
+                  "z": 500
                 },
                 "hp": 350,
                 "maxHp": 350,
@@ -847,18 +1007,18 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_p_pier",
-                "name": "Naval Refueling Berth Pier",
-                "nameFa": "اسکله سوخت‌رسانی و تسلیح ناوگان",
+                "id": "struct_desert_outpost_p_pier",
+                "name": "Deepwater Naval Mooring Pier",
+                "nameFa": "اسکله بارگیری و سوخت‌رسانی ناوشکن",
                 "type": "pier",
                 "position": {
-                  "x": 250,
-                  "y": 2,
-                  "z": 510
+                  "x": 295,
+                  "y": 1,
+                  "z": 535
                 },
-                "hp": 500,
-                "maxHp": 500,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -926,14 +1086,14 @@
             },
             "structures": [
               {
-                "id": "struct_sinai_e_radar",
-                "name": "Hostile Early Warning Radar",
-                "nameFa": "رادار پیش‌اخطار متخاصم",
+                "id": "struct_desert_outpost_e_radar",
+                "name": "Hostile EW Radar Array",
+                "nameFa": "رادار هشدار زودهنگام متخاصم",
                 "type": "radar",
                 "position": {
-                  "x": 380,
+                  "x": 375,
                   "y": 33,
-                  "z": -190
+                  "z": -180
                 },
                 "hp": 350,
                 "maxHp": 350,
@@ -942,14 +1102,14 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_e_sam",
-                "name": "Airbase Defense SAM Battery",
-                "nameFa": "سامانه پدافند موشکی پایگاه هوایی متخاصم",
+                "id": "struct_desert_outpost_e_sam",
+                "name": "Hostile Airfield SAM Site",
+                "nameFa": "سایت پدافند موشکی هوایی دشمن",
                 "type": "sam",
                 "position": {
-                  "x": 320,
+                  "x": 322,
                   "y": 32,
-                  "z": -110
+                  "z": -115
                 },
                 "hp": 300,
                 "maxHp": 300,
@@ -958,14 +1118,14 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_e_fuel",
-                "name": "Hostile Jet Fuel Depot",
-                "nameFa": "مخازن سوخت جت متخاصم",
+                "id": "struct_desert_outpost_e_fuel",
+                "name": "Enemy Jet Fuel Depots",
+                "nameFa": "انبار سوخت جت و تجهیزات متخاصم",
                 "type": "depot",
                 "position": {
-                  "x": 410,
+                  "x": 390,
                   "y": 31.5,
-                  "z": -180
+                  "z": -160
                 },
                 "hp": 400,
                 "maxHp": 400,
@@ -974,14 +1134,14 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_e_hangar",
-                "name": "Hostile Main Hangar",
-                "nameFa": "آشیانه اصلی هواپیماهای متخاصم",
+                "id": "struct_desert_outpost_e_hangar",
+                "name": "Hostile Flight Line Hangar",
+                "nameFa": "آشیانه تسلیحات پروازی دشمن",
                 "type": "hangar",
                 "position": {
-                  "x": 290,
+                  "x": 305,
                   "y": 31,
-                  "z": -185
+                  "z": -175
                 },
                 "hp": 500,
                 "maxHp": 500,
@@ -1025,14 +1185,14 @@
             },
             "structures": [
               {
-                "id": "struct_sinai_e_hq",
-                "name": "Hostile Command Post Bunker",
-                "nameFa": "سنگر فرماندهی متخاصم",
+                "id": "struct_desert_outpost_e_hq",
+                "name": "Enemy Tactical Command Post",
+                "nameFa": "پست فرماندهی و ستاد دشمن",
                 "type": "bunker",
                 "position": {
                   "x": 235,
-                  "y": 32,
-                  "z": -25
+                  "y": 31.5,
+                  "z": -30
                 },
                 "hp": 600,
                 "maxHp": 600,
@@ -1041,17 +1201,17 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_e_gdepot",
-                "name": "Hostile Munitions Storage",
-                "nameFa": "انبار تسلیحات زرهی متخاصم",
+                "id": "struct_desert_outpost_e_gdepot",
+                "name": "Enemy Munitions Staging Depot",
+                "nameFa": "زاغه مهمات و لجستیک دشمن",
                 "type": "depot",
                 "position": {
-                  "x": 195,
-                  "y": 30.5,
-                  "z": -65
+                  "x": 198,
+                  "y": 31,
+                  "z": -68
                 },
-                "hp": 450,
-                "maxHp": 450,
+                "hp": 400,
+                "maxHp": 400,
                 "points": 70,
                 "isCapturable": false,
                 "isDestroyed": false
@@ -1091,14 +1251,14 @@
             },
             "structures": [
               {
-                "id": "struct_sinai_e_nradar",
-                "name": "Hostile Coastal Radar",
-                "nameFa": "رادار ساحلی متخاصم",
+                "id": "struct_desert_outpost_e_nradar",
+                "name": "Hostile Coastal Radar Tower",
+                "nameFa": "دکل رادار ساحلی متخاصم",
                 "type": "radar",
                 "position": {
-                  "x": 570,
-                  "y": 7,
-                  "z": 430
+                  "x": 640,
+                  "y": 4,
+                  "z": 480
                 },
                 "hp": 350,
                 "maxHp": 350,
@@ -1107,18 +1267,18 @@
                 "isDestroyed": false
               },
               {
-                "id": "struct_sinai_e_pier",
-                "name": "Hostile Harbor Fuel Berth",
-                "nameFa": "اسکله سوخت‌رسانی بندری متخاصم",
+                "id": "struct_desert_outpost_e_pier",
+                "name": "Hostile Naval Docking Pier",
+                "nameFa": "اسکله پهلوگیری ناوگان متخاصم",
                 "type": "pier",
                 "position": {
-                  "x": 590,
-                  "y": 2,
-                  "z": 450
+                  "x": 605,
+                  "y": 1,
+                  "z": 445
                 },
-                "hp": 500,
-                "maxHp": 500,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -1174,7 +1334,23 @@
             "label": "Central Strategic Sector"
           }
         ]
-      }
+      },
+      "environment": "desert_mountains",
+      "environmentFa": "رشته‌کوه‌های کویری و خلیج",
+      "envIcon": "🏜️",
+      "supportedVehicles": [
+        "fighter",
+        "bomber",
+        "tank",
+        "sam_medium",
+        "sam_long",
+        "ship"
+      ],
+      "supportedDomains": [
+        "air",
+        "land",
+        "sea"
+      ]
     },
     {
       "id": "industrial_airbase",
@@ -1321,13 +1497,29 @@
             "structures": [
               {
                 "id": "struct_industrial_airbase_p_radar",
-                "name": "Airbase Radar Tower",
-                "nameFa": "دکل رادار پایگاه هوایی",
+                "name": "Airbase EW Radar Tower",
+                "nameFa": "دکل رادار هشدار هوایی آلفا",
                 "type": "radar",
                 "position": {
-                  "x": -402.5,
-                  "y": 8,
-                  "z": -194.5
+                  "x": -407.5,
+                  "y": 14.2,
+                  "z": -182.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_industrial_airbase_p_sam",
+                "name": "Airfield Defense SAM Battery",
+                "nameFa": "سامانه موشکی پدافند فرودگاه",
+                "type": "sam",
+                "position": {
+                  "x": -354.5,
+                  "y": 13.2,
+                  "z": -247.5
                 },
                 "hp": 300,
                 "maxHp": 300,
@@ -1337,17 +1529,33 @@
               },
               {
                 "id": "struct_industrial_airbase_p_fuel",
-                "name": "Fuel Depot Storage",
-                "nameFa": "مخازن سوخت پایگاه",
+                "name": "Aviation Fuel Storage Depot",
+                "nameFa": "مخزن سوخت هوانوردی و مهمات",
                 "type": "depot",
                 "position": {
-                  "x": -362.5,
-                  "y": 7,
-                  "z": -194.5
+                  "x": -422.5,
+                  "y": 12.7,
+                  "z": -202.5
                 },
-                "hp": 350,
-                "maxHp": 350,
-                "points": 70,
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_industrial_airbase_p_hangar",
+                "name": "Aircraft Maintenance Hangar",
+                "nameFa": "آشیانه تعمیرات و نگهداری جنگنده",
+                "type": "hangar",
+                "position": {
+                  "x": -337.5,
+                  "y": 12.2,
+                  "z": -187.5
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -1388,18 +1596,34 @@
             "structures": [
               {
                 "id": "struct_industrial_airbase_p_hq",
-                "name": "Forward Command Bunker",
-                "nameFa": "سنگر فرماندهی پیشرو",
+                "name": "Forward Command Bunker HQ",
+                "nameFa": "پناهگاه فرماندهی تاکتیکی پیشرو",
                 "type": "bunker",
                 "position": {
-                  "x": -289.5,
-                  "y": 6,
-                  "z": -117.5
+                  "x": -312.5,
+                  "y": 12.5,
+                  "z": -147.5
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_industrial_airbase_p_gdepot",
+                "name": "Armor Logistics & Ammo Depot",
+                "nameFa": "انبار آماد و مهمات زرهی",
+                "type": "depot",
+                "position": {
+                  "x": -275.5,
+                  "y": 12,
+                  "z": -109.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -1437,18 +1661,34 @@
             },
             "structures": [
               {
+                "id": "struct_industrial_airbase_p_nradar",
+                "name": "Coastal Surveillance Radar",
+                "nameFa": "رادار پایش و مراقبت ساحلی",
+                "type": "radar",
+                "position": {
+                  "x": -615,
+                  "y": -21,
+                  "z": -445
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_industrial_airbase_p_pier",
-                "name": "Naval Quay",
-                "nameFa": "اسکله بارگیری ناو جنگی",
+                "name": "Deepwater Naval Mooring Pier",
+                "nameFa": "اسکله بارگیری و سوخت‌رسانی ناوشکن",
                 "type": "pier",
                 "position": {
-                  "x": -552.5,
-                  "y": -23.5,
-                  "z": -382.5
+                  "x": -580,
+                  "y": -24,
+                  "z": -410
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -1517,17 +1757,65 @@
             "structures": [
               {
                 "id": "struct_industrial_airbase_e_radar",
-                "name": "Hostile Airbase Radar",
-                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "name": "Hostile EW Radar Array",
+                "nameFa": "رادار هشدار زودهنگام متخاصم",
                 "type": "radar",
                 "position": {
-                  "x": 402.5,
-                  "y": 8,
-                  "z": 194.5
+                  "x": 407.5,
+                  "y": 14.2,
+                  "z": 182.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_industrial_airbase_e_sam",
+                "name": "Hostile Airfield SAM Site",
+                "nameFa": "سایت پدافند موشکی هوایی دشمن",
+                "type": "sam",
+                "position": {
+                  "x": 354.5,
+                  "y": 13.2,
+                  "z": 247.5
                 },
                 "hp": 300,
                 "maxHp": 300,
                 "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_industrial_airbase_e_fuel",
+                "name": "Enemy Jet Fuel Depots",
+                "nameFa": "انبار سوخت جت و تجهیزات متخاصم",
+                "type": "depot",
+                "position": {
+                  "x": 422.5,
+                  "y": 12.7,
+                  "z": 202.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_industrial_airbase_e_hangar",
+                "name": "Hostile Flight Line Hangar",
+                "nameFa": "آشیانه تسلیحات پروازی دشمن",
+                "type": "hangar",
+                "position": {
+                  "x": 337.5,
+                  "y": 12.2,
+                  "z": 187.5
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -1568,18 +1856,34 @@
             "structures": [
               {
                 "id": "struct_industrial_airbase_e_hq",
-                "name": "Hostile Command Bunker",
-                "nameFa": "سنگر فرماندهی متخاصم",
+                "name": "Enemy Tactical Command Post",
+                "nameFa": "پست فرماندهی و ستاد دشمن",
                 "type": "bunker",
                 "position": {
-                  "x": 289.5,
-                  "y": 6,
-                  "z": 117.5
+                  "x": 312.5,
+                  "y": 12.5,
+                  "z": 147.5
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_industrial_airbase_e_gdepot",
+                "name": "Enemy Munitions Staging Depot",
+                "nameFa": "زاغه مهمات و لجستیک دشمن",
+                "type": "depot",
+                "position": {
+                  "x": 275.5,
+                  "y": 12,
+                  "z": 109.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -1617,18 +1921,34 @@
             },
             "structures": [
               {
+                "id": "struct_industrial_airbase_e_nradar",
+                "name": "Hostile Coastal Radar Tower",
+                "nameFa": "دکل رادار ساحلی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 615,
+                  "y": -21,
+                  "z": 445
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_industrial_airbase_e_pier",
-                "name": "Hostile Naval Pier",
-                "nameFa": "اسکله بارگیری متخاصم",
+                "name": "Hostile Naval Docking Pier",
+                "nameFa": "اسکله پهلوگیری ناوگان متخاصم",
                 "type": "pier",
                 "position": {
-                  "x": 552.5,
-                  "y": -23.5,
-                  "z": 382.5
+                  "x": 580,
+                  "y": -24,
+                  "z": 410
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -1684,7 +2004,23 @@
         ]
       },
       "weatherPreset": "overcast",
-      "defaultTimeOfDay": "noon"
+      "defaultTimeOfDay": "noon",
+      "environment": "industrial_coast",
+      "environmentFa": "منطقه صنعتی ساحلی",
+      "envIcon": "🏭",
+      "supportedVehicles": [
+        "fighter",
+        "bomber",
+        "tank",
+        "sam_medium",
+        "sam_long",
+        "ship"
+      ],
+      "supportedDomains": [
+        "air",
+        "land",
+        "sea"
+      ]
     },
     {
       "id": "fortress_island",
@@ -1831,13 +2167,29 @@
             "structures": [
               {
                 "id": "struct_fortress_island_p_radar",
-                "name": "Airbase Radar Tower",
-                "nameFa": "دکل رادار پایگاه هوایی",
+                "name": "Airbase EW Radar Tower",
+                "nameFa": "دکل رادار هشدار هوایی آلفا",
                 "type": "radar",
                 "position": {
-                  "x": -447.5,
-                  "y": 8,
-                  "z": -219.5
+                  "x": -452.5,
+                  "y": 7.2,
+                  "z": -207.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_fortress_island_p_sam",
+                "name": "Airfield Defense SAM Battery",
+                "nameFa": "سامانه موشکی پدافند فرودگاه",
+                "type": "sam",
+                "position": {
+                  "x": -399.5,
+                  "y": 6.2,
+                  "z": -272.5
                 },
                 "hp": 300,
                 "maxHp": 300,
@@ -1847,17 +2199,33 @@
               },
               {
                 "id": "struct_fortress_island_p_fuel",
-                "name": "Fuel Depot Storage",
-                "nameFa": "مخازن سوخت پایگاه",
+                "name": "Aviation Fuel Storage Depot",
+                "nameFa": "مخزن سوخت هوانوردی و مهمات",
                 "type": "depot",
                 "position": {
-                  "x": -407.5,
-                  "y": 7,
-                  "z": -219.5
+                  "x": -467.5,
+                  "y": 5.7,
+                  "z": -227.5
                 },
-                "hp": 350,
-                "maxHp": 350,
-                "points": 70,
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_fortress_island_p_hangar",
+                "name": "Aircraft Maintenance Hangar",
+                "nameFa": "آشیانه تعمیرات و نگهداری جنگنده",
+                "type": "hangar",
+                "position": {
+                  "x": -382.5,
+                  "y": 5.2,
+                  "z": -212.5
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -1898,18 +2266,34 @@
             "structures": [
               {
                 "id": "struct_fortress_island_p_hq",
-                "name": "Forward Command Bunker",
-                "nameFa": "سنگر فرماندهی پیشرو",
+                "name": "Forward Command Bunker HQ",
+                "nameFa": "پناهگاه فرماندهی تاکتیکی پیشرو",
                 "type": "bunker",
                 "position": {
-                  "x": -324.5,
-                  "y": 6,
-                  "z": -132.5
+                  "x": -347.5,
+                  "y": 5.5,
+                  "z": -162.5
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_fortress_island_p_gdepot",
+                "name": "Armor Logistics & Ammo Depot",
+                "nameFa": "انبار آماد و مهمات زرهی",
+                "type": "depot",
+                "position": {
+                  "x": -310.5,
+                  "y": 5,
+                  "z": -124.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -1947,18 +2331,34 @@
             },
             "structures": [
               {
+                "id": "struct_fortress_island_p_nradar",
+                "name": "Coastal Surveillance Radar",
+                "nameFa": "رادار پایش و مراقبت ساحلی",
+                "type": "radar",
+                "position": {
+                  "x": -685,
+                  "y": 4,
+                  "z": -495
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_fortress_island_p_pier",
-                "name": "Naval Quay",
-                "nameFa": "اسکله بارگیری ناو جنگی",
+                "name": "Deepwater Naval Mooring Pier",
+                "nameFa": "اسکله بارگیری و سوخت‌رسانی ناوشکن",
                 "type": "pier",
                 "position": {
-                  "x": -617.5,
-                  "y": 1.5,
-                  "z": -427.5
+                  "x": -650,
+                  "y": 1,
+                  "z": -460
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -2027,17 +2427,65 @@
             "structures": [
               {
                 "id": "struct_fortress_island_e_radar",
-                "name": "Hostile Airbase Radar",
-                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "name": "Hostile EW Radar Array",
+                "nameFa": "رادار هشدار زودهنگام متخاصم",
                 "type": "radar",
                 "position": {
-                  "x": 447.5,
-                  "y": 8,
-                  "z": 219.5
+                  "x": 452.5,
+                  "y": 7.2,
+                  "z": 207.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_fortress_island_e_sam",
+                "name": "Hostile Airfield SAM Site",
+                "nameFa": "سایت پدافند موشکی هوایی دشمن",
+                "type": "sam",
+                "position": {
+                  "x": 399.5,
+                  "y": 6.2,
+                  "z": 272.5
                 },
                 "hp": 300,
                 "maxHp": 300,
                 "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_fortress_island_e_fuel",
+                "name": "Enemy Jet Fuel Depots",
+                "nameFa": "انبار سوخت جت و تجهیزات متخاصم",
+                "type": "depot",
+                "position": {
+                  "x": 467.5,
+                  "y": 5.7,
+                  "z": 227.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_fortress_island_e_hangar",
+                "name": "Hostile Flight Line Hangar",
+                "nameFa": "آشیانه تسلیحات پروازی دشمن",
+                "type": "hangar",
+                "position": {
+                  "x": 382.5,
+                  "y": 5.2,
+                  "z": 212.5
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -2078,18 +2526,34 @@
             "structures": [
               {
                 "id": "struct_fortress_island_e_hq",
-                "name": "Hostile Command Bunker",
-                "nameFa": "سنگر فرماندهی متخاصم",
+                "name": "Enemy Tactical Command Post",
+                "nameFa": "پست فرماندهی و ستاد دشمن",
                 "type": "bunker",
                 "position": {
-                  "x": 324.5,
-                  "y": 6,
-                  "z": 132.5
+                  "x": 347.5,
+                  "y": 5.5,
+                  "z": 162.5
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_fortress_island_e_gdepot",
+                "name": "Enemy Munitions Staging Depot",
+                "nameFa": "زاغه مهمات و لجستیک دشمن",
+                "type": "depot",
+                "position": {
+                  "x": 310.5,
+                  "y": 5,
+                  "z": 124.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -2127,18 +2591,34 @@
             },
             "structures": [
               {
+                "id": "struct_fortress_island_e_nradar",
+                "name": "Hostile Coastal Radar Tower",
+                "nameFa": "دکل رادار ساحلی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 685,
+                  "y": 4,
+                  "z": 495
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_fortress_island_e_pier",
-                "name": "Hostile Naval Pier",
-                "nameFa": "اسکله بارگیری متخاصم",
+                "name": "Hostile Naval Docking Pier",
+                "nameFa": "اسکله پهلوگیری ناوگان متخاصم",
                 "type": "pier",
                 "position": {
-                  "x": 617.5,
-                  "y": 1.5,
-                  "z": 427.5
+                  "x": 650,
+                  "y": 1,
+                  "z": 460
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -2194,7 +2674,23 @@
         ]
       },
       "weatherPreset": "storm",
-      "defaultTimeOfDay": "dusk"
+      "defaultTimeOfDay": "dusk",
+      "environment": "volcanic_fortress",
+      "environmentFa": "دژ جزیره‌ای آتشفشانی",
+      "envIcon": "🌋",
+      "supportedVehicles": [
+        "fighter",
+        "bomber",
+        "tank",
+        "sam_medium",
+        "sam_long",
+        "ship"
+      ],
+      "supportedDomains": [
+        "air",
+        "land",
+        "sea"
+      ]
     },
     {
       "id": "golden_city",
@@ -2341,13 +2837,29 @@
             "structures": [
               {
                 "id": "struct_golden_city_p_radar",
-                "name": "Airbase Radar Tower",
-                "nameFa": "دکل رادار پایگاه هوایی",
+                "name": "Airbase EW Radar Tower",
+                "nameFa": "دکل رادار هشدار هوایی آلفا",
                 "type": "radar",
                 "position": {
-                  "x": -425,
-                  "y": 8,
-                  "z": -207
+                  "x": -430,
+                  "y": 7.2,
+                  "z": -195
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_golden_city_p_sam",
+                "name": "Airfield Defense SAM Battery",
+                "nameFa": "سامانه موشکی پدافند فرودگاه",
+                "type": "sam",
+                "position": {
+                  "x": -377,
+                  "y": 6.2,
+                  "z": -260
                 },
                 "hp": 300,
                 "maxHp": 300,
@@ -2357,17 +2869,33 @@
               },
               {
                 "id": "struct_golden_city_p_fuel",
-                "name": "Fuel Depot Storage",
-                "nameFa": "مخازن سوخت پایگاه",
+                "name": "Aviation Fuel Storage Depot",
+                "nameFa": "مخزن سوخت هوانوردی و مهمات",
                 "type": "depot",
                 "position": {
-                  "x": -385,
-                  "y": 7,
-                  "z": -207
+                  "x": -445,
+                  "y": 5.7,
+                  "z": -215
                 },
-                "hp": 350,
-                "maxHp": 350,
-                "points": 70,
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_golden_city_p_hangar",
+                "name": "Aircraft Maintenance Hangar",
+                "nameFa": "آشیانه تعمیرات و نگهداری جنگنده",
+                "type": "hangar",
+                "position": {
+                  "x": -360,
+                  "y": 5.2,
+                  "z": -200
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -2408,18 +2936,34 @@
             "structures": [
               {
                 "id": "struct_golden_city_p_hq",
-                "name": "Forward Command Bunker",
-                "nameFa": "سنگر فرماندهی پیشرو",
+                "name": "Forward Command Bunker HQ",
+                "nameFa": "پناهگاه فرماندهی تاکتیکی پیشرو",
                 "type": "bunker",
                 "position": {
-                  "x": -307,
-                  "y": 6,
-                  "z": -125
+                  "x": -330,
+                  "y": 5.5,
+                  "z": -155
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_golden_city_p_gdepot",
+                "name": "Armor Logistics & Ammo Depot",
+                "nameFa": "انبار آماد و مهمات زرهی",
+                "type": "depot",
+                "position": {
+                  "x": -293,
+                  "y": 5,
+                  "z": -117
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -2457,18 +3001,34 @@
             },
             "structures": [
               {
+                "id": "struct_golden_city_p_nradar",
+                "name": "Coastal Surveillance Radar",
+                "nameFa": "رادار پایش و مراقبت ساحلی",
+                "type": "radar",
+                "position": {
+                  "x": -650,
+                  "y": 4,
+                  "z": -470
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_golden_city_p_pier",
-                "name": "Naval Quay",
-                "nameFa": "اسکله بارگیری ناو جنگی",
+                "name": "Deepwater Naval Mooring Pier",
+                "nameFa": "اسکله بارگیری و سوخت‌رسانی ناوشکن",
                 "type": "pier",
                 "position": {
-                  "x": -585,
-                  "y": 1.5,
-                  "z": -405
+                  "x": -615,
+                  "y": 1,
+                  "z": -435
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -2537,17 +3097,65 @@
             "structures": [
               {
                 "id": "struct_golden_city_e_radar",
-                "name": "Hostile Airbase Radar",
-                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "name": "Hostile EW Radar Array",
+                "nameFa": "رادار هشدار زودهنگام متخاصم",
                 "type": "radar",
                 "position": {
-                  "x": 425,
-                  "y": 8,
-                  "z": 207
+                  "x": 430,
+                  "y": 7.2,
+                  "z": 195
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_golden_city_e_sam",
+                "name": "Hostile Airfield SAM Site",
+                "nameFa": "سایت پدافند موشکی هوایی دشمن",
+                "type": "sam",
+                "position": {
+                  "x": 377,
+                  "y": 6.2,
+                  "z": 260
                 },
                 "hp": 300,
                 "maxHp": 300,
                 "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_golden_city_e_fuel",
+                "name": "Enemy Jet Fuel Depots",
+                "nameFa": "انبار سوخت جت و تجهیزات متخاصم",
+                "type": "depot",
+                "position": {
+                  "x": 445,
+                  "y": 5.7,
+                  "z": 215
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_golden_city_e_hangar",
+                "name": "Hostile Flight Line Hangar",
+                "nameFa": "آشیانه تسلیحات پروازی دشمن",
+                "type": "hangar",
+                "position": {
+                  "x": 360,
+                  "y": 5.2,
+                  "z": 200
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -2588,18 +3196,34 @@
             "structures": [
               {
                 "id": "struct_golden_city_e_hq",
-                "name": "Hostile Command Bunker",
-                "nameFa": "سنگر فرماندهی متخاصم",
+                "name": "Enemy Tactical Command Post",
+                "nameFa": "پست فرماندهی و ستاد دشمن",
                 "type": "bunker",
                 "position": {
-                  "x": 307,
-                  "y": 6,
-                  "z": 125
+                  "x": 330,
+                  "y": 5.5,
+                  "z": 155
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_golden_city_e_gdepot",
+                "name": "Enemy Munitions Staging Depot",
+                "nameFa": "زاغه مهمات و لجستیک دشمن",
+                "type": "depot",
+                "position": {
+                  "x": 293,
+                  "y": 5,
+                  "z": 117
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -2637,18 +3261,34 @@
             },
             "structures": [
               {
+                "id": "struct_golden_city_e_nradar",
+                "name": "Hostile Coastal Radar Tower",
+                "nameFa": "دکل رادار ساحلی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 650,
+                  "y": 4,
+                  "z": 470
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_golden_city_e_pier",
-                "name": "Hostile Naval Pier",
-                "nameFa": "اسکله بارگیری متخاصم",
+                "name": "Hostile Naval Docking Pier",
+                "nameFa": "اسکله پهلوگیری ناوگان متخاصم",
                 "type": "pier",
                 "position": {
-                  "x": 585,
-                  "y": 1.5,
-                  "z": 405
+                  "x": 615,
+                  "y": 1,
+                  "z": 435
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -2704,7 +3344,23 @@
         ]
       },
       "weatherPreset": "clear",
-      "defaultTimeOfDay": "noon"
+      "defaultTimeOfDay": "noon",
+      "environment": "coastal_metropolis",
+      "environmentFa": "آب‌نمای کلان‌شهر ساحلی",
+      "envIcon": "🏙️",
+      "supportedVehicles": [
+        "fighter",
+        "bomber",
+        "tank",
+        "sam_medium",
+        "sam_long",
+        "ship"
+      ],
+      "supportedDomains": [
+        "air",
+        "land",
+        "sea"
+      ]
     },
     {
       "id": "sector_78",
@@ -2851,13 +3507,29 @@
             "structures": [
               {
                 "id": "struct_sector_78_p_radar",
-                "name": "Airbase Radar Tower",
-                "nameFa": "دکل رادار پایگاه هوایی",
+                "name": "Airbase EW Radar Tower",
+                "nameFa": "دکل رادار هشدار هوایی آلفا",
                 "type": "radar",
                 "position": {
-                  "x": -402.5,
-                  "y": 8,
-                  "z": -194.5
+                  "x": -407.5,
+                  "y": 14.2,
+                  "z": -182.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sector_78_p_sam",
+                "name": "Airfield Defense SAM Battery",
+                "nameFa": "سامانه موشکی پدافند فرودگاه",
+                "type": "sam",
+                "position": {
+                  "x": -354.5,
+                  "y": 13.2,
+                  "z": -247.5
                 },
                 "hp": 300,
                 "maxHp": 300,
@@ -2867,17 +3539,33 @@
               },
               {
                 "id": "struct_sector_78_p_fuel",
-                "name": "Fuel Depot Storage",
-                "nameFa": "مخازن سوخت پایگاه",
+                "name": "Aviation Fuel Storage Depot",
+                "nameFa": "مخزن سوخت هوانوردی و مهمات",
                 "type": "depot",
                 "position": {
-                  "x": -362.5,
-                  "y": 7,
-                  "z": -194.5
+                  "x": -422.5,
+                  "y": 12.7,
+                  "z": -202.5
                 },
-                "hp": 350,
-                "maxHp": 350,
-                "points": 70,
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sector_78_p_hangar",
+                "name": "Aircraft Maintenance Hangar",
+                "nameFa": "آشیانه تعمیرات و نگهداری جنگنده",
+                "type": "hangar",
+                "position": {
+                  "x": -337.5,
+                  "y": 12.2,
+                  "z": -187.5
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -2918,18 +3606,34 @@
             "structures": [
               {
                 "id": "struct_sector_78_p_hq",
-                "name": "Forward Command Bunker",
-                "nameFa": "سنگر فرماندهی پیشرو",
+                "name": "Forward Command Bunker HQ",
+                "nameFa": "پناهگاه فرماندهی تاکتیکی پیشرو",
                 "type": "bunker",
                 "position": {
-                  "x": -289.5,
-                  "y": 6,
-                  "z": -117.5
+                  "x": -312.5,
+                  "y": 12.5,
+                  "z": -147.5
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sector_78_p_gdepot",
+                "name": "Armor Logistics & Ammo Depot",
+                "nameFa": "انبار آماد و مهمات زرهی",
+                "type": "depot",
+                "position": {
+                  "x": -275.5,
+                  "y": 12,
+                  "z": -109.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -2967,18 +3671,34 @@
             },
             "structures": [
               {
+                "id": "struct_sector_78_p_nradar",
+                "name": "Coastal Surveillance Radar",
+                "nameFa": "رادار پایش و مراقبت ساحلی",
+                "type": "radar",
+                "position": {
+                  "x": -615,
+                  "y": -26,
+                  "z": -445
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_sector_78_p_pier",
-                "name": "Naval Quay",
-                "nameFa": "اسکله بارگیری ناو جنگی",
+                "name": "Deepwater Naval Mooring Pier",
+                "nameFa": "اسکله بارگیری و سوخت‌رسانی ناوشکن",
                 "type": "pier",
                 "position": {
-                  "x": -552.5,
-                  "y": -28.5,
-                  "z": -382.5
+                  "x": -580,
+                  "y": -29,
+                  "z": -410
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -3047,17 +3767,65 @@
             "structures": [
               {
                 "id": "struct_sector_78_e_radar",
-                "name": "Hostile Airbase Radar",
-                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "name": "Hostile EW Radar Array",
+                "nameFa": "رادار هشدار زودهنگام متخاصم",
                 "type": "radar",
                 "position": {
-                  "x": 402.5,
-                  "y": 8,
-                  "z": 194.5
+                  "x": 407.5,
+                  "y": 14.2,
+                  "z": 182.5
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sector_78_e_sam",
+                "name": "Hostile Airfield SAM Site",
+                "nameFa": "سایت پدافند موشکی هوایی دشمن",
+                "type": "sam",
+                "position": {
+                  "x": 354.5,
+                  "y": 13.2,
+                  "z": 247.5
                 },
                 "hp": 300,
                 "maxHp": 300,
                 "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sector_78_e_fuel",
+                "name": "Enemy Jet Fuel Depots",
+                "nameFa": "انبار سوخت جت و تجهیزات متخاصم",
+                "type": "depot",
+                "position": {
+                  "x": 422.5,
+                  "y": 12.7,
+                  "z": 202.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sector_78_e_hangar",
+                "name": "Hostile Flight Line Hangar",
+                "nameFa": "آشیانه تسلیحات پروازی دشمن",
+                "type": "hangar",
+                "position": {
+                  "x": 337.5,
+                  "y": 12.2,
+                  "z": 187.5
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -3098,18 +3866,34 @@
             "structures": [
               {
                 "id": "struct_sector_78_e_hq",
-                "name": "Hostile Command Bunker",
-                "nameFa": "سنگر فرماندهی متخاصم",
+                "name": "Enemy Tactical Command Post",
+                "nameFa": "پست فرماندهی و ستاد دشمن",
                 "type": "bunker",
                 "position": {
-                  "x": 289.5,
-                  "y": 6,
-                  "z": 117.5
+                  "x": 312.5,
+                  "y": 12.5,
+                  "z": 147.5
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sector_78_e_gdepot",
+                "name": "Enemy Munitions Staging Depot",
+                "nameFa": "زاغه مهمات و لجستیک دشمن",
+                "type": "depot",
+                "position": {
+                  "x": 275.5,
+                  "y": 12,
+                  "z": 109.5
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -3147,18 +3931,34 @@
             },
             "structures": [
               {
+                "id": "struct_sector_78_e_nradar",
+                "name": "Hostile Coastal Radar Tower",
+                "nameFa": "دکل رادار ساحلی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 615,
+                  "y": -26,
+                  "z": 445
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_sector_78_e_pier",
-                "name": "Hostile Naval Pier",
-                "nameFa": "اسکله بارگیری متخاصم",
+                "name": "Hostile Naval Docking Pier",
+                "nameFa": "اسکله پهلوگیری ناوگان متخاصم",
                 "type": "pier",
                 "position": {
-                  "x": 552.5,
-                  "y": -28.5,
-                  "z": 382.5
+                  "x": 580,
+                  "y": -29,
+                  "z": 410
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -3214,7 +4014,23 @@
         ]
       },
       "weatherPreset": "light_fog",
-      "defaultTimeOfDay": "dawn"
+      "defaultTimeOfDay": "dawn",
+      "environment": "arctic_outpost",
+      "environmentFa": "پایگاه قطبی سکتور ۷۸",
+      "envIcon": "❄️",
+      "supportedVehicles": [
+        "fighter",
+        "bomber",
+        "tank",
+        "sam_medium",
+        "sam_long",
+        "ship"
+      ],
+      "supportedDomains": [
+        "air",
+        "land",
+        "sea"
+      ]
     },
     {
       "id": "sea_cave",
@@ -3361,13 +4177,29 @@
             "structures": [
               {
                 "id": "struct_sea_cave_p_radar",
-                "name": "Airbase Radar Tower",
-                "nameFa": "دکل رادار پایگاه هوایی",
+                "name": "Airbase EW Radar Tower",
+                "nameFa": "دکل رادار هشدار هوایی آلفا",
                 "type": "radar",
                 "position": {
-                  "x": -425,
-                  "y": 8,
-                  "z": -207
+                  "x": -430,
+                  "y": 7.2,
+                  "z": -195
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sea_cave_p_sam",
+                "name": "Airfield Defense SAM Battery",
+                "nameFa": "سامانه موشکی پدافند فرودگاه",
+                "type": "sam",
+                "position": {
+                  "x": -377,
+                  "y": 6.2,
+                  "z": -260
                 },
                 "hp": 300,
                 "maxHp": 300,
@@ -3377,17 +4209,33 @@
               },
               {
                 "id": "struct_sea_cave_p_fuel",
-                "name": "Fuel Depot Storage",
-                "nameFa": "مخازن سوخت پایگاه",
+                "name": "Aviation Fuel Storage Depot",
+                "nameFa": "مخزن سوخت هوانوردی و مهمات",
                 "type": "depot",
                 "position": {
-                  "x": -385,
-                  "y": 7,
-                  "z": -207
+                  "x": -445,
+                  "y": 5.7,
+                  "z": -215
                 },
-                "hp": 350,
-                "maxHp": 350,
-                "points": 70,
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sea_cave_p_hangar",
+                "name": "Aircraft Maintenance Hangar",
+                "nameFa": "آشیانه تعمیرات و نگهداری جنگنده",
+                "type": "hangar",
+                "position": {
+                  "x": -360,
+                  "y": 5.2,
+                  "z": -200
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -3428,18 +4276,34 @@
             "structures": [
               {
                 "id": "struct_sea_cave_p_hq",
-                "name": "Forward Command Bunker",
-                "nameFa": "سنگر فرماندهی پیشرو",
+                "name": "Forward Command Bunker HQ",
+                "nameFa": "پناهگاه فرماندهی تاکتیکی پیشرو",
                 "type": "bunker",
                 "position": {
-                  "x": -307,
-                  "y": 6,
-                  "z": -125
+                  "x": -330,
+                  "y": 5.5,
+                  "z": -155
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sea_cave_p_gdepot",
+                "name": "Armor Logistics & Ammo Depot",
+                "nameFa": "انبار آماد و مهمات زرهی",
+                "type": "depot",
+                "position": {
+                  "x": -293,
+                  "y": 5,
+                  "z": -117
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -3477,18 +4341,34 @@
             },
             "structures": [
               {
+                "id": "struct_sea_cave_p_nradar",
+                "name": "Coastal Surveillance Radar",
+                "nameFa": "رادار پایش و مراقبت ساحلی",
+                "type": "radar",
+                "position": {
+                  "x": -650,
+                  "y": 4,
+                  "z": -470
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_sea_cave_p_pier",
-                "name": "Naval Quay",
-                "nameFa": "اسکله بارگیری ناو جنگی",
+                "name": "Deepwater Naval Mooring Pier",
+                "nameFa": "اسکله بارگیری و سوخت‌رسانی ناوشکن",
                 "type": "pier",
                 "position": {
-                  "x": -585,
-                  "y": 1.5,
-                  "z": -405
+                  "x": -615,
+                  "y": 1,
+                  "z": -435
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -3557,17 +4437,65 @@
             "structures": [
               {
                 "id": "struct_sea_cave_e_radar",
-                "name": "Hostile Airbase Radar",
-                "nameFa": "دکل رادار پایگاه هوایی متخاصم",
+                "name": "Hostile EW Radar Array",
+                "nameFa": "رادار هشدار زودهنگام متخاصم",
                 "type": "radar",
                 "position": {
-                  "x": 425,
-                  "y": 8,
-                  "z": 207
+                  "x": 430,
+                  "y": 7.2,
+                  "z": 195
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sea_cave_e_sam",
+                "name": "Hostile Airfield SAM Site",
+                "nameFa": "سایت پدافند موشکی هوایی دشمن",
+                "type": "sam",
+                "position": {
+                  "x": 377,
+                  "y": 6.2,
+                  "z": 260
                 },
                 "hp": 300,
                 "maxHp": 300,
                 "points": 60,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sea_cave_e_fuel",
+                "name": "Enemy Jet Fuel Depots",
+                "nameFa": "انبار سوخت جت و تجهیزات متخاصم",
+                "type": "depot",
+                "position": {
+                  "x": 445,
+                  "y": 5.7,
+                  "z": 215
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 75,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sea_cave_e_hangar",
+                "name": "Hostile Flight Line Hangar",
+                "nameFa": "آشیانه تسلیحات پروازی دشمن",
+                "type": "hangar",
+                "position": {
+                  "x": 360,
+                  "y": 5.2,
+                  "z": 200
+                },
+                "hp": 500,
+                "maxHp": 500,
+                "points": 80,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -3608,18 +4536,34 @@
             "structures": [
               {
                 "id": "struct_sea_cave_e_hq",
-                "name": "Hostile Command Bunker",
-                "nameFa": "سنگر فرماندهی متخاصم",
+                "name": "Enemy Tactical Command Post",
+                "nameFa": "پست فرماندهی و ستاد دشمن",
                 "type": "bunker",
                 "position": {
-                  "x": 307,
-                  "y": 6,
-                  "z": 125
+                  "x": 330,
+                  "y": 5.5,
+                  "z": 155
                 },
-                "hp": 450,
-                "maxHp": 450,
-                "points": 90,
+                "hp": 600,
+                "maxHp": 600,
+                "points": 100,
                 "isCapturable": true,
+                "isDestroyed": false
+              },
+              {
+                "id": "struct_sea_cave_e_gdepot",
+                "name": "Enemy Munitions Staging Depot",
+                "nameFa": "زاغه مهمات و لجستیک دشمن",
+                "type": "depot",
+                "position": {
+                  "x": 293,
+                  "y": 5,
+                  "z": 117
+                },
+                "hp": 400,
+                "maxHp": 400,
+                "points": 70,
+                "isCapturable": false,
                 "isDestroyed": false
               }
             ]
@@ -3657,18 +4601,34 @@
             },
             "structures": [
               {
+                "id": "struct_sea_cave_e_nradar",
+                "name": "Hostile Coastal Radar Tower",
+                "nameFa": "دکل رادار ساحلی متخاصم",
+                "type": "radar",
+                "position": {
+                  "x": 650,
+                  "y": 4,
+                  "z": 470
+                },
+                "hp": 350,
+                "maxHp": 350,
+                "points": 50,
+                "isCapturable": false,
+                "isDestroyed": false
+              },
+              {
                 "id": "struct_sea_cave_e_pier",
-                "name": "Hostile Naval Pier",
-                "nameFa": "اسکله بارگیری متخاصم",
+                "name": "Hostile Naval Docking Pier",
+                "nameFa": "اسکله پهلوگیری ناوگان متخاصم",
                 "type": "pier",
                 "position": {
-                  "x": 585,
-                  "y": 1.5,
-                  "z": 405
+                  "x": 615,
+                  "y": 1,
+                  "z": 435
                 },
-                "hp": 400,
-                "maxHp": 400,
-                "points": 80,
+                "hp": 450,
+                "maxHp": 450,
+                "points": 60,
                 "isCapturable": false,
                 "isDestroyed": false
               }
@@ -3724,7 +4684,23 @@
         ]
       },
       "weatherPreset": "rain",
-      "defaultTimeOfDay": "dusk"
+      "defaultTimeOfDay": "dusk",
+      "environment": "rocky_archipelago",
+      "environmentFa": "مجمع‌الجزایر صخره‌ای و غار دریایی",
+      "envIcon": "🌊",
+      "supportedVehicles": [
+        "fighter",
+        "bomber",
+        "tank",
+        "sam_medium",
+        "sam_long",
+        "ship"
+      ],
+      "supportedDomains": [
+        "air",
+        "land",
+        "sea"
+      ]
     }
   ],
   "weatherPresets": {

@@ -36,6 +36,7 @@ export class MenuManager {
     this.playerFaction = 'usa';
     this.enemyFaction = 'russia';
     this.selectedMapId = 'desert_outpost';
+    this.effectiveMapId = 'desert_outpost';
     this.selectedTimeOfDay = 'auto'; // 'auto' (random per match) or explicit preset key
     this.selectedWeather = 'auto';     // 'auto' (weighted random per match) or explicit preset key
     this.forcedWeather = null;        // Hook to force specific weather
@@ -711,33 +712,80 @@ export class MenuManager {
     if (!mapGrid) return;
 
     const maps = mapsConfig.maps || [];
-    mapGrid.innerHTML = maps.map(m => {
+    const isFa = (i18n.lang === 'fa');
+
+    // 1. Random Map Card
+    const isRandomActive = (this.selectedMapId === 'random');
+    const randomCardHtml = `
+      <div class="map-card ${isRandomActive ? 'active' : ''}" data-val="random">
+        <div class="map-card-preview-wrap map-preview-random">
+          <div class="map-random-icon-overlay">🎲</div>
+          <span class="map-card-badge">${isFa ? 'انتخاب خودکار' : 'RANDOM THEATER'}</span>
+        </div>
+        <div class="map-card-info">
+          <div class="map-card-header">
+            <h4 class="map-card-title">${isFa ? 'میدان نبرد تصادفی' : 'Random Map'}</h4>
+            <span class="map-card-dim">${isFa ? 'پویا / متغیر' : 'Dynamic Bounds'}</span>
+          </div>
+          <p class="map-card-desc">${isFa ? 'استقرار خودکار و تصادفی در یکی از ۷ میدان نبرد با شرایط جوی متغیر' : 'Randomized automated deployment across all 7 operational theaters'}</p>
+          <div class="map-card-meta">
+            <span class="map-stat-chip env-chip">🎲 ${isFa ? 'محیط متغیر' : 'Dynamic Theater'}</span>
+            <span class="map-stat-chip vehicle-chip">✈️ 🛡️ 🚢 ${isFa ? 'همه یگان‌ها' : 'All Classes'}</span>
+            <span class="map-stat-chip target-chip">🎯 16 ${isFa ? 'هدف' : 'Targets'}</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // 2. Real Map Cards for all 7 maps
+    const mapCardsHtml = maps.map(m => {
       const isDefault = (m.id === this.selectedMapId);
-      const isFa = (i18n.lang === 'fa');
       const title = (isFa && m.nameFa) ? m.nameFa : m.name;
       const desc = (isFa && m.descriptionFa) ? m.descriptionFa : m.description;
+      const envName = (isFa && m.environmentFa) ? m.environmentFa : (m.environment || 'Temperate');
+      const envIcon = m.envIcon || '🗺️';
       const badge = m.type === 'glb' ? 'GLB 3D MESH' : 'PROCEDURAL';
 
       return `
         <div class="map-card ${isDefault ? 'active' : ''}" data-val="${m.id}">
           <div class="map-card-preview-wrap">
-            <img src="${m.previewImage || '/images/map_previews/desert_outpost.png'}" alt="${title}" class="map-card-thumb" onerror="this.src='/images/map_previews/desert_outpost.png'" />
+            <img src="${m.previewImage || `/images/map_previews/${m.id}.png`}" alt="${title}" class="map-card-thumb" onerror="this.src='/images/map_previews/desert_outpost.png'" />
             <span class="map-card-badge">${badge}</span>
           </div>
           <div class="map-card-info">
             <div class="map-card-header">
               <h4 class="map-card-title">${title}</h4>
-              <span class="map-card-dim">${m.size ? `${m.size.width} × ${m.size.depth} m` : '2000 × 2000 m'}</span>
+              <span class="map-card-dim">${m.size ? `${Math.round(m.size.width)} × ${Math.round(m.size.depth)} m` : '2000 × 2000 m'}</span>
             </div>
             <p class="map-card-desc">${desc}</p>
             <div class="map-card-meta">
-              <span class="map-stat-chip">⚡ ${m.loadTimeEst || '~100ms'}</span>
-              <span class="map-stat-chip">💾 ${m.assetSize || '0.00 MB'}</span>
+              <span class="map-stat-chip env-chip">${envIcon} ${envName}</span>
+              <span class="map-stat-chip vehicle-chip">✈️ 🛡️ 🚢 ${isFa ? 'سه دامنه' : 'Tri-Domain'}</span>
+              <span class="map-stat-chip target-chip">🎯 16 ${isFa ? 'هدف' : 'Targets'}</span>
             </div>
           </div>
         </div>
       `;
     }).join('');
+
+    mapGrid.innerHTML = randomCardHtml + mapCardsHtml;
+  }
+
+  _selectMap(mapId) {
+    this.selectedMapId = mapId;
+    if (mapId === 'random') {
+      const allMaps = mapsConfig.maps || [];
+      const randMap = allMaps[Math.floor(Math.random() * allMaps.length)];
+      this.effectiveMapId = randMap ? randMap.id : 'desert_outpost';
+    } else {
+      this.effectiveMapId = mapId;
+    }
+
+    if (this.gameState && typeof this.gameState.setMap === 'function') {
+      this.gameState.setMap(this.effectiveMapId);
+    }
+
+    this._highlightCards('#setup-map-group', mapId);
   }
 
   _bindEvents() {
@@ -839,14 +887,17 @@ export class MenuManager {
       });
     });
 
-    // Map Cards Selection
-    this.wrapper.querySelectorAll('#setup-map-group .map-card').forEach(card => {
-      card.addEventListener('click', () => {
+    // Map Cards Selection (delegated on container so dynamic re-renders always work)
+    const mapGroup = this.wrapper.querySelector('#setup-map-group');
+    if (mapGroup) {
+      mapGroup.addEventListener('click', (e) => {
+        const card = e.target.closest('.map-card');
+        if (!card) return;
         soundManager.playClick();
-        this._highlightCards('#setup-map-group', card.getAttribute('data-val'));
-        this.selectedMapId = card.getAttribute('data-val');
+        const val = card.getAttribute('data-val');
+        this._selectMap(val);
       });
-    });
+    }
 
     // 3. Vehicle Selection Navigation
     this.wrapper.querySelector('#btn-vehicle-back').addEventListener('click', () => {
@@ -1681,6 +1732,11 @@ export class MenuManager {
   // =========================================================================
 
   showSpawnSelection({ vehicleType = 'tank', onDeploy = null, onChangeVehicle = null } = {}) {
+    const targetMap = this.effectiveMapId || this.selectedMapId || 'desert_outpost';
+    if (this.gameState && typeof this.gameState.setMap === 'function') {
+      this.gameState.setMap(targetMap);
+    }
+
     if (!this.spawnSelector) {
       this.spawnSelector = new SpawnSelector({
         wrapper: this.wrapper,
@@ -1739,7 +1795,7 @@ export class MenuManager {
         loadout: this.currentLoadout,
         spawnPointId: this.selectedSpawnPointId,
         spawnMode: this.selectedSpawnMode,
-        mapId: this.selectedMapId,
+        mapId: this.effectiveMapId || this.selectedMapId,
         timeOfDay: env.timeOfDay,
         weather: env.weather
       });
@@ -1772,7 +1828,7 @@ export class MenuManager {
         faction: this.playerFaction,
         enemyFaction: this.enemyFaction,
         loadout: this.currentLoadout,
-        mapId: this.selectedMapId,
+        mapId: this.effectiveMapId || this.selectedMapId,
         timeOfDay: env.timeOfDay,
         weather: env.weather
       });

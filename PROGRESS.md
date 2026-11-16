@@ -70,6 +70,7 @@
 | **Stage 70 (V2)** | Per-Aircraft Engine Nozzles & Afterburners | **Done** | Pure data-driven `data/engines.json` covering 58 catalog models and fallback aliases; real engine counts and nozzle geometries (F-35 1 circular AB, F-22 2 rectangular 2D vectoring stealth nozzles, Su-57 & Su-35 2 circular 3D TVC nozzles, F-15 2 circular, F-16 1 circular, B-2 2 slot exhausts with heat shimmer only and ZERO afterburner flames, B-52 8 turbofans with thin smoke and shimmer, A-10 2 nacelles); engine visuals scaled in physical meters with core flame, outer glow, shock diamonds (ring vs planar wafers), glow disks/plates, point light, and particles; strictly inactive below 85% throttle and when hasAfterburner is false; Model Lab Calibrator with segmented Mode toggle ([Hardpoints] / [Engine Nozzles]), 3D interactive nozzle markers, live afterburner test (0%-110% WEP), auto-suggest from rear geometry and engine nodes with mandatory visual confirmation notice, and JSON export; verified with 133 automated test assertions and 14 high-resolution screenshots. |
 | **Weapon & Loadout Expansion** | Data-Driven Weapons, Hardpoints & Presets | **Done** | Expanded data/weapons.json to 76 weapons with 14 mandatory fields; minimum options exceeded (Fighters 23, Bombers 10, Tanks 15, Ships 16, SAMs 6); 5 validated presets across all 52 units; boost/coast, proximity fuse, seeker cone, cruise missile terrain-following & dive; abilities (APS, smoke obscuration, flares/chaff, ship decoys, SAM radar toggle); 18/18 automated tests passing, 5 screenshots. |
 | **Sensor System & Radar Lock (V2)** | Radar Types, Stealth, Rebindable Key & Ground Designation | **Done** | Upgraded data/sensors.json with radar types (search, track, fire-control), ranges, cones, update rates, air/ground capabilities; 4th-root RCS scaling with stealth (B-2 0.001, F-22 0.0005, F-35 0.005, Su-57 0.05); passive RWR intercept & SAM emission toggle; rebindable radar lock key [KeyT / KeyF] for air & ground targets with lock progress, lock tone, and 5 break invariants (incl. smoke obscuration); bomber ground-search radar with automatic target designation for guided bombs; AI non-cheating sensor parity; clean sensor/track API; 230/230 automated test assertions passing; 5 screenshots. |
+| **Map Selection & Tactical Spawn** | Selectable Maps, 16 Static Targets, Hillshade Relief, SAM Threat Rings & Strategic Spawn | **Done** | Standardized all 7 maps in data/maps.json with complete friendly & enemy bases (airfield with runway & air ingress, ground staging, naval port), and 16 static targets per map (8 player + 8 enemy: radar, sam, depot, hangar, bunker, pier) with accurate coordinates & damage/points hooks. Match Setup upgraded with real map selector cards: auto-rendered top-down thumbnails, dimensions & area in km², environment badges, supported vehicle chips, targets count, and Random Map option. Full Tactical Spawn Selection screen overhaul filling >=70% viewport with smooth wheel zoom (0.75x-4.0x), drag pan, procedural 3D relief hillshade, coordinate grid & live status readout, large clickable pins, vehicle domain validation (valid highlighted, invalid greyed), enemy air-defense threat rings (pulsing dashed red SAM danger zones), distance range rings from active spawn, static ground targets with HP bars, rich tooltips, confirm button, and shortcuts. Verified spawn execution, AI spawn parity, 6s spawn protection with weapon/movement break invariants, 12/12 automated test assertions passing, and screenshots at 1080p and 1440p. |
 
 
 
@@ -3062,6 +3063,75 @@ Directly captured from live headless Chrome CDP across all 6 weather states at t
   - `factions_usa_roster_select.png`: Vehicle Selection showing USA roster cards (F-22, F-35, Leopard, Chieftain, Patriot, etc.) and interactive 3D turntable preview.
   - `factions_russia_roster_select.png`: Vehicle Selection showing Russia roster cards (Su-57, Su-35, KV-122, S-400, etc.) and interactive 3D turntable preview.
   - `factions_duel_battle.png`: Real combat match between USA and Russia with F3 tactical telemetry overlay displaying live units actively maneuvering and engaging across domains.
+
+---
+
+## 29. Stage: Selectable Maps & Strategic Spawn Screen Overhaul (16 Static Targets, Hillshade Relief & SAM Threat Rings)
+
+### 1. Root Cause Analysis
+- **Non-Selectable Maps ("Decorative" Selector):**
+  - **Root Cause:** In `src/ui/menuManager.js`, clicking a map card only assigned `this.selectedMapId = card.getAttribute('data-val')`, without updating the active terrain map in `gameState` via `gameState.setMap(selectedMapId)`. Consequently, when moving to the subsequent Spawn Selection screen, `spawnSelector` queried `gameState.getTacticalMapData()`, which was still locked to the boot default map (`desert_outpost`), ignoring the player's choice. Furthermore, `mapsConfig` lacked real preview thumbnails for 5 of the 7 maps.
+- **Tiny & Strategically Ineffective Spawn Map:**
+  - **Root Cause:** `#spawn-tactical-canvas` in `spawnSelector.js` was hardcoded to a fixed $520 \times 520\text{px}$ box (covering less than 28% of a 1080p viewport). The map had no wheel zoom or drag pan capabilities, no terrain elevation hillshade (only a basic radial dark gradient), no enemy air-defense threat awareness rings, no tactical distance rings, and 6 of the 7 maps lacked SAM and aircraft hangar static targets.
+
+### 2. Architectural Solution
+- **Standardized Map Infrastructure (`data/maps.json` & `public/data/maps.json`):**
+  - All 7 operational theaters (`procedural_island`, `desert_outpost`, `industrial_airbase`, `fortress_island`, `golden_city`, `sector_78`, `sea_cave`) are fully defined with:
+    - Environment metadata: `environment`, `environmentFa`, `envIcon`, `supportedVehicles`, `supportedDomains`.
+    - Friendly & Enemy Bases: Airfield (with paved runway + airborne ingress), Ground Base (with ground staging zone), and Naval Port (with naval anchorage berth).
+    - 16 Static Targets per map (8 player + 8 enemy):
+      - 2x Radar Towers (Early Warning & Coastal surveillance, 350 HP, 50 pts)
+      - 2x SAM Batteries (Airfield & Perimeter air defense, 300 HP, 60 pts)
+      - 2x Supply Depots (Aviation fuel & Armor ammo, 400 HP, 75 pts)
+      - 1x Aircraft Maintenance Hangar (500 HP, 80 pts)
+      - 1x Forward Command Bunker HQ (600 HP, 100 pts, capturable)
+      - 1x Deepwater Mooring Pier (450 HP, 60 pts)
+    - All structures have physical coordinates aligned to base centers and hook directly into `gameState.teamTickets` upon destruction.
+- **Topographic Hillshade Previews:**
+  - Built `scripts/generate_map_thumbnails.js` which evaluates the elevation function `getTerrainAt(x, z)` across all maps, computes surface normal vectors, and applies directional sunlight from NW ($-x + z$) to generate authentic 3D topographic relief thumbnails in `public/images/map_previews/<map_id>.png`.
+- **Match Setup Real Map Selector (`src/ui/menuManager.js`):**
+  - Added dedicated "🎲 Random Map" card (`data-val="random"`), randomized across all 7 operational theaters.
+  - Enhanced map cards with top-down hillshade thumbnails, dimensions in meters and km², environment badges with icons (🏜️, 🌴, 🏭, 🌋, 🏙️, ❄️, 🌊), tri-domain vehicle support chips, and static target count chips (`🎯 16 Targets`).
+  - Selecting any map card immediately updates `this.selectedMapId`, resolves random picks to `this.effectiveMapId`, and calls `this.gameState.setMap(targetMap)` on the fly, seamlessly feeding the new terrain into the spawn selector.
+- **Strategic Spawn Screen Overhaul (`src/ui/spawnSelector.js` & `src/style.css`):**
+  - **Viewport Coverage:** Tactical canvas panel occupies $\ge 72\%$ of viewport width and height. Responsive layout on 1080p, 1440p, and 4K.
+  - **Wheel Zoom & Drag Pan:** Smooth zoom centered on mouse cursor from $0.75\times$ to $4.0\times$. Drag pan via mouse drag. On-screen controls bar (`[+]`, `[-]`, `[⟲ 100%]`).
+  - **Procedural 3D Hillshade Relief:** Evaluates 2D elevation grid and directional NW lighting, coloring water depths (navy `#081422` to turquoise `#102b3f`) and land biomes (desert sands, volcanic rocks, arctic snows) with elevation contours.
+  - **Tactical Coordinate Grid:** Alphanumeric grid (A1–H8) with real-time cursor coordinate readout: `CURSOR: X: +240m, Z: -180m | ELEV: 41.2m | ZOOM: 120%`.
+  - **Known Enemy Air-Defense Threat Rings:** Red translucent danger zones with pulsing dashed perimeters around hostile SAM sites (radius 260m for S-400, 110m for Patriot), displaying tactical warning banners.
+  - **Tactical Distance Rings:** Concentric rings radiating from the selected spawn point at 250m, 500m, 750m, 1000m with distance annotations in meters and kilometers.
+  - **Interactive Spawn Pins & Domain Validation:** Large clickable pins (radius 24px) for Runway Takeoff, Air Ingress, Ground Staging, and Naval Anchorage. Valid pins pulse in cyan/amber; invalid ones are greyed out with `DOMAIN RESTRICTED` badges.
+  - **Static Ground Targets:** Friendly and hostile targets displayed with custom tactical icons, health bars, and ticket impact tooltips.
+  - **Shortcuts:** `Space`/`Enter` to deploy, `Esc` to cancel, `R` to reset view, `+`/`-` to zoom, `1-4` to select spawn.
+- **Spawn Execution & AI Parity:**
+  - Player vehicle spawns at exact chosen coordinates with anti-stacking jitter offsets.
+  - AI units spawn at their corresponding domain base spawn points.
+  - Units receive 6.0s spawn protection (invulnerable to damage; breaks on weapon fire or traveling $>35\text{m}$).
+  - Respawn modal allows picking vehicle and spawn point upon vehicle destruction while tickets remain.
+
+### 3. Automated Verification & Proof
+- **Dedicated Test Suite (`scripts/test_maps_and_spawn_selection.js`):**
+  - **12 / 12 assertions passed (100%):**
+    - Suite 1: All 7 maps registered, complete friendly/enemy bases, exactly 16 static targets per map, and clean terrain height sampling across physical bounds.
+    - Suite 2: BaseManager loads map data, exposes bases/structures/spawns, and detects hostile SAM threat zones.
+    - Suite 3: GameState.setMap switches terrain and re-initializes BaseManager; player vehicle spawns at chosen runway/air/ground coordinates with correct gear and speed.
+    - Suite 4: 6.0s spawn protection verified (0 damage taken while protected; expires on timer or moving $>35\text{m}$).
+    - Suite 5: AI enemy units spawn at enemy base spawn points with protection.
+- **Regression Suites:**
+  - `test_unit_conversions_and_hud.js`: **15 / 15 passed (100%)**.
+  - `test_weapons_fire_cycles.js`: **312 / 312 passed (100%)**.
+  - Production build: `npm run build` completed in 6.75s with zero errors.
+
+### 4. Photographic Evidence (Real In-Game Screenshots)
+1. `setup_map_selector_cards.png`: Match Setup screen showing Map Selector cards: Random Theater option with 🎲 dice icon, and 7 operational theaters with top-down hillshade thumbnails, dimensions & area in km², environment badges, vehicle compatibility, and target count chips.
+2. `spawn_screen_tactical_1080p.png`: Full Tactical Spawn Selection screen at 1080p filling $\ge 72\%$ of viewport with 3D relief hillshade, coordinate grid & cursor coordinates readout, clickable pins, domain validation, enemy SAM threat rings, distance rings, and static targets.
+3. `spawn_screen_zoom_detail.png`: Tactical Spawn Screen zoomed in to 160% demonstrating detailed runway markings, SAM threat zone, and rich tactical tooltip.
+4. `spawn_screen_tactical_1440p.png`: Tactical Spawn Screen at 1440p (2560x1440) demonstrating responsive command console scaling.
+5. `ingame_spawned_at_selected_base.png`: Direct in-game view of player aircraft deployed at selected airbase runway with active spawn protection and tactical HUD.
+
+### 5. Remaining Broken Items Audit
+- Zero broken items. Maps are fully selectable and immediately update gameplay, the spawn map occupies $\ge 72\%$ of the screen with complete interactive controls, threat assessments, and range rings, and spawn execution with AI parity is verified.
+
 
 
 

@@ -666,6 +666,39 @@ html[dir="rtl"] .map-card-desc, body.rtl-layout .map-card-desc {
   color: var(--accent-amber);
 }
 
+.map-preview-random {
+  background: radial-gradient(circle at center, #1b2f44 0%, #07111c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-random-icon-overlay {
+  font-size: 46px;
+  filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.7));
+  animation: pulseDice 3s infinite ease-in-out;
+}
+
+@keyframes pulseDice {
+  0%, 100% { transform: scale(1.0) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(6deg); }
+}
+
+.env-chip {
+  border-color: rgba(255, 179, 0, 0.3) !important;
+  color: #ffb300 !important;
+}
+
+.vehicle-chip {
+  border-color: rgba(0, 229, 255, 0.3) !important;
+  color: #00e5ff !important;
+}
+
+.target-chip {
+  border-color: rgba(255, 80, 80, 0.3) !important;
+  color: #ff7777 !important;
+}
+
 .slot-note {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -2098,17 +2131,36 @@ html[dir="rtl"] .tab-btn, body.rtl-layout .tab-btn {
    WAR THUNDER TACTICAL SPAWN SELECTOR MODAL
    ========================================================================== */
 .spawn-select-card {
-  width: 95%;
-  max-width: 1040px;
-  max-height: 94vh;
-  padding: 20px 24px;
-  background: rgba(10, 16, 24, 0.94);
+  width: 96vw;
+  max-width: 1780px;
+  height: 92vh;
+  max-height: 1040px;
+  padding: 18px 24px;
+  background: rgba(8, 14, 22, 0.96);
   border: 1px solid var(--military-border-bright, #1e3a5f);
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 229, 255, 0.15);
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.9), 0 0 25px rgba(0, 229, 255, 0.2);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  overflow-y: auto;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.spawn-map-title-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 179, 0, 0.12);
+  border: 1px solid rgba(255, 179, 0, 0.4);
+  padding: 6px 14px;
+  border-radius: 4px;
+}
+
+.spawn-map-title-pill .map-pill-name {
+  font-family: var(--font-display, sans-serif);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent-amber, #ffb300);
+  letter-spacing: 1px;
 }
 
 .spawn-select-header {
@@ -2116,7 +2168,7 @@ html[dir="rtl"] .tab-btn, body.rtl-layout .tab-btn {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid rgba(0, 229, 255, 0.2);
-  padding-bottom: 10px;
+  padding-bottom: 8px;
 }
 
 .spawn-header-left {
@@ -2153,6 +2205,12 @@ html[dir="rtl"] .spawn-header-title {
   margin: 0;
 }
 
+.spawn-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .spawn-tickets-pill {
   display: flex;
   align-items: center;
@@ -2178,6 +2236,8 @@ html[dir="rtl"] .spawn-header-title {
 }
 
 .spawn-select-body {
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   gap: 20px;
   align-items: stretch;
@@ -2190,20 +2250,24 @@ html[dir="rtl"] .spawn-header-title {
 }
 
 .spawn-map-panel {
-  flex: 0 0 520px;
+  flex: 1 1 72%;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  align-items: center;
+  min-width: 0;
+  height: 100%;
 }
 
 .spawn-canvas-wrapper {
+  flex: 1 1 auto;
   position: relative;
-  width: 520px;
-  height: 520px;
-  background: #04080d;
-  border: 1px solid rgba(0, 229, 255, 0.3);
-  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8);
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  background: #03070d;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 229, 255, 0.08);
+  overflow: hidden;
 }
 
 #spawn-tactical-canvas {
@@ -2212,52 +2276,127 @@ html[dir="rtl"] .spawn-header-title {
   display: block;
 }
 
-.spawn-map-compass {
+.spawn-map-controls-bar {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  pointer-events: none;
-}
-
-.spawn-map-compass span {
-  position: absolute;
-  font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  font-weight: 800;
-  color: rgba(0, 255, 204, 0.4);
-}
-
-.compass-n { top: 2px; left: 50%; transform: translateX(-50%); }
-.compass-s { bottom: 2px; left: 50%; transform: translateX(-50%); }
-.compass-w { left: 2px; top: 50%; transform: translateY(-50%); }
-.compass-e { right: 2px; top: 50%; transform: translateY(-50%); }
-
-.spawn-map-legend {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
+  top: 12px;
+  right: 12px;
   display: flex;
-  gap: 12px;
-  background: rgba(4, 8, 14, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 6px;
+  z-index: 10;
+}
+
+html[dir="rtl"] .spawn-map-controls-bar {
+  right: auto;
+  left: 12px;
+}
+
+.spawn-map-ctrl-btn {
+  background: rgba(10, 18, 28, 0.88);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  color: #00e5ff;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  backdrop-filter: blur(4px);
+}
+
+.spawn-map-ctrl-btn:hover {
+  background: rgba(0, 229, 255, 0.2);
+  border-color: #00e5ff;
+  color: #ffffff;
+}
+
+.spawn-map-coords-bar {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  background: rgba(4, 9, 16, 0.88);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  color: #00e5ff;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
   padding: 4px 10px;
   border-radius: 2px;
   pointer-events: none;
+  z-index: 10;
+  letter-spacing: 0.5px;
+}
+
+html[dir="rtl"] .spawn-map-coords-bar {
+  right: auto;
+  left: 12px;
+}
+
+.spawn-map-compass {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+html[dir="rtl"] .spawn-map-compass {
+  left: auto;
+  right: 12px;
+}
+
+.compass-dial {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(0, 255, 204, 0.35);
+  border-radius: 50%;
+  background: rgba(6, 12, 18, 0.8);
+}
+
+.compass-dial span {
+  position: absolute;
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 800;
+  color: rgba(0, 255, 204, 0.5);
+}
+
+.compass-n { top: 2px; left: 50%; transform: translateX(-50%); color: #ff3344 !important; font-weight: 900 !important; }
+.compass-s { bottom: 2px; left: 50%; transform: translateX(-50%); }
+.compass-w { left: 4px; top: 50%; transform: translateY(-50%); }
+.compass-e { right: 4px; top: 50%; transform: translateY(-50%); }
+
+.spawn-map-legend {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  display: flex;
+  gap: 12px;
+  background: rgba(4, 8, 14, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+html[dir="rtl"] .spawn-map-legend {
+  left: auto;
+  right: 12px;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.65rem;
+  gap: 6px;
+  font-size: 0.66rem;
   color: #cbd5e1;
+  font-family: var(--font-mono, monospace);
 }
 
 .legend-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   display: inline-block;
 }
@@ -2265,19 +2404,65 @@ html[dir="rtl"] .spawn-header-title {
 .dot-player { background: #00e5ff; box-shadow: 0 0 6px #00e5ff; }
 .dot-enemy { background: #ff4444; box-shadow: 0 0 6px #ff4444; }
 .dot-selected { background: #ffb300; box-shadow: 0 0 6px #ffb300; }
+.dot-threat { background: rgba(255, 60, 60, 0.3); border: 1.5px dashed #ff4444; }
+.dot-distance { background: transparent; border: 1.5px dashed #00e5ff; }
 .dot-structure { background: #38bdf8; border: 1px solid #ffffff; }
 
 .spawn-map-hint {
-  font-size: 0.70rem;
+  font-size: 0.72rem;
   color: #64748b;
   text-align: center;
+  font-family: var(--font-mono, monospace);
+}
+
+.hint-key {
+  color: #00e5ff;
+  font-weight: bold;
 }
 
 .spawn-controls-panel {
-  flex: 1 1 auto;
+  flex: 0 0 28%;
+  max-width: 440px;
+  min-width: 320px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.spawn-threat-summary-card {
+  background: rgba(24, 14, 18, 0.85);
+  border: 1px solid rgba(255, 68, 68, 0.4);
+  border-left: 3px solid #ff4444;
+  padding: 8px 12px;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+html[dir="rtl"] .spawn-threat-summary-card {
+  border-left: 1px solid rgba(255, 68, 68, 0.4);
+  border-right: 3px solid #ff4444;
+}
+
+.threat-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: #ff6666;
+  letter-spacing: 0.5px;
+}
+
+.threat-details-text {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  line-height: 1.35;
 }
 
 .spawn-vehicle-card {

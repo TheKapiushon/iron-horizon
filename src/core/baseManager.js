@@ -353,11 +353,11 @@ export class BaseManager {
       if (isBomber) {
         const bomberCruise = spec.cruiseAltitude || 110.0;
         targetY = Math.max(terrainH + 50.0, bomberCruise);
-        initialSpeed = (spec.speed || 24.0) * worldSpeedScale;
+        initialSpeed = (spec.directControlConfig && spec.directControlConfig.cruiseSpeed) ? spec.directControlConfig.cruiseSpeed : ((spec.speed || 24.0) * worldSpeedScale);
       } else {
         const fighterCruise = spec.cruiseAltitude || spawnPoint.altitude || 55.0;
         targetY = Math.max(terrainH + 30.0, fighterCruise);
-        initialSpeed = (spec.speed || 32.0) * worldSpeedScale;
+        initialSpeed = (spec.directControlConfig && spec.directControlConfig.cruiseSpeed) ? spec.directControlConfig.cruiseSpeed : ((spec.speed || 32.0) * worldSpeedScale);
       }
       gearState = 'UP';
     } else if (spawnPoint.spawnMode === 'ground') {
@@ -530,7 +530,10 @@ export class BaseManager {
     })) : [];
 
     return {
+      id: activeMap.id || 'desert_outpost',
       mapId: activeMap.id || 'desert_outpost',
+      name: activeMap.name || 'Sinai Gulf',
+      nameFa: activeMap.nameFa || 'خلیج سینا',
       mapName: activeMap.name || 'Sinai Gulf',
       mapNameFa: activeMap.nameFa || 'خلیج سینا',
       bounds,
