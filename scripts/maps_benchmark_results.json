@@ -1,0 +1,100 @@
+[
+  {
+    "id": "desert_outpost",
+    "name": "Sinai Gulf",
+    "shot": "map_desert_outpost.png",
+    "camPos": {
+      "x": -420,
+      "y": 75,
+      "z": 250
+    },
+    "mapId": "desert_outpost",
+    "loadTimeMs": "1874.20",
+    "heapUsedMB": "78.73",
+    "heapDeltaMB": "-19.82"
+  },
+  {
+    "id": "industrial_airbase",
+    "name": "Industrial Airbase",
+    "shot": "map_industrial_airbase.png",
+    "camPos": {
+      "x": -300,
+      "y": 60,
+      "z": -100
+    },
+    "mapId": "industrial_airbase",
+    "loadTimeMs": "1312.90",
+    "heapUsedMB": "231.36",
+    "heapDeltaMB": "155.77"
+  },
+  {
+    "id": "fortress_island",
+    "name": "Fortress Island",
+    "shot": "map_fortress_island.png",
+    "camPos": {
+      "x": 350,
+      "y": 80,
+      "z": 450
+    },
+    "mapId": "fortress_island",
+    "loadTimeMs": "723.70",
+    "heapUsedMB": "165.71",
+    "heapDeltaMB": "49.64"
+  },
+  {
+    "id": "golden_city",
+    "name": "Golden City Waterfront",
+    "shot": "map_golden_city.png",
+    "camPos": {
+      "x": 200,
+      "y": 40,
+      "z": -150
+    },
+    "mapId": "golden_city",
+    "loadTimeMs": "635.90",
+    "heapUsedMB": "164.69",
+    "heapDeltaMB": "-28.64"
+  },
+  {
+    "id": "sector_78",
+    "name": "Sector 78 Outpost",
+    "shot": "map_sector_78.png",
+    "camPos": {
+      "x": -280,
+      "y": 55,
+      "z": -100
+    },
+    "mapId": "sector_78",
+    "loadTimeMs": "932.50",
+    "heapUsedMB": "227.35",
+    "heapDeltaMB": "63.85"
+  },
+  {
+    "id": "sea_cave",
+    "name": "Umanose Sea Arches",
+    "shot": "map_sea_cave.png",
+    "camPos": {
+      "x": 50,
+      "y": 75,
+      "z": -300
+    },
+    "mapId": "sea_cave",
+    "loadTimeMs": "1940.70",
+    "heapUsedMB": "256.00",
+    "heapDeltaMB": "9.12"
+  },
+  {
+    "id": "procedural_island",
+    "name": "Iron Atoll",
+    "shot": "map_procedural_island.png",
+    "camPos": {
+      "x": 0,
+      "y": 70,
+      "z": 120
+    },
+    "mapId": "procedural_island",
+    "loadTimeMs": "3.00",
+    "heapUsedMB": "223.27",
+    "heapDeltaMB": "0.00"
+  }
+]

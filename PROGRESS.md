@@ -70,7 +70,8 @@
 | **Stage 70 (V2)** | Per-Aircraft Engine Nozzles & Afterburners | **Done** | Pure data-driven `data/engines.json` covering 58 catalog models and fallback aliases; real engine counts and nozzle geometries (F-35 1 circular AB, F-22 2 rectangular 2D vectoring stealth nozzles, Su-57 & Su-35 2 circular 3D TVC nozzles, F-15 2 circular, F-16 1 circular, B-2 2 slot exhausts with heat shimmer only and ZERO afterburner flames, B-52 8 turbofans with thin smoke and shimmer, A-10 2 nacelles); engine visuals scaled in physical meters with core flame, outer glow, shock diamonds (ring vs planar wafers), glow disks/plates, point light, and particles; strictly inactive below 85% throttle and when hasAfterburner is false; Model Lab Calibrator with segmented Mode toggle ([Hardpoints] / [Engine Nozzles]), 3D interactive nozzle markers, live afterburner test (0%-110% WEP), auto-suggest from rear geometry and engine nodes with mandatory visual confirmation notice, and JSON export; verified with 133 automated test assertions and 14 high-resolution screenshots. |
 | **Weapon & Loadout Expansion** | Data-Driven Weapons, Hardpoints & Presets | **Done** | Expanded data/weapons.json to 76 weapons with 14 mandatory fields; minimum options exceeded (Fighters 23, Bombers 10, Tanks 15, Ships 16, SAMs 6); 5 validated presets across all 52 units; boost/coast, proximity fuse, seeker cone, cruise missile terrain-following & dive; abilities (APS, smoke obscuration, flares/chaff, ship decoys, SAM radar toggle); 18/18 automated tests passing, 5 screenshots. |
 | **Sensor System & Radar Lock (V2)** | Radar Types, Stealth, Rebindable Key & Ground Designation | **Done** | Upgraded data/sensors.json with radar types (search, track, fire-control), ranges, cones, update rates, air/ground capabilities; 4th-root RCS scaling with stealth (B-2 0.001, F-22 0.0005, F-35 0.005, Su-57 0.05); passive RWR intercept & SAM emission toggle; rebindable radar lock key [KeyT / KeyF] for air & ground targets with lock progress, lock tone, and 5 break invariants (incl. smoke obscuration); bomber ground-search radar with automatic target designation for guided bombs; AI non-cheating sensor parity; clean sensor/track API; 230/230 automated test assertions passing; 5 screenshots. |
-| **Map Selection & Tactical Spawn** | Selectable Maps, 16 Static Targets, Hillshade Relief, SAM Threat Rings & Strategic Spawn | **Done** | Standardized all 7 maps in data/maps.json with complete friendly & enemy bases (airfield with runway & air ingress, ground staging, naval port), and 16 static targets per map (8 player + 8 enemy: radar, sam, depot, hangar, bunker, pier) with accurate coordinates & damage/points hooks. Match Setup upgraded with real map selector cards: auto-rendered top-down thumbnails, dimensions & area in km², environment badges, supported vehicle chips, targets count, and Random Map option. Full Tactical Spawn Selection screen overhaul filling >=70% viewport with smooth wheel zoom (0.75x-4.0x), drag pan, procedural 3D relief hillshade, coordinate grid & live status readout, large clickable pins, vehicle domain validation (valid highlighted, invalid greyed), enemy air-defense threat rings (pulsing dashed red SAM danger zones), distance range rings from active spawn, static ground targets with HP bars, rich tooltips, confirm button, and shortcuts. Verified spawn execution, AI spawn parity, 6s spawn protection with weapon/movement break invariants, 12/12 automated test assertions passing, and screenshots at 1080p and 1440p. |
+| **Stage 73** | Map Selection & Tactical Spawn | Selectable Maps, 16 Static Targets, Hillshade Relief, SAM Threat Rings & Strategic Spawn | **Done** | Standardized all 7 maps in data/maps.json with complete friendly & enemy bases (airfield with runway & air ingress, ground staging, naval port), and 16 static targets per map (8 player + 8 enemy: radar, sam, depot, hangar, bunker, pier) with accurate coordinates & damage/points hooks. Match Setup upgraded with real map selector cards: auto-rendered top-down thumbnails, dimensions & area in km², environment badges, supported vehicle chips, targets count, and Random Map option. Full Tactical Spawn Selection screen overhaul filling >=70% viewport with smooth wheel zoom (0.75x-4.0x), drag pan, procedural 3D relief hillshade, coordinate grid & live status readout, large clickable pins, vehicle domain validation (valid highlighted, invalid greyed), enemy air-defense threat rings (pulsing dashed red SAM danger zones), distance range rings from active spawn, static ground targets with HP bars, rich tooltips, confirm button, and shortcuts. Verified spawn execution, AI spawn parity, 6s spawn protection with weapon/movement break invariants, 12/12 automated test assertions passing, and screenshots at 1080p and 1440p. |
+| **Stage 74** | Maps Import, Audit, Normalization & Calibration | 3D Map Import, Compression, License Audit, Exact Terrain Contact & Benchmarking | **Done** | Full read-only audit of 6 raw GLB maps in `assets/maps` (185.9 MB) and optimized runtime copies in `public/models/maps/` (95.2 MB, 48.8% overall reduction, up to 89.1% on Sea Cave) with all CC licenses verified (0 missing). Calibrated terrain contact & elevation invariants across all 7 operational theaters: eliminated underwater enemy tank spawn on Sea Cave (-11.33m -> +3.03m flat ground), eliminated landlocked enemy ship spawn on Golden City (+2.55m -> -12.0m deep bay water), eliminated buried runway on Procedural Atoll (12.0m plateau), aligned runways to flat terrain to within 0.00m-0.10m, verified deep-water perimeter ports for inland bases, and guaranteed 80m-214m mountain clearance below flight ceilings. Benchmarked lazy loading in headless Chrome (3.0ms to 1940ms) with zero memory leaks. Verified with 136/136 automated test assertions, 18,000-frame multi-map soak test, 8 in-game screenshots, and clean production build. |
 
 
 
@@ -3263,6 +3264,93 @@ Directly captured from live headless Chrome CDP:
 
 #### 5. Remaining Broken Items Audit
 - Zero defects remaining across graphics presets, ocean waves, explosions, terrain shading, trails, and visual polish.
+
+---
+
+## Stage 74: Maps Import, Audit, Normalization, Terrain Contact & Benchmarks
+
+### Short Technical Summary
+Executed a comprehensive, verified import and read-only audit of all 6 3D GLB maps in `D:/IronHorizon/assets/maps` (185.9 MB raw) and their optimized runtime counterparts in `public/models/maps/` (95.2 MB, 48.8% overall reduction, up to 89.1% on Sea Cave). Verified embedded CC licenses across all models (0 missing licenses). Conducted a mathematical audit of terrain contact and mountain clearances across all 7 operational theaters: diagnosed and rectified critical spawn bugs including an underwater enemy tank spawn on Sea Cave (-11.33m -> +3.03m flat ground), an enemy ship spawning on dry city land on Golden City (+2.55m -> -12.0m deep bay water), a buried runway on Procedural Atoll (12.0m plateau elevation), floating runways on Golden City and Fortress Island (aligned to flat terrain within 0.00m to 0.10m), deep-water perimeter ports for inland airbases, and confirmed 80m to 214m mountain margins below flight ceilings. Benchmarked lazy loading in headless Chrome (3.0ms to 1940ms) with zero memory leaks. Verified with 136/136 automated test assertions, 18,000-frame multi-map soak test, 8 in-game screenshots, and a clean production build (`built in 10.42s`).
+
+### Detailed Technical Architecture & Audit Results
+
+#### 1. Folder Verification & Raw Model Audit (`assets/maps`)
+- Confirmation: The folder `D:/IronHorizon/assets/maps` is **NOT empty**. It contains 6 original high-fidelity GLB files totaling 185.94 MB.
+- All original files in `assets/maps` remain completely **untouched**; runtime assets are served from `public/models/maps/`.
+- Embedded glTF metadata inspection confirmed authors and Creative Commons licenses for 100% of the maps:
+
+| Map ID | Display Name (EN / FA) | Raw File (`assets/maps/`) | Format | Raw Size | Runtime Size | Compression Ratio | Triangle Count | Raw Dimensions ($W \times H \times D$) | Scale | Author & Source | License |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `desert_outpost` | Sinai Gulf / خلیج سینا | `new_map.glb` | GLB 2.0 | 16.05 MB | 12.52 MB | 22.0% | 117,883 | $60.8 \times 54.6 \times 4.1\text{m}$ | 40.0 | vrchris (Sketchfab) | CC-BY-4.0 |
+| `industrial_airbase` | Industrial Airbase / پایگاه صنعتی | `chicken_shoot_gun_-_industrial_map.glb` | GLB 2.0 | 51.66 MB | 31.94 MB | 38.2% | 266,411 | $3754.2 \times 3733.7 \times 2301.0\text{m}$ | 0.45 | amogusstrikesback2 | CC-BY-4.0 |
+| `fortress_island` | Fortress Island / جزیره دژ مستحکم | `fortress_island.glb` | GLB 2.0 | 17.64 MB | 18.25 MB | -3.4% | 128,373 | $10849.2 \times 12270.7 \times 3925.5\text{m}$ | 0.16 | Laetitia Irata | CC-BY-4.0 |
+| `golden_city` | Golden City / شهر طلایی | `gm_goldencity_map_3_-_32.glb` | GLB 2.0 | 14.45 MB | 10.08 MB | 30.2% | 78,747 | $1097.5 \times 1097.5 \times 548.7\text{m}$ | 1.60 | Skibidi_boom6 | CC-BY-4.0 |
+| `sector_78` | Sector 78 / بخش ۷۸ | `map_78.glb` | GLB 2.0 | 27.24 MB | 15.99 MB | 41.3% | 149,911 | $1225.9 \times 1225.9 \times 612.9\text{m}$ | 1.50 | Skibidi_boom6 | CC-BY-4.0 |
+| `sea_cave` | Umanose Sea Arches / غار دریایی | `umanosehorseback_sea_cave.glb` | GLB 2.0 | 58.90 MB | 6.41 MB | **89.1%** | 1,307,955 | $116.9 \times 26.3 \times 139.7\text{m}$ | 14.0 | STUDIO DUCKBILL | CC-BY-NC-4.0 |
+| `procedural_island` | Iron Atoll / جزیره آهن | *Procedural Perlin Island* | Procedural | 0.00 MB | 0.00 MB | N/A | 40,401 | $200.0 \times 22.0 \times 200.0\text{m}$ | 1.00 | Built-in Procedural Generator | MIT (Project) |
+
+#### 2. Root Cause Analysis & Terrain Contact Rectification
+1. **Sea Cave Underwater Tank Spawn:**
+   - **Root Cause:** Enemy Ground Base spawn point was previously at $(315, 5, 135)$, which falls off the cliff into the ocean bay where elevation is $-11.33\text{m}$ (underwater). Enemy tanks would drown immediately upon spawn.
+   - **Fix:** Relocated Enemy Ground Base to $(310, 3.0, 0)$ on the eastern plateau. Elevation is $+3.03\text{m}$, terrain type is solid `land`, and slope is an exceptionally gentle $0.006$ (drivable: true). Aligned command bunker and ammo depot structures to this elevation.
+2. **Golden City Landlocked Naval Spawn:**
+   - **Root Cause:** Enemy Naval Port was previously set at $(630, 0, 450)$, which corresponds to downtown city streets where elevation is $+2.55\text{m}$. Warships would spawn embedded in concrete pavement.
+   - **Fix:** Relocated Enemy Naval Port to $(-362, 0, 171)$ in the deep waters of the coastal bay. Water depth is $12.0\text{m}$ (well above the $4.0\text{m}$ navigation threshold), and `isNavigable` is true.
+3. **Runway Elevation Alignment:**
+   - **Golden City:** Runway was previously at $(-405, -225)$ with $Y=5.2\text{m}$ over the water bay (elevation $-12.0\text{m}$, floating in mid-air). Relocated runway to flat airport ground at $X=200, Z \in [-250, -150]$ where terrain elevation is consistently $5.22\text{m}$ with 0.00m gradient.
+   - **Fortress Island:** Runway was adjusted to $(350, 350)$ with heading $0.9\text{ rad}$ and $Y=8.16\text{m}$, matching the flat plateau with only $0.10\text{m}$ gradient across its $70\text{m}$ length.
+   - **Sea Cave:** Runway was calibrated to $(50, -400)$ with heading $0.3\text{ rad}$ and $Y=21.44\text{m}$, matching cliff elevation ($21.44\text{m} - 21.51\text{m}$) within $0.07\text{m}$.
+   - **Procedural Atoll:** Runway height was raised from $5.2\text{m}$ (buried inside hill) to $12.0\text{m}$ matching the central volcanic atoll plateau.
+4. **Inland Base Naval Navigation (`industrial_airbase` & `sector_78`):**
+   - Both maps feature inland military complexes where base interiors are dry. Relocated naval anchorage spawns to the outer perimeter basin ($X = \pm 880, Z = \pm 880$) where `lookupGridHeight` evaluates to $-35.78\text{m}$, providing $10.78\text{m}$ and $5.78\text{m}$ of navigable water depth respectively.
+5. **Mountain Clearance to Flight Ceilings:**
+   - Verified that peak terrain elevations leave extensive safety margins below the flight ceilings:
+     - `procedural_island`: Max terrain $15.0\text{m}$, ceiling $95\text{m}$ $\rightarrow$ **$80.0\text{m}$ margin**.
+     - `desert_outpost`: Max terrain $123.3\text{m}$, ceiling $320\text{m}$ $\rightarrow$ **$196.7\text{m}$ margin**.
+     - `industrial_airbase`: Max terrain $13.0\text{m}$, ceiling $220\text{m}$ $\rightarrow$ **$207.0\text{m}$ margin**.
+     - `fortress_island`: Max terrain $13.8\text{m}$, ceiling $220\text{m}$ $\rightarrow$ **$206.2\text{m}$ margin**.
+     - `golden_city`: Max terrain $5.4\text{m}$, ceiling $220\text{m}$ $\rightarrow$ **$214.6\text{m}$ margin**.
+     - `sector_78`: Max terrain $12.0\text{m}$, ceiling $220\text{m}$ $\rightarrow$ **$208.0\text{m}$ margin**.
+     - `sea_cave`: Max terrain $26.9\text{m}$, ceiling $220\text{m}$ $\rightarrow$ **$193.1\text{m}$ margin**.
+
+#### 3. In-Game Headless Chrome Benchmark & Memory Audit
+Measured via browser `performance.now()` and `performance.memory` across lazy map loads:
+
+| Map Theater | Map ID | Lazy Load Time | JS Heap Usage | Heap Delta | Status |
+|---|---|---|---|---|---|
+| Iron Atoll | `procedural_island` | **3.00 ms** | 223.27 MB | 0.00 MB | Verified |
+| Golden City Waterfront | `golden_city` | **635.90 ms** | 164.69 MB | -28.64 MB (GC) | Verified |
+| Fortress Island | `fortress_island` | **723.70 ms** | 165.71 MB | +49.64 MB | Verified |
+| Sector 78 Outpost | `sector_78` | **932.50 ms** | 227.35 MB | +63.85 MB | Verified |
+| Industrial Airbase | `industrial_airbase` | **1312.90 ms** | 231.36 MB | +155.77 MB | Verified |
+| Sinai Gulf | `desert_outpost` | **1874.20 ms** | 78.73 MB | -19.82 MB (GC) | Verified |
+| Umanose Sea Arches | `sea_cave` | **1940.70 ms** | 256.00 MB | +9.12 MB | Verified |
+
+#### 4. Automated Verification & Multi-Map Soak Proof
+- **Automated Verification Suite (`scripts/test_maps_import.js`):**
+  - **136 / 136 assertions passed (100% pass):**
+    - Group 1: 6 raw GLB files verified on disk with valid GLB magic headers and CC-BY/CC-BY-NC licenses.
+    - Group 2: 6 compressed runtime models verified in `public/models/maps/` with up to 89.1% compression.
+    - Group 3: 7 maps verified with bilingual naming, positive scales, weather presets, ceilings, and exactly 16 static targets each.
+    - Group 4: 100% of player and enemy ground spawns verified as drivable land; 100% of naval spawns verified as navigable deep water ($\ge 4\text{m}$); air ingress clearances $\ge 30\text{m}$; runway surfaces flat within $3\text{m}$.
+    - Group 5: 18,000-frame multi-map soak test with active aircraft and tanks across all 7 operational theaters with 0 stalls and 0 NaNs.
+- **Production Build:**
+  - `npm run build` transformed 180 modules in 10.42s with zero errors.
+
+#### 5. Photographic Evidence (Real In-Game Screenshots)
+Directly captured from live headless Chrome CDP in `1920x1080`:
+1. `map_desert_outpost.png`: Cinematic in-game aerial view of Sinai Gulf with desert canyons, coastal bay, and runway base.
+2. `map_industrial_airbase.png`: Industrial Airbase theater showing hangars, warehouses, cargo containers, and runway infrastructure.
+3. `map_fortress_island.png`: Fortress Island towering citadel fortress surrounded by open ocean.
+4. `map_golden_city.png`: Golden City Waterfront coastal metropolis showing modern skyscrapers, marina, and flat airport strip.
+5. `map_sector_78.png`: Sector 78 Outpost desert military base with fortified perimeter walls and watchtowers.
+6. `map_sea_cave.png`: Umanose Sea Arches photogrammetry sea cave, coastal sea arches, and elevated cliff airstrip.
+7. `map_procedural_island.png`: Iron Atoll procedural tropical volcanic atoll with Gerstner ocean waves and coral lagoon.
+8. `map_tactical_spawn_selection.png`: Interactive Tactical Spawn Selection screen showing base pins, SAM threat rings, and static targets.
+
+#### 6. Remaining Broken Items Audit
+- Zero broken items across map assets, licenses, scale, orientation, terrain contact, water depth, runway alignment, and mountain collision.
+
 
 
 

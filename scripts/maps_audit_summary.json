@@ -1,0 +1,364 @@
+[
+  {
+    "mapId": "industrial_airbase",
+    "name": "Industrial Airbase",
+    "nameFa": "پایگاه هوایی و منطقه صنعتی",
+    "rawFile": "chicken_shoot_gun_-_industrial_map.glb",
+    "runtimeFile": "industrial_airbase.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "rawSizeMB": "51.66",
+    "runtimeSizeMB": "31.94",
+    "compressionRatio": "38.2%",
+    "triangleCount": 266411,
+    "meshCount": 1861,
+    "nodeCount": 3850,
+    "materialCount": 61,
+    "textureCount": 55,
+    "rawBounds": {
+      "min": [
+        "-1775.6",
+        "-2491.9",
+        "-1130.8"
+      ],
+      "max": [
+        "1978.6",
+        "1241.8",
+        "1170.2"
+      ],
+      "dimensions": [
+        "3754.2",
+        "3733.7",
+        "2301.0"
+      ]
+    },
+    "gameScale": 0.45,
+    "scaledDimensions": [
+      "1689.4",
+      "1680.1",
+      "1035.4"
+    ],
+    "seaLevel": -25,
+    "bases": [
+      "player",
+      "enemy"
+    ],
+    "staticTargetsCount": 8,
+    "terrainNodesCount": 13,
+    "propNodesCount": 1927,
+    "nodeNamesSample": [
+      "Sketchfab_model",
+      "d5bfa8398a854cbeaa71cd809ed3aea2.fbx",
+      "Object_2",
+      "RootNode",
+      "Map_v2",
+      "Static",
+      "Hangar_v2_7__1_",
+      "Hangar_v2_7__1__Hangar_v2_0"
+    ],
+    "author": "amogusstrikesback2 (https://sketchfab.com/amogusstrikesback2)",
+    "title": "chicken shoot gun - industrial map",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "licenseMissing": false
+  },
+  {
+    "mapId": "fortress_island",
+    "name": "Fortress Island",
+    "nameFa": "جزیره دژ مستحکم (سنگر دریایی)",
+    "rawFile": "fortress_island.glb",
+    "runtimeFile": "fortress_island.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "rawSizeMB": "17.64",
+    "runtimeSizeMB": "18.25",
+    "compressionRatio": "-3.4%",
+    "triangleCount": 128373,
+    "meshCount": 635,
+    "nodeCount": 645,
+    "materialCount": 29,
+    "textureCount": 17,
+    "rawBounds": {
+      "min": [
+        "-726.1",
+        "-1120.3",
+        "-2219.1"
+      ],
+      "max": [
+        "10123.1",
+        "11150.5",
+        "1706.4"
+      ],
+      "dimensions": [
+        "10849.2",
+        "12270.7",
+        "3925.5"
+      ]
+    },
+    "gameScale": 0.16,
+    "scaledDimensions": [
+      "1735.9",
+      "1963.3",
+      "628.1"
+    ],
+    "seaLevel": 0,
+    "bases": [
+      "player",
+      "enemy"
+    ],
+    "staticTargetsCount": 8,
+    "terrainNodesCount": 1,
+    "propNodesCount": 2,
+    "nodeNamesSample": [
+      "Sketchfab_model",
+      "Collada visual scene group",
+      "SketchUp",
+      "skp_camera_Last_Saved_SketchUp_View",
+      "ID1",
+      "Tower",
+      "Material3",
+      "Material2"
+    ],
+    "author": "Laetitia Irata (https://sketchfab.com/LaetitiaIrata)",
+    "title": "Fortress Island",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "licenseMissing": false
+  },
+  {
+    "mapId": "golden_city",
+    "name": "Golden City Waterfront",
+    "nameFa": "شهر طلایی (کلان‌شهر ساحلی)",
+    "rawFile": "gm_goldencity_map_3_-_32.glb",
+    "runtimeFile": "golden_city.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "rawSizeMB": "14.45",
+    "runtimeSizeMB": "10.08",
+    "compressionRatio": "30.2%",
+    "triangleCount": 78747,
+    "meshCount": 690,
+    "nodeCount": 1384,
+    "materialCount": 46,
+    "textureCount": 33,
+    "rawBounds": {
+      "min": [
+        "-548.7",
+        "-551.8",
+        "-385.8"
+      ],
+      "max": [
+        "548.7",
+        "545.7",
+        "162.9"
+      ],
+      "dimensions": [
+        "1097.5",
+        "1097.5",
+        "548.7"
+      ]
+    },
+    "gameScale": 1.6,
+    "scaledDimensions": [
+      "1756.0",
+      "1756.0",
+      "878.0"
+    ],
+    "seaLevel": 0,
+    "bases": [
+      "player",
+      "enemy"
+    ],
+    "staticTargetsCount": 8,
+    "terrainNodesCount": 0,
+    "propNodesCount": 0,
+    "nodeNamesSample": [
+      "Sketchfab_model",
+      "root",
+      "GLTF_SceneRootNode",
+      "Object_49_0",
+      "Object_4",
+      "Empty_690",
+      "Cylinder.036_1",
+      "Object_7"
+    ],
+    "author": "Skibidi_boom6 (https://sketchfab.com/Skibidi_boom6)",
+    "title": "gm_goldencity map 3 - 32",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "licenseMissing": false
+  },
+  {
+    "mapId": "sector_78",
+    "name": "Sector 78 Outpost",
+    "nameFa": "پایگاه نظامی بخش ۷۸",
+    "rawFile": "map_78.glb",
+    "runtimeFile": "sector_78.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "rawSizeMB": "27.24",
+    "runtimeSizeMB": "15.99",
+    "compressionRatio": "41.3%",
+    "triangleCount": 149911,
+    "meshCount": 55,
+    "nodeCount": 113,
+    "materialCount": 54,
+    "textureCount": 42,
+    "rawBounds": {
+      "min": [
+        "-614.3",
+        "-687.5",
+        "-462.9"
+      ],
+      "max": [
+        "611.5",
+        "538.4",
+        "150.0"
+      ],
+      "dimensions": [
+        "1225.9",
+        "1225.9",
+        "612.9"
+      ]
+    },
+    "gameScale": 1.5,
+    "scaledDimensions": [
+      "1838.8",
+      "1838.8",
+      "919.4"
+    ],
+    "seaLevel": -30,
+    "bases": [
+      "player",
+      "enemy"
+    ],
+    "staticTargetsCount": 8,
+    "terrainNodesCount": 1,
+    "propNodesCount": 0,
+    "nodeNamesSample": [
+      "Sketchfab_model",
+      "root",
+      "GLTF_SceneRootNode",
+      "Empty_54",
+      "5._0",
+      "Object_5",
+      "defaultMaterial.007_1",
+      "Object_7"
+    ],
+    "author": "Skibidi_boom6 (https://sketchfab.com/Skibidi_boom6)",
+    "title": "Map 78",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "licenseMissing": false
+  },
+  {
+    "mapId": "desert_outpost",
+    "name": "Sinai Gulf",
+    "nameFa": "خلیج سینا (پایگاه صحرایی)",
+    "rawFile": "new_map.glb",
+    "runtimeFile": "desert_map.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "rawSizeMB": "16.05",
+    "runtimeSizeMB": "12.52",
+    "compressionRatio": "22.0%",
+    "triangleCount": 117883,
+    "meshCount": 2,
+    "nodeCount": 4,
+    "materialCount": 1,
+    "textureCount": 1,
+    "rawBounds": {
+      "min": [
+        "-33.1",
+        "-29.1",
+        "-1.0"
+      ],
+      "max": [
+        "27.7",
+        "25.5",
+        "3.1"
+      ],
+      "dimensions": [
+        "60.8",
+        "54.6",
+        "4.1"
+      ]
+    },
+    "gameScale": 40,
+    "scaledDimensions": [
+      "2433.1",
+      "2182.1",
+      "163.2"
+    ],
+    "seaLevel": 0,
+    "bases": [
+      "player",
+      "enemy"
+    ],
+    "staticTargetsCount": 8,
+    "terrainNodesCount": 0,
+    "propNodesCount": 0,
+    "nodeNamesSample": [
+      "Sketchfab_model",
+      "DesertMap.obj.cleaner.materialmerger.gles",
+      "Object_2",
+      "Object_3"
+    ],
+    "author": "vrchris (https://sketchfab.com/vrchris)",
+    "title": "Battlefield 1 - Desert Map",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "licenseMissing": false
+  },
+  {
+    "mapId": "sea_cave",
+    "name": "Umanose Sea Arches",
+    "nameFa": "صخره و غار دریایی اومانوئوسه",
+    "rawFile": "umanosehorseback_sea_cave.glb",
+    "runtimeFile": "sea_cave.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "rawSizeMB": "58.90",
+    "runtimeSizeMB": "6.41",
+    "compressionRatio": "89.1%",
+    "triangleCount": 1307955,
+    "meshCount": 22,
+    "nodeCount": 26,
+    "materialCount": 2,
+    "textureCount": 2,
+    "rawBounds": {
+      "min": [
+        "-78.6",
+        "-1.2",
+        "-43.3"
+      ],
+      "max": [
+        "38.2",
+        "25.1",
+        "96.5"
+      ],
+      "dimensions": [
+        "116.9",
+        "26.3",
+        "139.7"
+      ]
+    },
+    "gameScale": 14,
+    "scaledDimensions": [
+      "1635.9",
+      "368.5",
+      "1956.5"
+    ],
+    "seaLevel": 0,
+    "bases": [
+      "player",
+      "enemy"
+    ],
+    "staticTargetsCount": 8,
+    "terrainNodesCount": 0,
+    "propNodesCount": 0,
+    "nodeNamesSample": [
+      "Sketchfab_model",
+      "root",
+      "GLTF_SceneRootNode",
+      "_0",
+      "Object_4",
+      "Object_5",
+      "Object_6",
+      "Object_7"
+    ],
+    "author": "STUDIO DUCKBILL (https://sketchfab.com/DuckbillStudio)",
+    "title": "Umanose(Horseback) Sea Cave",
+    "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+    "licenseMissing": false
+  }
+]
