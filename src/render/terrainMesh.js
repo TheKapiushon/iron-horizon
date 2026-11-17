@@ -8,7 +8,7 @@ import { createTerrainDetailMaps } from './terrainTextures.js';
  */
 export function createTerrainMesh() {
   const meshSize = MAP_SIZE * 1.3;
-  const segments = 140;
+  const segments = 200;
   const geometry = new THREE.PlaneGeometry(meshSize, meshSize, segments, segments);
   geometry.rotateX(-Math.PI / 2);
 
@@ -89,18 +89,20 @@ export function createTerrainMesh() {
 
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-  // Detail textures & normal map
+  // Detail textures & normal map with smooth organic noise
   const { detailTexture, normalTexture } = createTerrainDetailMaps();
-  detailTexture.repeat.set(16, 16);
-  normalTexture.repeat.set(16, 16);
+  if (detailTexture.repeat) detailTexture.repeat.set(12, 12);
+  if (normalTexture.repeat) normalTexture.repeat.set(12, 12);
+  if (detailTexture) detailTexture.anisotropy = 8;
+  if (normalTexture) normalTexture.anisotropy = 8;
 
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,
     map: detailTexture,
     normalMap: normalTexture,
-    normalScale: new THREE.Vector2(0.85, 0.85),
-    roughness: 0.86,
-    metalness: 0.06,
+    normalScale: new THREE.Vector2(0.40, 0.40),
+    roughness: 0.88,
+    metalness: 0.04,
     flatShading: false
   });
 

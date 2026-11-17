@@ -245,11 +245,20 @@ export class GameRenderer {
                 node.castShadow = true;
                 node.receiveShadow = true;
                 if (node.geometry) {
+                  // Ensure smooth vertex normals across terrain meshes to eliminate faceted polygon shading
+                  node.geometry.computeVertexNormals();
                   node.geometry.computeBoundsTree();
                 }
                 if (node.material) {
+                  node.material.flatShading = false;
                   node.material.roughness = 0.88;
-                  node.material.metalness = 0.05;
+                  node.material.metalness = 0.04;
+                  if (node.material.map) {
+                    node.material.map.anisotropy = 8;
+                  }
+                  if (node.material.normalMap) {
+                    node.material.normalScale.set(0.45, 0.45);
+                  }
                 }
               }
             });
@@ -1547,10 +1556,11 @@ export class GameRenderer {
           pMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
         }
 
-        // Smoke trail behind cruise & heavy missiles in flight
-        if (p.projectileType === 'missile' || (p.sourceType === 'ship' && p.projectileType === 'missile')) {
+        // Smoke trail behind cruise, SAM, air-to-air & rocket munitions in flight
+        const isRocketOrMissile = (p.projectileType === 'missile' || p.projectileType === 'sam' || p.projectileType === 'rocket' || p.isMissile || p.isRocket || (p.sourceType === 'ship' && p.projectileType === 'missile'));
+        if (isRocketOrMissile) {
           p._smokeTimer = (p._smokeTimer || 0) + simDt;
-          if (p._smokeTimer >= 0.05) {
+          if (p._smokeTimer >= 0.035) {
             p._smokeTimer = 0;
             if (this._spawnSingleDamagePuff) {
               this._spawnSingleDamagePuff(p.position.x, p.position.y, p.position.z, 'smoke');

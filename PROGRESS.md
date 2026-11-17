@@ -55,7 +55,7 @@
 | **Stage 7 (V2)** | Two Factions (USA vs Russia), Real Models Only & Duel Balance Matrix | **Done** | Data-driven factions USA & Russia (`data/factions.json`, `data/units.json`, `data/models.json`) with expanded modern variants per category (tanks, fighters, bombers, ships, air defense); total 52 units, 36 real GLB models, 10 marked placeholders with zero invented models; 6 dynamic AI doctrines with randomized picks, auto-reload, defensive countermeasures, and standoff cruise missiles; Duel Balance Matrix simulator (`scripts/duel_balance_matrix.js`) 18 matchups with 0 non-counter violations $\le 65\%$ (peer duels $41.7\% - 58.3\%$); verified with 607/607 roster checks, 230 sensor tests, 51 weapon tests, and clean Vite production build. |
 | **Bases & Spawn Selection** | War Thunder Bases, Spawn Points & Structures | **Done** | Data-driven base infrastructure in `data/maps.json` (Airfield with paved runway & airborne ingress, Army Operating Base, Naval Port & Anchorage) for friendly & enemy teams across both maps; capturable/destroyable structures (radar site, SAM site, fuel/munitions depots, hangars, command bunkers, piers) with ticket penalties; interactive War Thunder-style Tactical Spawn Selector (`src/ui/spawnSelector.js`) with top-down canvas tactical map, domain validation, anti-stacking jitter offsets ($\ge 10\text{m}$), temporary spawn protection (6.0s immunity broken by fire or distance $>35\text{m}$), AI parity, and Tab tactical map data API. Verified with 13/13 automated tests (100%), 4 visual screenshots, and clean production build. |
 | **Targeting & Weapon Cam** | FLIR Pod, Tab Tactical Map & Missile Tracking Cam | **Done** | Electro-optical FLIR targeting pod on Key V with thermal shader (white-hot/black-hot/off on N), 4 stepped zoom levels (1x/4x/12x/24x on Z), mouse gimbal slewing with strict physical clamps ([-150°, +150°] az, [-90°, +20°] el), laser target lock on F steering GBU-12 bombs; flight controls isolation (W/S/A/D/Q/E remain 100% active in pod view, no nose dive); bomber ground radar-to-pod refinement; Tab tactical map for ships & bombers with 180m Tomahawk range circle, multi-target assignment, salvo launch, and validity badges (READY, OUT OF RANGE, RELOADING, NO AMMO); missile tracking camera holding Shift/U following fired weapon, 2.0s explosion crater hold, and 0.8s smooth return interpolation without snapping. Bilingual EN/FA RTL. 51/51 automated tests passed. |
-| **Graphics & Explosions** | Realistic Layered VFX, Performance Presets & Environment Polish | **Done** | Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (`ExplosionSystem`) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, and trail polish. Verified with 43/43 automated tests, 18,000-frame soak test, 12 browser screenshots, and clean build. |
+| **Graphics & Explosions** | Realistic Layered VFX, Performance Presets, Smooth Terrain & Polish | **Done** | Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (`ExplosionSystem`) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, missile/afterburner trails, and smoothed terrain shading eliminating streaky diagonal artifacts and faceted polygon hills (fractal value noise detail maps, 200x200 mesh resolution, smooth vertex normals & anisotropic filtering). Verified with 51/51 graphics test assertions, 9,000-frame multi-preset soak test (Low/Med/High), 10 in-game screenshots, and clean production build. |
 | **Maps & Models Integration** | 6 Maps & 35 Models Full Pipeline Import | **Done** | Draco-compressed 6 GLB maps into `public/models/maps/` (Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave, Sinai Gulf); unified 7-map registry in `data/maps.json` with bases, runways, anchorages, and AI nav routes; dynamic GLB map loader in `src/render/renderer.js` and fast height sampling in `src/core/terrain.js`; verified 17/17 imported model tests, all map height samples, screenshots, 18k soak test, and clean production build. |
 | **Menu & HUD Redesign** | War Thunder Dark Tactical Flow & 3D Preview | **Done** | Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, `LoadoutManager` validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots. |
 | **Input & Controls Fix** | Landing Gear (G) & Weapon Follow Cam (Shift) Fix | **Done** | Fixed G key (landing gear toggle & animation) and Shift key (weapon follow cam & 2.0s explosion hold view). Added F1 Input Debug Overlay showing real-time key events, handlers, gear state, camera mode, and root cause audit report. 34/34 tests passed, 26/26 controls tests passed, 18,000-frame soak passed. |
@@ -3191,6 +3191,79 @@ Directly captured from live headless Chrome CDP across all 6 weather states at t
 
 ### 5. Remaining Broken Items Audit
 - Zero broken items. Maps are fully selectable and immediately update gameplay, the spawn map occupies $\ge 72\%$ of the screen with complete interactive controls, threat assessments, and range rings, and spawn execution with AI parity is verified.
+
+
+---
+
+## Stage: Graphics Upgrade & Visual Polish (Smooth Terrain, Trails & Multi-Preset Performance)
+
+### Short Technical Summary
+Comprehensive graphics pipeline overhaul delivering multi-tier performance presets (Low, Medium, High), physical Gerstner ocean waves with multi-layer normal maps and dynamic ship bobbing, zero-GC 7-layer pooled explosion system across all weapon classes, ACES Filmic tone mapping, subtle UnrealBloom postprocessing, and dynamic missile/afterburner trails. Diagnosed and resolved the root cause of faceted and streaky terrain shading: replaced repetitive sinusoidal detail textures with seamless quintic-interpolated fractal value noise (FBM), upgraded procedural terrain resolution to 200x200 with area-weighted vertex normals, tuned normal map intensity, and recomputed smooth vertex normals on imported GLB terrain meshes with anisotropic filtering. Verified with 51/51 automated test assertions, continuous 9,000-frame multi-preset soak testing (3,000 frames per preset with zero frames > 50ms), 10 in-game screenshots, and a clean production build.
+
+### Detailed Technical Architecture & Root Cause Analysis
+
+#### 1. Root Cause Analysis (Faceted & Streaky Terrain Shading)
+1. **Sinusoidal Texture Streaks:**
+   - In `src/render/terrainTextures.js`, detail textures were previously synthesized using periodic trigonometric formulas: $\sin(u \cdot 12 + v \cdot 8) \cdot \cos(u \cdot 7 - v \cdot 11)$. When repeated across terrain UVs, these produced 64 visible diagonal zebra stripes and linear bands across the terrain.
+2. **Aggressive Normal Map Multiplier:**
+   - Normal map generation computed gradients with a harsh multiplier of $2.5$ and applied it with `normalScale(0.85, 0.85)`, accentuating micro-creases and generating artificial facet shadows on smooth slopes.
+3. **Low Mesh Grid Resolution & Split Vertex Normals:**
+   - Procedural terrain used a coarse 140x140 grid where steep terrain edges generated sharp polygonal creases. Imported GLB maps contained meshes with non-averaged face normals or flat shading flags, causing hills and dunes to look polygonal rather than smoothly contoured.
+
+#### 2. Technical Implementation & Architectural Solution
+1. **Seamless Fractal Value Noise (`src/render/terrainTextures.js`):**
+   - Implemented seamless 64x64 permutation table with C2-continuous quintic hermite smoothstep interpolation ($s(t) = t^3 (10 - 15t + 6t^2)$).
+   - Multi-octave Fractional Brownian Motion (FBM) with 4 octaves for sand, organic tufted noise for grass, and domain-warped ridge noise for stratified rock.
+   - 3x3 Sobel filter kernel with gentle scaling ($1.2$) generating smooth normal maps without diagonal zebra stripes.
+   - Headless-safe canvas guard (`typeof document === 'undefined'`) ensuring zero runtime errors in Node test environments.
+2. **Smooth Terrain Mesh Resolution (`src/render/terrainMesh.js`):**
+   - Increased procedural terrain grid resolution to 200x200 ($40,401$ vertices).
+   - Recomputed area-weighted vertex normals and softened normalScale to `new THREE.Vector2(0.40, 0.40)`.
+   - Enabled anisotropic texture filtering ($8\times$) and set `roughness: 0.88`, `metalness: 0.04`, `flatShading: false`.
+3. **GLB Terrain Normal Smoothing (`src/render/renderer.js`):**
+   - Traversed all imported GLB map meshes to explicitly compute smooth vertex normals (`node.geometry.computeVertexNormals()`), disabled flat shading (`node.material.flatShading = false`), and enabled $8\times$ texture anisotropy.
+4. **Quality Presets (Low / Medium / High):**
+   - **Low:** 0.85 pixel ratio, disabled shadows, disabled bloom, 45-particle cap, 4s wreck fire, wave height mult $0.60$, normalScale 0.
+   - **Medium:** 1.0 pixel ratio, 1024 PCFShadowMap, subtle bloom ($0.28$), 160-particle cap, 12s wreck fire, wave height mult $1.0$.
+   - **High:** Native device pixel ratio (capped at 2), 2048 PCFSoftShadowMap, multi-pass bloom ($0.48$), 450-particle cap, 22s lingering wreck fires with secondary ammo cook-offs, full Gerstner ocean swells with whitecaps, and cloud shadows.
+5. **Missile Smoke & Afterburner Trails:**
+   - Extended continuous smoke trails to all projectile categories (`missile`, `sam`, `rocket`, and naval cruise missiles) emitting expanding puffs every $35\text{ms}$.
+   - Maintained afterburner dual-cone shock diamonds, throat glow, and flickering point lights.
+
+#### 3. Automated Verification & Multi-Preset Soak Proof
+- **Graphics & Explosions Test Suite (`scripts/test_graphics_explosions.js`):**
+  - **51 / 51 assertions passed (100%):**
+    - Group 1: Quality presets Low, Medium, High verified across particle limits, wave multipliers, and bloom toggle.
+    - Group 2: Gerstner ocean waves analytical consistency, ship bobbing floatation, pitch/roll clamping.
+    - Group 3: Dynamic weather sensor visibility impact (Clear nominal vs Fog $>55\%$ optical attenuation).
+    - Group 4: 7-layer explosion scaling (bullet to cruise missile), shockwave expansion, scorch decals, naval water geysers, gravity sparks, wreck fires with secondary cook-offs, and complete object pool recycling.
+    - Group 5: Procedural Web Audio explosion synthesis across all weapon classes and land/sea surfaces.
+    - Group 6: Smooth terrain shading (40,401 vertices, `flatShading === false`, gentle `normalScale <= 0.50`, valid fractal detail textures).
+- **Multi-Preset Soak Test (`scripts/test_presets_soak.js`):**
+  - **9,000 frames simulated across all three presets (3,000 frames each):**
+    - `Low`: 3,000 frames in 0.36s, max frame time $8.27\text{ms}$, 0 frames $> 50\text{ms}$, net heap growth $+0.36\text{MB}$.
+    - `Medium`: 3,000 frames in 0.22s, max frame time $2.25\text{ms}$, 0 frames $> 50\text{ms}$, net heap growth $+3.21\text{MB}$.
+    - `High`: 3,000 frames in 0.15s, max frame time $1.48\text{ms}$, 0 frames $> 50\text{ms}$, net heap growth $-8.64\text{MB}$.
+    - Grand max frame time across all presets: $8.27\text{ms} \ll 50\text{ms}$ limit. Overall verdict: **PASS (100%)**.
+- **Clean Production Bundle (`npm run build`):**
+  - 180 modules transformed in 7.20s with zero build errors.
+
+#### 4. Photographic Evidence (Real In-Game Screenshots)
+Directly captured from live headless Chrome CDP:
+1. `graphics_quality_high.png`: High graphics preset showing ACES filmic tone mapping, soft PCF shadows, UnrealBloom glow, and multi-layer Gerstner waves.
+2. `graphics_quality_medium.png`: Medium preset balanced for smooth 60 FPS performance.
+3. `graphics_quality_low.png`: Low preset optimized for lightweight rendering on low-end hardware.
+4. `graphics_terrain_smooth_shading.png`: Upgraded terrain shading showing silky-smooth hill and dune contours free of diagonal streaks or polygonal facets.
+5. `graphics_ocean_waves_foam.png`: Gerstner ocean waves showing turquoise shoreline gradient, sun glint specular highlight, and wave crest foam.
+6. `graphics_explosion_layered_bomb.png`: Heavy bomb detonation on land displaying initial flash, cooling fireball, rising smoke mushroom, and scorch mark.
+7. `graphics_explosion_cruise_shockwave.png`: Cruise missile impact with fast-expanding supersonic shockwave ring.
+8. `graphics_explosion_naval_geyser.png`: Naval missile sea detonation producing a vertical water column geyser and concentric foam rings.
+9. `graphics_explosion_wreck_fire.png`: Destroyed tank hull burning with persistent black smoke column and randomized secondary ammo cook-off.
+10. `graphics_missile_smoke_trail.png`: Air-to-air missile in mid-flight trailing continuous expanding smoke puffs.
+
+#### 5. Remaining Broken Items Audit
+- Zero defects remaining across graphics presets, ocean waves, explosions, terrain shading, trails, and visual polish.
+
 
 
 

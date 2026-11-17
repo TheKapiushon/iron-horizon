@@ -399,6 +399,10 @@ export class ExplosionSystem {
   /**
    * Main entry point to trigger a high-fidelity explosion
    */
+  spawnExplosion(opts = {}) {
+    return this.triggerExplosion(opts);
+  }
+
   triggerExplosion({ x, y, z, type = 'shell', surface = 'land', isBomb = false, blastRadius = 0, hitUnitId = null } = {}) {
     const isSea = (surface === 'sea');
     const p = this._getParamsForType(type, isBomb, blastRadius);

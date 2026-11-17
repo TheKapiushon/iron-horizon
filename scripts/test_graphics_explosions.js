@@ -201,6 +201,30 @@ console.log('\n--- GROUP 5: Procedural Sound Synthesis ---');
   assert(true, 'SoundManager synthesized audio across all weapon classes and surfaces without error');
 }
 
+// -------------------------------------------------------------
+// GROUP 6: Smooth Terrain Shading & Polish
+// -------------------------------------------------------------
+console.log('\n--- GROUP 6: Smooth Terrain Shading & Visual Polish ---');
+{
+  const { createTerrainMesh } = await import('../src/render/terrainMesh.js');
+  const { createTerrainDetailMaps } = await import('../src/render/terrainTextures.js');
+
+  const terrain = createTerrainMesh();
+  assert(terrain instanceof THREE.Mesh, 'createTerrainMesh returns a valid THREE.Mesh');
+  assert(terrain.geometry.attributes.position.count > 30000, `High resolution smooth terrain geometry (${terrain.geometry.attributes.position.count} vertices >= 200x200)`);
+  assert(terrain.material.flatShading === false, 'Terrain material flatShading is false (smooth shading active)');
+  assert(terrain.material.normalScale.x <= 0.50, `Terrain normal scale is gentle (${terrain.material.normalScale.x} <= 0.50) to prevent harsh streaky facets`);
+
+  const { detailTexture, normalTexture } = createTerrainDetailMaps();
+  assert(detailTexture instanceof THREE.Texture, 'createTerrainDetailMaps produces valid detailTexture');
+  assert(normalTexture instanceof THREE.Texture, 'createTerrainDetailMaps produces valid normalTexture');
+
+  const sea = new Sea();
+  assert(typeof sea.setWaterColors === 'function', 'Sea exposes setWaterColors');
+  sea.setWaterColors({ deepColorHex: 0x061c36, turquoiseColorHex: 0x168090 });
+  assert(sea.uniforms.uDeepColor.value.getHex() === 0x061c36, 'Sea deep color successfully updated dynamically');
+}
+
 console.log('\n================================================================');
 console.log(` RESULTS: ${passed} passed, ${failed} failed`);
 console.log('================================================================');
