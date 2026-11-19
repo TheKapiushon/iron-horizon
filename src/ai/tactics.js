@@ -131,8 +131,18 @@ export class TacticalExecutor {
     if (dist > optimalRange) {
       this._orderMove(unit, target.position.x, target.position.z);
     } else if (unit.domain !== 'air') {
-      // Surface units halt in firing pocket
-      unit.targetPosition = null;
+      // Surface units execute tactical standoff / flanking maneuver in firing envelope
+      const angle = Math.atan2(unit.position.x - target.position.x, unit.position.z - target.position.z);
+      const strafeSign = (unit.id && unit.id.charCodeAt(unit.id.length - 1) % 2 === 0) ? 1 : -1;
+      const strafeAngle = angle + strafeSign * 0.75;
+      const desiredRange = optimalRange * 0.85;
+      const maneuverX = target.position.x + Math.sin(strafeAngle) * desiredRange;
+      const maneuverZ = target.position.z + Math.cos(strafeAngle) * desiredRange;
+      if (unit.canTraverse(maneuverX, maneuverZ)) {
+        this._orderMove(unit, maneuverX, maneuverZ);
+      } else {
+        this._orderMove(unit, target.position.x, target.position.z);
+      }
     } else {
       // Fighters continue fly-through
       unit.moveTo(target.position.x, target.position.z);
@@ -157,7 +167,16 @@ export class TacticalExecutor {
     if (dist > desiredDist) {
       this._orderMove(unit, target.position.x, target.position.z);
     } else if (unit.domain !== 'air') {
-      unit.targetPosition = null;
+      const angle = Math.atan2(unit.position.x - target.position.x, unit.position.z - target.position.z);
+      const strafeSign = (unit.id && unit.id.charCodeAt(unit.id.length - 1) % 2 === 0) ? 1 : -1;
+      const strafeAngle = angle + strafeSign * 0.65;
+      const maneuverX = target.position.x + Math.sin(strafeAngle) * desiredDist;
+      const maneuverZ = target.position.z + Math.cos(strafeAngle) * desiredDist;
+      if (unit.canTraverse(maneuverX, maneuverZ)) {
+        this._orderMove(unit, maneuverX, maneuverZ);
+      } else {
+        this._orderMove(unit, target.position.x, target.position.z);
+      }
     } else {
       unit.moveTo(target.position.x, target.position.z);
     }
@@ -394,9 +413,16 @@ export class TacticalExecutor {
       unit.aiState = 'patrolling';
       const navalNodes = routes.filter(n => n.type === 'naval_transit');
       if (navalNodes.length > 0) {
-        const charCode = (unit.id && unit.id.length > 0) ? unit.id.charCodeAt(unit.id.length - 1) : 0;
-        const nodeIdx = Math.abs(charCode) % navalNodes.length;
-        const targetNode = navalNodes[nodeIdx];
+        if (unit._patrolNodeIdx === undefined) {
+          const charCode = (unit.id && unit.id.length > 0) ? unit.id.charCodeAt(unit.id.length - 1) : 0;
+          unit._patrolNodeIdx = Math.abs(charCode) % navalNodes.length;
+        }
+        let targetNode = navalNodes[unit._patrolNodeIdx % navalNodes.length];
+        const dist = Math.hypot(targetNode.x - unit.position.x, targetNode.z - unit.position.z);
+        if (dist < 55) {
+          unit._patrolNodeIdx = (unit._patrolNodeIdx + 1) % navalNodes.length;
+          targetNode = navalNodes[unit._patrolNodeIdx % navalNodes.length];
+        }
         this._orderMove(unit, targetNode.x, targetNode.z);
       } else {
         // Find navigable water in heading direction or perpendicular
@@ -436,11 +462,18 @@ export class TacticalExecutor {
       }
 
       unit.aiState = 'patrolling';
-      const landNodes = routes.filter(n => n.type === 'patrol' || n.type === 'rally');
+      const landNodes = routes.filter(n => n.type === 'patrol' || n.type === 'rally' || n.type === 'chokepoint');
       if (landNodes.length > 0) {
-        const charCode = (unit.id && unit.id.length > 0) ? unit.id.charCodeAt(unit.id.length - 1) : 0;
-        const nodeIdx = Math.abs(charCode) % landNodes.length;
-        const targetNode = landNodes[nodeIdx];
+        if (unit._patrolNodeIdx === undefined) {
+          const charCode = (unit.id && unit.id.length > 0) ? unit.id.charCodeAt(unit.id.length - 1) : 0;
+          unit._patrolNodeIdx = Math.abs(charCode) % landNodes.length;
+        }
+        let targetNode = landNodes[unit._patrolNodeIdx % landNodes.length];
+        const dist = Math.hypot(targetNode.x - unit.position.x, targetNode.z - unit.position.z);
+        if (dist < 35) {
+          unit._patrolNodeIdx = (unit._patrolNodeIdx + 1) % landNodes.length;
+          targetNode = landNodes[unit._patrolNodeIdx % landNodes.length];
+        }
         this._orderMove(unit, targetNode.x, targetNode.z);
       } else {
         const targetBase = unit.team === 'player'

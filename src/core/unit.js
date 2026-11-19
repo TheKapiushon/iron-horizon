@@ -1119,27 +1119,50 @@ export class Unit {
       } else {
         // Forbidden zone hit: attempt sliding along borders
         let slid = false;
+        const curX = this.position.x;
+        const curZ = this.position.z;
 
-        // Try sliding along X axis only
-        if (this.canTraverse(nextX, this.position.z)) {
+        const canSlideX = this.canTraverse(nextX, curZ);
+        const canSlideZ = this.canTraverse(curX, nextZ);
+
+        if (canSlideX && !canSlideZ) {
           this.position.x = nextX;
           slid = true;
-        }
-
-        // Try sliding along Z axis only
-        if (this.canTraverse(this.position.x, nextZ)) {
+        } else if (canSlideZ && !canSlideX) {
           this.position.z = nextZ;
+          slid = true;
+        } else if (canSlideX && canSlideZ) {
+          if (Math.abs(deltaX) >= Math.abs(deltaZ)) {
+            this.position.x = nextX;
+          } else {
+            this.position.z = nextZ;
+          }
           slid = true;
         }
 
-        // If completely blocked and surface unit, advance to next waypoint or halt
+        // Tangential angular deflection if direct axis-aligned slide is blocked (diagonal slope / coast)
         if (!slid && this.domain !== 'air') {
-          this.speed = 0;
+          const angles = [0.44, -0.44, 0.87, -0.87, 1.31, -1.31, 1.57, -1.57];
+          for (const da of angles) {
+            const defHeading = this.heading + da;
+            const defX = curX + Math.sin(defHeading) * this.speed * dt;
+            const defZ = curZ + Math.cos(defHeading) * this.speed * dt;
+            if (this.canTraverse(defX, defZ)) {
+              this.position.x = defX;
+              this.position.z = defZ;
+              this.heading = normalizeAngle(this.heading + da * dt * 3.5);
+              slid = true;
+              break;
+            }
+          }
+        }
+
+        // If completely blocked and surface unit, advance to next waypoint or ease speed, preserving targetPosition
+        if (!slid && this.domain !== 'air') {
+          this.speed = Math.max(0, this.speed - this.deceleration * 2.0 * dt);
           if (this.waypoints && this.waypoints.length > 1) {
             this.waypoints.shift();
             this.targetPosition = { ...this.waypoints[0] };
-          } else {
-            this.targetPosition = null;
           }
         } else if (this.domain === 'air') {
           // If air unit ever approaches map bounds, gently deflect heading inward

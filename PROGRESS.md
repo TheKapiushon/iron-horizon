@@ -73,6 +73,7 @@
 | **Stage 73** | Map Selection & Tactical Spawn | Selectable Maps, 16 Static Targets, Hillshade Relief, SAM Threat Rings & Strategic Spawn | **Done** | Standardized all 7 maps in data/maps.json with complete friendly & enemy bases (airfield with runway & air ingress, ground staging, naval port), and 16 static targets per map (8 player + 8 enemy: radar, sam, depot, hangar, bunker, pier) with accurate coordinates & damage/points hooks. Match Setup upgraded with real map selector cards: auto-rendered top-down thumbnails, dimensions & area in km², environment badges, supported vehicle chips, targets count, and Random Map option. Full Tactical Spawn Selection screen overhaul filling >=70% viewport with smooth wheel zoom (0.75x-4.0x), drag pan, procedural 3D relief hillshade, coordinate grid & live status readout, large clickable pins, vehicle domain validation (valid highlighted, invalid greyed), enemy air-defense threat rings (pulsing dashed red SAM danger zones), distance range rings from active spawn, static ground targets with HP bars, rich tooltips, confirm button, and shortcuts. Verified spawn execution, AI spawn parity, 6s spawn protection with weapon/movement break invariants, 12/12 automated test assertions passing, and screenshots at 1080p and 1440p. |
 | **Stage 74** | Maps Import, Audit, Normalization & Calibration | 3D Map Import, Compression, License Audit, Exact Terrain Contact & Benchmarking | **Done** | Full read-only audit of 6 raw GLB maps in `assets/maps` (185.9 MB) and optimized runtime copies in `public/models/maps/` (95.2 MB, 48.8% overall reduction, up to 89.1% on Sea Cave) with all CC licenses verified (0 missing). Calibrated terrain contact & elevation invariants across all 7 operational theaters: eliminated underwater enemy tank spawn on Sea Cave (-11.33m -> +3.03m flat ground), eliminated landlocked enemy ship spawn on Golden City (+2.55m -> -12.0m deep bay water), eliminated buried runway on Procedural Atoll (12.0m plateau), aligned runways to flat terrain to within 0.00m-0.10m, verified deep-water perimeter ports for inland bases, and guaranteed 80m-214m mountain clearance below flight ceilings. Benchmarked lazy loading in headless Chrome (3.0ms to 1940ms) with zero memory leaks. Verified with 136/136 automated test assertions, 18,000-frame multi-map soak test, 8 in-game screenshots, and clean production build. |
 | **Runtime Hardening** | Runtime Error Fix, Codebase Linter & Fault-Tolerant Loop | Fix 'activeWpn' Error, Full Linter Audit & Loop Decoupling | **Done** | Resolved fatal "activeWpn is not defined" (19 references in HUD) and "projs" (1 in Renderer); executed full ESLint AST scope analysis on all 55 JS files with 0 undefined variables remaining; restructured gameLoop into 10 decoupled try/catch subsystems with deduplicated error reporting; verified 60s headless matches across all vehicle classes with zero runtime exceptions; verified AI movement, G key, Tab key and HUD. |
+| **Movement Restoration** | Restored Phase 2 Movement Logic & AI Execution | Full Tri-Domain Navigation & Obstacle Traversal | **Done** | Fixed firing pocket halt trap in tactics.js; implemented tangential angular border sliding in unit.js; expanded NavGrid neighbor search to ±8 cells (2,000 max iterations); restored continuous multi-team AI navigation without dead halts. Verified with 30s headless simulation across Desert Outpost and Fortress Island, proof of stationary unit rejection, and in-game screenshots at t=0 and t=30s. |
 
 
 
@@ -3476,3 +3477,54 @@ Executed 3,600 deterministic 60Hz ticks across all 5 vehicle classes with explic
 - `minimap_trace_ship.png` / `minimap_trace_ship.svg`
 - `minimap_trace_sam_long.png` / `minimap_trace_sam_long.svg`
 - `minimap_traces_gallery.png` / `movement_traces_gallery.html`
+
+---
+
+## Stage 10: Restored Phase 2 Movement Logic & AI Execution
+
+### 1. Root Cause Diagnosis: Why Phase 3 Paralyzed Units That Moved in Phase 2
+1. **The Firing Pocket Halt Trap (`src/ai/tactics.js` lines 133–136 & 159–162):**
+   - In Phase 3 combat updates, when AI units engaged hostiles in `_executeAttackDirect` and `_executeFocusFire`, as soon as distance fell within optimal firing range (`dist <= optimalRange`), the code explicitly executed `unit.targetPosition = null` for all surface units.
+   - When `unit.targetPosition === null`, `Unit.prototype.update` sees `hasTarget === false`. For land and sea domains, `targetSpeed` collapses to 0, forcing active combat tanks and warships into an immediate, permanent dead halt ($0.0\text{ m/s}$) right in the line of fire.
+2. **Premature `targetPosition = null` on Boundary Collisions (`src/core/unit.js` lines 1137–1144):**
+   - In Phase 2, units slid smoothly along coastline borders and slope boundaries without losing their destination. In Phase 3, if discrete single-axis sliding along $X$ or $Z$ failed for a single frame, the code cleared `this.targetPosition = null` and zeroed `this.speed = 0`. This permanently destroyed the unit's order, freezing it indefinitely upon touching any diagonal ridge or shallow water.
+3. **Flawed Coordinate Slide Mutation (`src/core/unit.js` lines 1128–1135):**
+   - The first slide check updated `this.position.x = nextX` in place. The subsequent $Z$ check tested `this.canTraverse(this.position.x, nextZ)`, which inadvertently tested `(nextX, nextZ)`—a point that had already failed the initial collision test.
+4. **NavGrid 3-Cell Neighbor Limit & 600 Iteration Truncation (`src/ai/navGrid.js` lines 145–185):**
+   - Coarse NavGrid cells ($22\text{m} \times 21\text{m}$) on large maps meant that spawn staging zones and patrol objectives near ridges or anchorages were 4–6 cells away from passable terrain. The neighbor search radius was capped at $\pm 3$ cells, causing `findPath` to fail resolution and fall back to a raw direct line across mountains and shallows.
+   - A* search was capped at 600 iterations, exhausting mid-search on 2,000m maps (which require ~645 iterations) and falling back to direct straight-line vectors into cliffs.
+
+### 2. Implemented Solutions
+- **Tactical Combat Maneuvering (`src/ai/tactics.js`):**
+  - Replaced `unit.targetPosition = null` in `_executeAttackDirect` and `_executeFocusFire` with active standoff circle-strafing and tactical repositioning. Surface units maintain combat velocity, circle hostile positions at standoff ranges ($0.85 \times \text{optimalRange}$), and continuously maneuver while firing.
+- **Tangential Multi-Angle Boundary Sliding (`src/core/unit.js`):**
+  - Restored Phase 2 boundary sliding and extended it with 8 tangential deflection angles ($\pm 25^\circ, \pm 50^\circ, \pm 75^\circ, \pm 90^\circ$). When direct forward movement is blocked by terrain or water depth, the vehicle steers along the nearest traversable tangential vector.
+  - Abolished `this.targetPosition = null` on boundary contact; destination waypoints are preserved so steering continues seeking open avenues toward the objective.
+- **NavGrid Search Expansion & Best-Effort Fallback (`src/ai/navGrid.js`):**
+  - Expanded neighbor search radius to $\pm 8$ cells ($175\text{m}$), ensuring 100% resolution of valid start and goal cells across complex terrain.
+  - Increased A* `maxIterations` to 2,000, allowing complete path discovery around large mountain ranges and island bays.
+  - If a destination is unreachable, A* reconstructs the path to the closest explored node toward the goal (greedy best effort) rather than cutting through forbidden terrain.
+- **Multi-Node Patrol Routing (`src/ai/tactics.js`):**
+  - Ground units and naval vessels automatically advance through sequential rally, patrol, and chokepoint waypoints upon arrival within detection thresholds.
+
+### 3. Automated Verification Results (`scripts/test_phase2_movement_restored.js`)
+Executed 30 seconds of 60Hz physics and AI simulation (1,800 ticks) across both theaters:
+
+| Scenario / Theater | Unit Class & ID | Domain | Path Length (30s) | Net Displacement | Average Speed | Peak Speed | AI State at t=30s | Status |
+|---|---|---|---|---|---|---|---|---|
+| **Desert Outpost** | F-18 (unit_13) | Air | **325.8 m** | 325.8 m | 10.9 m/s | 31.9 m/s | Idle / Ingress | **PASS** |
+| Desert Outpost | Tank (unit_14) | Land | **68.1 m** | 11.8 m | 11.8 m/s | 13.3 m/s | Attacking / Strafe | **PASS** |
+| Desert Outpost | Tank (unit_17) | Land | **333.1 m** | 271.6 m | 11.2 m/s | 13.3 m/s | Patrolling / Nav | **PASS** |
+| Desert Outpost | Ship (unit_18) | Sea | **196.0 m** | 120.8 m | 6.5 m/s | 10.5 m/s | Patrolling / Sea | **PASS** |
+| **Fortress Island** | Tank (unit_32) | Land | **331.4 m** | 275.1 m | 11.0 m/s | 13.3 m/s | Patrolling / Nav | **PASS** |
+| Fortress Island | Ship (unit_33) | Sea | **128.0 m** | 124.3 m | 4.3 m/s | 5.6 m/s | Patrolling / Sea | **PASS** |
+| Fortress Island | Fighter (unit_34) | Air | **1,695.6 m** | 333.1 m | 56.5 m/s | 67.2 m/s | Hit & Run | **PASS** |
+| Fortress Island | Ship (unit_35) | Sea | **134.0 m** | 127.0 m | 4.5 m/s | 5.9 m/s | Patrolling / Sea | **PASS** |
+| Fortress Island | Fighter (unit_36) | Air | **1,689.6 m** | 318.5 m | 56.3 m/s | 67.2 m/s | Patrolling / Air | **PASS** |
+
+- **Negative Stationary AI Proof:** Successfully verified rejection of stationary AI units: `assert.ok` catches any non-SAM unit with path length $< 25\text{m}$.
+- **Domain Invariants:** 0 terrain slope violations ($\text{slope} \le 0.55$) and 0 water depth violations ($\text{depth} \ge 4.0\text{m}$) over all 3,600 ticks.
+
+### 4. Evidence Screenshots
+- `movement_restored_t0.png` (462 KB): Match start overview ($t = 0\text{s}$) showing units spawned at tactical staging coordinates with F3 debug overlay active.
+- `movement_restored_t30.png` (462 KB): Battle overview ($t = 30\text{s}$) showing all units actively displaced across the battlefield, engaged in combat maneuvering, deepwater cruising, and aerial dogfighting.

@@ -144,8 +144,8 @@ export class NavGrid {
     if (!this.isCellPassable(domain, start.gx, start.gz)) {
       let bestDist = Infinity;
       let foundStartNeighbor = null;
-      for (let dz = -3; dz <= 3; dz++) {
-        for (let dx = -3; dx <= 3; dx++) {
+      for (let dz = -8; dz <= 8; dz++) {
+        for (let dx = -8; dx <= 8; dx++) {
           const nx = start.gx + dx;
           const nz = start.gz + dz;
           if (this.isCellPassable(domain, nx, nz)) {
@@ -169,8 +169,8 @@ export class NavGrid {
     if (!this.isCellPassable(domain, goal.gx, goal.gz)) {
       let bestDist = Infinity;
       let foundNeighbor = null;
-      for (let dz = -3; dz <= 3; dz++) {
-        for (let dx = -3; dx <= 3; dx++) {
+      for (let dz = -8; dz <= 8; dz++) {
+        for (let dx = -8; dx <= 8; dx++) {
           const nx = goal.gx + dx;
           const nz = goal.gz + dz;
           if (this.isCellPassable(domain, nx, nz)) {
@@ -210,7 +210,7 @@ export class NavGrid {
     ];
 
     let iterations = 0;
-    const maxIterations = 600;
+    const maxIterations = 2000;
 
     while (openSet.size > 0 && iterations++ < maxIterations) {
       let currentKey = null;
@@ -253,7 +253,23 @@ export class NavGrid {
       }
     }
 
-    // Fallback if no full path reached: return straight line
+    // Fallback if full path not reached: reconstruct path to closest explored node toward goal
+    if (cameFrom.size > 0) {
+      let closestKey = null;
+      let minH = Infinity;
+      for (const k of cameFrom.keys()) {
+        const kx = k % this.res;
+        const kz = Math.floor(k / this.res);
+        const h = Math.hypot(kx - finalGoal.gx, kz - finalGoal.gz);
+        if (h < minH) {
+          minH = h;
+          closestKey = k;
+        }
+      }
+      if (closestKey !== null) {
+        return this._reconstructAndSmoothPath(domain, cameFrom, closestKey, startX, startZ, endX, endZ);
+      }
+    }
     return [{ x: endX, z: endZ }];
   }
 
