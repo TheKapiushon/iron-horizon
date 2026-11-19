@@ -1,0 +1,62 @@
+[
+  {
+    "mapId": "desert_outpost",
+    "mapName": "Sinai Gulf",
+    "totalMeshes": 3,
+    "visibleMeshes": 3,
+    "culledMeshes": 0,
+    "totalTris": 118459,
+    "avgFrameMs": 10.71,
+    "fps": 60
+  },
+  {
+    "mapId": "fortress_island",
+    "mapName": "Fortress Island",
+    "totalMeshes": 3,
+    "visibleMeshes": 3,
+    "culledMeshes": 0,
+    "totalTris": 118459,
+    "avgFrameMs": 9.73,
+    "fps": 60
+  },
+  {
+    "mapId": "golden_city",
+    "mapName": "Golden City Waterfront",
+    "totalMeshes": 3,
+    "visibleMeshes": 3,
+    "culledMeshes": 0,
+    "totalTris": 118459,
+    "avgFrameMs": 16.74,
+    "fps": 60
+  },
+  {
+    "mapId": "industrial_airbase",
+    "mapName": "Industrial Airbase",
+    "totalMeshes": 3,
+    "visibleMeshes": 3,
+    "culledMeshes": 0,
+    "totalTris": 118459,
+    "avgFrameMs": 14.44,
+    "fps": 60
+  },
+  {
+    "mapId": "sector_78",
+    "mapName": "Sector 78 Outpost",
+    "totalMeshes": 3,
+    "visibleMeshes": 3,
+    "culledMeshes": 0,
+    "totalTris": 118459,
+    "avgFrameMs": 14.87,
+    "fps": 60
+  },
+  {
+    "mapId": "sea_cave",
+    "mapName": "Umanose Sea Arches",
+    "totalMeshes": 3,
+    "visibleMeshes": 3,
+    "culledMeshes": 0,
+    "totalTris": 118459,
+    "avgFrameMs": 14.54,
+    "fps": 60
+  }
+]

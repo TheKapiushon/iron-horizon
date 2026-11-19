@@ -711,7 +711,8 @@ export class MenuManager {
     const mapGrid = this.wrapper.querySelector('#setup-map-group');
     if (!mapGrid) return;
 
-    const maps = mapsConfig.maps || [];
+    // Filter out debug-only procedural fallback maps from normal selection
+    const maps = (mapsConfig.maps || []).filter(m => !m.debugOnly && !m.hidden);
     const isFa = (i18n.lang === 'fa');
 
     // 1. Random Map Card
@@ -725,9 +726,9 @@ export class MenuManager {
         <div class="map-card-info">
           <div class="map-card-header">
             <h4 class="map-card-title">${isFa ? 'میدان نبرد تصادفی' : 'Random Map'}</h4>
-            <span class="map-card-dim">${isFa ? 'پویا / متغیر' : 'Dynamic Bounds'}</span>
+            <span class="map-card-dim">${isFa ? 'مقیاس واقعی' : 'Real-World Scale'}</span>
           </div>
-          <p class="map-card-desc">${isFa ? 'استقرار خودکار و تصادفی در یکی از ۷ میدان نبرد با شرایط جوی متغیر' : 'Randomized automated deployment across all 7 operational theaters'}</p>
+          <p class="map-card-desc">${isFa ? 'استقرار خودکار و تصادفی در یکی از ۶ میدان نبرد واقعی با شرایط جوی متغیر' : 'Randomized automated deployment across all 6 real operational theaters'}</p>
           <div class="map-card-meta">
             <span class="map-stat-chip env-chip">🎲 ${isFa ? 'محیط متغیر' : 'Dynamic Theater'}</span>
             <span class="map-stat-chip vehicle-chip">✈️ 🛡️ 🚢 ${isFa ? 'همه یگان‌ها' : 'All Classes'}</span>
@@ -774,7 +775,7 @@ export class MenuManager {
   _selectMap(mapId) {
     this.selectedMapId = mapId;
     if (mapId === 'random') {
-      const allMaps = mapsConfig.maps || [];
+      const allMaps = (mapsConfig.maps || []).filter(m => !m.debugOnly && !m.hidden);
       const randMap = allMaps[Math.floor(Math.random() * allMaps.length)];
       this.effectiveMapId = randMap ? randMap.id : 'desert_outpost';
     } else {

@@ -39,6 +39,15 @@ export class Minimap {
     const w = this.size;
     const h = this.size;
 
+    const activeMap = gameState.activeMap || (renderer && renderer.terrainMap) || {};
+    if (activeMap.size) {
+      this.worldSize = Math.max(activeMap.size.width, activeMap.size.depth);
+      const coordsEl = this.wrapper.querySelector('#minimap-coords');
+      if (coordsEl) {
+        coordsEl.textContent = `${Math.round(this.worldSize)}M²`;
+      }
+    }
+
     // 1. Clear background (near-black radar CRT screen)
     ctx.fillStyle = '#060a0e';
     ctx.fillRect(0, 0, w, h);

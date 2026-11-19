@@ -113,6 +113,14 @@ export class GameState {
     this.outOfBoundsTimer = 10.0;
     this.outOfBoundsState = { warning: false, out: false, timeLeft: 10.0 };
 
+    // Combat contact and engagement timeline tracking
+    this.hasFirstContact = false;
+    this.firstContactTime = null;
+    this.firstContactDistance = null;
+    this.firstContactUnits = null;
+    this.combatStartedTime = null;
+    this.firstShotFiredTime = null;
+
     const activeMap = getActiveTerrainMap() || {};
     const sp = activeMap.spawnPoints || {};
     const pSp = sp.player || {};
@@ -120,37 +128,37 @@ export class GameState {
 
     const playerSlots = {
       air: [
-        pSp.air ? { x: pSp.air.x, z: pSp.air.z, heading: pSp.air.heading || 0 } : { x: -15, z: -15, heading: 0 },
-        pSp.air ? { x: pSp.air.x - 10, z: pSp.air.z + 5, heading: pSp.air.heading || 0 } : { x: -25, z: -10, heading: 0 },
-        pSp.air ? { x: pSp.air.x + 5, z: pSp.air.z - 10, heading: pSp.air.heading || 0 } : { x: -10, z: -25, heading: 0 }
+        pSp.air ? { x: pSp.air.x, z: pSp.air.z, heading: pSp.air.heading || 0 } : { x: -65, z: -65, heading: 0.8 },
+        pSp.air ? { x: pSp.air.x - 35, z: pSp.air.z + 25, heading: pSp.air.heading || 0 } : { x: -100, z: -40, heading: 0.8 },
+        pSp.air ? { x: pSp.air.x + 25, z: pSp.air.z - 35, heading: pSp.air.heading || 0 } : { x: -40, z: -100, heading: 0.8 }
       ],
       land: [
-        pSp.land ? { x: pSp.land.x, z: pSp.land.z, heading: pSp.land.heading || 0 } : { x: 10, z: 5, heading: Math.PI * 0.25 },
-        pSp.land ? { x: pSp.land.x - 5, z: pSp.land.z + 7, heading: pSp.land.heading || 0 } : { x: 5, z: 12, heading: Math.PI * 0.25 },
-        pSp.land ? { x: pSp.land.x + 8, z: pSp.land.z + 3, heading: pSp.land.heading || 0 } : { x: 18, z: 8, heading: Math.PI * 0.25 }
+        pSp.land ? { x: pSp.land.x, z: pSp.land.z, heading: pSp.land.heading || 0 } : { x: -50, z: -40, heading: 0.8 },
+        pSp.land ? { x: pSp.land.x - 18, z: pSp.land.z + 12, heading: pSp.land.heading || 0 } : { x: -68, z: -28, heading: 0.8 },
+        pSp.land ? { x: pSp.land.x + 18, z: pSp.land.z + 12, heading: pSp.land.heading || 0 } : { x: -32, z: -28, heading: 0.8 }
       ],
       sea: [
-        pSp.sea ? { x: pSp.sea.x, z: pSp.sea.z, heading: pSp.sea.heading || 0 } : { x: 82, z: 0, heading: -Math.PI * 0.5 },
-        pSp.sea ? { x: pSp.sea.x - 2, z: pSp.sea.z + 15, heading: pSp.sea.heading || 0 } : { x: 80, z: 15, heading: -Math.PI * 0.5 },
-        pSp.sea ? { x: pSp.sea.x - 4, z: pSp.sea.z - 15, heading: pSp.sea.heading || 0 } : { x: 78, z: -15, heading: -Math.PI * 0.5 }
+        pSp.sea ? { x: pSp.sea.x, z: pSp.sea.z, heading: pSp.sea.heading || 0 } : { x: -85, z: -50, heading: 0.8 },
+        pSp.sea ? { x: pSp.sea.x - 35, z: pSp.sea.z + 25, heading: pSp.sea.heading || 0 } : { x: -120, z: -25, heading: 0.8 },
+        pSp.sea ? { x: pSp.sea.x + 25, z: pSp.sea.z - 35, heading: pSp.sea.heading || 0 } : { x: -60, z: -85, heading: 0.8 }
       ]
     };
 
     const enemySlots = {
       air: [
-        eSp.air ? { x: eSp.air.x, z: eSp.air.z, heading: eSp.air.heading || Math.PI } : { x: 25, z: -25, heading: Math.PI },
-        eSp.air ? { x: eSp.air.x + 10, z: eSp.air.z + 5, heading: eSp.air.heading || Math.PI } : { x: 35, z: -20, heading: Math.PI },
-        eSp.air ? { x: eSp.air.x - 5, z: eSp.air.z - 10, heading: eSp.air.heading || Math.PI } : { x: 20, z: -35, heading: Math.PI }
+        eSp.air ? { x: eSp.air.x, z: eSp.air.z, heading: eSp.air.heading || Math.PI } : { x: 65, z: 65, heading: -2.3 },
+        eSp.air ? { x: eSp.air.x + 35, z: eSp.air.z + 25, heading: eSp.air.heading || Math.PI } : { x: 100, z: 90, heading: -2.3 },
+        eSp.air ? { x: eSp.air.x - 25, z: eSp.air.z - 35, heading: eSp.air.heading || Math.PI } : { x: 40, z: 30, heading: -2.3 }
       ],
       land: [
-        eSp.land ? { x: eSp.land.x, z: eSp.land.z, heading: eSp.land.heading || Math.PI * 0.75 } : { x: -20, z: 15, heading: Math.PI * 0.75 },
-        eSp.land ? { x: eSp.land.x - 8, z: eSp.land.z + 3, heading: eSp.land.heading || Math.PI * 0.75 } : { x: -28, z: 18, heading: Math.PI * 0.75 },
-        eSp.land ? { x: eSp.land.x + 5, z: eSp.land.z + 10, heading: eSp.land.heading || Math.PI * 0.75 } : { x: -15, z: 25, heading: Math.PI * 0.75 }
+        eSp.land ? { x: eSp.land.x, z: eSp.land.z, heading: eSp.land.heading || -Math.PI * 0.75 } : { x: 50, z: 45, heading: -2.3 },
+        eSp.land ? { x: eSp.land.x - 18, z: eSp.land.z - 12, heading: eSp.land.heading || -Math.PI * 0.75 } : { x: 32, z: 33, heading: -2.3 },
+        eSp.land ? { x: eSp.land.x + 18, z: eSp.land.z - 12, heading: eSp.land.heading || -Math.PI * 0.75 } : { x: 68, z: 33, heading: -2.3 }
       ],
       sea: [
-        eSp.sea ? { x: eSp.sea.x, z: eSp.sea.z, heading: eSp.sea.heading || Math.PI * 0.5 } : { x: -82, z: 0, heading: Math.PI * 0.5 },
-        eSp.sea ? { x: eSp.sea.x + 2, z: eSp.sea.z + 15, heading: eSp.sea.heading || Math.PI * 0.5 } : { x: -80, z: 15, heading: Math.PI * 0.5 },
-        eSp.sea ? { x: eSp.sea.x + 4, z: eSp.sea.z - 15, heading: eSp.sea.heading || Math.PI * 0.5 } : { x: -78, z: -15, heading: Math.PI * 0.5 }
+        eSp.sea ? { x: eSp.sea.x, z: eSp.sea.z, heading: eSp.sea.heading || -Math.PI * 0.5 } : { x: 85, z: 50, heading: -2.3 },
+        eSp.sea ? { x: eSp.sea.x + 35, z: eSp.sea.z + 25, heading: eSp.sea.heading || -Math.PI * 0.5 } : { x: 120, z: 75, heading: -2.3 },
+        eSp.sea ? { x: eSp.sea.x - 25, z: eSp.sea.z - 35, heading: eSp.sea.heading || -Math.PI * 0.5 } : { x: 60, z: 15, heading: -2.3 }
       ]
     };
 
@@ -537,6 +545,29 @@ export class GameState {
     if (this.matchEnded) return;
     this.matchEnded = true;
     this.matchResult = result;
+  }
+
+  recordFirstContact(unitA, unitB, distance) {
+    if (!this.hasFirstContact) {
+      this.hasFirstContact = true;
+      this.firstContactTime = this.time;
+      this.firstContactDistance = distance;
+      this.firstContactUnits = {
+        unitA: unitA ? unitA.id : null,
+        unitB: unitB ? unitB.id : null,
+        typeA: unitA ? unitA.type : null,
+        typeB: unitB ? unitB.type : null,
+        teamA: unitA ? unitA.team : null,
+        teamB: unitB ? unitB.team : null
+      };
+    }
+  }
+
+  recordFirstShot(shooterUnit, targetUnit) {
+    if (this.firstShotFiredTime === null) {
+      this.firstShotFiredTime = this.time;
+      this.combatStartedTime = this.time;
+    }
   }
 
   getBases(team = null) {

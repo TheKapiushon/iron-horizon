@@ -190,9 +190,12 @@ export class EnemyAI {
     // 4. Retrieve known target intelligence
     const knownTargetsMap = this.perception.getKnownTargets(players);
     const friendlyKnownTargets = this.friendlyPerception ? this.friendlyPerception.getKnownTargets(enemies) : new Map();
+    const visibleKnownTargets = Array.from(knownTargetsMap.values()).filter(e => e.memory && e.memory.isVisible);
 
-    // Initial attack delay check (movement & scanning begins immediately at match start)
-    const canAttack = this.matchTime >= this.attackTimingDelay;
+    // Opening phase: deploy/advance state according to doctrine before any verified contact (Requirement 2 & 3)
+    const openingPhaseDuration = this.personality?.openingDeployTime || this.matchPlan?.openingDeployTime || 12.0;
+    const isOpeningPhase = (this.matchTime < openingPhaseDuration);
+    const canAttack = !isOpeningPhase && (this.matchTime >= (this.attackTimingDelay || 0));
 
     // 5. Evaluate and execute decisions for ENEMY AI units
     enemies.forEach((unit, index) => {
@@ -200,8 +203,37 @@ export class EnemyAI {
         return;
       }
 
-      if (!canAttack) {
-        // Immediate movement/scan at match start: patrol routes, sail sea lanes, fly CAP, scan radar
+      if (isOpeningPhase) {
+        // Opening phase deploy/advance state: SAM umbrella, defensive lines, route advance, air CAP
+        this.tacticalExecutor.execute(
+          'OPENING_PHASE',
+          unit,
+          index,
+          null,
+          enemies,
+          this.perception,
+          gameState,
+          this.difficulty,
+          reactionDelay,
+          this.matchTime
+        );
+        const debugInfo = {
+          unitId: unit.id,
+          unitType: unit.type,
+          hpPct: Math.round((unit.health / unit.maxHp) * 100),
+          plan: this.matchPlan.name,
+          goal: `Opening Deploy (${unit.aiState})`,
+          tactic: unit.aiState.toUpperCase(),
+          topScores: [{ action: unit.aiState.toUpperCase(), score: 1.0 }],
+          perceptionState: 'OPENING_DEPLOY'
+        };
+        unit._aiDebug = debugInfo;
+        this.unitDebugMap.set(unit.id, debugInfo);
+        return;
+      }
+
+      // If no visible targets are detected by sensors or line of sight, unit scouts / search patrols
+      if (visibleKnownTargets.length === 0) {
         this.tacticalExecutor.execute(
           'SEARCH_PATROL',
           unit,
@@ -219,17 +251,17 @@ export class EnemyAI {
           unitType: unit.type,
           hpPct: Math.round((unit.health / unit.maxHp) * 100),
           plan: this.matchPlan.name,
-          goal: 'Patrol / Scan',
+          goal: 'Search & Patrol',
           tactic: unit.aiState.toUpperCase(),
           topScores: [{ action: unit.aiState.toUpperCase(), score: 1.0 }],
-          perceptionState: 'PATROL'
+          perceptionState: 'SEARCHING'
         };
         unit._aiDebug = debugInfo;
         this.unitDebugMap.set(unit.id, debugInfo);
         return;
       }
 
-      // Evaluate candidate actions via utility system
+      // Evaluate candidate actions via utility system once contact is made
       const evalResult = this.utilitySystem.evaluateUnit(
         unit,
         index,

@@ -1,0 +1,320 @@
+[
+  {
+    "filename": "chicken_shoot_gun_-_industrial_map.glb",
+    "filePath": "D:/IronHorizon/assets/maps/chicken_shoot_gun_-_industrial_map.glb",
+    "fileSizeBytes": 54165608,
+    "fileSizeMB": 51.66,
+    "format": "GLB (glTF 2.0 Binary)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "amogusstrikesback2 (https://sketchfab.com/amogusstrikesback2)",
+    "title": "chicken shoot gun - industrial map",
+    "source": "https://sketchfab.com/3d-models/chicken-shoot-gun-industrial-map-158df0c59cd24c148e76cfbffe6214cb",
+    "generator": "Sketchfab-0.20.0",
+    "meshCount": 1861,
+    "nodeCount": 3850,
+    "materialCount": 61,
+    "textureCount": 55,
+    "vertexCount": 463137,
+    "triangleCount": 266411,
+    "rawBounds": {
+      "min": [
+        -1775.64,
+        -2491.88,
+        -1130.82
+      ],
+      "max": [
+        1978.61,
+        1241.78,
+        1170.16
+      ],
+      "dimensions": [
+        3754.25,
+        3733.66,
+        2300.98
+      ]
+    },
+    "rootTransform": {
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "filename": "fortress_island.glb",
+    "filePath": "D:/IronHorizon/assets/maps/fortress_island.glb",
+    "fileSizeBytes": 18498988,
+    "fileSizeMB": 17.64,
+    "format": "GLB (glTF 2.0 Binary)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "Laetitia Irata (https://sketchfab.com/LaetitiaIrata)",
+    "title": "Fortress Island",
+    "source": "https://sketchfab.com/3d-models/fortress-island-56878754ffb24489b769dd3348d4d92f",
+    "generator": "Sketchfab-12.68.0",
+    "meshCount": 635,
+    "nodeCount": 645,
+    "materialCount": 29,
+    "textureCount": 17,
+    "vertexCount": 248417,
+    "triangleCount": 128516,
+    "rawBounds": {
+      "min": [
+        -726.08,
+        -1120.28,
+        -2219.12
+      ],
+      "max": [
+        10123.12,
+        11150.46,
+        1706.41
+      ],
+      "dimensions": [
+        10849.2,
+        12270.74,
+        3925.53
+      ]
+    },
+    "rootTransform": {
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "filename": "gm_goldencity_map_3_-_32.glb",
+    "filePath": "D:/IronHorizon/assets/maps/gm_goldencity_map_3_-_32.glb",
+    "fileSizeBytes": 15150084,
+    "fileSizeMB": 14.45,
+    "format": "GLB (glTF 2.0 Binary)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "Skibidi_boom6 (https://sketchfab.com/Skibidi_boom6)",
+    "title": "gm_goldencity map 3 - 32",
+    "source": "https://sketchfab.com/3d-models/gm-goldencity-map-3-32-7c60023f1fea4376b133d03365611a2c",
+    "generator": "Sketchfab-0.17.0",
+    "meshCount": 690,
+    "nodeCount": 1384,
+    "materialCount": 46,
+    "textureCount": 33,
+    "vertexCount": 130479,
+    "triangleCount": 78747,
+    "rawBounds": {
+      "min": [
+        -548.73,
+        -551.78,
+        -385.8
+      ],
+      "max": [
+        548.73,
+        545.69,
+        162.93
+      ],
+      "dimensions": [
+        1097.47,
+        1097.47,
+        548.73
+      ]
+    },
+    "rootTransform": {
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "filename": "map_78.glb",
+    "filePath": "D:/IronHorizon/assets/maps/map_78.glb",
+    "fileSizeBytes": 28560516,
+    "fileSizeMB": 27.24,
+    "format": "GLB (glTF 2.0 Binary)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "Skibidi_boom6 (https://sketchfab.com/Skibidi_boom6)",
+    "title": "Map 78",
+    "source": "https://sketchfab.com/3d-models/map-78-ad542fc61d8e49e48a0d9a3a9105b4c7",
+    "generator": "Sketchfab-0.20.0",
+    "meshCount": 55,
+    "nodeCount": 113,
+    "materialCount": 54,
+    "textureCount": 42,
+    "vertexCount": 342401,
+    "triangleCount": 149911,
+    "rawBounds": {
+      "min": [
+        -614.34,
+        -687.49,
+        -462.89
+      ],
+      "max": [
+        611.54,
+        538.39,
+        150.05
+      ],
+      "dimensions": [
+        1225.88,
+        1225.88,
+        612.94
+      ]
+    },
+    "rootTransform": {
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "filename": "new_map.glb",
+    "filePath": "D:/IronHorizon/assets/maps/new_map.glb",
+    "fileSizeBytes": 16830356,
+    "fileSizeMB": 16.05,
+    "format": "GLB (glTF 2.0 Binary)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "vrchris (https://sketchfab.com/vrchris)",
+    "title": "Battlefield 1 - Desert Map",
+    "source": "https://sketchfab.com/3d-models/battlefield-1-desert-map-bc2ddc5210464711b074a22957a3360f",
+    "generator": "Sketchfab-12.67.0",
+    "meshCount": 2,
+    "nodeCount": 4,
+    "materialCount": 1,
+    "textureCount": 1,
+    "vertexCount": 80654,
+    "triangleCount": 117883,
+    "rawBounds": {
+      "min": [
+        -33.08,
+        -29.1,
+        -0.95
+      ],
+      "max": [
+        27.74,
+        25.46,
+        3.13
+      ],
+      "dimensions": [
+        60.83,
+        54.55,
+        4.08
+      ]
+    },
+    "rootTransform": {
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "filename": "umanosehorseback_sea_cave.glb",
+    "filePath": "D:/IronHorizon/assets/maps/umanosehorseback_sea_cave.glb",
+    "fileSizeBytes": 61764172,
+    "fileSizeMB": 58.9,
+    "format": "GLB (glTF 2.0 Binary)",
+    "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+    "author": "STUDIO DUCKBILL (https://sketchfab.com/DuckbillStudio)",
+    "title": "Umanose(Horseback) Sea Cave",
+    "source": "https://sketchfab.com/3d-models/umanosehorseback-sea-cave-955ca0d3f21547198f44deb4363a830a",
+    "generator": "Sketchfab-13.63.0",
+    "meshCount": 22,
+    "nodeCount": 26,
+    "materialCount": 2,
+    "textureCount": 2,
+    "vertexCount": 1370581,
+    "triangleCount": 1307955,
+    "rawBounds": {
+      "min": [
+        -78.62,
+        -1.18,
+        -43.25
+      ],
+      "max": [
+        38.24,
+        25.14,
+        96.5
+      ],
+      "dimensions": [
+        116.85,
+        26.32,
+        139.75
+      ]
+    },
+    "rootTransform": {
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+]

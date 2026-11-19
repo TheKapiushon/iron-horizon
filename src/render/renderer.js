@@ -242,13 +242,26 @@ export class GameRenderer {
 
             model.traverse((node) => {
               if (node.isMesh) {
-                node.castShadow = true;
                 node.receiveShadow = true;
                 if (node.geometry) {
                   // Ensure smooth vertex normals across terrain meshes to eliminate faceted polygon shading
                   node.geometry.computeVertexNormals();
+                  node.geometry.computeBoundingBox();
+                  node.geometry.computeBoundingSphere();
                   node.geometry.computeBoundsTree();
                 }
+                node.frustumCulled = true;
+
+                const bSphere = node.geometry?.boundingSphere;
+                const radius = bSphere ? bSphere.radius * scl : 50;
+                node.castShadow = radius > 15;
+
+                // Cache bounds metadata for dynamic distance culling and chunking LOD
+                node.userData.worldRadius = radius;
+                node.userData.isLargeTerrain = radius > 80;
+                node.userData.isMediumStructure = radius > 20 && radius <= 80;
+                node.userData.isSmallProp = radius <= 20;
+
                 if (node.material) {
                   node.material.flatShading = false;
                   node.material.roughness = 0.88;
@@ -266,15 +279,15 @@ export class GameRenderer {
 
             // Add seamless underwater seabed skirt extending into endless ocean if water is present
             if (activeMap.seaLevel !== undefined && activeMap.seaLevel >= 0.0) {
-              const skirtR = (activeMap.playableBounds?.radius || 1100) * 1.05;
-              const outerR = skirtR * 3.0;
-              const skirtGeo = new THREE.RingGeometry(skirtR, outerR, 36, 4);
+              const skirtR = (activeMap.playableBounds?.radius || 3200) * 1.05;
+              const outerR = skirtR * 2.8;
+              const skirtGeo = new THREE.RingGeometry(skirtR, outerR, 48, 6);
               skirtGeo.rotateX(-Math.PI * 0.5);
               const skirtPos = skirtGeo.attributes.position;
               for (let i = 0; i < skirtPos.count; i++) {
                 const r = Math.hypot(skirtPos.getX(i), skirtPos.getZ(i));
                 const t = Math.max(0.0, Math.min(1.0, (r - skirtR) / (outerR - skirtR)));
-                skirtPos.setY(i, -12.0 - t * 30.0);
+                skirtPos.setY(i, -15.0 - t * 45.0);
               }
               skirtGeo.computeVertexNormals();
 
@@ -301,10 +314,10 @@ export class GameRenderer {
         }
       }
 
-      this.camera.far = 8000;
+      this.camera.far = 16000;
       this.camera.updateProjectionMatrix();
       if (this.scene.fog) {
-        this.scene.fog.density = 0.00035;
+        this.scene.fog.density = 0.00012;
       }
       if (this.sea && this.sea.setMap) {
         this.sea.setMap(activeMap);
@@ -1792,12 +1805,46 @@ export class GameRenderer {
       this.explosionSystem.update(dt || 0.016);
     }
 
+    // 8d. Dynamic Map Chunking, Frustum Culling & Distance LOD Update
+    if (this.currentMapId && (!this._lastLodTime || performance.now() - this._lastLodTime > 120)) {
+      this._lastLodTime = performance.now();
+      this._updateMapLOD();
+    }
+
     // 9. WebGL Render Pass (Subtle Bloom & Tone Mapping on Medium/High; direct pass on Low or Pod view)
     if (this.usePostprocessing && this.composer && !this.chaseCamera?.isPodView) {
       this.composer.render();
     } else {
       this.renderer.render(this.scene, this.camera);
     }
+  }
+
+  _updateMapLOD() {
+    const currentGroup = this.mapGroups && this.mapGroups[this.currentMapId];
+    if (!currentGroup) return;
+
+    const camPos = this.camera.position;
+    const vWorld = new THREE.Vector3();
+
+    currentGroup.traverse((node) => {
+      if (node.isMesh && node.userData.worldRadius !== undefined) {
+        if (node.userData.isLargeTerrain) {
+          node.visible = true;
+          return;
+        }
+
+        node.getWorldPosition(vWorld);
+        const distSq = camPos.distanceToSquared(vWorld);
+
+        if (node.userData.isSmallProp) {
+          // Small props (crates, lamps, small signs): cull beyond 1500m
+          node.visible = distSq < 2250000;
+        } else if (node.userData.isMediumStructure) {
+          // Medium structures (small sheds, barriers, doors): cull beyond 3800m
+          node.visible = distSq < 14440000;
+        }
+      }
+    });
   }
 
   _updateThermalFilter() {

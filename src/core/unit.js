@@ -370,6 +370,9 @@ export class Unit {
       const initialY = y !== undefined ? y : this._calculateHeight(x, z);
       this.position = { x, y: initialY, z };
     }
+
+    // Avionics & Sensor BIT warmup countdown at match start (Requirement 2 & 3)
+    this.sensorWarmupTime = 6.0;
   }
 
   _getDefaultSensorId() {
@@ -966,6 +969,11 @@ export class Unit {
       }
     }
 
+    // Sensor warmup countdown
+    if (this.sensorWarmupTime > 0) {
+      this.sensorWarmupTime = Math.max(0, this.sensorWarmupTime - dt);
+    }
+
     // Sensor, Radar & Electronic Warfare Simulation Tick
     if (gameState) {
       updateUnitSensors(this, dt, gameState);
@@ -1316,6 +1324,9 @@ export class Unit {
   }
 
   _updateCombat(dt, gameState) {
+    if (this.health <= 0) return;
+    const isOpeningGrace = (gameState && gameState.time !== undefined && gameState.time < 12.0);
+
     // 0. AI Tactical Reload, Countermeasures & Abilities
     if (this.team !== 'player' || !gameState?.directControlUnit || gameState.directControlUnit.id !== this.id) {
       // Auto-reload when active weapon magazine is empty
@@ -1384,7 +1395,7 @@ export class Unit {
       }
 
       const maxTrackingRange = (this.sensorRange || (this.domain === 'air' ? 220 : 160));
-      if (!currentTarget || currentTarget.health <= 0 || this.getDistanceTo(currentTarget) > maxTrackingRange) {
+      if (!currentTarget || currentTarget.health <= 0 || this.getDistanceTo(currentTarget) > maxTrackingRange || !this.canDetectTarget(currentTarget, gameState)) {
         this.targetEnemyId = null;
       } else {
         const dx = currentTarget.position.x - this.position.x;
@@ -1401,36 +1412,85 @@ export class Unit {
       }
     }
 
-    // 2. Scan for nearest enemy in sensorRange if no current target
+    // 2. Scan for nearest detected enemy if no current target
     if (!this.targetEnemyId) {
       const enemies = gameState.getUnits().filter(u => u.team !== this.team && u.health > 0);
       let closestEnemy = null;
       let minDistance = Infinity;
-      const maxTrackingRange = (this.sensorRange || (this.domain === 'air' ? 220 : 160));
 
       for (const enemy of enemies) {
         const canEngage = !this.weapons || this.weapons.some(w => w.canTargetDomain(enemy.domain) && (w.currentAmmo === -1 || w.currentAmmo > 0));
         if (!canEngage) continue;
 
-        const dist = this.getDistanceTo(enemy);
-        if (dist <= maxTrackingRange && dist < minDistance) {
-          minDistance = dist;
-          closestEnemy = enemy;
+        if (this.canDetectTarget(enemy, gameState)) {
+          const dist = this.getDistanceTo(enemy);
+          if (dist < minDistance) {
+            minDistance = dist;
+            closestEnemy = enemy;
+          }
         }
       }
 
       if (closestEnemy) {
         this.targetEnemyId = closestEnemy.id;
+        if (gameState && gameState.recordFirstContact) {
+          gameState.recordFirstContact(this, closestEnemy, minDistance);
+        }
       }
     }
 
     // 3. Fire if ready
-    if (this.targetEnemyId && this.attackCooldownTimer <= 0) {
+    if (!isOpeningGrace && this.targetEnemyId && this.attackCooldownTimer <= 0) {
       const target = gameState.getUnitById(this.targetEnemyId);
-      if (target && target.health > 0 && this.isInRange(target)) {
+      if (target && target.health > 0 && this.isInRange(target) && this.canDetectTarget(target, gameState)) {
+        if (gameState && gameState.recordFirstShot) {
+          gameState.recordFirstShot(this, target);
+        }
         this.fireAt(target, gameState);
       }
     }
+  }
+
+  /**
+   * Determine whether this unit can detect a target (via sensors or visual line-of-sight)
+   * No unit attacks something it cannot see or detect through terrain.
+   */
+  canDetectTarget(target, gameState) {
+    if (!target || target.health <= 0 || target.team === this.team) return false;
+
+    // Avionics / radar warmup at match start
+    const isWarmingUp = (this.sensorWarmupTime && this.sensorWarmupTime > 0);
+
+    // Line of sight terrain occlusion check
+    const losClear = checkTerrainOcclusion(this.position, target.position);
+    if (!losClear) {
+      return false;
+    }
+
+    const dist = this.getDistanceTo(target);
+
+    // 1. Radar track check (if unit has active radar or lock)
+    if (!isWarmingUp && this.radarTracks && this.radarTracks.some(t => t.id === target.id)) {
+      return true;
+    }
+
+    // 2. Visual detection within visual horizon
+    const visualHorizon = (this.domain === 'air') ? 95 : (this.domain === 'sea' ? 80 : 65);
+    if (dist <= visualHorizon) {
+      return true;
+    }
+
+    // 3. Shared team datalink
+    if (!isWarmingUp && gameState && gameState.getUnits) {
+      const friendlies = gameState.getUnits().filter(u => u.team === this.team && u.id !== this.id && u.health > 0);
+      for (const f of friendlies) {
+        if (f.radarTracks && f.radarTracks.some(t => t.id === target.id)) {
+          return true;
+        }
+      }
+    }
+
+    return false;
   }
 
   getDistanceTo(otherUnit) {
@@ -1640,10 +1700,14 @@ export class Unit {
           this.lockTimer += dt;
           if (this.lockTimer >= this.radarLockTime) {
             this.lockState = 'locked';
-            // Fire if ready
-            if (this.attackCooldownTimer <= 0) {
+            // Fire if ready (Requirement 5: opening grace period)
+            const isOpeningGrace = (gameState && gameState.time !== undefined && gameState.time < 12.0);
+            if (!isOpeningGrace && this.attackCooldownTimer <= 0) {
               const activeW = this.getActiveWeapon();
               if (activeW && activeW.isReady()) {
+                if (gameState && gameState.recordFirstShot) {
+                  gameState.recordFirstShot(this, currentTarget);
+                }
                 this.fireAt(currentTarget, gameState);
                 this.attackCooldownTimer = activeW.reloadTime;
                 this.lockTimer = 0;
@@ -1679,6 +1743,9 @@ export class Unit {
         this.targetEnemyId = bestTarget.id;
         this.lockState = 'tracking';
         this.lockTimer = 0;
+        if (gameState && gameState.recordFirstContact) {
+          gameState.recordFirstContact(this, bestTarget, minDistance);
+        }
       } else {
         this.lockState = 'searching';
         this.lockTimer = 0;

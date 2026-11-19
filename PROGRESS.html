@@ -216,6 +216,7 @@
 <tr><td><strong>Stage 73</strong></td><td>Map Selection & Tactical Spawn</td><td>Selectable Maps, 16 Static Targets, Hillshade Relief, SAM Threat Rings & Strategic Spawn</td><td><strong>Done</strong></td><td>Standardized all 7 maps in data/maps.json with complete friendly & enemy bases (airfield with runway & air ingress, ground staging, naval port), and 16 static targets per map (8 player + 8 enemy: radar, sam, depot, hangar, bunker, pier) with accurate coordinates & damage/points hooks. Match Setup upgraded with real map selector cards: auto-rendered top-down thumbnails, dimensions & area in km², environment badges, supported vehicle chips, targets count, and Random Map option. Full Tactical Spawn Selection screen overhaul filling >=70% viewport with smooth wheel zoom (0.75x-4.0x), drag pan, procedural 3D relief hillshade, coordinate grid & live status readout, large clickable pins, vehicle domain validation (valid highlighted, invalid greyed), enemy air-defense threat rings (pulsing dashed red SAM danger zones), distance range rings from active spawn, static ground targets with HP bars, rich tooltips, confirm button, and shortcuts. Verified spawn execution, AI spawn parity, 6s spawn protection with weapon/movement break invariants, 12/12 automated test assertions passing, and screenshots at 1080p and 1440p.</td></tr>
 <tr><td><strong>Stage 74</strong></td><td>Maps Import, Audit, Normalization & Calibration</td><td>3D Map Import, Compression, License Audit, Exact Terrain Contact & Benchmarking</td><td><strong>Done</strong></td><td>Full read-only audit of 6 raw GLB maps in <code>assets/maps</code> (185.9 MB) and optimized runtime copies in <code>public/models/maps/</code> (95.2 MB, 48.8% overall reduction, up to 89.1% on Sea Cave) with all CC licenses verified (0 missing). Calibrated terrain contact & elevation invariants across all 7 operational theaters: eliminated underwater enemy tank spawn on Sea Cave (-11.33m -> +3.03m flat ground), eliminated landlocked enemy ship spawn on Golden City (+2.55m -> -12.0m deep bay water), eliminated buried runway on Procedural Atoll (12.0m plateau), aligned runways to flat terrain to within 0.00m-0.10m, verified deep-water perimeter ports for inland bases, and guaranteed 80m-214m mountain clearance below flight ceilings. Benchmarked lazy loading in headless Chrome (3.0ms to 1940ms) with zero memory leaks. Verified with 136/136 automated test assertions, 18,000-frame multi-map soak test, 8 in-game screenshots, and clean production build.</td></tr>
 <tr><td><strong>Runtime Hardening</strong></td><td>Runtime Error Fix, Codebase Linter & Fault-Tolerant Loop</td><td>Fix 'activeWpn' Error, Full Linter Audit & Loop Decoupling</td><td><strong>Done</strong></td><td>Resolved fatal "activeWpn is not defined" (19 references in HUD) and "projs" (1 in Renderer); executed full ESLint AST scope analysis on all 55 JS files with 0 undefined variables remaining; restructured gameLoop into 10 decoupled try/catch subsystems with deduplicated error reporting; verified 60s headless matches across all vehicle classes with zero runtime exceptions; verified AI movement, G key, Tab key and HUD.</td></tr>
+<tr><td><strong>Movement Restoration</strong></td><td>Restored Phase 2 Movement Logic & AI Execution</td><td>Full Tri-Domain Navigation & Obstacle Traversal</td><td><strong>Done</strong></td><td>Fixed firing pocket halt trap in tactics.js; implemented tangential angular border sliding in unit.js; expanded NavGrid neighbor search to ±8 cells (2,000 max iterations); restored continuous multi-team AI navigation without dead halts. Verified with 30s headless simulation across Desert Outpost and Fortress Island, proof of stationary unit rejection, and in-game screenshots at t=0 and t=30s.</td></tr>
 <p></tbody></table></p>
 
 
@@ -3086,7 +3087,7 @@ unitModelMesh (model root, scale: 1, 1, 1, world coordinates)
 <tr><td><code>golden_city</code></td><td>Golden City / شهر طلایی</td><td><code>gm_goldencity_map_3_-_32.glb</code></td><td>GLB 2.0</td><td>14.45 MB</td><td>10.08 MB</td><td>30.2%</td><td>78,747</td><td>$1097.5 \times 1097.5 \times 548.7\text{m}$</td><td>1.60</td><td>Skibidi_boom6</td><td>CC-BY-4.0</td></tr>
 <tr><td><code>sector_78</code></td><td>Sector 78 / بخش ۷۸</td><td><code>map_78.glb</code></td><td>GLB 2.0</td><td>27.24 MB</td><td>15.99 MB</td><td>41.3%</td><td>149,911</td><td>$1225.9 \times 1225.9 \times 612.9\text{m}$</td><td>1.50</td><td>Skibidi_boom6</td><td>CC-BY-4.0</td></tr>
 <tr><td><code>sea_cave</code></td><td>Umanose Sea Arches / غار دریایی</td><td><code>umanosehorseback_sea_cave.glb</code></td><td>GLB 2.0</td><td>58.90 MB</td><td>6.41 MB</td><td><strong>89.1%</strong></td><td>1,307,955</td><td>$116.9 \times 26.3 \times 139.7\text{m}$</td><td>14.0</td><td>STUDIO DUCKBILL</td><td>CC-BY-NC-4.0</td></tr>
-<tr><td><code>procedural_island</code></td><td>Iron Atoll / جزیره آهن</td><td></em>Procedural Perlin Island*</td><td>Procedural</td><td>0.00 MB</td><td>0.00 MB</td><td>N/A</td><td>40,401</td><td>$200.0 \times 22.0 \times 200.0\text{m}$</td><td>1.00</td><td>Built-in Procedural Generator</td><td>MIT (Project)</td></tr>
+<tr><td><code>procedural_island</code></td><td>Iron Atoll / جزیره آهن</td><td></em>Procedural Perlin Island<em></td><td>Procedural</td><td>0.00 MB</td><td>0.00 MB</td><td>N/A</td><td>40,401</td><td>$200.0 \times 22.0 \times 200.0\text{m}$</td><td>1.00</td><td>Built-in Procedural Generator</td><td>MIT (Project)</td></tr>
 <p></tbody></table></p>
 
 <p>#### 2. Root Cause Analysis & Terrain Contact Rectification</p>
@@ -3220,7 +3221,7 @@ unitModelMesh (model root, scale: 1, 1, 1, world coordinates)
 <li><code>scripts/test_gear_and_shift_cam.js</code>: <strong>34/34 assertions passed (100%)</strong>.</li>
 <li><code>scripts/test_stageA_screenspace.js</code>: <strong>26/26 assertions passed (100%)</strong>.</li>
 <li><code>scripts/test_stageB_soak.js</code>: <strong>18,000 frames soak test passed (0 stalls, 0 NaNs)</strong>.</li>
-<li><code>npm run build</code>: Clean production bundle in 7.15s with 0 errors.</li></ul>
+<li><code>npm run build</code>: Clean production bundle in 7.15s with 0 errors.</li>
 
 
 
@@ -3235,6 +3236,177 @@ unitModelMesh (model root, scale: 1, 1, 1, world coordinates)
 
 
 
+
+
+<hr/>
+
+<h2>Stage 9: Meaningful Movement & Authoritative Telemetry Calibration</h2>
+
+<h3>1. Root Cause Analysis: Speed Telemetry vs Simulation Displacement</h3>
+<li><strong>Spatial-Temporal Compression Factor ($F = 10.0$):</strong></li>
+<li>Iron Horizon combat maps span $1,700\text{m} \times 1,700\text{m}$ to $2,400\text{m} \times 2,400\text{m}$ in simulation coordinates ($1\text{ sim unit} \approx 10\text{ real-world meters}$).</li>
+<li>In real life, supersonic jet fighters fly at Mach 1+ ($1,150 - 2,400\text{ km/h} \approx 320 - 660\text{ m/s}$). If the physics engine simulated units at 320 raw units per second, aircraft would traverse the entire battlefield in 4.5 seconds, destroying dogfighting maneuverability, camera tracking, and tactical engagement.</li>
+<li>Therefore, the physics engine simulates realistic vehicle handling at balanced simulation speeds ($32 - 56\text{ units/s}$ base, scaled by <code>worldSpeedScale = 1.4</code> to $44.8 - 78.4\text{ m/s}$).</li>
+<li>In <code>src/core/unitConversions.js</code>, <code>getSpeedKmh</code> translates raw simulation speed to displayed real-world speed via:</li>
+<p>    $$\text{HUD}_{\text{kmh}} = v_{\text{sim}} \times (F \times 3.6) = v_{\text{sim}} \times 36.0$$</p>
+<p>    When an F-15 flies at $32.0\text{ m/s}$, the HUD displays $1,152\text{ km/h}$ ($\approx 320\text{ m/s}$ real-world equivalent).</p>
+<li><strong>Why the Old Test Reported Only 268–332 m in 60s:</strong></li>
+<p>  1. <strong>Net Displacement vs Path Length:</strong> The old test calculated <code>Math.hypot(x - x0, z - z0)</code>, which measures only the straight-line distance between spawn and final position. Because the test applied sinusoidal turning (<code>steer: Math.sin(frame * 0.05) * 0.4</code>), aircraft flew continuous S-turns and loops, collapsing net displacement to ~330m despite having flown over 2,000m of actual path length.</p>
+<p>  2. <strong>Sub-optimal Throttle & Oscillations:</strong> The test passed <code>throttle: 0.8</code> instead of 100% throttle, and induced pitch/roll oscillations created continuous aerodynamic drag.</p>
+<p>  3. <strong>Ship Coastline Collision:</strong> The ship spawned at $(-665, -475)$ heading 0 on Fortress Island, directly facing the shore, colliding at 13.2m and cutting engines to STOP.</p>
+<p>  4. <strong>AI Tactical Combat Patrol (CAP):</strong> Hostile AI aircraft were assigned to CAP and combat orbits around anchor points, circling in tactical patterns where cumulative path length exceeded 1,600m–2,000m while net displacement remained bounded within the patrol radius.</p>
+
+<h3>2. Authoritative 60-Second Movement & Telemetry Test Results</h3>
+<p>Executed 3,600 deterministic 60Hz ticks across all 5 vehicle classes with explicit inputs (100% throttle for aircraft, telegraph FULL for ship, forward throttle for tank):</p>
+
+<table>
+<thead><tr><th>Vehicle Class</th><th>Specific Model</th><th>Domain</th><th>Path Length (60s)</th><th>Net Displacement</th><th>Average Sim Speed</th><th>Peak Sim Speed</th><th>Configured Speed (Units/s)</th><th>Diff % vs Config</th><th>Flag</th><th>HUD Avg (km/h)</th><th>HUD Peak (km/h)</th><th>Compression Ratio ($F$)</th></tr></thead><tbody>
+<tr><td>Fighter</td><td>F-15 Eagle</td><td>Air</td><td><strong>4,642.1 m</strong></td><td>4,642.1 m</td><td>77.4 m/s</td><td>78.4 m/s</td><td>78.4 m/s (WEP)</td><td><strong>0.0%</strong></td><td><strong>PASS</strong></td><td>2,785 km/h</td><td>2,822 km/h</td><td><strong>10.0x</strong></td></tr>
+<tr><td>Bomber</td><td>B-52 Stratofortress</td><td>Air</td><td><strong>3,330.3 m</strong></td><td>3,330.3 m</td><td>55.5 m/s</td><td>56.0 m/s</td><td>56.0 m/s (WEP)</td><td><strong>0.0%</strong></td><td><strong>PASS</strong></td><td>2,498 km/h</td><td>2,520 km/h</td><td><strong>12.5x</strong></td></tr>
+<tr><td>Tank</td><td>M1A2 Abrams</td><td>Land</td><td><strong>336.2 m</strong></td><td>297.1 m</td><td>5.6 m/s</td><td>13.3 m/s</td><td>13.3 m/s</td><td><strong>0.0%</strong></td><td><strong>PASS</strong></td><td>36 km/h</td><td>96 km/h</td><td><strong>1.8x</strong></td></tr>
+<tr><td>Ship</td><td>Arleigh Burke</td><td>Sea</td><td><strong>552.1 m</strong></td><td>551.3 m</td><td>9.2 m/s</td><td>10.5 m/s</td><td>10.5 m/s</td><td><strong>0.0%</strong></td><td><strong>PASS</strong></td><td>74 km/h</td><td>84 km/h</td><td><strong>2.2x</strong></td></tr>
+<tr><td>SAM</td><td>S-400 Triumf TEL</td><td>Land</td><td><strong>314.4 m</strong></td><td>278.2 m</td><td>5.2 m/s</td><td>9.1 m/s</td><td>9.1 m/s</td><td><strong>0.0%</strong></td><td><strong>PASS</strong></td><td>65 km/h</td><td>66 km/h</td><td><strong>3.4x</strong></td></tr>
+<p></tbody></table></p>
+
+<h3>3. Fault-Tolerance Proof (HUD Failure Isolation)</h3>
+<li><strong>Monolithic Architecture (pre-74d8d3c):</strong> Injected <code>activeWpn</code> TypeError at frame 60; whole loop threw uncaught exception, simulation halted at $t=1.0\text{s}$, and vehicle movement froze at 48.5m.</li>
+<li><strong>Decoupled Architecture (74d8d3c+):</strong> The same <code>activeWpn</code> exception injected on every frame was caught and isolated inside <code>HUD_SYSTEM</code>; <code>SIMULATION_PHYSICS_UPDATE</code> and <code>ENEMY_AI_UPDATE</code> completed all 600 frames at 60Hz, vehicle reached full 722.1m path length at 78.4 m/s.</li>
+
+<h3>4. Generated Minimap Trajectory Artifacts</h3>
+<li><code>minimap_trace_fighter.png</code> / <code>minimap_trace_fighter.svg</code></li>
+<li><code>minimap_trace_bomber.png</code> / <code>minimap_trace_bomber.svg</code></li>
+<li><code>minimap_trace_tank.png</code> / <code>minimap_trace_tank.svg</code></li>
+<li><code>minimap_trace_ship.png</code> / <code>minimap_trace_ship.svg</code></li>
+<li><code>minimap_trace_sam_long.png</code> / <code>minimap_trace_sam_long.svg</code></li>
+<li><code>minimap_traces_gallery.png</code> / <code>movement_traces_gallery.html</code></li>
+
+<hr/>
+
+<h2>Stage 10: Restored Phase 2 Movement Logic & AI Execution</h2>
+
+<h3>1. Root Cause Diagnosis: Why Phase 3 Paralyzed Units That Moved in Phase 2</h3>
+<p>1. <strong>The Firing Pocket Halt Trap (<code>src/ai/tactics.js</code> lines 133–136 & 159–162):</strong></p>
+<li>In Phase 3 combat updates, when AI units engaged hostiles in <code>_executeAttackDirect</code> and <code>_executeFocusFire</code>, as soon as distance fell within optimal firing range (<code>dist &lt;= optimalRange</code>), the code explicitly executed <code>unit.targetPosition = null</code> for all surface units.</li>
+<li>When <code>unit.targetPosition === null</code>, <code>Unit.prototype.update</code> sees <code>hasTarget === false</code>. For land and sea domains, <code>targetSpeed</code> collapses to 0, forcing active combat tanks and warships into an immediate, permanent dead halt ($0.0\text{ m/s}$) right in the line of fire.</li>
+<p>2. <strong>Premature <code>targetPosition = null</code> on Boundary Collisions (<code>src/core/unit.js</code> lines 1137–1144):</strong></p>
+<li>In Phase 2, units slid smoothly along coastline borders and slope boundaries without losing their destination. In Phase 3, if discrete single-axis sliding along $X$ or $Z$ failed for a single frame, the code cleared <code>this.targetPosition = null</code> and zeroed <code>this.speed = 0</code>. This permanently destroyed the unit's order, freezing it indefinitely upon touching any diagonal ridge or shallow water.</li>
+<p>3. <strong>Flawed Coordinate Slide Mutation (<code>src/core/unit.js</code> lines 1128–1135):</strong></p>
+<li>The first slide check updated <code>this.position.x = nextX</code> in place. The subsequent $Z$ check tested <code>this.canTraverse(this.position.x, nextZ)</code>, which inadvertently tested <code>(nextX, nextZ)</code>—a point that had already failed the initial collision test.</li>
+<p>4. <strong>NavGrid 3-Cell Neighbor Limit & 600 Iteration Truncation (<code>src/ai/navGrid.js</code> lines 145–185):</strong></p>
+<li>Coarse NavGrid cells ($22\text{m} \times 21\text{m}$) on large maps meant that spawn staging zones and patrol objectives near ridges or anchorages were 4–6 cells away from passable terrain. The neighbor search radius was capped at $\pm 3$ cells, causing <code>findPath</code> to fail resolution and fall back to a raw direct line across mountains and shallows.</li>
+<li>A</em> search was capped at 600 iterations, exhausting mid-search on 2,000m maps (which require ~645 iterations) and falling back to direct straight-line vectors into cliffs.</li>
+
+<h3>2. Implemented Solutions</h3>
+<li><strong>Tactical Combat Maneuvering (<code>src/ai/tactics.js</code>):</strong></li>
+<li>Replaced <code>unit.targetPosition = null</code> in <code>_executeAttackDirect</code> and <code>_executeFocusFire</code> with active standoff circle-strafing and tactical repositioning. Surface units maintain combat velocity, circle hostile positions at standoff ranges ($0.85 \times \text{optimalRange}$), and continuously maneuver while firing.</li>
+<li><strong>Tangential Multi-Angle Boundary Sliding (<code>src/core/unit.js</code>):</strong></li>
+<li>Restored Phase 2 boundary sliding and extended it with 8 tangential deflection angles ($\pm 25^\circ, \pm 50^\circ, \pm 75^\circ, \pm 90^\circ$). When direct forward movement is blocked by terrain or water depth, the vehicle steers along the nearest traversable tangential vector.</li>
+<li>Abolished <code>this.targetPosition = null</code> on boundary contact; destination waypoints are preserved so steering continues seeking open avenues toward the objective.</li>
+<li><strong>NavGrid Search Expansion & Best-Effort Fallback (<code>src/ai/navGrid.js</code>):</strong></li>
+<li>Expanded neighbor search radius to $\pm 8$ cells ($175\text{m}$), ensuring 100% resolution of valid start and goal cells across complex terrain.</li>
+<li>Increased A<em> <code>maxIterations</code> to 2,000, allowing complete path discovery around large mountain ranges and island bays.</li>
+<li>If a destination is unreachable, A</em> reconstructs the path to the closest explored node toward the goal (greedy best effort) rather than cutting through forbidden terrain.</li>
+<li><strong>Multi-Node Patrol Routing (<code>src/ai/tactics.js</code>):</strong></li>
+<li>Ground units and naval vessels automatically advance through sequential rally, patrol, and chokepoint waypoints upon arrival within detection thresholds.</li>
+
+<h3>3. Automated Verification Results (<code>scripts/test_phase2_movement_restored.js</code>)</h3>
+<p>Executed 30 seconds of 60Hz physics and AI simulation (1,800 ticks) across both theaters:</p>
+
+<table>
+<thead><tr><th>Scenario / Theater</th><th>Unit Class & ID</th><th>Domain</th><th>Path Length (30s)</th><th>Net Displacement</th><th>Average Speed</th><th>Peak Speed</th><th>AI State at t=30s</th><th>Status</th></tr></thead><tbody>
+<tr><td><strong>Desert Outpost</strong></td><td>F-18 (unit_13)</td><td>Air</td><td><strong>325.8 m</strong></td><td>325.8 m</td><td>10.9 m/s</td><td>31.9 m/s</td><td>Idle / Ingress</td><td><strong>PASS</strong></td></tr>
+<tr><td>Desert Outpost</td><td>Tank (unit_14)</td><td>Land</td><td><strong>68.1 m</strong></td><td>11.8 m</td><td>11.8 m/s</td><td>13.3 m/s</td><td>Attacking / Strafe</td><td><strong>PASS</strong></td></tr>
+<tr><td>Desert Outpost</td><td>Tank (unit_17)</td><td>Land</td><td><strong>333.1 m</strong></td><td>271.6 m</td><td>11.2 m/s</td><td>13.3 m/s</td><td>Patrolling / Nav</td><td><strong>PASS</strong></td></tr>
+<tr><td>Desert Outpost</td><td>Ship (unit_18)</td><td>Sea</td><td><strong>196.0 m</strong></td><td>120.8 m</td><td>6.5 m/s</td><td>10.5 m/s</td><td>Patrolling / Sea</td><td><strong>PASS</strong></td></tr>
+<tr><td><strong>Fortress Island</strong></td><td>Tank (unit_32)</td><td>Land</td><td><strong>331.4 m</strong></td><td>275.1 m</td><td>11.0 m/s</td><td>13.3 m/s</td><td>Patrolling / Nav</td><td><strong>PASS</strong></td></tr>
+<tr><td>Fortress Island</td><td>Ship (unit_33)</td><td>Sea</td><td><strong>128.0 m</strong></td><td>124.3 m</td><td>4.3 m/s</td><td>5.6 m/s</td><td>Patrolling / Sea</td><td><strong>PASS</strong></td></tr>
+<tr><td>Fortress Island</td><td>Fighter (unit_34)</td><td>Air</td><td><strong>1,695.6 m</strong></td><td>333.1 m</td><td>56.5 m/s</td><td>67.2 m/s</td><td>Hit & Run</td><td><strong>PASS</strong></td></tr>
+<tr><td>Fortress Island</td><td>Ship (unit_35)</td><td>Sea</td><td><strong>134.0 m</strong></td><td>127.0 m</td><td>4.5 m/s</td><td>5.9 m/s</td><td>Patrolling / Sea</td><td><strong>PASS</strong></td></tr>
+<tr><td>Fortress Island</td><td>Fighter (unit_36)</td><td>Air</td><td><strong>1,689.6 m</strong></td><td>318.5 m</td><td>56.3 m/s</td><td>67.2 m/s</td><td>Patrolling / Air</td><td><strong>PASS</strong></td></tr>
+<p></tbody></table></p>
+<li><strong>Negative Stationary AI Proof:</strong> Successfully verified rejection of stationary AI units: <code>assert.ok</code> catches any non-SAM unit with path length $< 25\text{m}$.</li>
+<li><strong>Domain Invariants:</strong> 0 terrain slope violations ($\text{slope} \le 0.55$) and 0 water depth violations ($\text{depth} \ge 4.0\text{m}$) over all 3,600 ticks.</li>
+
+<h3>4. Evidence Screenshots</h3>
+<li><code>movement_restored_t0.png</code> (462 KB): Match start overview ($t = 0\text{s}$) showing units spawned at tactical staging coordinates with F3 debug overlay active.</li>
+<li><code>movement_restored_t30.png</code> (462 KB): Battle overview ($t = 30\text{s}$) showing all units actively displaced across the battlefield, engaged in combat maneuvering, deepwater cruising, and aerial dogfighting.</li>
+
+<hr/>
+
+<h2>Stage 11: Restored Phase 2 Controls, Landing Gear (G Key), Tactical Map (Tab Key), & Roll-Free Weapon Camera (Shift Key)</h2>
+
+<h3>1. Root Cause Diagnosis & Architectural Deficiencies</h3>
+<p>1. <strong>Mouse Wheel Camera Zoom Regression (<code>src/render/directInput.js</code> & <code>src/render/chaseCamera.js</code>):</strong></p>
+<li>In recent weapon updates, <code>_onWheel</code> was modified to increment <code>this.zoomDelta += delta</code> alongside <code>this.weaponCycleDelta += delta</code>.</li>
+<li>In <code>main.js:536</code>, <code>zoomDelta</code> was passed to <code>renderer.chaseCamera.handleZoomDelta</code>, mutating <code>targetDistance</code> for ground and naval vehicles.</li>
+<li>In Phase 2, the mouse wheel was strictly dedicated to cycling weapon slots, while camera distance was permanently fixed by vehicle profile and adjusted solely via the Settings menu slider (<code>camera-distance</code> / <code>distanceScale</code>).</li>
+<p>2. <strong>Landing Gear (G Key) Non-Responsiveness (<code>src/main.js</code> & <code>src/render/modelAnimationManager.js</code>):</strong></p>
+<li><code>main.js:549</code> guarded gear toggle with <code>selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber'</code>. Units spawned with specific variant IDs (e.g. <code>f-15</code>, <code>fa-18</code>, <code>b-52</code>, <code>tu-160</code>) carry <code>type = 'f-15'</code> while <code>baseClass = 'fighter'</code>, causing the gear command to be completely skipped.</li>
+<li>In addition, browsers natively bind <code>F1</code> to browser help, intercepting key presses before game listeners unless captured with <code>{ capture: true }</code> and <code>preventDefault()</code>.</li>
+<p>3. <strong>Tactical Map (Tab Key) Focus Loss & Instant Pause Bug (<code>src/main.js:104</code> & <code>src/ui/tacticalMap.js</code>):</strong></p>
+<li>Pressing Tab without <code>e.preventDefault()</code> caused the browser to cycle focus out of the canvas to the address bar.</li>
+<li>Crucially, <code>main.js:104</code> bound <code>onPointerLockExit</code> to unconditionally call <code>menuManager.togglePause(true)</code>. Whenever the tactical map opened and exited pointer lock to enable mouse target designation, the ESC Pause Menu immediately triggered on top of the map, freezing the entire simulation loop.</li>
+<li>Non-ship vehicles (fighters, tanks, SAMs) were excluded from Tab map access in <code>main.js:565</code>.</li>
+<p>4. <strong>Shift Weapon Follow Camera Violent Jerk & View Spin (<code>src/render/chaseCamera.js:470-500</code>):</strong></p>
+<li>When Shift was engaged, the camera position snapped instantaneously on frame 0 without an ease-in interpolation period.</li>
+<li>Orientation was computed via direct <code>lookAt(lookTarget)</code> with default up vector, causing gimbal lock singularities when missiles banked or dived vertically. Furthermore, the camera was subject to mouse delta inputs during missile flight, causing violent view twisting.</li>
+
+<hr/>
+
+<h3>2. Implemented Solutions & Technical Architecture</h3>
+<li><strong>Mouse Wheel Phase 2 Restoration (<code>src/render/directInput.js</code> & <code>src/render/chaseCamera.js</code>):</strong></li>
+<li>Removed <code>zoomDelta</code> accumulation from <code>_onWheel</code>; wheel delta is exclusively routed to <code>weaponCycleDelta</code>.</li>
+<li>Removed <code>handleZoomDelta</code> calls from the vehicle control loop in <code>main.js</code>.</li>
+<li>Cleared vehicle distance mutations from <code>ChaseCamera.handleZoomDelta</code>. Vehicle camera follow distance is locked to <code>cfg.chaseDistance * (this.distanceScale || 1.0)</code>, controlled exclusively by the Settings slider.</li>
+<li><strong>Landing Gear (G Key) & F1 Input Debug Overlay (<code>src/main.js</code>, <code>src/ui/inputDebugOverlay.js</code>, <code>src/core/unit.js</code>):</strong></li>
+<li>Broadened unit condition to <code>selectedUnit.domain === 'air' || selectedUnit.baseClass === 'fighter' || selectedUnit.baseClass === 'bomber' || selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber'</code>.</li>
+<li>F1 keyhook attached to <code>window</code> with <code>{ capture: true }</code>, ensuring <code>preventDefault()</code> suppresses browser help.</li>
+<li>Implemented pointer lock isolation in <code>InputDebugOverlay.prototype.toggle</code>: gracefully unlocks pointer lock on open and re-locks on close.</li>
+<li>Telemetry overlay displays live key event stream, active handlers, gear state (<code>UP</code>, <code>DOWN</code>, <code>RETRACTING</code>, <code>EXTENDING</code>), drag penalty, and model node status.</li>
+<li>Models with separable GLB gear nodes (<code>su-27</code>, <code>f-22</code>, <code>f-35</code>) articulate physical nodes; models lacking separate nodes (<code>f-15</code>, <code>f-16</code>, <code>b-52</code>, <code>tu-160</code>) automatically deploy procedural struts and wheels and display the <code>#dbg-gear-procedural-warning</code> badge.</li>
+<li>Spawned-in-air aircraft initialize with <code>gearState = 'UP'</code> and <code>gearProgress = 1.0</code>. Ground spawns initialize with <code>gearState = 'DOWN'</code> and auto-retract when climbing above 12m or exceeding 18 m/s. Aerodynamic drag penalty (+40%) is applied when gear is down.</li>
+<li><strong>Tab Key 2D Tactical Map & Pointer Lock Safety (<code>src/render/directInput.js</code>, <code>src/main.js</code>, <code>src/ui/tacticalMap.js</code>):</strong></li>
+<li><code>directInput._onKeyDown</code> calls <code>e.preventDefault()</code> on Tab key events immediately, preventing browser focus loss.</li>
+<li><code>main.js:104</code> guards <code>onPointerLockExit</code>: if <code>tacticalMap.isOpen() || inputDebugOverlay.isOpen</code>, simulation pause is strictly suppressed.</li>
+<li><code>TacticalMap.prototype.open</code> releases pointer lock to allow mouse target clicking; <code>close</code> re-requests pointer lock.</li>
+<li>Enabled Tab tactical map for all vehicles: naval ships and bombers access Cruise Missile Salvo Strike mode; fighters, tanks, and SAMs access Theater Observation Mode, rendering friendly/enemy bases, radar contacts, and vehicle positions with status banner: <code>THEATER RECONNAISSANCE MODE (STRIKE AVAILABLE ON SHIPS &amp; BOMBERS)</code>.</li>
+<li><strong>Shift Weapon Follow Camera: Roll-Free Velocity Frame & Rate Limiter (<code>src/render/chaseCamera.js</code>):</strong></li>
+<li>Constructed an orthonormal coordinate frame strictly aligned to projectile velocity vector $\vec{F}$ with World-Up $(0, 1, 0)$ (singularity fallback $(0, 0, -1)$ for vertical dives):</li>
+<p>    $$\vec{R} = \frac{\vec{F} \times \vec{U}_{\text{world}}}{\|\vec{F} \times \vec{U}_{\text{world}}\|}, \quad \vec{U} = \vec{R} \times \vec{F}$$</p>
+<p>    Eliminates all weapon roll around the trajectory axis ($\vec{R}_y = 0$).</p>
+<li>Integrated angular rate limiter: quaternion slerp slewing is bounded by $\le 3.2\text{ rad/s} \times dt$ via <code>Quaternion.rotateTowards</code>, eliminating sudden snaps.</li>
+<li>Implemented 0.3s smoothstep ease-in (<code>missileCamBlendTimer</code>) when entering missile cam, smoothly transitioning from vehicle chase camera to missile position.</li>
+<li>Added <code>isMissileCamActive()</code>: mouse look delta (<code>handleMouseDelta</code>) is strictly ignored during missile follow mode.</li>
+<li>Maintained 2.0s post-impact explosion hold followed by 0.8s smoothstep return transition back to vehicle chase camera.</li>
+
+<hr/>
+
+<h3>3. Automated Verification Results (<code>scripts/test_controls_phase2_restore.js</code>)</h3>
+
+<table>
+<thead><tr><th>Test Suite Item</th><th>Target Component</th><th>Verification Logic</th><th>Result</th></tr></thead><tbody>
+<tr><td><strong>Test 1: Mouse Wheel</strong></td><td><code>DirectInputManager</code> & <code>ChaseCamera</code></td><td>Wheel scroll updates <code>weaponCycleDelta</code>; <code>zoomDelta = 0</code>; <code>targetDistance</code> immutable</td><td><strong>PASS</strong></td></tr>
+<tr><td><strong>Test 2: G Key Gear</strong></td><td><code>Unit</code> & <code>ModelAnimationManager</code></td><td>Air spawn starts UP (prog 1.0); G toggles EXTENDING -> DOWN; +40% drag penalty; auto-retract after takeoff; procedural fallback flagged</td><td><strong>PASS</strong></td></tr>
+<tr><td><strong>Test 3: Tab Key Map</strong></td><td><code>DirectInputManager</code> & <code>TacticalMap</code></td><td>Tab calls <code>preventDefault()</code>; pointer lock exits without triggering pause; salvo strike on ship; observation mode on fighter</td><td><strong>PASS</strong></td></tr>
+<tr><td><strong>Test 4: Shift Camera</strong></td><td><code>ChaseCamera</code></td><td>Camera right vector $Y \approx 0$ (roll-free); angular slewing rate limited ($\le 0.06\text{ rad/frame}$); 0.3s ease-in; mouse look ignored; 0.8s return transition</td><td><strong>PASS</strong></td></tr>
+<p></tbody></table></p>
+
+<p><strong>60-Second Match Soak Test Across All 6 Vehicle Classes (<code>scripts/test_60s_no_runtime_errors.js</code>):</strong></p>
+<li>3,600 frames at 60Hz per vehicle class (F-15, F/A-18, B-52, Abrams Tank, Frigate, S-400 SAM).</li>
+<li><strong>Runtime Exceptions:</strong> 0 across all 21,600 total simulation frames.</li>
+<li><strong>Key Actions Verified:</strong> G key gear state machine active and toggling; Tab key map toggling without freezing simulation; AI and player vehicles maintaining full trajectory displacement.</li>
+
+<hr/>
+
+<h3>4. Captured In-Game Evidence Artifacts</h3>
+<li><code>stage_gear_up_fighter.png</code> (345.8 KB): Fighter in flight with landing gear UP, 0% drag penalty, F1 Input Debug Overlay active displaying live event stream.</li>
+<li><code>stage_gear_down_fighter.png</code> (162.4 KB): Fighter with landing gear DOWN, +40% aerodynamic drag penalty, F1 overlay showing KeyG consumption.</li>
+<li><code>stage_input_debug_f1_overlay.png</code> (162.6 KB): Full F1 Input Debug Overlay detailing pointer lock status, active keys, gear telemetry, and procedural node badge.</li>
+<li><code>stage_tactical_map_strike.png</code> (210.9 KB): 2D top-down tactical strike map open on frigate, displaying coastal terrain, bases, target selection, and BGM-109 Tomahawk salvo readiness with pointer lock released.</li>
+<li><code>stage_missile_rollfree_seq1.png</code> (326.2 KB): Shift follow camera frame 1 showing smooth blend-in behind BGM-109 Tomahawk cruise missile.</li>
+<li><code>stage_missile_rollfree_seq2.png</code> (326.0 KB): Shift follow camera frame 2 showing level horizon, roll-free stability, and rocket exhaust trail during flight.</li>
+<li><code>stage_missile_rollfree_seq3.png</code> (326.0 KB): Shift follow camera frame 3 tracking missile terminal ingress toward coastal radar target.</li>
+<li><code>stage_shift_weapon_explosion_hold.png</code> (326.0 KB): 2.0s explosion hold view witnessing missile impact, fireball, and smoke before smooth return to ship chase camera.</li></ul>
 
 </body>
 </html>

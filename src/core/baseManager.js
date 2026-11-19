@@ -305,12 +305,13 @@ export class BaseManager {
     const pos = { ...spawnPoint.position };
     const heading = spawnPoint.heading || 0;
 
-    // Count existing units within 30m of spawn position to avoid stacking
+    // Count existing friendly units near this spawn zone to avoid stacking
     const nearUnits = existingUnits.filter(u => {
       if (!u || u.health <= 0) return false;
+      if (u.team !== spawnPoint.team) return false;
       const dx = u.position.x - pos.x;
       const dz = u.position.z - pos.z;
-      return Math.hypot(dx, dz) < 30.0;
+      return Math.hypot(dx, dz) < 180.0;
     });
 
     const stackIndex = nearUnits.length;
@@ -323,6 +324,8 @@ export class BaseManager {
     const spec = (unitsConfig && unitsConfig.units && unitsConfig.units[vehicleType]) || {};
     const worldSpeedScale = (unitsConfig && unitsConfig.worldSpeedScale) || 1.4;
     const isBomber = (vehicleType === 'bomber' || spec.baseClass === 'bomber' || spec.type === 'bomber' || (spec.cruiseAltitude && spec.cruiseAltitude >= 90));
+
+    const isSamVehicle = (vehicleType === 'sam_medium' || vehicleType === 'sam_long' || spec.baseClass === 'sam_long' || spec.baseClass === 'sam_medium' || spec.isSam);
 
     if (spawnPoint.spawnMode === 'runway') {
       // Staggered along runway centerline (25m intervals)
@@ -338,7 +341,7 @@ export class BaseManager {
       // Tactical formation offset in air (V-formation stagger)
       const row = Math.floor(stackIndex / 2);
       const side = (stackIndex % 2 === 0) ? 1 : -1;
-      const lateral = side * (row + 1) * 35.0;
+      const lateral = side * (row + 1) * 38.0;
       const trailing = (row + 1) * 45.0;
 
       // Perpendicular vector
@@ -361,29 +364,68 @@ export class BaseManager {
       }
       gearState = 'UP';
     } else if (spawnPoint.spawnMode === 'ground') {
-      // 3-column parking grid offset (14m spacing)
-      const col = (stackIndex % 3) - 1; // -1, 0, +1
-      const row = Math.floor(stackIndex / 3);
-      const spacing = 15.0;
+      if (isSamVehicle) {
+        // SAM on high ground near base (Requirement 4)
+        const samStructure = this.structures.find(s => s.team === spawnPoint.team && s.type === 'sam');
+        let placedOnSam = false;
+        if (samStructure) {
+          const sT = getTerrainAt(samStructure.position.x, samStructure.position.z);
+          if (sT.type === 'land' && (sT.isDrivable || sT.slope < 0.55)) {
+            targetX = samStructure.position.x;
+            targetZ = samStructure.position.z;
+            placedOnSam = true;
+          }
+        }
+        if (!placedOnSam) {
+          // Find highest drivable point in base perimeter (radius 20m - 45m)
+          let maxElevation = -Infinity;
+          let bestPt = null;
+          for (let r = 20; r <= 45; r += 5) {
+            for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+              const cx = pos.x + Math.cos(a) * r;
+              const cz = pos.z + Math.sin(a) * r;
+              const t = getTerrainAt(cx, cz);
+              if (t.type === 'land' && (t.isDrivable || t.slope < 0.50)) {
+                if (t.height > maxElevation) {
+                  maxElevation = t.height;
+                  bestPt = { x: cx, z: cz };
+                }
+              }
+            }
+          }
+          if (bestPt) {
+            targetX = bestPt.x;
+            targetZ = bestPt.z;
+          } else {
+            targetX = pos.x + 25.0;
+            targetZ = pos.z + 20.0;
+          }
+        }
+      } else {
+        // 3-column parking grid offset (18m spacing)
+        const col = (stackIndex % 3) - 1; // -1, 0, +1
+        const row = Math.floor(stackIndex / 3);
+        const spacing = 18.0;
 
-      const nx = -Math.sin(heading);
-      const nz = Math.cos(heading);
-      const fx = Math.cos(heading);
-      const fz = Math.sin(heading);
+        const nx = -Math.sin(heading);
+        const nz = Math.cos(heading);
+        const fx = Math.cos(heading);
+        const fz = Math.sin(heading);
 
-      targetX += nx * (col * spacing) - fx * (row * spacing);
-      targetZ += nz * (col * spacing) - fz * (row * spacing);
+        targetX += nx * (col * spacing) - fx * (row * spacing);
+        targetZ += nz * (col * spacing) - fz * (row * spacing);
+      }
 
       // Verify spawn candidate is on drivable terrain (not on an impassable cliff/slope)
       let terrainCheck = getTerrainAt(targetX, targetZ);
       if (!terrainCheck.isDrivable) {
         const fallbacks = [
           { x: pos.x, z: pos.z },
-          { x: pos.x - 12, z: pos.z },
-          { x: pos.x - 20, z: pos.z },
-          { x: pos.x - 10, z: pos.z - 10 },
-          { x: pos.x, z: pos.z - 15 },
-          { x: pos.x + 10, z: pos.z - 15 }
+          { x: pos.x - 15, z: pos.z },
+          { x: pos.x - 22, z: pos.z },
+          { x: pos.x - 12, z: pos.z - 12 },
+          { x: pos.x, z: pos.z - 18 },
+          { x: pos.x + 12, z: pos.z - 18 }
         ];
         for (const fb of fallbacks) {
           const fbT = getTerrainAt(fb.x, fb.z);
@@ -395,16 +437,35 @@ export class BaseManager {
         }
       }
 
+      // De-clustering separation: ensure candidate is >= 16m from all existing units
+      let attempts = 0;
+      while (attempts < 8) {
+        const conflict = existingUnits.find(u => u && u.health > 0 && Math.hypot(u.position.x - targetX, u.position.z - targetZ) < 16.0);
+        if (!conflict) break;
+        attempts++;
+        const offsetAngle = heading + attempts * (Math.PI * 0.5);
+        const candX = targetX + Math.cos(offsetAngle) * 20.0;
+        const candZ = targetZ + Math.sin(offsetAngle) * 20.0;
+        const cT = getTerrainAt(candX, candZ);
+        if (cT.isDrivable || cT.slope < 0.55) {
+          targetX = candX;
+          targetZ = candZ;
+        } else {
+          targetX += Math.cos(offsetAngle) * 20.0;
+          targetZ += Math.sin(offsetAngle) * 20.0;
+        }
+      }
+
       const groundH = getTerrainHeight(targetX, targetZ) || 0;
       const groundOffset = spec.groundOffset !== undefined ? spec.groundOffset : (spec.baseClass === 'sam_long' || spec.baseClass === 'sam_medium' ? 0.08 : 0.08);
       targetY = groundH + groundOffset;
       initialSpeed = 0;
       gearState = 'DOWN';
     } else if (spawnPoint.spawnMode === 'naval') {
-      // Mooring staggered rows in deep water (30m spacing)
+      // Mooring staggered rows in deep water (36m spacing)
       const col = (stackIndex % 2 === 0) ? 1 : -1;
       const row = Math.floor(stackIndex / 2);
-      const spacing = 32.0;
+      const spacing = 36.0;
 
       const nx = -Math.sin(heading);
       const nz = Math.cos(heading);
@@ -435,6 +496,18 @@ export class BaseManager {
       targetY = 0.0 + waterlineOffset; // Waterline at sea level
       initialSpeed = 0;
       gearState = 'DOWN';
+    }
+
+    // Global anti-clustering conflict resolver across all modes
+    let finalAttempts = 0;
+    while (finalAttempts < 8) {
+      const conflict = existingUnits.find(u => u && u.health > 0 && Math.hypot(u.position.x - targetX, u.position.z - targetZ) < 16.0);
+      if (!conflict) break;
+      finalAttempts++;
+      const offsetAngle = heading + finalAttempts * (Math.PI * 0.5);
+      const shiftDist = (spawnPoint.spawnMode === 'air') ? 38.0 : 20.0;
+      targetX += Math.cos(offsetAngle) * shiftDist;
+      targetZ += Math.sin(offsetAngle) * shiftDist;
     }
 
     return {

@@ -51,6 +51,10 @@ export class TacticalExecutor {
     this._handleTacticalReload(unit);
 
     switch (actionType) {
+      case 'OPENING_PHASE':
+        this._executeOpeningPhase(unit, gameState?.activeAiDoctrine || 'aggressive', perception, gameState, dt, matchTime);
+        break;
+
       case 'ATTACK_DIRECT':
         this._executeAttackDirect(unit, target, gameState, difficulty, dt);
         break;
@@ -480,6 +484,113 @@ export class TacticalExecutor {
           ? (activeMap.bases?.enemy?.ground_base?.position || { x: 100, z: -100 })
           : (activeMap.bases?.player?.ground_base?.position || { x: -100, z: 100 });
         this._orderMove(unit, targetBase.x, targetBase.z);
+      }
+    }
+  }
+
+  /**
+   * Opening Phase Deployment & Advance according to doctrine (Requirement 2)
+   * Units first move, scout, or take up positions according to doctrine before any contact.
+   */
+  _executeOpeningPhase(unit, doctrine, perception, gameState, dt, matchTime) {
+    const activeMap = getActiveTerrainMap() || {};
+    const routes = activeMap.aiNav?.navNodes || [];
+
+    // 1. Air Units: CAP or reconnaissance search
+    if (unit.domain === 'air') {
+      const isDefensive = (doctrine === 'defensive' || doctrine === 'turtle' || doctrine === 'sam_umbrella');
+      const enemyBasePos = unit.team === 'player'
+        ? (activeMap.bases?.enemy?.airfield?.position || { x: 300, z: -300 })
+        : (activeMap.bases?.player?.airfield?.position || { x: -300, z: 300 });
+
+      if (isDefensive) {
+        unit.aiState = 'defensive_cap';
+        const homeBase = unit.team === 'enemy' ? activeMap.bases?.enemy?.airfield?.position : activeMap.bases?.player?.airfield?.position;
+        const basePos = homeBase || { x: unit.position.x, z: unit.position.z };
+        const capAngle = (matchTime * 0.45) + (unit.slotId || 1);
+        const capX = basePos.x + Math.cos(capAngle) * 65.0;
+        const capZ = basePos.z + Math.sin(capAngle) * 65.0;
+        unit.moveTo(capX, capZ);
+      } else {
+        unit.aiState = 'recon_patrol';
+        const midX = (unit.position.x + enemyBasePos.x) * 0.45;
+        const midZ = (unit.position.z + enemyBasePos.z) * 0.45;
+        unit.moveTo(midX, midZ);
+      }
+      unit.speed = Math.max(unit.minSpeed || 20, unit.speed || 28);
+      return;
+    }
+
+    // 2. SAM Units: Deploy SAM umbrella on high ground near base
+    if (unit.isSam) {
+      unit.aiState = 'sam_umbrella';
+      unit.radarSweeping = true;
+      unit.radarSweepAngle = (unit.radarSweepAngle || 0) + (dt || 0.016) * 2.8;
+      unit.targetPosition = null;
+      unit.speed = 0;
+      return;
+    }
+
+    // 3. Ground / Tanks: Move along routes or set up defensive lines
+    if (unit.domain === 'land') {
+      const isDefensive = (doctrine === 'defensive' || doctrine === 'turtle' || doctrine === 'sam_umbrella');
+
+      if (isDefensive) {
+        unit.aiState = 'defensive_line';
+        const rallyNodes = routes.filter(n => n.type === 'rally' || n.type === 'chokepoint');
+        if (rallyNodes.length > 0) {
+          const homeBase = unit.team === 'enemy' ? activeMap.bases?.enemy?.ground_base?.position : activeMap.bases?.player?.ground_base?.position;
+          let bestNode = rallyNodes[0];
+          let bestDist = Infinity;
+          for (const node of rallyNodes) {
+            const d = homeBase ? Math.hypot(node.x - homeBase.x, node.z - homeBase.z) : 0;
+            if (d < bestDist) {
+              bestDist = d;
+              bestNode = node;
+            }
+          }
+          this._orderMove(unit, bestNode.x, bestNode.z);
+        } else {
+          const fwd = unit.heading || 0;
+          this._orderMove(unit, unit.position.x + Math.sin(fwd) * 25, unit.position.z + Math.cos(fwd) * 25);
+        }
+      } else {
+        unit.aiState = 'advancing_routes';
+        const patrolNodes = routes.filter(n => n.type === 'patrol' || n.type === 'chokepoint');
+        if (patrolNodes.length > 0) {
+          if (unit._patrolNodeIdx === undefined) {
+            const code = unit.id ? unit.id.charCodeAt(unit.id.length - 1) : 0;
+            unit._patrolNodeIdx = Math.abs(code) % patrolNodes.length;
+          }
+          const targetNode = patrolNodes[unit._patrolNodeIdx % patrolNodes.length];
+          this._orderMove(unit, targetNode.x, targetNode.z);
+        } else {
+          const enemyBase = unit.team === 'enemy' ? activeMap.bases?.player?.ground_base?.position : activeMap.bases?.enemy?.ground_base?.position;
+          if (enemyBase) {
+            this._orderMove(unit, (unit.position.x + enemyBase.x) * 0.5, (unit.position.z + enemyBase.z) * 0.5);
+          }
+        }
+      }
+      return;
+    }
+
+    // 4. Naval Units: Advance along sea lanes or hold defensive approaches
+    if (unit.domain === 'sea') {
+      unit.aiState = 'naval_transit';
+      const navalNodes = routes.filter(n => n.type === 'naval_transit');
+      if (navalNodes.length > 0) {
+        if (unit._patrolNodeIdx === undefined) {
+          const code = unit.id ? unit.id.charCodeAt(unit.id.length - 1) : 0;
+          unit._patrolNodeIdx = Math.abs(code) % navalNodes.length;
+        }
+        const targetNode = navalNodes[unit._patrolNodeIdx % navalNodes.length];
+        this._orderMove(unit, targetNode.x, targetNode.z);
+      } else {
+        const forwardX = unit.position.x + Math.sin(unit.heading) * 60;
+        const forwardZ = unit.position.z + Math.cos(unit.heading) * 60;
+        if (unit.canTraverse(forwardX, forwardZ)) {
+          this._orderMove(unit, forwardX, forwardZ);
+        }
       }
     }
   }

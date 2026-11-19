@@ -50,7 +50,7 @@ export class PerceptionManager {
         );
 
         // 1. Radar check (Active RF emissions, 4th-root RCS scaling, scan cone & terrain LOS)
-        if (friendly.isRadarEmitting !== false && !friendly.radarSilentMode) {
+        if (friendly.isRadarEmitting !== false && !friendly.radarSilentMode && (!friendly.sensorWarmupTime || friendly.sensorWarmupTime <= 0)) {
           const sensor = friendly.sensor || {
             maxRange: (friendly.isSam ? this.radarRanges.sam : (this.radarRanges[friendly.domain] || 90)),
             refRcs: 1.0,

@@ -169,6 +169,12 @@ export function checkScanCone(origin, heading, pitch, targetPos, scanConeDeg = 3
 export function updateUnitSensors(unit, dt, gameState) {
   if (!unit || unit.health <= 0 || !gameState) return;
 
+  if (unit.sensorWarmupTime && unit.sensorWarmupTime > 0) {
+    unit.radarTracks = [];
+    unit.isRadarEmitting = false;
+    return;
+  }
+
   const sensor = unit.sensor || getSensorConfig(unit.sensorId) || getSensorConfig('sensor_fighter_pulse_doppler');
   if (!sensor) return;
 
