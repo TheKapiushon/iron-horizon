@@ -1,0 +1,513 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "authoritative": true,
+    "description": "Permanent Model Orientation Overrides (Forward +Z, Up +Y)"
+  },
+  "overrides": {
+    "s-400": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "tu-160": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "tu-22": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "tu-95": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mig-21": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mig-23": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mig-29": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "su-27": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "su-35": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "su-57": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "charles_de_gaulle_aircraft_carrier": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "kirov-class_cruiser": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "sovremenny-class_destroyer": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "steregushchiy_class_corvette": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "russian_tank_kv-122_prototype": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "russian_tank_kv-1s": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "russian_tank_kv1_up-_armored": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "patriot": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "b-52": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "b1": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "b2": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-4": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-5": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-15": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-16": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-18": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-22": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-35": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "uss_nimitz_cvn-68_aircraft_carrier": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "brandenburg_class_frigate": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "makin-island": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "roose-type-054a_class_frigate": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "chieftain_mk-5": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "is-7_heavy_tank": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "t29_heavy_tank": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "leopard_2a7v": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

@@ -54,9 +54,17 @@ if (unitsData && weaponsData) {
 
 // 3. Validate Hardpoints: hardpointIds in loadout match hardpoint definitions
 if (unitsData) {
+  const hpCatalog = fs.existsSync('data/hardpoints.json') ? (JSON.parse(fs.readFileSync('data/hardpoints.json', 'utf8')).models || {}) : {};
   for (const [unitId, unitSpec] of Object.entries(unitsData.units || {})) {
-    if (unitSpec.hardpoints && unitSpec.loadout) {
-      const definedHps = new Set(unitSpec.hardpoints.map(h => h.id));
+    if (unitSpec.loadout) {
+      const baseTypeSpec = unitsData.units[unitSpec.type] || {};
+      const hpList = [
+        ...(unitSpec.hardpoints || []),
+        ...(baseTypeSpec.hardpoints || []),
+        ...(hpCatalog[unitId]?.hardpoints || []),
+        ...(hpCatalog[unitSpec.type]?.hardpoints || [])
+      ];
+      const definedHps = new Set(hpList.map(h => h.id));
       for (const item of unitSpec.loadout) {
         if (item.hardpointIds) {
           for (const hpId of item.hardpointIds) {

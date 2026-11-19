@@ -1,0 +1,988 @@
+[
+  {
+    "id": "s-400",
+    "status": "LOADED",
+    "force": "air_defense",
+    "category": "sam",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 1327.73,
+      "dy": 876.73,
+      "dz": 1468.36
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 1327.73,
+      "height": 876.73,
+      "length": 1467.97
+    },
+    "posZEndWidth": 359.64,
+    "negZEndWidth": 461.12,
+    "posZMaxY": 327.22,
+    "negZMaxY": 874.77
+  },
+  {
+    "id": "tu-160",
+    "status": "LOADED",
+    "force": "air",
+    "category": "bomber",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 237.25,
+      "dy": 54.28,
+      "dz": 225.55
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 237.02,
+      "height": 54.28,
+      "length": 225.55
+    },
+    "posZEndWidth": 9.62,
+    "negZEndWidth": 55.29,
+    "posZMaxY": 24.89,
+    "negZMaxY": 54.21
+  },
+  {
+    "id": "tu-22",
+    "status": "LOADED",
+    "force": "air",
+    "category": "bomber",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 1198.67,
+      "dy": 326.16,
+      "dz": 1487.83
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 1198.67,
+      "height": 326.16,
+      "length": 1487.83
+    },
+    "posZEndWidth": 61.95,
+    "negZEndWidth": 388.93,
+    "posZMaxY": 130.83,
+    "negZMaxY": 372
+  },
+  {
+    "id": "tu-95",
+    "status": "LOADED",
+    "force": "air",
+    "category": "bomber",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 39.94,
+      "dy": 12.11,
+      "dz": 42.35
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 42.35,
+      "height": 12.11,
+      "length": 39.88
+    },
+    "posZEndWidth": 4.19,
+    "negZEndWidth": 4.19,
+    "posZMaxY": 0.5,
+    "negZMaxY": 0.5
+  },
+  {
+    "id": "mig-21",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      -90,
+      0
+    ],
+    "rawSize": {
+      "dx": 161.25,
+      "dy": 42.49,
+      "dz": 73.34
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 73.34,
+      "height": 42.49,
+      "length": 157.39
+    },
+    "posZEndWidth": 8.59,
+    "negZEndWidth": 38.44,
+    "posZMaxY": 5.91,
+    "negZMaxY": 27.18
+  },
+  {
+    "id": "mig-23",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 197.57,
+      "dy": 105.96,
+      "dz": 442.76
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 197.3,
+      "height": 105.96,
+      "length": 442.76
+    },
+    "posZEndWidth": 15.01,
+    "negZEndWidth": 197.3,
+    "posZMaxY": 58.44,
+    "negZMaxY": 104.66
+  },
+  {
+    "id": "mig-29",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 176.72,
+      "dy": 48.21,
+      "dz": 113.61
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 113.61,
+      "height": 48.21,
+      "length": 176.72
+    },
+    "posZEndWidth": 78.39,
+    "negZEndWidth": 6.73,
+    "posZMaxY": 28.52,
+    "negZMaxY": 4
+  },
+  {
+    "id": "su-27",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 14.68,
+      "dy": 5.67,
+      "dz": 23.23
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 14.62,
+      "height": 5.66,
+      "length": 23.23
+    },
+    "posZEndWidth": 9.76,
+    "negZEndWidth": 1.01,
+    "posZMaxY": 3.25,
+    "negZMaxY": 3.21
+  },
+  {
+    "id": "su-35",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 218.76,
+      "dy": 61,
+      "dz": 147.8
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 147.8,
+      "height": 60.57,
+      "length": 218.76
+    },
+    "posZEndWidth": 97.15,
+    "negZEndWidth": 12.29,
+    "posZMaxY": 29.52,
+    "negZMaxY": 10.39
+  },
+  {
+    "id": "su-57",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 195.32,
+      "dy": 45.68,
+      "dz": 141.73
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 141.63,
+      "height": 45.68,
+      "length": 195.32
+    },
+    "posZEndWidth": 100.87,
+    "negZEndWidth": 14.64,
+    "posZMaxY": 21.18,
+    "negZMaxY": 8.07
+  },
+  {
+    "id": "charles_de_gaulle_aircraft_carrier",
+    "status": "LOADED",
+    "force": "sea",
+    "category": "carrier",
+    "currentRotDeg": [
+      0,
+      180,
+      0
+    ],
+    "rawSize": {
+      "dx": 17271.13,
+      "dy": 16732.25,
+      "dz": 55166.2
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 17244.18,
+      "height": 16408.92,
+      "length": 55166.2
+    },
+    "posZEndWidth": 10696.78,
+    "negZEndWidth": 10289.03,
+    "posZMaxY": 5860.87,
+    "negZMaxY": 6363.84
+  },
+  {
+    "id": "kirov-class_cruiser",
+    "status": "LOADED",
+    "force": "sea",
+    "category": "cruiser",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 0.02,
+      "dy": 0.04,
+      "dz": 0.17
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 0.02,
+      "height": 0.04,
+      "length": 0.17
+    },
+    "posZEndWidth": 0.01,
+    "negZEndWidth": 0.02,
+    "posZMaxY": 0.02,
+    "negZMaxY": 0.02
+  },
+  {
+    "id": "sovremenny-class_destroyer",
+    "status": "LOADED",
+    "force": "sea",
+    "category": "destroyer",
+    "currentRotDeg": [
+      0,
+      180,
+      0
+    ],
+    "rawSize": {
+      "dx": 0.16,
+      "dy": 0.26,
+      "dz": 1.11
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 0.16,
+      "height": 0.26,
+      "length": 1.11
+    },
+    "posZEndWidth": 0.12,
+    "negZEndWidth": 0.08,
+    "posZMaxY": 0.13,
+    "negZMaxY": 0.15
+  },
+  {
+    "id": "steregushchiy_class_corvette",
+    "status": "LOADED",
+    "force": "sea",
+    "category": "corvette",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 0.41,
+      "dy": 1.03,
+      "dz": 3.25
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 0.41,
+      "height": 1.03,
+      "length": 3.25
+    },
+    "posZEndWidth": 0.3,
+    "negZEndWidth": 0.38,
+    "posZMaxY": 0.62,
+    "negZMaxY": 0.55
+  },
+  {
+    "id": "russian_tank_kv-122_prototype",
+    "status": "LOADED",
+    "force": "land",
+    "category": "tank",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 198.93,
+      "dy": 120.49,
+      "dz": 357.59
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 198.93,
+      "height": 120.49,
+      "length": 355.72
+    },
+    "posZEndWidth": 20.33,
+    "negZEndWidth": 136.69,
+    "posZMaxY": 66.02,
+    "negZMaxY": 44.61
+  },
+  {
+    "id": "russian_tank_kv-1s",
+    "status": "LOADED",
+    "force": "land",
+    "category": "tank",
+    "currentRotDeg": [
+      0,
+      180,
+      0
+    ],
+    "rawSize": {
+      "dx": 135.36,
+      "dy": 111.86,
+      "dz": 283.36
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 135.36,
+      "height": 111.31,
+      "length": 283.36
+    },
+    "posZEndWidth": 135.36,
+    "negZEndWidth": 135.36,
+    "posZMaxY": 48.83,
+    "negZMaxY": 67.8
+  },
+  {
+    "id": "russian_tank_kv1_up-_armored",
+    "status": "LOADED",
+    "force": "land",
+    "category": "tank",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 135.36,
+      "dy": 113.01,
+      "dz": 275.36
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 135.36,
+      "height": 113.01,
+      "length": 275.36
+    },
+    "posZEndWidth": 135.36,
+    "negZEndWidth": 135.36,
+    "posZMaxY": 68.78,
+    "negZMaxY": 44.97
+  },
+  {
+    "id": "patriot",
+    "status": "LOADED",
+    "force": "air_defense",
+    "category": "sam",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 22.57,
+      "dy": 11.07,
+      "dz": 10.23
+    },
+    "upAxis": "Z",
+    "transSize": {
+      "width": 10.23,
+      "height": 10.31,
+      "length": 22.52
+    },
+    "posZEndWidth": 10.23,
+    "negZEndWidth": 3.81,
+    "posZMaxY": 7.7,
+    "negZMaxY": 4.06
+  },
+  {
+    "id": "b-52",
+    "status": "LOADED",
+    "force": "air",
+    "category": "bomber",
+    "currentRotDeg": [
+      0,
+      180,
+      0
+    ],
+    "rawSize": {
+      "dx": 55.98,
+      "dy": 11.14,
+      "dz": 48.78
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 55.97,
+      "height": 11.14,
+      "length": 48.76
+    },
+    "posZEndWidth": 3.11,
+    "negZEndWidth": 15.63,
+    "posZMaxY": 1.27,
+    "negZMaxY": 8.5
+  },
+  {
+    "id": "b1",
+    "status": "LOADED",
+    "force": "air",
+    "category": "bomber",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 40.78,
+      "dy": 9.04,
+      "dz": 45.42
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 40.78,
+      "height": 9.04,
+      "length": 44.79
+    },
+    "posZEndWidth": 13.57,
+    "negZEndWidth": 3.59,
+    "posZMaxY": 10.57,
+    "negZMaxY": 5.97
+  },
+  {
+    "id": "b2",
+    "status": "LOADED",
+    "force": "air",
+    "category": "bomber",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 6.66,
+      "dy": 1.62,
+      "dz": 16.23
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 16.19,
+      "height": 1.62,
+      "length": 6.4
+    },
+    "posZEndWidth": 16.19,
+    "negZEndWidth": 1.46,
+    "posZMaxY": 0.15,
+    "negZMaxY": 0.42
+  },
+  {
+    "id": "f-4",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 191.56,
+      "dy": 54.64,
+      "dz": 117.73
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 117.63,
+      "height": 54.64,
+      "length": 191.56
+    },
+    "posZEndWidth": 49.79,
+    "negZEndWidth": 9.83,
+    "posZMaxY": 34.09,
+    "negZMaxY": 6.76
+  },
+  {
+    "id": "f-5",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 29.18,
+      "dy": 9.4,
+      "dz": 20.52
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 20.51,
+      "height": 9.4,
+      "length": 29.18
+    },
+    "posZEndWidth": 3.44,
+    "negZEndWidth": 13.69,
+    "posZMaxY": 4.01,
+    "negZMaxY": 9.41
+  },
+  {
+    "id": "f-15",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 218.48,
+      "dy": 64.31,
+      "dz": 147.18
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 147.18,
+      "height": 64.31,
+      "length": 218.48
+    },
+    "posZEndWidth": 94.24,
+    "negZEndWidth": 13.45,
+    "posZMaxY": 39.15,
+    "negZMaxY": 5.64
+  },
+  {
+    "id": "f-16",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      180,
+      0
+    ],
+    "rawSize": {
+      "dx": 5.84,
+      "dy": 2.82,
+      "dz": 9.14
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 5.84,
+      "height": 2.82,
+      "length": 9.05
+    },
+    "posZEndWidth": 0.53,
+    "negZEndWidth": 3.49,
+    "posZMaxY": 10.31,
+    "negZMaxY": 12.24
+  },
+  {
+    "id": "f-18",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 185.28,
+      "dy": 51.03,
+      "dz": 139.3
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 139.3,
+      "height": 51.03,
+      "length": 185.28
+    },
+    "posZEndWidth": 79.65,
+    "negZEndWidth": 11.4,
+    "posZMaxY": 31.01,
+    "negZMaxY": 7.47
+  },
+  {
+    "id": "f-22",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 13.66,
+      "dy": 5.38,
+      "dz": 18.9
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 13.66,
+      "height": 5.38,
+      "length": 18.87
+    },
+    "posZEndWidth": 8.77,
+    "negZEndWidth": 1.44,
+    "posZMaxY": 3.12,
+    "negZMaxY": 1.37
+  },
+  {
+    "id": "f-35",
+    "status": "LOADED",
+    "force": "air",
+    "category": "fighter",
+    "currentRotDeg": [
+      0,
+      -90,
+      0
+    ],
+    "rawSize": {
+      "dx": 17.94,
+      "dy": 5.64,
+      "dz": 12.81
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 12.81,
+      "height": 5.64,
+      "length": 17.94
+    },
+    "posZEndWidth": 1.32,
+    "negZEndWidth": 7.94,
+    "posZMaxY": 1.1,
+    "negZMaxY": 3.19
+  },
+  {
+    "id": "uss_nimitz_cvn-68_aircraft_carrier",
+    "status": "LOADED",
+    "force": "sea",
+    "category": "carrier",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 13321.6,
+      "dy": 2912.17,
+      "dz": 3600.42
+    },
+    "upAxis": "Y",
+    "transSize": {
+      "width": 3450.53,
+      "height": 2912.17,
+      "length": 13315.1
+    },
+    "posZEndWidth": 3032.29,
+    "negZEndWidth": 1433.4,
+    "posZMaxY": 870.19,
+    "negZMaxY": 804.44
+  },
+  {
+    "id": "brandenburg_class_frigate",
+    "status": "LOADED",
+    "force": "sea",
+    "category": "frigate",
+    "currentRotDeg": [
+      0,
+      90,
+      0
+    ],
+    "rawSize": {
+      "dx": 4.17,
+      "dy": 1.13,
+      "dz": 0.51
+    },
+    "upAxis": "Z",
+    "transSize": {
+      "width": 0.51,
+      "height": 1.13,
+      "length": 4.17
+    },
+    "posZEndWidth": 0.49,
+    "negZEndWidth": 0.41,
+    "posZMaxY": 0.52,
+    "negZMaxY": 0.63
+  },
+  {
+    "id": "makin-island",
+    "status": "LOADED",
+    "force": "sea",
+    "category": "destroyer",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 0.22,
+      "dy": 0.47,
+      "dz": 1.69
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 0.22,
+      "height": 0.47,
+      "length": 1.69
+    },
+    "posZEndWidth": 0.14,
+    "negZEndWidth": 0.15,
+    "posZMaxY": 0.2,
+    "negZMaxY": 0.12
+  },
+  {
+    "id": "roose-type-054a_class_frigate",
+    "status": "LOADED",
+    "force": "sea",
+    "category": "frigate",
+    "currentRotDeg": [
+      0,
+      0,
+      0
+    ],
+    "rawSize": {
+      "dx": 17.74,
+      "dy": 34.25,
+      "dz": 135.37
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 17.74,
+      "height": 34.25,
+      "length": 135.37
+    },
+    "posZEndWidth": 17.74,
+    "negZEndWidth": 11.34,
+    "posZMaxY": 8.92,
+    "negZMaxY": 12.65
+  },
+  {
+    "id": "chieftain_mk-5",
+    "status": "LOADED",
+    "force": "land",
+    "category": "tank",
+    "currentRotDeg": [
+      0,
+      180,
+      0
+    ],
+    "rawSize": {
+      "dx": 153.88,
+      "dy": 167.31,
+      "dz": 459.92
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 153.72,
+      "height": 167.31,
+      "length": 459.92
+    },
+    "posZEndWidth": 144.14,
+    "negZEndWidth": 13.06,
+    "posZMaxY": 98.67,
+    "negZMaxY": 86.8
+  },
+  {
+    "id": "is-7_heavy_tank",
+    "status": "LOADED",
+    "force": "land",
+    "category": "tank",
+    "currentRotDeg": [
+      0,
+      180,
+      0
+    ],
+    "rawSize": {
+      "dx": 0.75,
+      "dy": 0.77,
+      "dz": 2.5
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 0.75,
+      "height": 0.76,
+      "length": 2.5
+    },
+    "posZEndWidth": 0.75,
+    "negZEndWidth": 0.06,
+    "posZMaxY": -0.04,
+    "negZMaxY": 0.03
+  },
+  {
+    "id": "t29_heavy_tank",
+    "status": "LOADED",
+    "force": "land",
+    "category": "tank",
+    "currentRotDeg": [
+      0,
+      180,
+      0
+    ],
+    "rawSize": {
+      "dx": 0.84,
+      "dy": 0.96,
+      "dz": 2.5
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 0.84,
+      "height": 0.72,
+      "length": 2.5
+    },
+    "posZEndWidth": 0.84,
+    "negZEndWidth": 0.04,
+    "posZMaxY": -0.09,
+    "negZMaxY": 0.03
+  },
+  {
+    "id": "m1a2_abrams",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Tanks/m1a2_abrams.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "m1128_stryker",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Tanks/m1128_stryker.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "leopard_2a7v",
+    "status": "LOADED",
+    "force": "land",
+    "category": "tank",
+    "currentRotDeg": [
+      0,
+      0,
+      90
+    ],
+    "rawSize": {
+      "dx": 2.5,
+      "dy": 3.47,
+      "dz": 7.4
+    },
+    "upAxis": "X",
+    "transSize": {
+      "width": 3.47,
+      "height": 2.5,
+      "length": 7.4
+    },
+    "posZEndWidth": 0.15,
+    "negZEndWidth": 1.7,
+    "posZMaxY": 0.08,
+    "negZMaxY": 1.22
+  },
+  {
+    "id": "a-10",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Fighters/a-10.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "arleigh_burke_destroyer",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Navy/Ships/arleigh_burke_destroyer.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "avenger_shorad",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-AntiAirs/avenger_shorad.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "t-90m",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Tanks/t-90m.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "t-14_armata",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Tanks/t-14_armata.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "admiral_gorshkov_frigate",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Navy/Ships/admiral_gorshkov_frigate.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "slava_class_cruiser",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Navy/Ships/slava_class_cruiser.glb\" does not exist on server (received SPA fallback HTML)"
+  },
+  {
+    "id": "pantsir_s1",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-AntiAirs/pantsir_s1.glb\" does not exist on server (received SPA fallback HTML)"
+  }
+]

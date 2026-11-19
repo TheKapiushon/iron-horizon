@@ -48,9 +48,9 @@
             "heading": 0.8
           },
           "sea": {
-            "x": -85,
+            "x": -72,
             "y": 0,
-            "z": -50,
+            "z": -56,
             "heading": 0.8
           },
           "air": {
@@ -68,9 +68,9 @@
             "heading": -2.3
           },
           "sea": {
-            "x": 85,
+            "x": 72,
             "y": 0,
-            "z": 50,
+            "z": 56,
             "heading": -2.3
           },
           "air": {
@@ -293,9 +293,9 @@
               "name": "Western Deepwater Anchorage",
               "nameFa": "لنگرگاه غربی ناوچه",
               "position": {
-                "x": -85,
+                "x": -72,
                 "y": 0,
-                "z": -50
+                "z": -56
               },
               "radius": 20,
               "heading": 1.2,
@@ -554,9 +554,9 @@
               "name": "Eastern Deepwater Anchorage",
               "nameFa": "لنگرگاه شرقی متخاصم",
               "position": {
-                "x": 85,
+                "x": 72,
                 "y": 0,
-                "z": 50
+                "z": 56
               },
               "radius": 20,
               "heading": -1.8,
@@ -738,9 +738,9 @@
             "heading": 0.9
           },
           "sea": {
-            "x": -1800,
+            "x": -1600,
             "y": 0,
-            "z": -1400,
+            "z": -1000,
             "heading": 0.7
           },
           "air": {
@@ -758,9 +758,9 @@
             "heading": -2.2
           },
           "sea": {
-            "x": 1800,
+            "x": 1600,
             "y": 0,
-            "z": 1400,
+            "z": 1000,
             "heading": -2.4
           },
           "air": {
@@ -983,9 +983,9 @@
               "name": "Naval Deepwater Anchorage",
               "nameFa": "لنگرگاه ناوگان آب‌های عمیق",
               "position": {
-                "x": -600,
+                "x": -1600,
                 "y": 0,
-                "z": -800
+                "z": -1000
               },
               "radius": 45,
               "heading": -0.8,
@@ -1245,9 +1245,9 @@
               "name": "Hostile Deepwater Anchorage",
               "nameFa": "لنگرگاه ناوچه متخاصم",
               "position": {
-                "x": 600,
+                "x": 1600,
                 "y": 0,
-                "z": 800
+                "z": 1000
               },
               "radius": 45,
               "heading": 2.2,
@@ -1417,9 +1417,9 @@
             "heading": 0.8
           },
           "sea": {
-            "x": -1700,
+            "x": -1100,
             "y": -25,
-            "z": -1300,
+            "z": -1000,
             "heading": 0.6
           },
           "air": {
@@ -1437,9 +1437,9 @@
             "heading": -2.3
           },
           "sea": {
-            "x": 1700,
+            "x": 1100,
             "y": -25,
-            "z": 1300,
+            "z": 1000,
             "heading": -2.5
           },
           "air": {
@@ -1662,9 +1662,9 @@
               "name": "Deepwater Anchorage",
               "nameFa": "لنگرگاه ناوگان آبی",
               "position": {
-                "x": -880,
+                "x": -1100,
                 "y": -25,
-                "z": -880
+                "z": -1000
               },
               "radius": 35,
               "heading": 0.5,
@@ -1924,9 +1924,9 @@
               "name": "Hostile Naval Anchorage",
               "nameFa": "لنگرگاه ناوگان قرمز",
               "position": {
-                "x": 880,
+                "x": 1100,
                 "y": -25,
-                "z": 880
+                "z": 1000
               },
               "radius": 35,
               "heading": -2.6,
@@ -2096,9 +2096,9 @@
             "heading": 0.8
           },
           "sea": {
-            "x": -2100,
+            "x": -1500,
             "y": 0,
-            "z": -1600,
+            "z": -1200,
             "heading": 0.6
           },
           "air": {
@@ -2116,9 +2116,9 @@
             "heading": -2.3
           },
           "sea": {
-            "x": 2100,
+            "x": 1500,
             "y": 0,
-            "z": 1600,
+            "z": 1200,
             "heading": -2.5
           },
           "air": {
@@ -2341,9 +2341,9 @@
               "name": "Deepwater Anchorage",
               "nameFa": "لنگرگاه ناوگان آبی",
               "position": {
-                "x": -770,
+                "x": -1500,
                 "y": 0,
-                "z": -350
+                "z": -1200
               },
               "radius": 35,
               "heading": 0.5,
@@ -2603,9 +2603,9 @@
               "name": "Hostile Naval Anchorage",
               "nameFa": "لنگرگاه ناوگان قرمز",
               "position": {
-                "x": 770,
+                "x": 1500,
                 "y": 0,
-                "z": 350
+                "z": 1200
               },
               "radius": 35,
               "heading": -2.6,
@@ -3391,13 +3391,11 @@
         "bomber",
         "tank",
         "sam_medium",
-        "sam_long",
-        "ship"
+        "sam_long"
       ],
       "supportedDomains": [
         "air",
-        "land",
-        "sea"
+        "land"
       ],
       "minSpawnDistanceRatio": 0.6,
       "minSpawnDistance": 1080,
@@ -4070,13 +4068,11 @@
         "bomber",
         "tank",
         "sam_medium",
-        "sam_long",
-        "ship"
+        "sam_long"
       ],
       "supportedDomains": [
         "air",
-        "land",
-        "sea"
+        "land"
       ],
       "minSpawnDistanceRatio": 0.6,
       "minSpawnDistance": 1020,
@@ -4133,9 +4129,9 @@
             "heading": 0.8
           },
           "sea": {
-            "x": -1800,
+            "x": -800,
             "y": 0,
-            "z": -1400,
+            "z": 1600,
             "heading": 0.6
           },
           "air": {
@@ -4153,9 +4149,9 @@
             "heading": -2.3
           },
           "sea": {
-            "x": 1800,
+            "x": 1600,
             "y": 0,
-            "z": 1400,
+            "z": 800,
             "heading": -2.5
           },
           "air": {
@@ -4378,9 +4374,9 @@
               "name": "Deepwater Anchorage",
               "nameFa": "لنگرگاه ناوگان آبی",
               "position": {
-                "x": -630,
+                "x": -800,
                 "y": 0,
-                "z": -450
+                "z": 1600
               },
               "radius": 35,
               "heading": 0.5,
@@ -4640,9 +4636,9 @@
               "name": "Hostile Naval Anchorage",
               "nameFa": "لنگرگاه ناوگان قرمز",
               "position": {
-                "x": 630,
+                "x": 1600,
                 "y": 0,
-                "z": 450
+                "z": 800
               },
               "radius": 35,
               "heading": -2.6,

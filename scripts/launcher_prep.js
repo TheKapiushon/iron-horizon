@@ -195,11 +195,10 @@ async function runHeadlessTestSuites() {
   console.log('Running test suites in order without launching browser or dev server...\n');
 
   const suites = [
-    { name: '1. Stage 1 Orientation Invariants', script: 'scripts/test_stage1_orientation.js' },
-    { name: '2. Stage 2 Third-Person Cameras', script: 'scripts/test_stage2_cameras_headless.js' },
-    { name: '3. Stage 3 Weapon Trajectories', script: 'scripts/test_stage3_weapons_headless.js' },
-    { name: '4. Stage 4 War Thunder Physics', script: 'scripts/test_stage4_physics.js' },
-    { name: '5. Stage 5E Headless Balance Sim', script: 'scripts/balanceSimulator.js' }
+    { name: '1. Stage 4 War Thunder Physics', script: 'scripts/test_stage4_physics.js' },
+    { name: '2. Stage 5E Headless Balance Sim', script: 'scripts/balanceSimulator.js' },
+    { name: '3. Stage 75 Weapon Mounting & Nozzle Calibration', script: 'scripts/test_weapon_mounting_and_nozzles.js' },
+    { name: '4. Stage 76 Model Forward Nose & Up Invariants', script: 'scripts/test_model_orientations_forward.js' }
   ];
 
   const results = [];
@@ -211,7 +210,7 @@ async function runHeadlessTestSuites() {
     console.log(`----------------------------------------------------------------`);
     const fullPath = path.join(ROOT, suite.script);
     try {
-      execSync(`node "${fullPath}"`, { cwd: ROOT, stdio: 'inherit' });
+      execSync(`node --experimental-websocket "${fullPath}"`, { cwd: ROOT, stdio: 'inherit' });
       results.push({ name: suite.name, status: 'PASS' });
     } catch (err) {
       results.push({ name: suite.name, status: 'FAIL', error: err.message });

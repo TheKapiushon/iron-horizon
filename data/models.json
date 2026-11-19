@@ -145,7 +145,17 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "tu-160": {
       "id": "tu-160",
@@ -192,7 +202,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -278,7 +288,17 @@
           ]
         }
       ],
-      "nozzleCount": 4
+      "nozzleCount": 4,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "tu-22": {
       "id": "tu-22",
@@ -325,7 +345,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -403,7 +423,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "tu-95": {
       "id": "tu-95",
@@ -419,7 +449,7 @@
       "scale": 1.206302,
       "rotation": [
         0,
-        1.5707963267948966,
+        0,
         0
       ],
       "pivot": [
@@ -450,7 +480,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": false,
       "nozzles": [
         {
@@ -552,7 +582,17 @@
           ]
         }
       ],
-      "nozzleCount": 4
+      "nozzleCount": 4,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "mig-21": {
       "id": "mig-21",
@@ -599,7 +639,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -713,7 +753,17 @@
           ]
         }
       ],
-      "nozzleCount": 1
+      "nozzleCount": 1,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "mig-23": {
       "id": "mig-23",
@@ -760,7 +810,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -874,7 +924,17 @@
           ]
         }
       ],
-      "nozzleCount": 1
+      "nozzleCount": 1,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "mig-29": {
       "id": "mig-29",
@@ -890,7 +950,7 @@
       "scale": 0.097801,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -921,7 +981,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -1047,7 +1107,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "su-27": {
       "id": "su-27",
@@ -1063,7 +1133,7 @@
       "scale": 0.897175,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
@@ -1241,7 +1311,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "su-35": {
       "id": "su-35",
@@ -1257,7 +1337,7 @@
       "scale": 0.10001,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -1288,7 +1368,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -1414,7 +1494,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "su-57": {
       "id": "su-57",
@@ -1430,7 +1520,7 @@
       "scale": 0.102505,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -1461,7 +1551,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -1603,7 +1693,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "charles_de_gaulle_aircraft_carrier": {
       "id": "charles_de_gaulle_aircraft_carrier",
@@ -1619,7 +1719,7 @@
       "scale": 0.004736,
       "rotation": [
         0,
-        3.141592653589793,
+        0,
         0
       ],
       "pivot": [
@@ -1650,7 +1750,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "turret_main",
@@ -1776,7 +1876,17 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "kirov-class_cruiser": {
       "id": "kirov-class_cruiser",
@@ -1823,7 +1933,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "turret_main",
@@ -1949,7 +2059,17 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "sovremenny-class_destroyer": {
       "id": "sovremenny-class_destroyer",
@@ -1965,7 +2085,7 @@
       "scale": 141.080633,
       "rotation": [
         0,
-        3.141592653589793,
+        0,
         0
       ],
       "pivot": [
@@ -1996,7 +2116,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "turret_main",
@@ -2122,7 +2242,17 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "steregushchiy_class_corvette": {
       "id": "steregushchiy_class_corvette",
@@ -2169,7 +2299,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "turret_main",
@@ -2295,7 +2425,17 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "russian_tank_kv-122_prototype": {
       "id": "russian_tank_kv-122_prototype",
@@ -2342,7 +2482,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "gun_main",
@@ -2408,7 +2548,17 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "russian_tank_kv-1s": {
       "id": "russian_tank_kv-1s",
@@ -2424,7 +2574,7 @@
       "scale": 0.023798,
       "rotation": [
         0,
-        3.141592653589793,
+        0,
         0
       ],
       "pivot": [
@@ -2455,7 +2605,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "gun_main",
@@ -2521,7 +2671,17 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "russian_tank_kv1_up-_armored": {
       "id": "russian_tank_kv1_up-_armored",
@@ -2568,7 +2728,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "gun_main",
@@ -2634,7 +2794,17 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "patriot": {
       "id": "patriot",
@@ -2650,7 +2820,7 @@
       "scale": 0.442867,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -2765,7 +2935,17 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "b-52": {
       "id": "b-52",
@@ -2996,7 +3176,17 @@
           ]
         }
       ],
-      "nozzleCount": 8
+      "nozzleCount": 8,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "b1": {
       "id": "b1",
@@ -3012,7 +3202,7 @@
       "scale": 0.979275,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
@@ -3043,7 +3233,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -3145,7 +3335,17 @@
           ]
         }
       ],
-      "nozzleCount": 4
+      "nozzleCount": 4,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "b2": {
       "id": "b2",
@@ -3161,7 +3361,7 @@
       "scale": 3.224647,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -3192,7 +3392,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": false,
       "nozzles": [
         {
@@ -3294,7 +3494,17 @@
           ]
         }
       ],
-      "nozzleCount": 4
+      "nozzleCount": 4,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "f-4": {
       "id": "f-4",
@@ -3310,7 +3520,7 @@
       "scale": 0.10013,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -3469,7 +3679,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "f-5": {
       "id": "f-5",
@@ -3516,7 +3736,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -3642,7 +3862,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "f-15": {
       "id": "f-15",
@@ -3658,7 +3888,7 @@
       "scale": 0.08871,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -3689,7 +3919,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -3815,7 +4045,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "f-16": {
       "id": "f-16",
@@ -3831,7 +4071,7 @@
       "scale": 1.641034,
       "rotation": [
         0,
-        3.141592653589793,
+        0,
         0
       ],
       "pivot": [
@@ -3862,7 +4102,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -3976,7 +4216,17 @@
           ]
         }
       ],
-      "nozzleCount": 1
+      "nozzleCount": 1,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "f-18": {
       "id": "f-18",
@@ -3992,7 +4242,7 @@
       "scale": 0.092204,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -4023,7 +4273,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hasAfterburner": true,
       "nozzles": [
         {
@@ -4149,7 +4399,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "f-22": {
       "id": "f-22",
@@ -4165,7 +4425,7 @@
       "scale": 0.999133,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
@@ -4330,7 +4590,17 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "f-35": {
       "id": "f-35",
@@ -4501,7 +4771,17 @@
           ]
         }
       ],
-      "nozzleCount": 1
+      "nozzleCount": 1,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "uss_nimitz_cvn-68_aircraft_carrier": {
       "id": "uss_nimitz_cvn-68_aircraft_carrier",
@@ -4517,7 +4797,7 @@
       "scale": 0.024958,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -4548,7 +4828,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "turret_main",
@@ -4674,7 +4954,17 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "brandenburg_class_frigate": {
       "id": "brandenburg_class_frigate",
@@ -4690,7 +4980,7 @@
       "scale": 33.301021,
       "rotation": [
         0,
-        1.5707963267948966,
+        -1.5707963267948966,
         0
       ],
       "pivot": [
@@ -4721,7 +5011,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "turret_main",
@@ -4847,7 +5137,17 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "makin-island": {
       "id": "makin-island",
@@ -5025,7 +5325,17 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "roose-type-054a_class_frigate": {
       "id": "roose-type-054a_class_frigate",
@@ -5041,7 +5351,7 @@
       "scale": 0.988983,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
@@ -5072,7 +5382,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "turret_main",
@@ -5198,7 +5508,17 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "chieftain_mk-5": {
       "id": "chieftain_mk-5",
@@ -5214,7 +5534,7 @@
       "scale": 0.023468,
       "rotation": [
         0,
-        3.141592653589793,
+        0,
         0
       ],
       "pivot": [
@@ -5311,7 +5631,17 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "is-7_heavy_tank": {
       "id": "is-7_heavy_tank",
@@ -5327,7 +5657,7 @@
       "scale": 4.464428,
       "rotation": [
         0,
-        3.141592653589793,
+        0,
         0
       ],
       "pivot": [
@@ -5358,7 +5688,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "gun_main",
@@ -5424,7 +5754,17 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "t29_heavy_tank": {
       "id": "t29_heavy_tank",
@@ -5440,7 +5780,7 @@
       "scale": 4.624301,
       "rotation": [
         0,
-        3.141592653589793,
+        0,
         0
       ],
       "pivot": [
@@ -5471,7 +5811,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "hardpoints": [
         {
           "id": "gun_main",
@@ -5537,7 +5877,17 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "isPlaceholder": false,
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "m1a2_abrams": {
       "id": "m1a2_abrams",
@@ -5648,7 +5998,9 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "m1128_stryker": {
       "id": "m1128_stryker",
@@ -5759,7 +6111,9 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "leopard_2a7v": {
       "id": "leopard_2a7v",
@@ -5773,7 +6127,7 @@
       "rotation": [
         0,
         0,
-        1.5707963267948966
+        0
       ],
       "pivot": [
         0.817,
@@ -5798,7 +6152,7 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true,
+      "proceduralFallback": false,
       "isPlaceholder": false,
       "modelDimensions": {
         "dx": 4.55,
@@ -5870,7 +6224,16 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "LOADED",
+      "error": null,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ]
     },
     "a-10": {
       "id": "a-10",
@@ -6041,7 +6404,9 @@
           ]
         }
       ],
-      "nozzleCount": 2
+      "nozzleCount": 2,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "arleigh_burke_destroyer": {
       "id": "arleigh_burke_destroyer",
@@ -6212,7 +6577,9 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "avenger_shorad": {
       "id": "avenger_shorad",
@@ -6339,7 +6706,9 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "t-90m": {
       "id": "t-90m",
@@ -6450,7 +6819,9 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "t-14_armata": {
       "id": "t-14_armata",
@@ -6561,7 +6932,9 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "admiral_gorshkov_frigate": {
       "id": "admiral_gorshkov_frigate",
@@ -6732,7 +7105,9 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "slava_class_cruiser": {
       "id": "slava_class_cruiser",
@@ -6903,7 +7278,9 @@
         }
       ],
       "nozzleCount": 2,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     },
     "pantsir_s1": {
       "id": "pantsir_s1",
@@ -7030,7 +7407,9 @@
         }
       ],
       "nozzleCount": 1,
-      "hasAfterburner": false
+      "hasAfterburner": false,
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: File missing from disk"
     }
   }
 }

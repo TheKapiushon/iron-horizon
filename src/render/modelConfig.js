@@ -12,9 +12,10 @@ import realDimensionsCatalog from '../../data/real_dimensions.json' assert { typ
 import weaponDimensionsCatalog from '../../data/weapon_dimensions.json' assert { type: 'json' };
 import hardpointsCatalog from '../../data/hardpoints.json' assert { type: 'json' };
 import enginesCatalog from '../../data/engines.json' assert { type: 'json' };
+import modelOverridesCatalog from '../../data/model_overrides.json' assert { type: 'json' };
 import { METERS_PER_UNIT, metersToLocal, localToMeters } from '../core/constants.js';
 
-export { METERS_PER_UNIT, metersToLocal, localToMeters, realDimensionsCatalog, weaponDimensionsCatalog, hardpointsCatalog, enginesCatalog };
+export { METERS_PER_UNIT, metersToLocal, localToMeters, realDimensionsCatalog, weaponDimensionsCatalog, hardpointsCatalog, enginesCatalog, modelOverridesCatalog };
 
 const u = unitsConfig.units || {};
 const cat = modelsCatalog.models || {};
@@ -104,6 +105,7 @@ Object.entries(cat).forEach(([id, m]) => {
   const isAir = (m.force === 'air');
   const isSea = (m.force === 'sea');
   const isLand = (m.force === 'land' || m.force === 'air_defense');
+  const override = modelOverridesCatalog.overrides?.[id] || {};
 
   MODEL_CONFIG[id] = {
     id: m.id,
@@ -113,7 +115,10 @@ Object.entries(cat).forEach(([id, m]) => {
     category: m.category,
     path: m.runtimePath,
     scale: m.scale,
-    rotation: m.rotation || [0, 0, 0],
+    rotation: override.rotation || m.rotation || [0, 0, 0],
+    forwardAxis: override.forwardAxis || m.forwardAxis || '+Z',
+    upAxis: override.upAxis || m.upAxis || '+Y',
+    mirror: override.mirror || m.mirror || [1, 1, 1],
     offset: m.pivot || [0, 0, 0],
     groundOffset: m.groundOffset || 0.08,
     waterlineOffset: m.waterlineOffset || 0.0,

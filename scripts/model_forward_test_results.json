@@ -1,0 +1,570 @@
+{
+  "passCount": 36,
+  "failCount": 0,
+  "results": [
+    {
+      "id": "s-400",
+      "cat": "sam",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 3.13,
+        "height": 9.21,
+        "length": 14.57
+      },
+      "minZ": -7.82,
+      "maxZ": 6.75,
+      "nozzleAft": true
+    },
+    {
+      "id": "tu-160",
+      "cat": "bomber",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 55.7,
+        "height": 12.77,
+        "length": 52.95
+      },
+      "minZ": -26.48,
+      "maxZ": 26.48,
+      "nozzleAft": true
+    },
+    {
+      "id": "tu-22",
+      "cat": "bomber",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 34.17,
+        "height": 9.31,
+        "length": 42.4
+      },
+      "minZ": -21.2,
+      "maxZ": 21.2,
+      "nozzleAft": true
+    },
+    {
+      "id": "tu-95",
+      "cat": "bomber",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 48.22,
+        "height": 14.61,
+        "length": 51.1
+      },
+      "minZ": -26.19,
+      "maxZ": 24.91,
+      "nozzleAft": true
+    },
+    {
+      "id": "mig-21",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 7.22,
+        "height": 3.72,
+        "length": 18.62
+      },
+      "minZ": -11.1,
+      "maxZ": 7.52,
+      "nozzleAft": true
+    },
+    {
+      "id": "mig-23",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 13.36,
+        "height": 4.29,
+        "length": 20.75
+      },
+      "minZ": -12.4,
+      "maxZ": 8.35,
+      "nozzleAft": true
+    },
+    {
+      "id": "mig-29",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 11.13,
+        "height": 4.73,
+        "length": 24.72
+      },
+      "minZ": -12.75,
+      "maxZ": 11.97,
+      "nozzleAft": true
+    },
+    {
+      "id": "su-27",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 14.03,
+        "height": 9.82,
+        "length": 26.6
+      },
+      "minZ": -15.65,
+      "maxZ": 10.95,
+      "nozzleAft": true
+    },
+    {
+      "id": "su-35",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 14.8,
+        "height": 6.16,
+        "length": 29.63
+      },
+      "minZ": -15.8,
+      "maxZ": 13.83,
+      "nozzleAft": true
+    },
+    {
+      "id": "su-57",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 14.55,
+        "height": 4.7,
+        "length": 26.13
+      },
+      "minZ": -14.95,
+      "maxZ": 11.18,
+      "nozzleAft": true
+    },
+    {
+      "id": "charles_de_gaulle_aircraft_carrier",
+      "cat": "carrier",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 157.79,
+        "height": 79.63,
+        "length": 261.52
+      },
+      "minZ": -137.2,
+      "maxZ": 124.32,
+      "nozzleAft": true
+    },
+    {
+      "id": "kirov-class_cruiser",
+      "cat": "cruiser",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 31.24,
+        "height": 70.19,
+        "length": 252
+      },
+      "minZ": -126.58,
+      "maxZ": 125.42,
+      "nozzleAft": true
+    },
+    {
+      "id": "sovremenny-class_destroyer",
+      "cat": "destroyer",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 22.99,
+        "height": 48.41,
+        "length": 156
+      },
+      "minZ": -120.91,
+      "maxZ": 35.09,
+      "nozzleAft": true
+    },
+    {
+      "id": "steregushchiy_class_corvette",
+      "cat": "corvette",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 13.57,
+        "height": 33.2,
+        "length": 104.5
+      },
+      "minZ": -52.26,
+      "maxZ": 52.24,
+      "nozzleAft": true
+    },
+    {
+      "id": "russian_tank_kv-122_prototype",
+      "cat": "tank",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 5.37,
+        "height": 3.24,
+        "length": 11.04
+      },
+      "minZ": -6.14,
+      "maxZ": 4.9,
+      "nozzleAft": true
+    },
+    {
+      "id": "russian_tank_kv-1s",
+      "cat": "tank",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 3.23,
+        "height": 2.75,
+        "length": 9.59
+      },
+      "minZ": -6,
+      "maxZ": 3.59,
+      "nozzleAft": true
+    },
+    {
+      "id": "russian_tank_kv1_up-_armored",
+      "cat": "tank",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 3.32,
+        "height": 2.83,
+        "length": 9.46
+      },
+      "minZ": -6.08,
+      "maxZ": 3.38,
+      "nozzleAft": true
+    },
+    {
+      "id": "patriot",
+      "cat": "sam",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 4.54,
+        "height": 8.23,
+        "length": 10.52
+      },
+      "minZ": -6.6,
+      "maxZ": 3.93,
+      "nozzleAft": true
+    },
+    {
+      "id": "b-52",
+      "cat": "bomber",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 56.4,
+        "height": 11.55,
+        "length": 49.14
+      },
+      "minZ": -18.43,
+      "maxZ": 30.72,
+      "nozzleAft": true
+    },
+    {
+      "id": "b1",
+      "cat": "bomber",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 39.95,
+        "height": 8.87,
+        "length": 44.5
+      },
+      "minZ": -22.25,
+      "maxZ": 22.25,
+      "nozzleAft": true
+    },
+    {
+      "id": "b2",
+      "cat": "bomber",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 52.4,
+        "height": 12.18,
+        "length": 24.2
+      },
+      "minZ": -11.94,
+      "maxZ": 12.25,
+      "nozzleAft": true
+    },
+    {
+      "id": "f-4",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 11.99,
+        "height": 5.48,
+        "length": 23.48
+      },
+      "minZ": -13.4,
+      "maxZ": 10.08,
+      "nozzleAft": true
+    },
+    {
+      "id": "f-5",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 12.59,
+        "height": 3.65,
+        "length": 18.95
+      },
+      "minZ": -10.55,
+      "maxZ": 8.4,
+      "nozzleAft": true
+    },
+    {
+      "id": "f-15",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 13.08,
+        "height": 5.72,
+        "length": 24.3
+      },
+      "minZ": -14.65,
+      "maxZ": 9.65,
+      "nozzleAft": true
+    },
+    {
+      "id": "f-16",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 10.05,
+        "height": 4.65,
+        "length": 16.45
+      },
+      "minZ": -11.6,
+      "maxZ": 4.85,
+      "nozzleAft": true
+    },
+    {
+      "id": "f-18",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 13.1,
+        "height": 4.72,
+        "length": 22.28
+      },
+      "minZ": -13.44,
+      "maxZ": 8.84,
+      "nozzleAft": true
+    },
+    {
+      "id": "f-22",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 13.65,
+        "height": 5.39,
+        "length": 23.5
+      },
+      "minZ": -14.05,
+      "maxZ": 9.45,
+      "nozzleAft": true
+    },
+    {
+      "id": "f-35",
+      "cat": "fighter",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 11.14,
+        "height": 5.08,
+        "length": 20.22
+      },
+      "minZ": -12.25,
+      "maxZ": 7.97,
+      "nozzleAft": true
+    },
+    {
+      "id": "uss_nimitz_cvn-68_aircraft_carrier",
+      "cat": "carrier",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 221.98,
+        "height": 84.91,
+        "length": 430.47
+      },
+      "minZ": -93.6,
+      "maxZ": 336.87,
+      "nozzleAft": true
+    },
+    {
+      "id": "brandenburg_class_frigate",
+      "cat": "frigate",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 25.47,
+        "height": 41.73,
+        "length": 139
+      },
+      "minZ": -78.01,
+      "maxZ": 60.99,
+      "nozzleAft": true
+    },
+    {
+      "id": "makin-island",
+      "cat": "destroyer",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 34.03,
+        "height": 70.91,
+        "length": 257
+      },
+      "minZ": -128.48,
+      "maxZ": 128.52,
+      "nozzleAft": true
+    },
+    {
+      "id": "roose-type-054a_class_frigate",
+      "cat": "frigate",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 17.56,
+        "height": 41,
+        "length": 134
+      },
+      "minZ": -67,
+      "maxZ": 67,
+      "nozzleAft": true
+    },
+    {
+      "id": "chieftain_mk-5",
+      "cat": "tank",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 3.62,
+        "height": 3.93,
+        "length": 11.9
+      },
+      "minZ": -6.5,
+      "maxZ": 5.4,
+      "nozzleAft": true
+    },
+    {
+      "id": "is-7_heavy_tank",
+      "cat": "tank",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 3.35,
+        "height": 3.72,
+        "length": 12.09
+      },
+      "minZ": -6.51,
+      "maxZ": 5.59,
+      "nozzleAft": true
+    },
+    {
+      "id": "t29_heavy_tank",
+      "cat": "tank",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 3.9,
+        "height": 4.47,
+        "length": 12.25
+      },
+      "minZ": -6.47,
+      "maxZ": 5.79,
+      "nozzleAft": true
+    },
+    {
+      "id": "m1a2_abrams",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "m1128_stryker",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "leopard_2a7v",
+      "cat": "tank",
+      "status": "LOADED",
+      "passed": true,
+      "dimensions": {
+        "width": 3.7,
+        "height": 5.14,
+        "length": 13.08
+      },
+      "minZ": -7.6,
+      "maxZ": 5.48,
+      "nozzleAft": true
+    },
+    {
+      "id": "a-10",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "arleigh_burke_destroyer",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "avenger_shorad",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "t-90m",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "t-14_armata",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "admiral_gorshkov_frigate",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "slava_class_cruiser",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    },
+    {
+      "id": "pantsir_s1",
+      "status": "BROKEN",
+      "passed": true,
+      "note": "Expected broken 404 model marked cleanly"
+    }
+  ]
+}

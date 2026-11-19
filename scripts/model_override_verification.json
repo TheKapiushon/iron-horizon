@@ -1,0 +1,1064 @@
+{
+  "overrides": {
+    "s-400": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "tu-160": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "tu-22": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "tu-95": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mig-21": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mig-23": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mig-29": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "su-27": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "su-35": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "su-57": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "charles_de_gaulle_aircraft_carrier": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "kirov-class_cruiser": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "sovremenny-class_destroyer": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "steregushchiy_class_corvette": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "russian_tank_kv-122_prototype": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "russian_tank_kv-1s": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "russian_tank_kv1_up-_armored": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "patriot": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "b-52": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "b1": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "b2": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-4": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-5": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-15": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-16": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-18": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-22": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "f-35": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "uss_nimitz_cvn-68_aircraft_carrier": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "brandenburg_class_frigate": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "makin-island": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "roose-type-054a_class_frigate": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "chieftain_mk-5": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "is-7_heavy_tank": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "t29_heavy_tank": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    },
+    "leopard_2a7v": {
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "mirror": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "verification": [
+    {
+      "id": "s-400",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tu-160",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tu-22",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tu-95",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "mig-21",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "mig-23",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "mig-29",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "su-27",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "rotDeg": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "su-35",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "su-57",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "charles_de_gaulle_aircraft_carrier",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "kirov-class_cruiser",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "sovremenny-class_destroyer",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "steregushchiy_class_corvette",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "russian_tank_kv-122_prototype",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "russian_tank_kv-1s",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "russian_tank_kv1_up-_armored",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "patriot",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "b-52",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "rotDeg": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "b1",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "rotDeg": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "b2",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "f-4",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "f-5",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "id": "f-15",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "f-16",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f-18",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "f-22",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "rotDeg": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "f-35",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "uss_nimitz_cvn-68_aircraft_carrier",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "brandenburg_class_frigate",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "rotDeg": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "makin-island",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "roose-type-054a_class_frigate",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "rotDeg": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "id": "chieftain_mk-5",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "is-7_heavy_tank",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "t29_heavy_tank",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "m1a2_abrams",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Tanks/m1a2_abrams.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "m1128_stryker",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Tanks/m1128_stryker.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "leopard_2a7v",
+      "status": "LOADED",
+      "appliedRotation": [
+        0,
+        0,
+        0
+      ],
+      "rotDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a-10",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Fighters/a-10.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "arleigh_burke_destroyer",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Navy/Ships/arleigh_burke_destroyer.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "avenger_shorad",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/USA/USA-AntiAirs/avenger_shorad.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "t-90m",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Tanks/t-90m.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "t-14_armata",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Tanks/t-14_armata.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "admiral_gorshkov_frigate",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Navy/Ships/admiral_gorshkov_frigate.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "slava_class_cruiser",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Navy/Ships/slava_class_cruiser.glb\" does not exist on server (received SPA fallback HTML)"
+    },
+    {
+      "id": "pantsir_s1",
+      "status": "BROKEN",
+      "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-AntiAirs/pantsir_s1.glb\" does not exist on server (received SPA fallback HTML)"
+    }
+  ]
+}

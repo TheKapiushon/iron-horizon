@@ -1,0 +1,964 @@
+[
+  {
+    "id": "s-400",
+    "name": "S-400 Triumf TEL (5P85TE2)",
+    "category": "sam",
+    "path": "/models/runtime/Russia/Russia-AntiAirs/s-400.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 27898,
+    "rawDimensions": {
+      "dx": 421.39,
+      "dy": 878.01,
+      "dz": 1815.26
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.007437,
+    "hasProceduralFlag": false,
+    "meshCount": 3
+  },
+  {
+    "id": "tu-160",
+    "name": "Tupolev Tu-160 Blackjack",
+    "category": "bomber",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-160.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 51906,
+    "rawDimensions": {
+      "dx": 7.27,
+      "dy": 6.91,
+      "dz": 1.67
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.234543,
+    "hasProceduralFlag": true,
+    "meshCount": 5
+  },
+  {
+    "id": "tu-22",
+    "name": "Tupolev Tu-22M3 Backfire",
+    "category": "bomber",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-22.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 126317,
+    "rawDimensions": {
+      "dx": 1199.73,
+      "dy": 1488.69,
+      "dz": 327.02
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.028481,
+    "hasProceduralFlag": true,
+    "meshCount": 23
+  },
+  {
+    "id": "tu-95",
+    "name": "Tupolev Tu-95 Bear",
+    "category": "bomber",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-95.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 83283,
+    "rawDimensions": {
+      "dx": 75.87,
+      "dy": 33.28,
+      "dz": 36.02
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 1.206302,
+    "hasProceduralFlag": true,
+    "meshCount": 30
+  },
+  {
+    "id": "mig-21",
+    "name": "MiG-21bis Fishbed",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 3/mig-21.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 4240,
+    "rawDimensions": {
+      "dx": 3326.34,
+      "dy": 1514.63,
+      "dz": 877.83
+    },
+    "assumedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "scale": 0.087354,
+    "hasProceduralFlag": true,
+    "meshCount": 3
+  },
+  {
+    "id": "mig-23",
+    "name": "MiG-23UB Flogger",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 3/mig-23.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 45501,
+    "rawDimensions": {
+      "dx": 197.72,
+      "dy": 442.85,
+      "dz": 113.78
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.03771,
+    "hasProceduralFlag": true,
+    "meshCount": 228
+  },
+  {
+    "id": "mig-29",
+    "name": "MiG-29 Fulcrum",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 4/Mig-29.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 33981,
+    "rawDimensions": {
+      "dx": 176.89,
+      "dy": 113.78,
+      "dz": 48.33
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.097801,
+    "hasProceduralFlag": true,
+    "meshCount": 9
+  },
+  {
+    "id": "su-27",
+    "name": "Su-27 Flanker",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 4/Su-27.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 14589,
+    "rawDimensions": {
+      "dx": 14.72,
+      "dy": 23.77,
+      "dz": 7.02
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.897175,
+    "hasProceduralFlag": false,
+    "meshCount": 24
+  },
+  {
+    "id": "su-35",
+    "name": "Su-35 Flanker-E",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 5/Su-35.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 31416,
+    "rawDimensions": {
+      "dx": 218.98,
+      "dy": 148.02,
+      "dz": 61.58
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.10001,
+    "hasProceduralFlag": true,
+    "meshCount": 8
+  },
+  {
+    "id": "su-57",
+    "name": "Su-57 Felon",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 5/Su-57.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 31929,
+    "rawDimensions": {
+      "dx": 196.09,
+      "dy": 141.92,
+      "dz": 45.82
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.102505,
+    "hasProceduralFlag": true,
+    "meshCount": 8
+  },
+  {
+    "id": "charles_de_gaulle_aircraft_carrier",
+    "name": "Charles de Gaulle Aircraft Carrier",
+    "category": "carrier",
+    "path": "/models/runtime/Russia/Russia-Navy/Aircraft Carrier/charles_de_gaulle_aircraft_carrier.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 14009,
+    "rawDimensions": {
+      "dx": 55219.8,
+      "dy": 16813.08,
+      "dz": 17325.01
+    },
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "scale": 0.004736,
+    "hasProceduralFlag": true,
+    "meshCount": 3
+  },
+  {
+    "id": "kirov-class_cruiser",
+    "name": "Kirov-class Battlecruiser",
+    "category": "cruiser",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/kirov-class_cruiser.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 66056,
+    "rawDimensions": {
+      "dx": 0.02,
+      "dy": 0.17,
+      "dz": 0.04
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1450.398504,
+    "hasProceduralFlag": true,
+    "meshCount": 61
+  },
+  {
+    "id": "sovremenny-class_destroyer",
+    "name": "Sovremenny-class Destroyer",
+    "category": "destroyer",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/sovremenny-class_destroyer.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 48925,
+    "rawDimensions": {
+      "dx": 0.16,
+      "dy": 1.11,
+      "dz": 0.27
+    },
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "scale": 141.080633,
+    "hasProceduralFlag": true,
+    "meshCount": 1101
+  },
+  {
+    "id": "steregushchiy_class_corvette",
+    "name": "Steregushchiy-class Corvette",
+    "category": "corvette",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/steregushchiy_class_corvette.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 23385,
+    "rawDimensions": {
+      "dx": 0.42,
+      "dy": 3.25,
+      "dz": 1.03
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 32.132507,
+    "hasProceduralFlag": true,
+    "meshCount": 1
+  },
+  {
+    "id": "russian_tank_kv-122_prototype",
+    "name": "KV-122 Heavy Tank Prototype",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv-122_prototype.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 43481,
+    "rawDimensions": {
+      "dx": 189.82,
+      "dy": 359.7,
+      "dz": 120.8
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.026844,
+    "hasProceduralFlag": true,
+    "meshCount": 6
+  },
+  {
+    "id": "russian_tank_kv-1s",
+    "name": "KV-1S Heavy Tank",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv-1s.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 42334,
+    "rawDimensions": {
+      "dx": 135.62,
+      "dy": 283.63,
+      "dz": 112.14
+    },
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "scale": 0.023798,
+    "hasProceduralFlag": true,
+    "meshCount": 6
+  },
+  {
+    "id": "russian_tank_kv1_up-_armored",
+    "name": "KV-1 Ekranami Heavy Tank",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv1_up-_armored.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 42580,
+    "rawDimensions": {
+      "dx": 135.62,
+      "dy": 275.63,
+      "dz": 113.28
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.02449,
+    "hasProceduralFlag": true,
+    "meshCount": 6
+  },
+  {
+    "id": "patriot",
+    "name": "MIM-104 Patriot M901 TEL",
+    "category": "sam",
+    "path": "/models/runtime/USA/USA-AntiAirs/Patriot.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 13649,
+    "rawDimensions": {
+      "dx": 22.58,
+      "dy": 10.25,
+      "dz": 11.09
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.442867,
+    "hasProceduralFlag": false,
+    "meshCount": 6
+  },
+  {
+    "id": "b-52",
+    "name": "B-52H Stratofortress",
+    "category": "bomber",
+    "path": "/models/runtime/USA/USA-Bombers/b-52.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 16616,
+    "rawDimensions": {
+      "dx": 56.01,
+      "dy": 11.99,
+      "dz": 48.8
+    },
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "scale": 1.006975,
+    "hasProceduralFlag": false,
+    "meshCount": 31
+  },
+  {
+    "id": "b1",
+    "name": "B-1B Lancer",
+    "category": "bomber",
+    "path": "/models/runtime/USA/USA-Bombers/B1.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 10079,
+    "rawDimensions": {
+      "dx": 40.8,
+      "dy": 5.73,
+      "dz": 44.52
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.979275,
+    "hasProceduralFlag": true,
+    "meshCount": 15
+  },
+  {
+    "id": "b2",
+    "name": "B-2 Spirit",
+    "category": "bomber",
+    "path": "/models/runtime/USA/USA-Bombers/B2.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 61507,
+    "rawDimensions": {
+      "dx": 215.42,
+      "dy": 524.23,
+      "dz": 113.09
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 3.224647,
+    "hasProceduralFlag": true,
+    "meshCount": 13
+  },
+  {
+    "id": "f-4",
+    "name": "F-4 Phantom II",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 3/F-4.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 48262,
+    "rawDimensions": {
+      "dx": 191.75,
+      "dy": 117.91,
+      "dz": 54.77
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.10013,
+    "hasProceduralFlag": false,
+    "meshCount": 9
+  },
+  {
+    "id": "f-5",
+    "name": "F-5 Tiger II",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 3/F-5.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 15067,
+    "rawDimensions": {
+      "dx": 18.06,
+      "dy": 9.42,
+      "dz": 33.47
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.388034,
+    "hasProceduralFlag": true,
+    "meshCount": 32
+  },
+  {
+    "id": "f-15",
+    "name": "F-15 Eagle",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-15.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 3528,
+    "rawDimensions": {
+      "dx": 4238.49,
+      "dy": 2856.69,
+      "dz": 1249.08
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.08871,
+    "hasProceduralFlag": true,
+    "meshCount": 3
+  },
+  {
+    "id": "f-16",
+    "name": "F-16 Fighting Falcon",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-16.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 4504,
+    "rawDimensions": {
+      "dx": 9.58,
+      "dy": 14.98,
+      "dz": 4.64
+    },
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "scale": 1.641034,
+    "hasProceduralFlag": true,
+    "meshCount": 19
+  },
+  {
+    "id": "f-18",
+    "name": "F/A-18 Hornet",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-18.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 4270,
+    "rawDimensions": {
+      "dx": 3865.91,
+      "dy": 2907.45,
+      "dz": 1066.51
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.092204,
+    "hasProceduralFlag": true,
+    "meshCount": 3
+  },
+  {
+    "id": "f-22",
+    "name": "F-22 Raptor",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 5/F-22.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 106393,
+    "rawDimensions": {
+      "dx": 13.66,
+      "dy": 5.12,
+      "dz": 18.92
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.999133,
+    "hasProceduralFlag": false,
+    "meshCount": 82
+  },
+  {
+    "id": "f-35",
+    "name": "F-35 Lightning II",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 5/F-35.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 12168,
+    "rawDimensions": {
+      "dx": 12.92,
+      "dy": 27.63,
+      "dz": 26.01
+    },
+    "assumedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "scale": 0.849028,
+    "hasProceduralFlag": false,
+    "meshCount": 148
+  },
+  {
+    "id": "uss_nimitz_cvn-68_aircraft_carrier",
+    "name": "USS Nimitz (CVN-68)",
+    "category": "carrier",
+    "path": "/models/runtime/USA/USA-Navy/Aircraft Carrier/uss_nimitz_cvn-68_aircraft_carrier.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 391597,
+    "rawDimensions": {
+      "dx": 13334.62,
+      "dy": 3613.29,
+      "dz": 2925.1
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 0.024958,
+    "hasProceduralFlag": true,
+    "meshCount": 22
+  },
+  {
+    "id": "brandenburg_class_frigate",
+    "name": "Brandenburg-class Frigate",
+    "category": "frigate",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Brandenburg_class_frigate.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 18220,
+    "rawDimensions": {
+      "dx": 4.17,
+      "dy": 0.51,
+      "dz": 1.13
+    },
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "scale": 33.301021,
+    "hasProceduralFlag": true,
+    "meshCount": 1
+  },
+  {
+    "id": "makin-island",
+    "name": "USS Makin Island (Duplicate Destroyer)",
+    "category": "destroyer",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Makin-Island.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 248206,
+    "rawDimensions": {
+      "dx": 8.83,
+      "dy": 66.72,
+      "dz": 18.41
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 151.650055,
+    "hasProceduralFlag": false,
+    "meshCount": 90
+  },
+  {
+    "id": "roose-type-054a_class_frigate",
+    "name": "Type 054A Frigate",
+    "category": "frigate",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Roose-type-054a_class_frigate.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 67742,
+    "rawDimensions": {
+      "dx": 17.76,
+      "dy": 135.49,
+      "dz": 34.31
+    },
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 0.988983,
+    "hasProceduralFlag": true,
+    "meshCount": 13
+  },
+  {
+    "id": "chieftain_mk-5",
+    "name": "Chieftain Mk 5 Main Battle Tank",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/chieftain_mk-5.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 55147,
+    "rawDimensions": {
+      "dx": 154.41,
+      "dy": 167.51,
+      "dz": 460.19
+    },
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "scale": 0.023468,
+    "hasProceduralFlag": false,
+    "meshCount": 11
+  },
+  {
+    "id": "is-7_heavy_tank",
+    "name": "IS-7 Heavy Tank",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/is-7_heavy_tank.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 11249,
+    "rawDimensions": {
+      "dx": 0.75,
+      "dy": 2.5,
+      "dz": 0.83
+    },
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "scale": 4.464428,
+    "hasProceduralFlag": true,
+    "meshCount": 2
+  },
+  {
+    "id": "t29_heavy_tank",
+    "name": "T29 Heavy Tank",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/t29_heavy_tank.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 10488,
+    "rawDimensions": {
+      "dx": 0.84,
+      "dy": 2.5,
+      "dz": 0.97
+    },
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "scale": 4.624301,
+    "hasProceduralFlag": true,
+    "meshCount": 2
+  },
+  {
+    "id": "m1a2_abrams",
+    "name": "M1A2 Abrams Main Battle Tank",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/m1a2_abrams.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "m1128_stryker",
+    "name": "M1128 Stryker Mobile Gun System",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/m1128_stryker.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "leopard_2a7v",
+    "name": "Leopard 2A7V Main Battle Tank (Allied NATO)",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/leopard_2a7v.glb",
+    "status": "LOADED",
+    "error": null,
+    "triangles": 110712,
+    "rawDimensions": {
+      "dx": 2.5,
+      "dy": 7.41,
+      "dz": 3.47
+    },
+    "assumedRotation": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "scale": 1.480832,
+    "hasProceduralFlag": true,
+    "meshCount": 5
+  },
+  {
+    "id": "a-10",
+    "name": "A-10C Thunderbolt II Warthog",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/a-10.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "arleigh_burke_destroyer",
+    "name": "Arleigh Burke Guided Missile Destroyer (DDG)",
+    "category": "ship",
+    "path": "/models/runtime/USA/USA-Navy/Ships/arleigh_burke_destroyer.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "avenger_shorad",
+    "name": "AN/TWQ-1 Avenger SHORAD Air Defense System",
+    "category": "sam",
+    "path": "/models/runtime/USA/USA-AntiAirs/avenger_shorad.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "t-90m",
+    "name": "T-90M Proryv Main Battle Tank",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/t-90m.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "t-14_armata",
+    "name": "T-14 Armata Next-Gen Main Battle Tank",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/t-14_armata.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "admiral_gorshkov_frigate",
+    "name": "Admiral Gorshkov Guided Missile Frigate",
+    "category": "ship",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/admiral_gorshkov_frigate.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "slava_class_cruiser",
+    "name": "Slava-class Guided Missile Cruiser",
+    "category": "ship",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/slava_class_cruiser.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  },
+  {
+    "id": "pantsir_s1",
+    "name": "Pantsir-S1 SPAAG/SAM Air Defense System",
+    "category": "sam",
+    "path": "/models/runtime/Russia/Russia-AntiAirs/pantsir_s1.glb",
+    "status": "FAILED",
+    "error": "404 SPA HTML fallback",
+    "triangles": 0,
+    "rawDimensions": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "hasProceduralFlag": true
+  }
+]

@@ -253,10 +253,9 @@ class ModelLoader {
       return null;
     }
 
-    if (config.isPlaceholder || config.proceduralFallback) {
-      const template = this.createProceduralTemplate(key, config);
-      this.modelsCache.set(key, template);
-      return template;
+    if (config.isPlaceholder) {
+      this.failedModels.set(key, { key, path: config.path, error: '404 NOT FOUND: File missing from disk', status: 'FAILED' });
+      return null;
     }
 
     const tStart = performance.now();
@@ -299,12 +298,6 @@ class ModelLoader {
         this.loadingPromises.delete(key);
         return root;
       } catch (error) {
-        if (config.proceduralFallback) {
-          const template = this.createProceduralTemplate(key, config);
-          this.modelsCache.set(key, template);
-          this.loadingPromises.delete(key);
-          return template;
-        }
         console.warn(`[ModelLoader] Failed to load model for "${key}" at ${config.path}: ${error.message}`);
         this.failedModels.set(key, {
           key,
@@ -313,7 +306,7 @@ class ModelLoader {
           status: 'FAILED'
         });
         this.loadingPromises.delete(key);
-        return null; // Return null so unitMesh renders the failure indicator
+        return null; // Return null so unitMesh renders the red failure indicator
       }
     })();
 
@@ -358,7 +351,8 @@ class ModelLoader {
     const scaledModelNode = new THREE.Group();
     scaledModelNode.name = 'innerModelTransform'; // Retain backward-compatible name
     const modelScale = config.scale || 1.0;
-    scaledModelNode.scale.setScalar(modelScale);
+    const mirror = config.mirror || [1, 1, 1];
+    scaledModelNode.scale.set(modelScale * mirror[0], modelScale * mirror[1], modelScale * mirror[2]);
 
     // Visual Mesh Container with model-specific orientation and pivot offset
     const meshVisual = new THREE.Group();

@@ -1,0 +1,1512 @@
+[
+  {
+    "id": "s-400",
+    "name": "S-400 Triumf TEL (5P85TE2)",
+    "category": "sam",
+    "force": "air_defense",
+    "path": "/models/runtime/Russia/Russia-AntiAirs/s-400.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 1424.06,
+      "dy": 878.01,
+      "dz": 1581.85
+    },
+    "transformedBox": {
+      "dx": 1424.06,
+      "dy": 878.01,
+      "dz": 1581.85,
+      "minZ": -677.13,
+      "maxZ": 904.73
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "tu-160",
+    "name": "Tupolev Tu-160 Blackjack",
+    "category": "bomber",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-160.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 237.48,
+      "dy": 54.44,
+      "dz": 225.78
+    },
+    "transformedBox": {
+      "dx": 237.48,
+      "dy": 54.44,
+      "dz": 225.78,
+      "minZ": -112.89,
+      "maxZ": 112.89
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "tu-22",
+    "name": "Tupolev Tu-22M3 Backfire",
+    "category": "bomber",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-22.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 1199.73,
+      "dy": 327.02,
+      "dz": 1488.69
+    },
+    "transformedBox": {
+      "dx": 1199.73,
+      "dy": 327.02,
+      "dz": 1488.69,
+      "minZ": -744.34,
+      "maxZ": 744.35
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "tu-95",
+    "name": "Tupolev Tu-95 Bear",
+    "category": "bomber",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-95.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 39.98,
+      "dy": 12.12,
+      "dz": 42.36
+    },
+    "transformedBox": {
+      "dx": 42.36,
+      "dy": 12.12,
+      "dz": 39.98,
+      "minZ": -20.52,
+      "maxZ": 19.46
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "mig-21",
+    "name": "MiG-21bis Fishbed",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 3/mig-21.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 161.41,
+      "dy": 42.6,
+      "dz": 73.5
+    },
+    "transformedBox": {
+      "dx": 73.5,
+      "dy": 42.6,
+      "dz": 161.41,
+      "minZ": -75.33,
+      "maxZ": 86.08
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "mig-23",
+    "name": "MiG-23UB Flogger",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 3/mig-23.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 197.72,
+      "dy": 113.78,
+      "dz": 442.85
+    },
+    "transformedBox": {
+      "dx": 197.72,
+      "dy": 113.78,
+      "dz": 442.85,
+      "minZ": -221.43,
+      "maxZ": 221.43
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "mig-29",
+    "name": "MiG-29 Fulcrum",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 4/Mig-29.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 176.89,
+      "dy": 48.33,
+      "dz": 113.78
+    },
+    "transformedBox": {
+      "dx": 113.78,
+      "dy": 48.33,
+      "dz": 176.89,
+      "minZ": -122.41,
+      "maxZ": 54.48
+    },
+    "noseEstimateZ": 0.01,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "su-27",
+    "name": "Su-27 Flanker",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 4/Su-27.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 15.43,
+      "dy": 10.95,
+      "dz": 24.41
+    },
+    "transformedBox": {
+      "dx": 15.43,
+      "dy": 10.95,
+      "dz": 24.41,
+      "minZ": -12.2,
+      "maxZ": 12.21
+    },
+    "noseEstimateZ": -2.43,
+    "tailEstimateZ": 6.98,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "su-35",
+    "name": "Su-35 Flanker-E",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 5/Su-35.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 218.98,
+      "dy": 61.58,
+      "dz": 148.02
+    },
+    "transformedBox": {
+      "dx": 148.02,
+      "dy": 61.58,
+      "dz": 218.98,
+      "minZ": -138.24,
+      "maxZ": 80.73
+    },
+    "noseEstimateZ": -0.02,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "su-57",
+    "name": "Su-57 Felon",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 5/Su-57.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 196.09,
+      "dy": 45.82,
+      "dz": 141.92
+    },
+    "transformedBox": {
+      "dx": 141.92,
+      "dy": 45.82,
+      "dz": 196.09,
+      "minZ": -109.02,
+      "maxZ": 87.07
+    },
+    "noseEstimateZ": 0.01,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "charles_de_gaulle_aircraft_carrier",
+    "name": "Charles de Gaulle Aircraft Carrier",
+    "category": "carrier",
+    "force": "sea",
+    "path": "/models/runtime/Russia/Russia-Navy/Aircraft Carrier/charles_de_gaulle_aircraft_carrier.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawBox": {
+      "dx": 17325.01,
+      "dy": 16813.08,
+      "dz": 55219.8
+    },
+    "transformedBox": {
+      "dx": 17325.01,
+      "dy": 16813.08,
+      "dz": 55219.8,
+      "minZ": -26250.01,
+      "maxZ": 28969.78
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "kirov-class_cruiser",
+    "name": "Kirov-class Battlecruiser",
+    "category": "cruiser",
+    "force": "sea",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/kirov-class_cruiser.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 0.02,
+      "dy": 0.04,
+      "dz": 0.17
+    },
+    "transformedBox": {
+      "dx": 0.02,
+      "dy": 0.04,
+      "dz": 0.17,
+      "minZ": -0.09,
+      "maxZ": 0.09
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "sovremenny-class_destroyer",
+    "name": "Sovremenny-class Destroyer",
+    "category": "destroyer",
+    "force": "sea",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/sovremenny-class_destroyer.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawBox": {
+      "dx": 0.16,
+      "dy": 0.27,
+      "dz": 1.11
+    },
+    "transformedBox": {
+      "dx": 0.16,
+      "dy": 0.27,
+      "dz": 1.11,
+      "minZ": -0.25,
+      "maxZ": 0.86
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "steregushchiy_class_corvette",
+    "name": "Steregushchiy-class Corvette",
+    "category": "corvette",
+    "force": "sea",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/steregushchiy_class_corvette.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 0.42,
+      "dy": 1.03,
+      "dz": 3.25
+    },
+    "transformedBox": {
+      "dx": 0.42,
+      "dy": 1.03,
+      "dz": 3.25,
+      "minZ": -1.63,
+      "maxZ": 1.63
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "russian_tank_kv-122_prototype",
+    "name": "KV-122 Heavy Tank Prototype",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv-122_prototype.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 200.22,
+      "dy": 120.8,
+      "dz": 365.07
+    },
+    "transformedBox": {
+      "dx": 200.22,
+      "dy": 120.8,
+      "dz": 365.07,
+      "minZ": -182.53,
+      "maxZ": 182.53
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "russian_tank_kv-1s",
+    "name": "KV-1S Heavy Tank",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv-1s.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawBox": {
+      "dx": 135.62,
+      "dy": 112.14,
+      "dz": 283.63
+    },
+    "transformedBox": {
+      "dx": 135.62,
+      "dy": 112.14,
+      "dz": 283.63,
+      "minZ": -150.84,
+      "maxZ": 132.79
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "russian_tank_kv1_up-_armored",
+    "name": "KV-1 Ekranami Heavy Tank",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv1_up-_armored.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 135.62,
+      "dy": 113.28,
+      "dz": 275.63
+    },
+    "transformedBox": {
+      "dx": 135.62,
+      "dy": 113.28,
+      "dz": 275.63,
+      "minZ": -137.81,
+      "maxZ": 137.81
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "patriot",
+    "name": "MIM-104 Patriot M901 TEL",
+    "category": "sam",
+    "force": "air_defense",
+    "path": "/models/runtime/USA/USA-AntiAirs/Patriot.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 22.58,
+      "dy": 11.09,
+      "dz": 10.25
+    },
+    "transformedBox": {
+      "dx": 10.25,
+      "dy": 11.09,
+      "dz": 22.58,
+      "minZ": -8.86,
+      "maxZ": 13.72
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "b-52",
+    "name": "B-52H Stratofortress",
+    "category": "bomber",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Bombers/b-52.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawBox": {
+      "dx": 56.01,
+      "dy": 11.47,
+      "dz": 48.8
+    },
+    "transformedBox": {
+      "dx": 56.01,
+      "dy": 11.47,
+      "dz": 48.8,
+      "minZ": -18.3,
+      "maxZ": 30.51
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": -2.92,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "b1",
+    "name": "B-1B Lancer",
+    "category": "bomber",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Bombers/B1.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 40.8,
+      "dy": 9.06,
+      "dz": 45.44
+    },
+    "transformedBox": {
+      "dx": 40.8,
+      "dy": 9.06,
+      "dz": 45.44,
+      "minZ": -22.72,
+      "maxZ": 22.72
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "b2",
+    "name": "B-2 Spirit",
+    "category": "bomber",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Bombers/B2.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 6.68,
+      "dy": 3.01,
+      "dz": 16.25
+    },
+    "transformedBox": {
+      "dx": 16.25,
+      "dy": 3.01,
+      "dz": 6.68,
+      "minZ": -2.97,
+      "maxZ": 3.7
+    },
+    "noseEstimateZ": -2.57,
+    "tailEstimateZ": 0.35,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "f-4",
+    "name": "F-4 Phantom II",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 3/F-4.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 191.75,
+      "dy": 54.77,
+      "dz": 117.91
+    },
+    "transformedBox": {
+      "dx": 117.91,
+      "dy": 54.77,
+      "dz": 191.75,
+      "minZ": -100.69,
+      "maxZ": 91.06
+    },
+    "noseEstimateZ": 0,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "f-5",
+    "name": "F-5 Tiger II",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 3/F-5.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 37.37,
+      "dy": 9.42,
+      "dz": 32.44
+    },
+    "transformedBox": {
+      "dx": 32.44,
+      "dy": 9.42,
+      "dz": 37.37,
+      "minZ": -15.72,
+      "maxZ": 21.65
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "f-15",
+    "name": "F-15 Eagle",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-15.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 218.69,
+      "dy": 64.45,
+      "dz": 147.39
+    },
+    "transformedBox": {
+      "dx": 147.39,
+      "dy": 64.45,
+      "dz": 218.69,
+      "minZ": -108.77,
+      "maxZ": 109.92
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "f-16",
+    "name": "F-16 Fighting Falcon",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-16.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawBox": {
+      "dx": 5.84,
+      "dy": 2.83,
+      "dz": 9.14
+    },
+    "transformedBox": {
+      "dx": 5.84,
+      "dy": 2.83,
+      "dz": 9.14,
+      "minZ": -2.96,
+      "maxZ": 6.18
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": 0.81,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "f-18",
+    "name": "F/A-18 Hornet",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-18.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 185.46,
+      "dy": 51.16,
+      "dz": 139.48
+    },
+    "transformedBox": {
+      "dx": 139.48,
+      "dy": 51.16,
+      "dz": 185.46,
+      "minZ": -95.91,
+      "maxZ": 89.54
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "f-22",
+    "name": "F-22 Raptor",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 5/F-22.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 13.66,
+      "dy": 5.4,
+      "dz": 18.92
+    },
+    "transformedBox": {
+      "dx": 13.66,
+      "dy": 5.4,
+      "dz": 18.92,
+      "minZ": -9.46,
+      "maxZ": 9.46
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": 0.81,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "f-35",
+    "name": "F-35 Lightning II",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 5/F-35.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 18.49,
+      "dy": 5.98,
+      "dz": 13.12
+    },
+    "transformedBox": {
+      "dx": 13.12,
+      "dy": 5.98,
+      "dz": 18.49,
+      "minZ": -9.11,
+      "maxZ": 9.38
+    },
+    "noseEstimateZ": 4.84,
+    "tailEstimateZ": -4.77,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "uss_nimitz_cvn-68_aircraft_carrier",
+    "name": "USS Nimitz (CVN-68)",
+    "category": "carrier",
+    "force": "sea",
+    "path": "/models/runtime/USA/USA-Navy/Aircraft Carrier/uss_nimitz_cvn-68_aircraft_carrier.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 13334.62,
+      "dy": 2925.1,
+      "dz": 3613.29
+    },
+    "transformedBox": {
+      "dx": 3613.29,
+      "dy": 2925.1,
+      "dz": 13334.62,
+      "minZ": -13497.66,
+      "maxZ": -163.04
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "brandenburg_class_frigate",
+    "name": "Brandenburg-class Frigate",
+    "category": "frigate",
+    "force": "sea",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Brandenburg_class_frigate.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawBox": {
+      "dx": 4.17,
+      "dy": 1.13,
+      "dz": 0.51
+    },
+    "transformedBox": {
+      "dx": 0.51,
+      "dy": 1.13,
+      "dz": 4.17,
+      "minZ": -1.83,
+      "maxZ": 2.34
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "makin-island",
+    "name": "USS Makin Island (Duplicate Destroyer)",
+    "category": "destroyer",
+    "force": "sea",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Makin-Island.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 0.22,
+      "dy": 0.47,
+      "dz": 1.69
+    },
+    "transformedBox": {
+      "dx": 0.22,
+      "dy": 0.47,
+      "dz": 1.69,
+      "minZ": -0.85,
+      "maxZ": 0.85
+    },
+    "noseEstimateZ": 0,
+    "tailEstimateZ": 0,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "roose-type-054a_class_frigate",
+    "name": "Type 054A Frigate",
+    "category": "frigate",
+    "force": "sea",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Roose-type-054a_class_frigate.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": {
+      "dx": 17.76,
+      "dy": 34.31,
+      "dz": 135.49
+    },
+    "transformedBox": {
+      "dx": 17.76,
+      "dy": 34.31,
+      "dz": 135.49,
+      "minZ": -67.75,
+      "maxZ": 67.75
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": false,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "chieftain_mk-5",
+    "name": "Chieftain Mk 5 Main Battle Tank",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/USA/USA-Tanks/chieftain_mk-5.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawBox": {
+      "dx": 154.41,
+      "dy": 167.51,
+      "dz": 460.19
+    },
+    "transformedBox": {
+      "dx": 154.41,
+      "dy": 167.51,
+      "dz": 460.19,
+      "minZ": -230.06,
+      "maxZ": 230.13
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "is-7_heavy_tank",
+    "name": "IS-7 Heavy Tank",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/USA/USA-Tanks/is-7_heavy_tank.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawBox": {
+      "dx": 0.75,
+      "dy": 0.83,
+      "dz": 2.5
+    },
+    "transformedBox": {
+      "dx": 0.75,
+      "dy": 0.83,
+      "dz": 2.5,
+      "minZ": -1.25,
+      "maxZ": 1.25
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "t29_heavy_tank",
+    "name": "T29 Heavy Tank",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/USA/USA-Tanks/t29_heavy_tank.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawBox": {
+      "dx": 0.84,
+      "dy": 0.97,
+      "dz": 2.5
+    },
+    "transformedBox": {
+      "dx": 0.84,
+      "dy": 0.97,
+      "dz": 2.5,
+      "minZ": -1.25,
+      "maxZ": 1.25
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "m1a2_abrams",
+    "name": "M1A2 Abrams Main Battle Tank",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/USA/USA-Tanks/m1a2_abrams.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Tanks/m1a2_abrams.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "m1128_stryker",
+    "name": "M1128 Stryker Mobile Gun System",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/USA/USA-Tanks/m1128_stryker.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Tanks/m1128_stryker.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "leopard_2a7v",
+    "name": "Leopard 2A7V Main Battle Tank (Allied NATO)",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/USA/USA-Tanks/leopard_2a7v.glb",
+    "status": "LOADED",
+    "error": null,
+    "currentRotation": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "rawBox": {
+      "dx": 2.5,
+      "dy": 3.47,
+      "dz": 7.41
+    },
+    "transformedBox": {
+      "dx": 3.47,
+      "dy": 2.5,
+      "dz": 7.41,
+      "minZ": -3.7,
+      "maxZ": 3.7
+    },
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "notes": ""
+  },
+  {
+    "id": "a-10",
+    "name": "A-10C Thunderbolt II Warthog",
+    "category": "fighter",
+    "force": "air",
+    "path": "/models/runtime/USA/USA-Fighters/a-10.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Fighters/a-10.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "arleigh_burke_destroyer",
+    "name": "Arleigh Burke Guided Missile Destroyer (DDG)",
+    "category": "ship",
+    "force": "sea",
+    "path": "/models/runtime/USA/USA-Navy/Ships/arleigh_burke_destroyer.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-Navy/Ships/arleigh_burke_destroyer.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "avenger_shorad",
+    "name": "AN/TWQ-1 Avenger SHORAD Air Defense System",
+    "category": "sam",
+    "force": "air_defense",
+    "path": "/models/runtime/USA/USA-AntiAirs/avenger_shorad.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/USA/USA-AntiAirs/avenger_shorad.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "t-90m",
+    "name": "T-90M Proryv Main Battle Tank",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/Russia/Russia-Tanks/t-90m.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Tanks/t-90m.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "t-14_armata",
+    "name": "T-14 Armata Next-Gen Main Battle Tank",
+    "category": "tank",
+    "force": "land",
+    "path": "/models/runtime/Russia/Russia-Tanks/t-14_armata.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Tanks/t-14_armata.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "admiral_gorshkov_frigate",
+    "name": "Admiral Gorshkov Guided Missile Frigate",
+    "category": "ship",
+    "force": "sea",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/admiral_gorshkov_frigate.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Navy/Ships/admiral_gorshkov_frigate.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "slava_class_cruiser",
+    "name": "Slava-class Guided Missile Cruiser",
+    "category": "ship",
+    "force": "sea",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/slava_class_cruiser.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-Navy/Ships/slava_class_cruiser.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pantsir_s1",
+    "name": "Pantsir-S1 SPAAG/SAM Air Defense System",
+    "category": "sam",
+    "force": "air_defense",
+    "path": "/models/runtime/Russia/Russia-AntiAirs/pantsir_s1.glb",
+    "status": "BROKEN",
+    "error": "404 NOT FOUND: \"/models/runtime/Russia/Russia-AntiAirs/pantsir_s1.glb\" does not exist on server (received SPA fallback HTML)",
+    "currentRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawBox": null,
+    "transformedBox": null,
+    "noseEstimateZ": null,
+    "tailEstimateZ": null,
+    "isPointingForward": true,
+    "recommendedRotation": [
+      0,
+      0,
+      0
+    ],
+    "notes": ""
+  }
+]

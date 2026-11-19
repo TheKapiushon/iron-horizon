@@ -1,0 +1,1771 @@
+[
+  {
+    "id": "s-400",
+    "name": "S-400 Triumf TEL (5P85TE2)",
+    "category": "sam",
+    "path": "/models/runtime/Russia/Russia-AntiAirs/s-400.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 418.83,
+      "dy": 876.73,
+      "dz": 1814.16
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "sm_s400_vara_01_01_rockets_4_1",
+      "sm_s400_vara_01_01_rockets_4001_0",
+      "object_5",
+      "object_6",
+      "sm_s400_vara_01_01_truck_1_3",
+      "sm_s400_vara_01_01_truck_1001_2",
+      "object_9"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 0
+  },
+  {
+    "id": "tu-160",
+    "name": "Tupolev Tu-160 Blackjack",
+    "category": "bomber",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-160.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 7.26,
+      "dy": 6.9,
+      "dz": 1.66
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "tu160fbx",
+      "rootnode",
+      "object_0",
+      "object_0_object_0_0",
+      "object_1",
+      "object_1_object_1_0",
+      "object_2",
+      "object_2_object_2_0",
+      "object_2_object_2_0_1",
+      "object_3",
+      "object_3_object_3_0"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 0
+  },
+  {
+    "id": "tu-22",
+    "name": "Tupolev Tu-22M3 Backfire",
+    "category": "bomber",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-22.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 1198.67,
+      "dy": 1487.83,
+      "dz": 326.16
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "tupolev_tu-22m3_strategic_bomberobjcleanermaterialmergergles",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5",
+      "object_6",
+      "object_7",
+      "object_8",
+      "object_9",
+      "object_10",
+      "object_11",
+      "object_12",
+      "object_13"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 0
+  },
+  {
+    "id": "tu-95",
+    "name": "Tupolev Tu-95 Bear",
+    "category": "bomber",
+    "path": "/models/runtime/Russia/Russia-Bombers/tu-95.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 75.5,
+      "dy": 33.26,
+      "dz": 35.89
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "govde4",
+      "govde4_0",
+      "govde4_1",
+      "circle001",
+      "circle001_0",
+      "sphere001",
+      "sphere001_0",
+      "sphere002",
+      "sphere002_0",
+      "cone002",
+      "cone002_0",
+      "cone003"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "mig-21",
+    "name": "MiG-21bis Fishbed",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 3/mig-21.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 3323.09,
+      "dy": 1511.38,
+      "dz": 873.92
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "mig-21bis_nkfbx",
+      "rootnode",
+      "mesh_170",
+      "mesh_170_mat_63_0",
+      "mesh_350",
+      "mesh_350_mat_63_0",
+      "mesh_351",
+      "mesh_351_mat_62_0"
+    ],
+    "appliedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": -90
+  },
+  {
+    "id": "mig-23",
+    "name": "MiG-23UB Flogger",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 3/mig-23.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 197.33,
+      "dy": 442.76,
+      "dz": 107.91
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "mig23ubfbx",
+      "rootnode",
+      "obj0050",
+      "obj0050_007fuzcamo1pa_0",
+      "obj0040",
+      "obj0040_007fuzcamo1pa_0",
+      "obj0040_009nabpaa_0",
+      "obj0041",
+      "obj0041_009nabpaa_0",
+      "obj0043",
+      "obj0043_007fuzcamo1pa_0",
+      "obj0043_009nabpaa_0",
+      "obj0044"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 0
+  },
+  {
+    "id": "mig-29",
+    "name": "MiG-29 Fulcrum",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 4/Mig-29.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 176.72,
+      "dy": 113.61,
+      "dz": 48.21
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "mig-29-airframe_0",
+      "object_4",
+      "mig-29-canopy_1",
+      "object_6",
+      "mig-29-cockpit_2",
+      "object_8",
+      "mig-29-hud_3",
+      "object_10",
+      "mig-29-instrglass_4",
+      "object_12",
+      "mig-29-landingoff_5"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "su-27",
+    "name": "Su-27 Flanker",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 4/Su-27.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 14.7,
+      "dy": 23.75,
+      "dz": 6.98
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "su27bfbx",
+      "rootnode",
+      "hull",
+      "hull_material_#25_0",
+      "cockpit",
+      "cockpit_material_#25_0",
+      "glass",
+      "glass_01_-_default_0",
+      "windshield",
+      "windshield_01_-_default_0",
+      "flap_r",
+      "flap_r_material_#25_0",
+      "rudder_l"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 0
+  },
+  {
+    "id": "su-35",
+    "name": "Su-35 Flanker-E",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 5/Su-35.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 218.76,
+      "dy": 147.8,
+      "dz": 61.42
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "su-35-airframe_0",
+      "object_4",
+      "su-35canopy_1",
+      "object_6",
+      "su-35-cockpit_2",
+      "object_8",
+      "su-35-hud_3",
+      "object_10",
+      "su-35-instrglass_4",
+      "object_12",
+      "su-35-landingoff_5"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "su-57",
+    "name": "Su-57 Felon",
+    "category": "fighter",
+    "path": "/models/runtime/Russia/Russia-Fighters/Gen 5/Su-57.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 195.9,
+      "dy": 141.73,
+      "dz": 45.64
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "su57-airframe_0",
+      "object_4",
+      "su57-canopy_1",
+      "object_6",
+      "su57-cockpit_2",
+      "object_8",
+      "su57-hud_3",
+      "object_10",
+      "su57-instrglass_4",
+      "object_12",
+      "su57-landingoff_5"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "charles_de_gaulle_aircraft_carrier",
+    "name": "Charles de Gaulle Aircraft Carrier",
+    "category": "carrier",
+    "path": "/models/runtime/Russia/Russia-Navy/Aircraft Carrier/charles_de_gaulle_aircraft_carrier.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 55166.2,
+      "dy": 16624.47,
+      "dz": 17271.13
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "skfb_offset",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5"
+    ],
+    "appliedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 180
+  },
+  {
+    "id": "kirov-class_cruiser",
+    "name": "Kirov-class Battlecruiser",
+    "category": "cruiser",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/kirov-class_cruiser.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 0.02,
+      "dy": 0.17,
+      "dz": 0.04
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "_0",
+      "_1",
+      "object_5",
+      "object_6",
+      "object_7",
+      "object_8",
+      "object_9",
+      "_2",
+      "object_11",
+      "_3",
+      "object_13"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 0
+  },
+  {
+    "id": "sovremenny-class_destroyer",
+    "name": "Sovremenny-class Destroyer",
+    "category": "destroyer",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/sovremenny-class_destroyer.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 0.16,
+      "dy": 1.11,
+      "dz": 0.27
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "_0",
+      "_1",
+      "object_5",
+      "_2",
+      "object_7",
+      "_3",
+      "object_9",
+      "_4",
+      "object_11",
+      "_5",
+      "object_13"
+    ],
+    "appliedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 180
+  },
+  {
+    "id": "steregushchiy_class_corvette",
+    "name": "Steregushchiy-class Corvette",
+    "category": "corvette",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/steregushchiy_class_corvette.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 0.42,
+      "dy": 3.25,
+      "dz": 1.03
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "steregushchyobjcleanermaterialmergergles",
+      "object_2"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 0
+  },
+  {
+    "id": "russian_tank_kv-122_prototype",
+    "name": "KV-122 Heavy Tank Prototype",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv-122_prototype.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 188.8,
+      "dy": 359.35,
+      "dz": 120.39
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "kv_122_prototypeobjcleanermaterialmergergles",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5",
+      "object_6",
+      "object_7"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 0
+  },
+  {
+    "id": "russian_tank_kv-1s",
+    "name": "KV-1S Heavy Tank",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv-1s.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 135.36,
+      "dy": 283.36,
+      "dz": 111.77
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "kv-1sobjcleanermaterialmergergles",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5",
+      "object_6",
+      "object_7"
+    ],
+    "appliedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 180
+  },
+  {
+    "id": "russian_tank_kv1_up-_armored",
+    "name": "KV-1 Ekranami Heavy Tank",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/russian_tank_kv1_up-_armored.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 135.36,
+      "dy": 275.36,
+      "dz": 112.91
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "russian_tank_kv1_(up-armored)objcleanermaterialmergergles",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5",
+      "object_6",
+      "object_7"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "Z or X",
+    "rotYDeg": 0
+  },
+  {
+    "id": "patriot",
+    "name": "MIM-104 Patriot M901 TEL",
+    "category": "sam",
+    "path": "/models/runtime/USA/USA-AntiAirs/Patriot.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 22.57,
+      "dy": 10.23,
+      "dz": 10.31
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "mim-104_patriot_surface-to-air_missile_(sam)objcleanermaterialmergergles",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5",
+      "object_6",
+      "object_7"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "b-52",
+    "name": "B-52H Stratofortress",
+    "category": "bomber",
+    "path": "/models/runtime/USA/USA-Bombers/b-52.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 55.98,
+      "dy": 11.88,
+      "dz": 48.78
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "fuselage_12",
+      "object_4",
+      "object_5",
+      "object_6",
+      "object_7",
+      "engineblades_0",
+      "object_9",
+      "object_10",
+      "engines_1",
+      "object_12",
+      "object_13"
+    ],
+    "appliedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawForwardAxis": "Z or X",
+    "rotYDeg": 180
+  },
+  {
+    "id": "b1",
+    "name": "B-1B Lancer",
+    "category": "bomber",
+    "path": "/models/runtime/USA/USA-Bombers/B1.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 40.78,
+      "dy": 5.71,
+      "dz": 43.85
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "b1wrlcleanergles",
+      "_layer03",
+      "object_3",
+      "_layer03-faces",
+      "_layer03-faces_1",
+      "_layer08",
+      "object_7",
+      "_layer08-faces",
+      "_layer08-faces_1",
+      "_layer02_03",
+      "object_11",
+      "_layer02_03-faces",
+      "_layer02_03-faces_1"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "Z or X",
+    "rotYDeg": 0
+  },
+  {
+    "id": "b2",
+    "name": "B-2 Spirit",
+    "category": "bomber",
+    "path": "/models/runtime/USA/USA-Bombers/B2.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 213.12,
+      "dy": 504.53,
+      "dz": 112.95
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "usdroot",
+      "scene",
+      "meshes",
+      "sketchfab_model_1",
+      "root",
+      "gltf_scenerootnode",
+      "b_2_airframe_0",
+      "object_4",
+      "object_0",
+      "b_2_canopy_1",
+      "object_6",
+      "object_1",
+      "b_2_landingoff_2"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "Z or X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "f-4",
+    "name": "F-4 Phantom II",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 3/F-4.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 191.56,
+      "dy": 117.63,
+      "dz": 54.64
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "f4-airframe_0",
+      "object_4",
+      "f4-canopy_1",
+      "object_6",
+      "f4-cockpit_2",
+      "object_8",
+      "f4-hud_3",
+      "object_10",
+      "f4-instrglass_4",
+      "object_12",
+      "f4-landingoff_5"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "f-5",
+    "name": "F-5 Tiger II",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 3/F-5.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 18.03,
+      "dy": 9.4,
+      "dz": 33.45
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "f5fwrlcleanergles",
+      "sphere02",
+      "object_3",
+      "sphere02-faces",
+      "sphere02-faces_1",
+      "sphere01",
+      "object_7",
+      "sphere01-faces",
+      "sphere01-faces_1",
+      "stvorka_left_05",
+      "object_11",
+      "stvorka_left_05-faces",
+      "stvorka_left_05-faces_1"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 90
+  },
+  {
+    "id": "f-15",
+    "name": "F-15 Eagle",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-15.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 4234.36,
+      "dy": 2852.55,
+      "dz": 1246.33
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "f-15c_eagle_usafbx",
+      "rootnode",
+      "mesh_156",
+      "mesh_156_mat_19_0",
+      "mesh_176",
+      "mesh_176_mat_30_0",
+      "mesh_177",
+      "mesh_177_mat_30_0"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "f-16",
+    "name": "F-16 Fighting Falcon",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-16.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 9.57,
+      "dy": 14.98,
+      "dz": 4.63
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "lod0_0",
+      "object_4",
+      "canopy01_1",
+      "object_6",
+      "glass_canopy01_2",
+      "object_8",
+      "eject_seat_3",
+      "object_10",
+      "pilot_4",
+      "object_12",
+      "glass01_5"
+    ],
+    "appliedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 180
+  },
+  {
+    "id": "f-18",
+    "name": "F/A-18 Hornet",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 4/F-18.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 3862.14,
+      "dy": 2903.68,
+      "dz": 1063.74
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "f-a-18e_super_hornet_usafbx",
+      "rootnode",
+      "mesh_174",
+      "mesh_174_mat_163_0",
+      "mesh_325",
+      "mesh_325_mat_50_0",
+      "mesh_326",
+      "mesh_326_mat_51_0"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "f-22",
+    "name": "F-22 Raptor",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 5/F-22.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 13.66,
+      "dy": 5.12,
+      "dz": 18.9
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "wheel_lfchild001_0",
+      "object_4",
+      "wheel_lrchild002_1",
+      "object_6",
+      "wheel_lrchild003_2",
+      "object_8",
+      "bodyshell_4",
+      "object_10",
+      "object_11",
+      "object_12",
+      "object_13"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 0
+  },
+  {
+    "id": "f-35",
+    "name": "F-35 Lightning II",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/Gen 5/F-35.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 12.9,
+      "dy": 27.47,
+      "dz": 25.45
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "root",
+      "gltf_scenerootnode",
+      "fuselage_0",
+      "object_4",
+      "object_5",
+      "object_6",
+      "leftelevator_1",
+      "object_8",
+      "vertstab_2",
+      "object_10",
+      "vtol_19",
+      "object_12",
+      "object_13"
+    ],
+    "appliedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": -90
+  },
+  {
+    "id": "uss_nimitz_cvn-68_aircraft_carrier",
+    "name": "USS Nimitz (CVN-68)",
+    "category": "carrier",
+    "path": "/models/runtime/USA/USA-Navy/Aircraft Carrier/uss_nimitz_cvn-68_aircraft_carrier.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 13321.6,
+      "dy": 3464.99,
+      "dz": 2912.17
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "collada_visual_scene_group",
+      "material2",
+      "material2_1",
+      "material2_2",
+      "material2_3",
+      "material2_4",
+      "material2_5",
+      "material3",
+      "material2_6",
+      "material3_1",
+      "material3_2",
+      "material3_3",
+      "material3_4"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "brandenburg_class_frigate",
+    "name": "Brandenburg-class Frigate",
+    "category": "frigate",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Brandenburg_class_frigate.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 4.17,
+      "dy": 0.51,
+      "dz": 1.13
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "brandenburgobjcleanermaterialmergergles",
+      "object_2"
+    ],
+    "appliedRotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "rawForwardAxis": "X",
+    "rotYDeg": 90
+  },
+  {
+    "id": "makin-island",
+    "name": "USS Makin Island (Duplicate Destroyer)",
+    "category": "destroyer",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Makin-Island.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 8.8,
+      "dy": 66.67,
+      "dz": 18.38
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "21732127bc9e4a1caa3275d77bfd4210fbx",
+      "rootnode",
+      "bsd005_icarus_1941_midfront",
+      "bsd005_icarus_1941_midfront_icarus_transparent_glass_alpha_917_0",
+      "bsd005_icarus_1941_midfront_icarus_bsd005_icarus_1941_402_0",
+      "bsd005_icarus_1941_midfront_icarus_bsd005_icarus_1941_wire_402_0",
+      "bsd005_icarus_1941_midfront_a6m2-n_material_1_233_0",
+      "bsd005_icarus_1941_midfront_a6m2-n_material_11_233_0",
+      "bsd005_icarus_1941_midfront_material_#324_0",
+      "bsd005_icarus_1941_midfront_material_#323_0",
+      "bsd005_icarus_1941_midfront_material_#325_0",
+      "bsd005_icarus_1941_midfront_material_#326_0",
+      "bsd005_icarus_1941_midfront_icarus_bd001_director_mk_i_266_0"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 0
+  },
+  {
+    "id": "roose-type-054a_class_frigate",
+    "name": "Type 054A Frigate",
+    "category": "frigate",
+    "path": "/models/runtime/USA/USA-Navy/Ships/Roose-type-054a_class_frigate.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 17.74,
+      "dy": 135.46,
+      "dz": 34.25
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "type_054a_class_frigateobjcleanermaterialmergergles",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5",
+      "object_6",
+      "object_7",
+      "object_8",
+      "object_9",
+      "object_10",
+      "object_11",
+      "object_12",
+      "object_13"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 0
+  },
+  {
+    "id": "chieftain_mk-5",
+    "name": "Chieftain Mk 5 Main Battle Tank",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/chieftain_mk-5.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 153.65,
+      "dy": 167.31,
+      "dz": 459.92
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "chieftain_mk-5_main_battle_tankobjcleanermaterialmergergles",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5",
+      "object_6",
+      "object_7",
+      "object_8",
+      "object_9",
+      "object_10",
+      "object_11",
+      "object_12"
+    ],
+    "appliedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 180
+  },
+  {
+    "id": "is-7_heavy_tank",
+    "name": "IS-7 Heavy Tank",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/is-7_heavy_tank.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 0.75,
+      "dy": 2.5,
+      "dz": 0.83
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "is-7_heavy_tankobjcleanermaterialmergergles",
+      "object_2",
+      "object_3"
+    ],
+    "appliedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawForwardAxis": "Z or X",
+    "rotYDeg": 180
+  },
+  {
+    "id": "t29_heavy_tank",
+    "name": "T29 Heavy Tank",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/t29_heavy_tank.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 0.84,
+      "dy": 2.5,
+      "dz": 0.96
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "t29_heavy_tankobjcleanermaterialmergergles",
+      "object_2",
+      "object_3"
+    ],
+    "appliedRotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "rawForwardAxis": "Z or X",
+    "rotYDeg": 180
+  },
+  {
+    "id": "m1a2_abrams",
+    "name": "M1A2 Abrams Main Battle Tank",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/m1a2_abrams.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "m1128_stryker",
+    "name": "M1128 Stryker Mobile Gun System",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/m1128_stryker.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "leopard_2a7v",
+    "name": "Leopard 2A7V Main Battle Tank (Allied NATO)",
+    "category": "tank",
+    "path": "/models/runtime/USA/USA-Tanks/leopard_2a7v.glb",
+    "status": "LOADED",
+    "error": null,
+    "assumedRotation": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": "",
+    "rawDimensions": {
+      "dx": 2.5,
+      "dy": 7.4,
+      "dz": 3.47
+    },
+    "nodeNamesSample": [
+      "sketchfab_scene",
+      "sketchfab_model",
+      "leopard_2a7v_main_battle_tankobjcleanermaterialmergergles",
+      "object_2",
+      "object_3",
+      "object_4",
+      "object_5",
+      "object_6"
+    ],
+    "appliedRotation": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "rawForwardAxis": "Z",
+    "rotYDeg": 0
+  },
+  {
+    "id": "a-10",
+    "name": "A-10C Thunderbolt II Warthog",
+    "category": "fighter",
+    "path": "/models/runtime/USA/USA-Fighters/a-10.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "arleigh_burke_destroyer",
+    "name": "Arleigh Burke Guided Missile Destroyer (DDG)",
+    "category": "ship",
+    "path": "/models/runtime/USA/USA-Navy/Ships/arleigh_burke_destroyer.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "avenger_shorad",
+    "name": "AN/TWQ-1 Avenger SHORAD Air Defense System",
+    "category": "sam",
+    "path": "/models/runtime/USA/USA-AntiAirs/avenger_shorad.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "t-90m",
+    "name": "T-90M Proryv Main Battle Tank",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/t-90m.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "t-14_armata",
+    "name": "T-14 Armata Next-Gen Main Battle Tank",
+    "category": "tank",
+    "path": "/models/runtime/Russia/Russia-Tanks/t-14_armata.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "admiral_gorshkov_frigate",
+    "name": "Admiral Gorshkov Guided Missile Frigate",
+    "category": "ship",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/admiral_gorshkov_frigate.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "slava_class_cruiser",
+    "name": "Slava-class Guided Missile Cruiser",
+    "category": "ship",
+    "path": "/models/runtime/Russia/Russia-Navy/Ships/slava_class_cruiser.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  },
+  {
+    "id": "pantsir_s1",
+    "name": "Pantsir-S1 SPAAG/SAM Air Defense System",
+    "category": "sam",
+    "path": "/models/runtime/Russia/Russia-AntiAirs/pantsir_s1.glb",
+    "status": "BROKEN",
+    "error": "404 SPA HTML fallback",
+    "assumedRotation": [
+      0,
+      0,
+      0
+    ],
+    "rawNoseAxis": null,
+    "rawUpAxis": null,
+    "effectiveForwardAxis": "+Z",
+    "isReversed": false,
+    "details": ""
+  }
+]

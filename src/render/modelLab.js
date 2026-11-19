@@ -4,6 +4,7 @@ import { modelLoader } from './modelLoader.js';
 import { MODEL_CONFIG, MODEL_CATALOG } from './modelConfig.js';
 import { createUnitMesh, attachFailedModelLabel, createFailedModelLabel, createPlaceholderVisual } from './unitMesh.js';
 import { HardpointEditor } from './hardpointEditor.js';
+import { OrientationEditor } from './orientationEditor.js';
 
 /**
  * Model Lab for Iron Horizon (?lab=1).
@@ -32,6 +33,7 @@ export class ModelLab {
     this.showWireframe = false;
     this.showInfoCards = true;
     this.showRuler = true;
+    this.showOrientationArrows = true;
     this.autoRotate = false;
 
     this.modelRegistry = new Map(); // id -> { group, boxHelper, sprite, config, status, size, tris }
@@ -95,8 +97,9 @@ export class ModelLab {
     // 8. Build DOM UI Overlay
     this.buildUIOverlay();
 
-    // 8b. Initialize Hardpoint Editor & Calibrator
+    // 8b. Initialize Hardpoint Editor & Orientation Editor
     this.hardpointEditor = new HardpointEditor(this);
+    this.orientationEditor = new OrientationEditor(this);
     window.modelLab = this;
 
     // 9. Populate Models
@@ -511,12 +514,41 @@ export class ModelLab {
     infoSprite.visible = this.showInfoCards;
     group.add(infoSprite);
 
+    // Forward Arrow (+Z Nose Direction, Cyan) & Up Arrow (+Y Vertical, Yellow)
+    const arrowLen = Math.max(size.z * 0.45, 4.0);
+    const arrowOrigin = new THREE.Vector3(0, Math.max(size.y * 0.5, 1.0), size.z * 0.35);
+    const forwardArrow = new THREE.ArrowHelper(
+      new THREE.Vector3(0, 0, 1),
+      arrowOrigin,
+      arrowLen,
+      0x00ffcc,
+      arrowLen * 0.25,
+      arrowLen * 0.15
+    );
+    forwardArrow.name = `forwardArrow_${id}`;
+    forwardArrow.visible = this.showOrientationArrows;
+    group.add(forwardArrow);
+
+    const upArrow = new THREE.ArrowHelper(
+      new THREE.Vector3(0, 1, 0),
+      arrowOrigin,
+      arrowLen * 0.6,
+      0xfacc15,
+      arrowLen * 0.18,
+      arrowLen * 0.12
+    );
+    upArrow.name = `upArrow_${id}`;
+    upArrow.visible = this.showOrientationArrows;
+    group.add(upArrow);
+
     this.modelsGroup.add(group);
     this.modelRegistry.set(id, {
       id,
       group,
       boxHelper,
       infoSprite,
+      forwardArrow,
+      upArrow,
       modelInstance,
       config,
       status,
@@ -639,6 +671,7 @@ export class ModelLab {
           <button class="lab-nav-btn" data-cat="sam" style="cursor: pointer; background: #1e293b; color: #f472b6; border: 1px solid #db2777; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 13px;">🎯 SAMs</button>
           <button class="lab-nav-btn" data-cat="ship" style="cursor: pointer; background: #1e293b; color: #818cf8; border: 1px solid #4f46e5; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 13px;">⚓ Navy Fleet</button>
           <button class="lab-nav-btn" data-cat="scale_trio" style="cursor: pointer; background: #6d28d9; color: #ffffff; border: 1px solid #8b5cf6; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px;">⚖️ True Scale Trio</button>
+          <button id="btn-open-orientation-editor" style="cursor: pointer; background: #0d9488; color: #ffffff; border: 1px solid #14b8a6; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">🧭 Orientation Fixer</button>
           <button id="btn-open-hardpoint-editor" style="cursor: pointer; background: #0284c7; color: #ffffff; border: 1px solid #0369a1; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">🎯 Hardpoint Editor</button>
           <a href="/" style="text-decoration: none; background: #dc2626; color: #ffffff; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">⬅ Return to Battle</a>
         </div>
@@ -652,7 +685,9 @@ export class ModelLab {
           <button id="toggle-wireframe" class="lab-toggle" style="cursor: pointer; background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[W] Wireframe</button>
           <button id="toggle-info" class="lab-toggle active" style="cursor: pointer; background: #0369a1; color: #ffffff; border: 1px solid #0284c7; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[I] Info Badges</button>
           <button id="toggle-ruler" class="lab-toggle active" style="cursor: pointer; background: #0369a1; color: #ffffff; border: 1px solid #0284c7; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[R] 10m Rulers</button>
+          <button id="toggle-orient-arrows" class="lab-toggle active" style="cursor: pointer; background: #0369a1; color: #ffffff; border: 1px solid #0284c7; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[N] Nose Arrows</button>
           <button id="toggle-rotate" class="lab-toggle" style="cursor: pointer; background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[Space] Rotate</button>
+          <button id="toggle-orient-editor" class="lab-toggle" style="cursor: pointer; background: #1e293b; color: #00ffcc; border: 1px solid #0d9488; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[O] Orient Fixer</button>
           <button id="toggle-hp-editor" class="lab-toggle" style="cursor: pointer; background: #1e293b; color: #38bdf8; border: 1px solid #0284c7; padding: 6px 12px; border-radius: 6px; font-size: 13px;">[H] Hardpoints</button>
         </div>
 
@@ -696,6 +731,9 @@ export class ModelLab {
     const rulerBtn = ui.querySelector('#toggle-ruler');
     rulerBtn.addEventListener('click', () => this.setToggleRuler(!this.showRuler, rulerBtn));
 
+    const arrowBtn = ui.querySelector('#toggle-orient-arrows');
+    arrowBtn.addEventListener('click', () => this.setToggleOrientationArrows(!this.showOrientationArrows, arrowBtn));
+
     const rotBtn = ui.querySelector('#toggle-rotate');
     rotBtn.addEventListener('click', () => {
       this.autoRotate = !this.autoRotate;
@@ -709,6 +747,28 @@ export class ModelLab {
       const modelId = e.target.value;
       if (modelId) this.focusModel(modelId);
     });
+
+    // Wire Orientation Editor Toggle Buttons
+    const openOrientBtn = ui.querySelector('#btn-open-orientation-editor');
+    const toggleOrientBtn = ui.querySelector('#toggle-orient-editor');
+    const toggleOrient = () => {
+      const currentSelected = select.value || 'f-35';
+      if (this.orientationEditor.isActive) {
+        this.orientationEditor.close();
+        if (toggleOrientBtn) {
+          toggleOrientBtn.style.background = '#1e293b';
+          toggleOrientBtn.style.color = '#00ffcc';
+        }
+      } else {
+        this.orientationEditor.open(currentSelected);
+        if (toggleOrientBtn) {
+          toggleOrientBtn.style.background = '#0d9488';
+          toggleOrientBtn.style.color = '#ffffff';
+        }
+      }
+    };
+    if (openOrientBtn) openOrientBtn.addEventListener('click', toggleOrient);
+    if (toggleOrientBtn) toggleOrientBtn.addEventListener('click', toggleOrient);
 
     // Wire Hardpoint Editor Toggle Buttons
     const openHpBtn = ui.querySelector('#btn-open-hardpoint-editor');
@@ -859,6 +919,18 @@ export class ModelLab {
     }
   }
 
+  setToggleOrientationArrows(val, btn) {
+    this.showOrientationArrows = val;
+    this.modelRegistry.forEach(item => {
+      if (item.forwardArrow) item.forwardArrow.visible = val;
+      if (item.upArrow) item.upArrow.visible = val;
+    });
+    if (btn) {
+      btn.style.background = val ? '#0369a1' : '#1e293b';
+      btn.style.color = val ? '#ffffff' : '#94a3b8';
+    }
+  }
+
   onKeyDown(e) {
     if (e.key === 'b' || e.key === 'B') {
       const btn = document.getElementById('toggle-boxes');
@@ -872,6 +944,26 @@ export class ModelLab {
     } else if (e.key === 'r' || e.key === 'R') {
       const btn = document.getElementById('toggle-ruler');
       this.setToggleRuler(!this.showRuler, btn);
+    } else if (e.key === 'n' || e.key === 'N') {
+      const btn = document.getElementById('toggle-orient-arrows');
+      this.setToggleOrientationArrows(!this.showOrientationArrows, btn);
+    } else if (e.key === 'o' || e.key === 'O') {
+      const select = document.getElementById('lab-model-select');
+      const currentSelected = select?.value || 'f-35';
+      const toggleOrientBtn = document.getElementById('toggle-orient-editor');
+      if (this.orientationEditor.isActive) {
+        this.orientationEditor.close();
+        if (toggleOrientBtn) {
+          toggleOrientBtn.style.background = '#1e293b';
+          toggleOrientBtn.style.color = '#00ffcc';
+        }
+      } else {
+        this.orientationEditor.open(currentSelected);
+        if (toggleOrientBtn) {
+          toggleOrientBtn.style.background = '#0d9488';
+          toggleOrientBtn.style.color = '#ffffff';
+        }
+      }
     } else if (e.key === 'h' || e.key === 'H') {
       const select = document.getElementById('lab-model-select');
       const currentSelected = select?.value || 'f-16';

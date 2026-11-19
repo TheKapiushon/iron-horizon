@@ -633,6 +633,26 @@
             "y": 1.25,
             "z": 2.1
           }
+        },
+        {
+          "id": "gun_main",
+          "name": "75mm Main Cannon",
+          "type": "turret_gun",
+          "offset": {
+            "x": 0,
+            "y": 1.2,
+            "z": 2.4
+          }
+        },
+        {
+          "id": "coax_mg",
+          "name": "Coaxial Machine Gun",
+          "type": "coax_gun",
+          "offset": {
+            "x": 0.25,
+            "y": 1.25,
+            "z": 2.1
+          }
         }
       ],
       "loadout": [
@@ -1028,6 +1048,36 @@
         },
         {
           "id": "hp_aa_mid",
+          "name": "Midships Anti-Air Battery",
+          "type": "mount",
+          "offset": {
+            "x": 0,
+            "y": 2.5,
+            "z": 0.2
+          }
+        },
+        {
+          "id": "turret_main_01",
+          "name": "Forward Main Battery",
+          "type": "turret",
+          "offset": {
+            "x": 0,
+            "y": 1.6,
+            "z": 4.2
+          }
+        },
+        {
+          "id": "turret_main_02",
+          "name": "Aft Main Battery",
+          "type": "turret",
+          "offset": {
+            "x": 0,
+            "y": 1.6,
+            "z": -4.2
+          }
+        },
+        {
+          "id": "turret_aa_01",
           "name": "Midships Anti-Air Battery",
           "type": "mount",
           "offset": {
@@ -7619,6 +7669,22 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_sam_box",
+          "name": "M901 Launching Station Canisters",
+          "type": "launcher",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 3.06,
+            "z": -2.5
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -7830,6 +7896,38 @@
             "x": -0.45,
             "y": 3.04,
             "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 2.304,
+            "z": 3.952
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 2.368,
+            "z": 1.52
           },
           "rotation": [
             0,
@@ -8267,6 +8365,38 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 2.088,
+            "z": 3.9000000000000004
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 2.146,
+            "z": 1.5
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -8693,6 +8823,38 @@
             "x": -0.45,
             "y": 2.356,
             "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.7855999999999999,
+            "z": 3.8480000000000003
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.8352,
+            "z": 1.4800000000000002
           },
           "rotation": [
             0,
@@ -9171,6 +9333,54 @@
           },
           "rotation": [
             -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
             0,
             0
           ]
@@ -9903,6 +10113,54 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "launchPoints": [
@@ -10632,6 +10890,54 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "launchPoints": [
@@ -11358,6 +11664,54 @@
           },
           "rotation": [
             -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
             0,
             0
           ]
@@ -12107,6 +12461,54 @@
             "x": 5.6,
             "y": -0.12,
             "z": -2.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_wing_l_in",
+          "name": "Left Inboard Pylon (Station 3)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": -0.25,
+            "z": 0.2
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_wing_r_in",
+          "name": "Right Inboard Pylon (Station 4)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": -0.25,
+            "z": 0.2
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_fuselage_c",
+          "name": "Tandem Internal Weapon Bays",
+          "type": "bay",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": -0.35,
+            "z": 0
           },
           "rotation": [
             0,
@@ -15466,6 +15868,22 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_bay_mid",
+          "name": "Internal Rotary Launcher Bay",
+          "type": "bay",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": -0.4,
+            "z": 0
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "loadoutSlots": [
@@ -16543,6 +16961,22 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_sam_tubes",
+          "name": "5P85TE2 4-Tube Transporter Erector Launcher",
+          "type": "launcher",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 3.2,
+            "z": -3.8
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -16754,6 +17188,38 @@
             "x": -0.45,
             "y": 2.565,
             "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.944,
+            "z": 3.5100000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.998,
+            "z": 1.35
           },
           "rotation": [
             0,
@@ -17191,6 +17657,38 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.9008,
+            "z": 3.5100000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.9536,
+            "z": 1.35
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -17616,6 +18114,38 @@
             "x": -0.45,
             "y": 2.5745,
             "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.9511999999999998,
+            "z": 3.5100000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 2.0054,
+            "z": 1.35
           },
           "rotation": [
             0,
@@ -18094,6 +18624,54 @@
           },
           "rotation": [
             -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
             0,
             0
           ]
@@ -18828,6 +19406,54 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "launchPoints": [
@@ -19556,6 +20182,54 @@
           },
           "rotation": [
             -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
             0,
             0
           ]
@@ -20290,6 +20964,54 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "launchPoints": [
@@ -20977,6 +21699,38 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.7568,
+            "z": 5.096000000000001
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.8055999999999999,
+            "z": 1.9600000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -21398,6 +22152,38 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.9008,
+            "z": 3.6140000000000003
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.9536,
+            "z": 1.3900000000000001
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -21803,6 +22589,38 @@
             "x": -0.45,
             "y": 2.375,
             "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.7999999999999998,
+            "z": 5.044
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.85,
+            "z": 1.94
           },
           "rotation": [
             0,
@@ -22819,6 +23637,54 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "launchPoints": [
@@ -23716,6 +24582,38 @@
             0,
             0
           ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.5984,
+            "z": 4.94
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.6428,
+            "z": 1.9000000000000001
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -24131,6 +25029,38 @@
             "x": -0.45,
             "y": 3.135,
             "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_main_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 2.376,
+            "z": 5.6160000000000005
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 2.4419999999999997,
+            "z": 2.16
           },
           "rotation": [
             0,
@@ -24594,6 +25524,54 @@
           },
           "rotation": [
             -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
             0,
             0
           ]
@@ -25298,6 +26276,54 @@
           },
           "rotation": [
             -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_fwd",
+          "name": "Main Battery Forward Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": 45
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_turret_aft",
+          "name": "Main Battery Aft Turret",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 12,
+            "z": -45
+          },
+          "rotation": [
+            0,
+            3.141592653589793,
+            0
+          ]
+        },
+        {
+          "id": "hp_aa_mid",
+          "name": "40mm AA Gun Battery",
+          "type": "turret",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          },
+          "rotation": [
+            0,
             0,
             0
           ]
