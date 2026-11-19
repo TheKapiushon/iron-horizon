@@ -198,7 +198,8 @@ async function runHeadlessTestSuites() {
     { name: '1. Stage 4 War Thunder Physics', script: 'scripts/test_stage4_physics.js' },
     { name: '2. Stage 5E Headless Balance Sim', script: 'scripts/balanceSimulator.js' },
     { name: '3. Stage 75 Weapon Mounting & Nozzle Calibration', script: 'scripts/test_weapon_mounting_and_nozzles.js' },
-    { name: '4. Stage 76 Model Forward Nose & Up Invariants', script: 'scripts/test_model_orientations_forward.js' }
+    { name: '4. Stage 76 Model Forward Nose & Up Invariants', script: 'scripts/test_model_orientations_forward.js' },
+    { name: '5. Stage 77 Weapon Attachment & Nozzle Validator (36 Models)', script: 'scripts/test_attachment_validator.js' }
   ];
 
   const results = [];

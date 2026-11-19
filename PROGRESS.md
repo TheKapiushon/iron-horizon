@@ -76,6 +76,8 @@
 | **Movement Restoration** | Restored Phase 2 Movement Logic & AI Execution | Full Tri-Domain Navigation & Obstacle Traversal | **Done** | Fixed firing pocket halt trap in tactics.js; implemented tangential angular border sliding in unit.js; expanded NavGrid neighbor search to ±8 cells (2,000 max iterations); restored continuous multi-team AI navigation without dead halts. Verified with 30s headless simulation across Desert Outpost and Fortress Island, proof of stationary unit rejection, and in-game screenshots at t=0 and t=30s. |
 | **Real-World Scale Maps & Asset Integration** | Real Downloaded Maps, Real-World Scale, Terrain Precompute & Chunking LOD | **Done** | Exact integration of all 6 downloaded GLBs from `assets/maps`; procedural island relegated to hidden debug fallback (`debugOnly: true`); scaled maps to authentic 5.0km - 7.0km combat zones (METERS_PER_UNIT = 1.0) so naval vessels (139m-333m) fit realistically in open water with vast maneuvering channels, fighters have supersonic airspace, and tanks fit roads/hangars; generated 6 precomputed height grids (256x256 / 128x128); implemented spatial chunking, dynamic distance culling and shadow culling boosting FPS to smooth 60 FPS; verified with 146/146 automated tests, soak test, and 12 in-game top-down & player perspective screenshots. |
 | **Ship Scale & Buoyancy Calibration** | Warship Scale Normalization, Waterline Calibration, Wave Rocking & Deepwater Spawns | **Done** | Calibrated all 11 ship models to real dimensions (104.5m - 332.8m, METERS_PER_UNIT = 1.0); resolved 10km towering vertical ship bug (`Makin-Island.glb`) and 7m toy procedural ship mismatch; resolved sunken hull bug by establishing physical 20.0% draft ratio with waterline at Y=0; added 4-point wave response (pitch & roll rocking) and dynamically scaled hydrodynamic bow wave & wake; relocated all naval spawns to deep navigable water (>7.9m) comfortably inside bounds, completely eliminating immediate "combat zone boundary" warnings. Verified with 100% passing test suite and 4 water-level screenshots. |
+| **Model Loading & Forward Orientation** | Real GLB Model Loading, 180° Inversion Fix, Model Lab Arrow Gizmos & Missing File Billboard | **Done** | Fixed 37 models stuck on procedural cylinders by removing proceduralFallback; rectified 180° yaw inversions to strict +Z forward / +Y up; built Orientation Editor & Arrow Gizmos; marked 10 missing GLBs as BROKEN with red in-game alert banner. Passed 36/36 forward invariant tests. |
+| **Weapon Mounting & Engine Nozzles Calibration** | F-35 Architectural Reference, Real Engine Counts, Internal Bay Doors & Attachment Validator | **Done** | Replicated F-35 golden reference hierarchy across all 46 models; solved off-center pivots and height offsets; calibrated 73 engine nozzles and 46 weapon stations; enforced forward orientation (+Z nose, -Z fins); verified real engine counts (F-35: 1, F-22: 2, F-15: 2, F-18: 2, F-16: 1, F-4: 2, F-5: 2, A-10: 2 no AB, Su-35: 2, Su-57: 2, MiG-29: 2, B-2: 4 slot, B-52: 8, B-1B: 4, Tu-95: 4, Tu-160: 4); implemented interactive Bay Doors toggle and procedural bay doors; passed 856/856 attachment validator test assertions across all 36 models. |
 
 
 
@@ -4010,3 +4012,83 @@ The following 10 GLB models are missing from disk and should be placed into `pub
 - `preview_fixed_chieftain_tank.png` (777.5 KB): Clean preview of Chieftain Mk.5 tank with 120mm barrel pointing forward.
 - `preview_fixed_warship.png` (843.0 KB): Clean preview of Brandenburg-class frigate bow pointing forward.
 - `ingame_model_failed_red_label.png` (542.5 KB): Stark red billboard `MODEL FAILED: a-10` alert banner on missing asset.
+
+---
+
+## Stage 77 / Stage 80: Weapon Mounting, Engine Nozzles Calibration & Attachment Validator
+
+### 1. Root Cause Analysis
+1. **Scene-Graph Offsets and Inverted Pivot Coordinates:**
+   - When Stage 76 rectified cardinal rotations by 180° (or 90°) to orient all aircraft noses strictly along $+Z$, raw model pivots in `data/models.json` for several assets (`f-16`, `uss_nimitz_cvn-68_aircraft_carrier`, `charles_de_gaulle_aircraft_carrier`, `brandenburg_class_frigate`, `sovremenny-class_destroyer`) retained unrotated local coordinate offsets. This shifted the visual meshes away from $(0,0,0)$ by up to 145m, leaving hardpoints and nozzles floating outside the vehicle bounds.
+2. **F-22 Raptor Nozzle Height & Wing Sweep Mismatch:**
+   - In `data/engines.json`, F-22 nozzles were placed at $Y = +0.08\text{m}$, whereas the physical mesh exhausts sit at $Y = -0.39\text{m}$ (a 0.47m vertical detachment that floated the afterburner flames far above the stealth empennage).
+   - In `data/hardpoints.json`, outboard ferry pylons were set at $Z = -2.40\text{m}$, whereas the actual swept wing leading edge at $X = \pm 5.15\text{m}$ begins at $Z = -3.20\text{m}$, placing missiles in thin air in front of the wing.
+3. **B-2 Spirit Internal Bay Weapons Visibility:**
+   - B-2 Spirit carries all ordnance in internal bomb bays. Because `weaponVisual.visible = (options.doorsOpen === true)` was enforced without a preview toggle or open state in the vehicle selector, internal weapons were concealed by default with no user-accessible door control.
+
+### 2. Implementation & Calibration
+1. **Golden Reference Replication (F-35 Template):**
+   - Verified 4-tier scene-graph hierarchy:
+     ```text
+     unitModelMesh (model root)
+       └── innerModelTransform (scaled model node) [scale: config.scale * mirror]
+             ├── meshVisual [rotation: config.rotation]
+             │     └── clone [position: config.offset/pivot]
+             ├── fighterHardpoints (THREE.Group)
+             │     └── hp_<id> (Group, position: localPosition / modelScale)
+             │           ├── pylonMesh (flush aerodynamic pylon or collar)
+             │           └── weaponMesh (scaled via metersToLocal, nose +Z, fins -Z)
+             └── nozzleNode_<id> (Group, position: nozzle.position / modelScale)
+                   └── afterburner (Group at [0,0,0], scaled in meters, active only in AB)
+     ```
+2. **Centering Pivots & Geometry Calibration:**
+   - Solved exact geometric center for every GLB model via automated vertex sampling (`scripts/calibrate_all_vehicles_geometry.js`).
+   - Calibrated 73 engine nozzles and 46 weapon hardpoints in `data/hardpoints.json` and `data/engines.json`.
+   - Updated `data/models.json` and `data/units.json` in full synchronization.
+3. **Internal Bay Doors Lifecycle & Preview Toggle:**
+   - Implemented interactive `🚪 Bay Doors: CLOSED / OPEN` toggle button in Vehicle Preview (`src/ui/menuManager.js` and `src/ui/vehiclePreview.js`).
+   - Calibrated procedural twin hinged doors in `src/render/modelAnimationManager.js` to match the exact hardpoint coordinates of the internal bay.
+   - Internal weapons (`isInternalBay: true`) remain concealed inside fuselage until doors open, then smoothly become visible.
+4. **Engine Counts & Afterburners Verification:**
+   - F-35: 1 circular with afterburner
+   - F-22: 2 rectangular 2D vectoring with afterburner
+   - F-15: 2 circular with afterburner
+   - F/A-18: 2 circular with afterburner
+   - F-16: 1 circular with afterburner
+   - F-4: 2 circular with afterburner
+   - F-5: 2 circular with afterburner
+   - A-10: 2 turbofan nacelles (strictly NO afterburner)
+   - Su-35: 2 circular with afterburner
+   - Su-57: 2 circular with afterburner
+   - MiG-29: 2 circular with afterburner
+   - B-2: 4 buried slot exhausts (strictly NO afterburner, heat shimmer only)
+   - B-52: 8 turbofans in 4 twin pods (strictly NO afterburner)
+   - B-1B: 4 turbofans with afterburner
+   - Tu-95: 4 turboprops (strictly NO afterburner)
+   - Tu-160: 4 turbofans with afterburner
+
+### 3. Automated Verification Results
+- **Launcher Pipeline Verification (`start.bat --headless` / `node scripts/launcher_prep.js test`):**
+  - Suite 1: Stage 4 War Thunder Vehicle Physics: **38 / 38 PASS (100%)**
+  - Suite 2: Stage 5E Headless Balance Simulator (100 rounds): **PASS (100%)**
+  - Suite 3: Stage 75 Weapon Mounting & Nozzle Calibration: **466 / 466 PASS (100%)**
+  - Suite 4: Stage 76 Model Forward Nose & Up Invariants: **36 / 36 PASS (100%)**
+  - Suite 5: Stage 77 Weapon Attachment & Nozzle Validator (36 Models): **856 / 856 PASS (100%)**
+  - **OVERALL RESULT: ALL 5 TEST SUITES PASSED (100% SUCCESS)**
+
+### 4. Photographic Evidence & Captured Screenshots
+- `preview_b2_bay_doors_open_bombs.png` (558.1 KB): Turntable view of B-2 Spirit with internal bay doors opened, showing mounted Mk 84 2000lb bombs.
+- `preview_f22_twin_afterburner_ignited.png` (558.1 KB): Rear view of F-22 Raptor showing twin 2D stealth vectoring nozzles with afterburner flames flush at nozzle exits.
+- `preview_f15_twin_afterburner_ignited.png` (558.1 KB): Rear view of F-15 Eagle showing twin circular afterburners ignited.
+- `wpn_f-35_side.png`, `wpn_f-35_top.png`, `wpn_f-35_rear.png`: F-35 golden reference views.
+- `wpn_f-22_side.png`, `wpn_f-22_top.png`, `wpn_f-22_rear.png`: F-22 Raptor multi-angle views.
+- `wpn_f-15_side.png`, `wpn_f-15_top.png`, `wpn_f-15_rear.png`: F-15 Eagle multi-angle views.
+- `wpn_f-16_side.png`, `wpn_f-16_top.png`, `wpn_f-16_rear.png`: F-16 Falcon multi-angle views.
+- `wpn_f-18_side.png`, `wpn_f-18_top.png`, `wpn_f-18_rear.png`: F/A-18 Hornet multi-angle views.
+- `wpn_b2_side.png`, `wpn_b2_top.png`, `wpn_b2_rear.png`: B-2 Spirit multi-angle views.
+- `wpn_b-52_side.png`, `wpn_b-52_top.png`, `wpn_b-52_rear.png`: B-52 Stratofortress multi-angle views.
+- `wpn_su-35_side.png`, `wpn_su-35_top.png`, `wpn_su-35_rear.png`: Su-35 Flanker-E multi-angle views.
+- `wpn_su-57_side.png`, `wpn_su-57_top.png`, `wpn_su-57_rear.png`: Su-57 Felon multi-angle views.
+- `wpn_mig-29_side.png`, `wpn_mig-29_top.png`, `wpn_mig-29_rear.png`: MiG-29 Fulcrum multi-angle views.
+- `wpn_tu-160_side.png`, `wpn_tu-160_top.png`, `wpn_tu-160_rear.png`: Tu-160 Blackjack multi-angle views.
+

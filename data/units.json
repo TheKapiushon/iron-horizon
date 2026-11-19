@@ -50,8 +50,9 @@
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "M61A1 Vulcan 20mm Cannon",
+          "name": "M61A1 Vulcan 20mm Cannon Port",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0.85,
             "y": 0.35,
@@ -65,23 +66,7 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Station 1: Left Wingtip (AIM-9)",
-          "type": "pylon",
-          "pylonHeight": 0.05,
-          "offset": {
-            "x": 4.8,
-            "y": 0.12,
-            "z": -1.35
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_wing_r_out",
-          "name": "Station 9: Right Wingtip (AIM-9)",
+          "name": "Station 1: Left Wingtip Rail (AIM-9)",
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
@@ -96,14 +81,14 @@
           ]
         },
         {
-          "id": "hp_wing_l_in",
-          "name": "Station 3: Left Inboard (AIM-120)",
+          "id": "hp_wing_r_out",
+          "name": "Station 9: Right Wingtip Rail (AIM-9)",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.05,
           "offset": {
-            "x": 1.85,
-            "y": -0.15,
-            "z": -0.8
+            "x": 4.8,
+            "y": 0.12,
+            "z": -1.35
           },
           "rotation": [
             0,
@@ -112,8 +97,8 @@
           ]
         },
         {
-          "id": "hp_wing_r_in",
-          "name": "Station 7: Right Inboard (AIM-120)",
+          "id": "hp_wing_l_in",
+          "name": "Station 3: Left Inboard Pylon (AIM-120)",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
@@ -128,8 +113,24 @@
           ]
         },
         {
+          "id": "hp_wing_r_in",
+          "name": "Station 7: Right Inboard Pylon (AIM-120)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 1.85,
+            "y": -0.15,
+            "z": -0.8
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "id": "hp_fuselage_c",
-          "name": "Station 5: Centerline Pylon (Bombs/Pods)",
+          "name": "Station 5: Centerline Belly Station (Heavy Bomb)",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
@@ -615,44 +616,52 @@
       },
       "hardpoints": [
         {
-          "id": "hp_main_gun",
-          "name": "75mm Main Cannon",
-          "type": "turret_gun",
-          "offset": {
-            "x": 0,
-            "y": 1.2,
-            "z": 2.4
-          }
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "Coaxial Machine Gun",
-          "type": "coax_gun",
-          "offset": {
-            "x": 0.25,
-            "y": 1.25,
-            "z": 2.1
-          }
-        },
-        {
           "id": "gun_main",
-          "name": "75mm Main Cannon",
-          "type": "turret_gun",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": 1.2,
-            "z": 2.4
-          }
+            "y": 1.7568,
+            "z": 5.096000000000001
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "id": "coax_mg",
-          "name": "Coaxial Machine Gun",
-          "type": "coax_gun",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.25,
-            "y": 1.25,
-            "z": 2.1
-          }
+            "x": 0.22,
+            "y": 1.8055999999999999,
+            "z": 1.9600000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.318,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -1027,64 +1036,100 @@
       },
       "hardpoints": [
         {
-          "id": "hp_turret_fwd",
-          "name": "Forward Main Battery",
-          "type": "turret",
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": 1.6,
-            "z": 4.2
-          }
+            "y": 6.5,
+            "z": 88.19999999999999
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
-          "id": "hp_turret_aft",
-          "name": "Aft Main Battery",
-          "type": "turret",
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0,
-            "y": 1.6,
-            "z": -4.2
-          }
+            "x": 2.8,
+            "y": 5.8,
+            "z": 55.44
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
         },
         {
-          "id": "hp_aa_mid",
-          "name": "Midships Anti-Air Battery",
-          "type": "mount",
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0,
-            "y": 2.5,
-            "z": 0.2
-          }
+            "x": -2.8,
+            "y": 5.8,
+            "z": 55.44
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
         },
         {
-          "id": "turret_main_01",
-          "name": "Forward Main Battery",
-          "type": "turret",
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0,
-            "y": 1.6,
-            "z": 4.2
-          }
+            "x": -10.83,
+            "y": 7.2,
+            "z": -12.600000000000001
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
         },
         {
-          "id": "turret_main_02",
-          "name": "Aft Main Battery",
-          "type": "turret",
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0,
-            "y": 1.6,
-            "z": -4.2
-          }
+            "x": 10.83,
+            "y": 7.2,
+            "z": -12.600000000000001
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
         },
         {
-          "id": "turret_aa_01",
-          "name": "Midships Anti-Air Battery",
-          "type": "mount",
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": 2.5,
-            "z": 0.2
-          }
+            "y": 5.2,
+            "z": -70.56
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
         }
       ],
       "launchPoints": [
@@ -1720,14 +1765,68 @@
       ],
       "hardpoints": [
         {
-          "id": "hp_sam_tubes",
-          "name": "VLS Canister Rack",
-          "type": "launcher",
+          "id": "launcher_tube_01",
+          "name": "5P85 Tube 1 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0,
-            "y": 3.5,
-            "z": -2
-          }
+            "x": 0.65,
+            "y": 3.23,
+            "z": -2.025
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_02",
+          "name": "5P85 Tube 2 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.23,
+            "z": -2.025
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_03",
+          "name": "5P85 Tube 3 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 3.23,
+            "z": -4.725
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_04",
+          "name": "5P85 Tube 4 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.23,
+            "z": -4.725
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -1894,14 +1993,68 @@
       ],
       "hardpoints": [
         {
-          "id": "hp_sam_box",
-          "name": "Quad Canister Mount",
-          "type": "launcher",
+          "id": "launcher_tube_01",
+          "name": "M901 Canister 1 (MIM-104)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0,
-            "y": 2.6,
+            "x": 0.65,
+            "y": 3.06,
             "z": -1.5
-          }
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_02",
+          "name": "M901 Canister 2 (MIM-104)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.06,
+            "z": -1.5
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_03",
+          "name": "M901 Canister 3 (MIM-104)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 3.06,
+            "z": -3.5
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_04",
+          "name": "M901 Canister 4 (MIM-104)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.06,
+            "z": -3.5
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
         }
       ],
       "loadout": [
@@ -2072,6 +2225,7 @@
           "id": "hp_bay_fwd",
           "name": "Forward Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
             "y": -1.65,
@@ -2085,8 +2239,9 @@
         },
         {
           "id": "hp_bay_mid",
-          "name": "Mid Internal Bomb Bay",
+          "name": "Center Internal Bomb Bay (CSRL Rotary Launcher)",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
             "y": -1.75,
@@ -2102,6 +2257,7 @@
           "id": "hp_bay_aft",
           "name": "Aft Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
             "y": -1.65,
@@ -2119,7 +2275,7 @@
           "type": "pylon",
           "pylonHeight": 0.25,
           "offset": {
-            "x": 6.2,
+            "x": -6.2,
             "y": -0.85,
             "z": -1.5
           },
@@ -2135,7 +2291,7 @@
           "type": "pylon",
           "pylonHeight": 0.25,
           "offset": {
-            "x": -6.2,
+            "x": 6.2,
             "y": -0.85,
             "z": -1.5
           },
@@ -2467,8 +2623,8 @@
           "pylonHeight": 0.08,
           "offset": {
             "x": -5.15,
-            "y": -0.27,
-            "z": -2.4
+            "y": -0.55,
+            "z": -3.2
           },
           "rotation": [
             0,
@@ -2483,8 +2639,8 @@
           "pylonHeight": 0.08,
           "offset": {
             "x": 5.15,
-            "y": -0.27,
-            "z": -2.4
+            "y": -0.55,
+            "z": -3.2
           },
           "rotation": [
             0,
@@ -2499,8 +2655,8 @@
           "pylonHeight": 0.12,
           "offset": {
             "x": -2.85,
-            "y": -0.43,
-            "z": -1.1
+            "y": -0.58,
+            "z": -1.8
           },
           "rotation": [
             0,
@@ -2515,8 +2671,8 @@
           "pylonHeight": 0.12,
           "offset": {
             "x": 2.85,
-            "y": -0.43,
-            "z": -1.1
+            "y": -0.58,
+            "z": -1.8
           },
           "rotation": [
             0,
@@ -2528,11 +2684,11 @@
           "id": "hp_fuselage_c",
           "name": "Internal Main Weapons Bay",
           "type": "bay",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0,
           "offset": {
             "x": 0,
-            "y": -0.89,
-            "z": 0.6
+            "y": -0.85,
+            "z": 0.5
           },
           "rotation": [
             0,
@@ -3109,7 +3265,7 @@
           "id": "hp_fuselage_c",
           "name": "Internal Weapons Bay",
           "type": "bay",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0,
           "offset": {
             "x": 0,
             "y": -0.91,
@@ -3181,9 +3337,9 @@
         0
       ],
       "modelOffset": [
-        0,
+        -0.136,
         -0.488,
-        -0.136
+        0
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -3628,8 +3784,8 @@
           "type": "pylon",
           "pylonHeight": 0.08,
           "offset": {
-            "x": -5.65,
-            "y": -0.15,
+            "x": -4.85,
+            "y": -0.55,
             "z": -1.8
           },
           "rotation": [
@@ -3644,8 +3800,8 @@
           "type": "pylon",
           "pylonHeight": 0.08,
           "offset": {
-            "x": 5.65,
-            "y": -0.15,
+            "x": 4.85,
+            "y": -0.55,
             "z": -1.8
           },
           "rotation": [
@@ -3660,9 +3816,9 @@
           "type": "pylon",
           "pylonHeight": 0.14,
           "offset": {
-            "x": -2.65,
-            "y": -0.22,
-            "z": -0.9
+            "x": -2.68,
+            "y": -0.65,
+            "z": -0.6
           },
           "rotation": [
             0,
@@ -3676,9 +3832,9 @@
           "type": "pylon",
           "pylonHeight": 0.14,
           "offset": {
-            "x": 2.65,
-            "y": -0.22,
-            "z": -0.9
+            "x": 2.68,
+            "y": -0.65,
+            "z": -0.6
           },
           "rotation": [
             0,
@@ -3693,8 +3849,8 @@
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.58,
-            "z": 0.2
+            "y": -0.85,
+            "z": 0.4
           },
           "rotation": [
             0,
@@ -3762,9 +3918,9 @@
         0
       ],
       "modelOffset": [
-        -0.013,
+        0.559,
         -7.033,
-        -0.559
+        -0.013
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -4207,9 +4363,9 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": -4.8,
-            "y": 0.01,
-            "z": -1.35
+            "x": -4.75,
+            "y": 0,
+            "z": -0.5
           },
           "rotation": [
             0,
@@ -4223,9 +4379,9 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": 4.8,
-            "y": 0.01,
-            "z": -1.35
+            "x": 4.75,
+            "y": 0,
+            "z": -0.5
           },
           "rotation": [
             0,
@@ -4239,9 +4395,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -1.85,
-            "y": -0.36,
-            "z": -0.8
+            "x": -2.4,
+            "y": -0.2,
+            "z": 0
           },
           "rotation": [
             0,
@@ -4255,9 +4411,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 1.85,
-            "y": -0.36,
-            "z": -0.8
+            "x": 2.4,
+            "y": -0.2,
+            "z": 0
           },
           "rotation": [
             0,
@@ -4272,8 +4428,8 @@
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.96,
-            "z": 0.2
+            "y": -0.5,
+            "z": 0.5
           },
           "rotation": [
             0,
@@ -4341,9 +4497,9 @@
         0
       ],
       "modelOffset": [
-        -0.003,
+        0.003,
         -10.828,
-        -0.806
+        0.806
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -4787,7 +4943,7 @@
           "pylonHeight": 0.05,
           "offset": {
             "x": -6.15,
-            "y": 0.1,
+            "y": -0.15,
             "z": -1.85
           },
           "rotation": [
@@ -4803,7 +4959,7 @@
           "pylonHeight": 0.05,
           "offset": {
             "x": 6.15,
-            "y": 0.1,
+            "y": -0.15,
             "z": -1.85
           },
           "rotation": [
@@ -4819,7 +4975,7 @@
           "pylonHeight": 0.12,
           "offset": {
             "x": -2.45,
-            "y": -0.18,
+            "y": -0.55,
             "z": -0.95
           },
           "rotation": [
@@ -4835,7 +4991,7 @@
           "pylonHeight": 0.12,
           "offset": {
             "x": 2.45,
-            "y": -0.18,
+            "y": -0.55,
             "z": -0.95
           },
           "rotation": [
@@ -4851,7 +5007,7 @@
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.52,
+            "y": -0.75,
             "z": 0.2
           },
           "rotation": [
@@ -4920,9 +5076,9 @@
         0
       ],
       "modelOffset": [
-        0.008,
+        -3.178,
         -5.516,
-        3.178
+        0.008
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -5499,9 +5655,9 @@
         0
       ],
       "modelOffset": [
-        -0.001,
+        -4.82,
         -6.796,
-        4.82
+        -0.001
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -6078,9 +6234,9 @@
         0
       ],
       "modelOffset": [
-        -2.967,
+        -0.004,
         -4.719,
-        -2.9596578237989455
+        -2.967
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -6678,7 +6834,7 @@
       "modelOffset": [
         0,
         -2.772,
-        -3.052
+        3.052
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.85,
@@ -7255,8 +7411,8 @@
           "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.4504000000000001,
-            "z": 2.926
+            "y": -1.55,
+            "z": 2.5
           },
           "rotation": [
             0,
@@ -7271,7 +7427,7 @@
           "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.5539999999999998,
+            "y": -1.55,
             "z": 0
           },
           "rotation": [
@@ -7287,8 +7443,8 @@
           "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.4504000000000001,
-            "z": -2.926
+            "y": -1.55,
+            "z": -2.5
           },
           "rotation": [
             0,
@@ -7390,9 +7546,9 @@
         0
       ],
       "modelOffset": [
-        0,
+        0.364,
         0.444,
-        -0.364
+        0
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.85,
@@ -7601,9 +7757,9 @@
         0
       ],
       "modelOffset": [
-        -0.002,
+        2.424,
         -5.488,
-        -2.424
+        -0.002
       ],
       "hardpoints": [
         {
@@ -7663,22 +7819,6 @@
             "x": -0.65,
             "y": 3.06,
             "z": -3.5
-          },
-          "rotation": [
-            -0.65,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_sam_box",
-          "name": "M901 Launching Station Canisters",
-          "type": "launcher",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 3.06,
-            "z": -2.5
           },
           "rotation": [
             -0.65,
@@ -7896,38 +8036,6 @@
             "x": -0.45,
             "y": 3.04,
             "z": 0.1
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 2.304,
-            "z": 3.952
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 2.368,
-            "z": 1.52
           },
           "rotation": [
             0,
@@ -8365,38 +8473,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 2.088,
-            "z": 3.9000000000000004
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 2.146,
-            "z": 1.5
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "loadout": [
@@ -8440,9 +8516,9 @@
         0
       ],
       "modelOffset": [
-        -0.034,
+        0.034,
         -83.734,
-        -0.019
+        0.019
       ],
       "cameraConfig": {
         "chaseDistance": 13,
@@ -8823,38 +8899,6 @@
             "x": -0.45,
             "y": 2.356,
             "z": 0.1
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 1.7855999999999999,
-            "z": 3.8480000000000003
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 1.8352,
-            "z": 1.4800000000000002
           },
           "rotation": [
             0,
@@ -9336,54 +9380,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "launchPoints": [
@@ -9515,7 +9511,7 @@
       ],
       "modelOffset": [
         0.026,
-        -0.034,
+        -0.174,
         0
       ],
       "cameraConfig": {
@@ -10026,7 +10022,7 @@
           "offset": {
             "x": 0,
             "y": 6.5,
-            "z": 48.65
+            "z": 55
           },
           "rotation": [
             0,
@@ -10040,9 +10036,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 2.8,
+            "x": 1.5,
             "y": 5.8,
-            "z": 30.580000000000002
+            "z": 45
           },
           "rotation": [
             -1.5707963267948966,
@@ -10056,9 +10052,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -2.8,
+            "x": -1.5,
             "y": 5.8,
-            "z": 30.580000000000002
+            "z": 45
           },
           "rotation": [
             -1.5707963267948966,
@@ -10072,9 +10068,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -6.346,
+            "x": -5.5,
             "y": 7.2,
-            "z": -6.95
+            "z": 0
           },
           "rotation": [
             -0.45,
@@ -10088,9 +10084,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 6.346,
+            "x": 5.5,
             "y": 7.2,
-            "z": -6.95
+            "z": 0
           },
           "rotation": [
             -0.45,
@@ -10106,58 +10102,10 @@
           "offset": {
             "x": 0,
             "y": 5.2,
-            "z": -38.92
-          },
-          "rotation": [
-            -1.5707963267948966,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
             "z": -45
           },
           "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
+            -1.5707963267948966,
             0,
             0
           ]
@@ -10291,9 +10239,9 @@
         0
       ],
       "modelOffset": [
-        0.022,
-        -0.26,
-        -0.277
+        0.277,
+        -0.6,
+        0.022
       ],
       "cameraConfig": {
         "chaseDistance": 146,
@@ -10890,54 +10838,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "launchPoints": [
@@ -11069,7 +10969,7 @@
       ],
       "modelOffset": [
         0.002,
-        -2.891,
+        -13.184,
         5.323
       ],
       "cameraConfig": {
@@ -11580,7 +11480,7 @@
           "offset": {
             "x": 0,
             "y": 6.5,
-            "z": 116.47999999999999
+            "z": 145
           },
           "rotation": [
             0,
@@ -11594,9 +11494,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 2.8,
+            "x": 4,
             "y": 5.8,
-            "z": 73.21600000000001
+            "z": 120
           },
           "rotation": [
             -1.5707963267948966,
@@ -11610,9 +11510,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -2.8,
+            "x": -4,
             "y": 5.8,
-            "z": 73.21600000000001
+            "z": 120
           },
           "rotation": [
             -1.5707963267948966,
@@ -11626,9 +11526,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -29.183999999999997,
+            "x": -29,
             "y": 7.2,
-            "z": -16.64
+            "z": -20
           },
           "rotation": [
             -0.45,
@@ -11642,9 +11542,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 29.183999999999997,
+            "x": 29,
             "y": 7.2,
-            "z": -16.64
+            "z": -20
           },
           "rotation": [
             -0.45,
@@ -11660,58 +11560,10 @@
           "offset": {
             "x": 0,
             "y": 5.2,
-            "z": -93.18400000000001
+            "z": -120
           },
           "rotation": [
             -1.5707963267948966,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
             0,
             0
           ]
@@ -11845,9 +11697,9 @@
         0
       ],
       "modelOffset": [
-        469.103,
-        -124.584,
-        6361.251
+        -6361.251,
+        -1002.114,
+        469.103
       ],
       "cameraConfig": {
         "chaseDistance": 349.4,
@@ -12467,54 +12319,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_wing_l_in",
-          "name": "Left Inboard Pylon (Station 3)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -2.8,
-            "y": -0.25,
-            "z": 0.2
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_wing_r_in",
-          "name": "Right Inboard Pylon (Station 4)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 2.8,
-            "y": -0.25,
-            "z": 0.2
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_fuselage_c",
-          "name": "Tandem Internal Weapon Bays",
-          "type": "bay",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": -0.35,
-            "z": 0
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "loadout": [
@@ -12576,9 +12380,9 @@
         0
       ],
       "modelOffset": [
-        -0.013,
+        -10.989,
         1.345,
-        -0.034852495000242456
+        -0.013
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -13147,9 +12951,9 @@
         0
       ],
       "modelOffset": [
-        0.024,
+        -28.732,
         -6.427,
-        0.004872712728726469
+        0.024
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -14285,9 +14089,9 @@
         0
       ],
       "modelOffset": [
-        -0.014,
+        -33.979,
         -4.438,
-        0.0018423022259455024
+        -0.014
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -14720,9 +14524,9 @@
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
-            "x": -6.426200000000001,
-            "y": -0.09640000000000001,
-            "z": -2.004
+            "x": -3.8,
+            "y": -0.35,
+            "z": -1.2
           },
           "rotation": [
             0,
@@ -14736,9 +14540,9 @@
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
-            "x": 6.426200000000001,
-            "y": -0.09640000000000001,
-            "z": -2.004
+            "x": 3.8,
+            "y": -0.35,
+            "z": -1.2
           },
           "rotation": [
             0,
@@ -14752,9 +14556,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -3.0734000000000004,
-            "y": -0.24100000000000002,
-            "z": -1.002
+            "x": -1.85,
+            "y": -0.4,
+            "z": -0.4
           },
           "rotation": [
             0,
@@ -14768,9 +14572,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 3.0734000000000004,
-            "y": -0.24100000000000002,
-            "z": -1.002
+            "x": 1.85,
+            "y": -0.4,
+            "z": -0.4
           },
           "rotation": [
             0,
@@ -15423,9 +15227,9 @@
         0
       ],
       "modelOffset": [
-        0.001,
+        -5.378,
         -5.956,
-        -5.378
+        -0.001
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.7,
@@ -15862,22 +15666,6 @@
             "x": 0,
             "y": -1.45,
             "z": -6.5
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_bay_mid",
-          "name": "Internal Rotary Launcher Bay",
-          "type": "bay",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": -0.4,
-            "z": 0
           },
           "rotation": [
             0,
@@ -16684,9 +16472,9 @@
         0
       ],
       "modelOffset": [
-        0.529,
+        0,
         -2.002,
-        0
+        0.529
       ],
       "cameraConfig": {
         "fighterScreenWidthRatio": 0.85,
@@ -16961,22 +16749,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_sam_tubes",
-          "name": "5P85TE2 4-Tube Transporter Erector Launcher",
-          "type": "launcher",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 3.2,
-            "z": -3.8
-          },
-          "rotation": [
-            -0.65,
-            0,
-            0
-          ]
         }
       ],
       "loadout": [
@@ -17188,38 +16960,6 @@
             "x": -0.45,
             "y": 2.565,
             "z": 0.1
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 1.944,
-            "z": 3.5100000000000002
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 1.998,
-            "z": 1.35
           },
           "rotation": [
             0,
@@ -17657,38 +17397,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 1.9008,
-            "z": 3.5100000000000002
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 1.9536,
-            "z": 1.35
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "loadout": [
@@ -17732,9 +17440,9 @@
         0
       ],
       "modelOffset": [
-        -0.013,
+        0.013,
         -29.732,
-        4.512
+        -4.512
       ],
       "cameraConfig": {
         "chaseDistance": 13,
@@ -18114,38 +17822,6 @@
             "x": -0.45,
             "y": 2.5745,
             "z": 0.1
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 1.9511999999999998,
-            "z": 3.5100000000000002
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 2.0054,
-            "z": 1.35
           },
           "rotation": [
             0,
@@ -18627,54 +18303,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "launchPoints": [
@@ -18806,7 +18434,7 @@
       ],
       "modelOffset": [
         0,
-        -0.009,
+        -0.022,
         0.152
       ],
       "cameraConfig": {
@@ -19319,7 +18947,7 @@
           "offset": {
             "x": 0,
             "y": 6.5,
-            "z": 54.599999999999994
+            "z": 45
           },
           "rotation": [
             0,
@@ -19403,54 +19031,6 @@
           },
           "rotation": [
             -1.5707963267948966,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
             0,
             0
           ]
@@ -19585,8 +19165,8 @@
       ],
       "modelOffset": [
         0,
-        -0.053,
-        -0.152
+        -0.132,
+        0.152
       ],
       "cameraConfig": {
         "chaseDistance": 163.8,
@@ -20185,54 +19765,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "launchPoints": [
@@ -20364,7 +19896,7 @@
       ],
       "modelOffset": [
         0.007,
-        -0.357,
+        -0.667,
         -0.035
       ],
       "cameraConfig": {
@@ -20877,7 +20409,7 @@
           "offset": {
             "x": 0,
             "y": 6.5,
-            "z": 91.52499999999999
+            "z": 110
           },
           "rotation": [
             0,
@@ -20893,7 +20425,7 @@
           "offset": {
             "x": 2.8,
             "y": 5.8,
-            "z": 57.53
+            "z": 85
           },
           "rotation": [
             -1.5707963267948966,
@@ -20909,7 +20441,7 @@
           "offset": {
             "x": -2.8,
             "y": 5.8,
-            "z": 57.53
+            "z": 85
           },
           "rotation": [
             -1.5707963267948966,
@@ -20923,9 +20455,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -24.472,
+            "x": -24,
             "y": 7.2,
-            "z": -13.075000000000001
+            "z": 10
           },
           "rotation": [
             -0.45,
@@ -20939,9 +20471,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 24.472,
+            "x": 24,
             "y": 7.2,
-            "z": -13.075000000000001
+            "z": 10
           },
           "rotation": [
             -0.45,
@@ -20957,58 +20489,10 @@
           "offset": {
             "x": 0,
             "y": 5.2,
-            "z": -73.22000000000001
+            "z": -85
           },
           "rotation": [
             -1.5707963267948966,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
             0,
             0
           ]
@@ -21142,9 +20626,9 @@
         0
       ],
       "modelOffset": [
-        -9675.304,
-        -3394.611,
-        -679.942
+        9675.304,
+        -8438.534,
+        679.942
       ],
       "cameraConfig": {
         "chaseDistance": 274.6,
@@ -21699,38 +21183,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 1.7568,
-            "z": 5.096000000000001
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 1.8055999999999999,
-            "z": 1.9600000000000002
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "loadout": [
@@ -22152,38 +21604,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 1.9008,
-            "z": 3.6140000000000003
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 1.9536,
-            "z": 1.3900000000000001
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "loadout": [
@@ -22595,38 +22015,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 1.7999999999999998,
-            "z": 5.044
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 1.85,
-            "z": 1.94
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "loadout": [
@@ -22653,8 +22041,8 @@
         1.5707963267948966
       ],
       "modelOffset": [
-        0.817,
         -0.012,
+        -0.817,
         -0.749
       ],
       "cameraConfig": {
@@ -23637,54 +23025,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "launchPoints": [
@@ -24582,38 +23922,6 @@
             0,
             0
           ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 1.5984,
-            "z": 4.94
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 1.6428,
-            "z": 1.9000000000000001
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
         }
       ],
       "loadout": [
@@ -25029,38 +24337,6 @@
             "x": -0.45,
             "y": 3.135,
             "z": 0.1
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_main_gun",
-          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 2.376,
-            "z": 5.6160000000000005
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_coax_mg",
-          "name": "7.62mm Coaxial Machine Gun Port",
-          "type": "gun",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.22,
-            "y": 2.4419999999999997,
-            "z": 2.16
           },
           "rotation": [
             0,
@@ -25524,54 +24800,6 @@
           },
           "rotation": [
             -1.5707963267948966,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
             0,
             0
           ]
@@ -26276,54 +25504,6 @@
           },
           "rotation": [
             -1.5707963267948966,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_fwd",
-          "name": "Main Battery Forward Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": 45
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_turret_aft",
-          "name": "Main Battery Aft Turret",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 12,
-            "z": -45
-          },
-          "rotation": [
-            0,
-            3.141592653589793,
-            0
-          ]
-        },
-        {
-          "id": "hp_aa_mid",
-          "name": "40mm AA Gun Battery",
-          "type": "turret",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0,
-            "y": 14,
-            "z": 0
-          },
-          "rotation": [
-            0,
             0,
             0
           ]

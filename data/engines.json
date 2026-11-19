@@ -33,7 +33,7 @@
           "name": "Side Chassis Exhaust Pipe",
           "position": {
             "x": 1.302,
-            "y": 1.064,
+            "y": -0.9253205822787541,
             "z": -3.375
           },
           "radius": 0.18,
@@ -63,7 +63,7 @@
           "name": "Left Nacelle Inner",
           "position": {
             "x": -2.45,
-            "y": -0.8,
+            "y": 0.7615832789994794,
             "z": -10.8
           },
           "radius": 0.52,
@@ -79,7 +79,7 @@
           "name": "Left Nacelle Outer",
           "position": {
             "x": -3.55,
-            "y": -0.8,
+            "y": 0.7615832789994794,
             "z": -10.8
           },
           "radius": 0.52,
@@ -95,7 +95,7 @@
           "name": "Right Nacelle Inner",
           "position": {
             "x": 2.45,
-            "y": -0.8,
+            "y": 0.7615832789994794,
             "z": -10.8
           },
           "radius": 0.52,
@@ -111,7 +111,7 @@
           "name": "Right Nacelle Outer",
           "position": {
             "x": 3.55,
-            "y": -0.8,
+            "y": 0.7615832789994794,
             "z": -10.8
           },
           "radius": 0.52,
@@ -141,7 +141,7 @@
           "name": "Left Engine Nozzle",
           "position": {
             "x": -1.15,
-            "y": 0.65,
+            "y": -0.7874168857914438,
             "z": -13.2
           },
           "radius": 0.5,
@@ -157,7 +157,7 @@
           "name": "Right Engine Nozzle",
           "position": {
             "x": 1.15,
-            "y": 0.65,
+            "y": -0.7874168857914438,
             "z": -13.2
           },
           "radius": 0.5,
@@ -187,7 +187,7 @@
           "name": "Inboard Left Nacelle Exhaust",
           "position": {
             "x": -7.2,
-            "y": 0.4,
+            "y": -0.8156817100523861,
             "z": -3.1
           },
           "radius": 0.35,
@@ -203,7 +203,7 @@
           "name": "Outboard Left Nacelle Exhaust",
           "position": {
             "x": -13.8,
-            "y": 0.6,
+            "y": -0.8156817100523861,
             "z": -6.4
           },
           "radius": 0.35,
@@ -219,7 +219,7 @@
           "name": "Inboard Right Nacelle Exhaust",
           "position": {
             "x": 7.2,
-            "y": 0.4,
+            "y": -0.8156817100523861,
             "z": -3.1
           },
           "radius": 0.35,
@@ -235,7 +235,7 @@
           "name": "Outboard Right Nacelle Exhaust",
           "position": {
             "x": 13.8,
-            "y": 0.6,
+            "y": -0.8156817100523861,
             "z": -6.4
           },
           "radius": 0.35,
@@ -265,7 +265,7 @@
           "name": "Centerline Nozzle",
           "position": {
             "x": 0,
-            "y": 0.05,
+            "y": 0.6382586182807573,
             "z": -6.9
           },
           "radius": 0.42,
@@ -295,7 +295,7 @@
           "name": "Centerline Nozzle",
           "position": {
             "x": 0,
-            "y": 0.08,
+            "y": -0.3250015889103939,
             "z": -7.8
           },
           "radius": 0.48,
@@ -325,8 +325,8 @@
           "name": "Left Engine Nozzle",
           "position": {
             "x": -1.05,
-            "y": 0,
-            "z": -7.95
+            "y": 0.5957798039747783,
+            "z": -8.123126941702077
           },
           "radius": 0.42,
           "direction": [
@@ -341,8 +341,8 @@
           "name": "Right Engine Nozzle",
           "position": {
             "x": 1.05,
-            "y": 0,
-            "z": -7.95
+            "y": 0.5957798039747783,
+            "z": -8.123126941702077
           },
           "radius": 0.42,
           "direction": [
@@ -371,7 +371,7 @@
           "name": "Left Engine Nozzle",
           "position": {
             "x": -1.25,
-            "y": -0.02,
+            "y": -3.203024867761231,
             "z": -10.35
           },
           "radius": 0.45,
@@ -387,7 +387,7 @@
           "name": "Right Engine Nozzle",
           "position": {
             "x": 1.25,
-            "y": -0.02,
+            "y": -3.203024867761231,
             "z": -10.35
           },
           "radius": 0.45,
@@ -417,8 +417,8 @@
           "name": "Left TVC Engine Nozzle",
           "position": {
             "x": -1.25,
-            "y": -0.02,
-            "z": -10.4
+            "y": -0.78,
+            "z": -7.2
           },
           "radius": 0.46,
           "direction": [
@@ -433,8 +433,8 @@
           "name": "Right TVC Engine Nozzle",
           "position": {
             "x": 1.25,
-            "y": -0.02,
-            "z": -10.4
+            "y": -0.78,
+            "z": -7.2
           },
           "radius": 0.46,
           "direction": [
@@ -463,8 +463,8 @@
           "name": "Left 3D TVC Nozzle",
           "position": {
             "x": -1.35,
-            "y": -0.05,
-            "z": -9.45
+            "y": 0.07,
+            "z": -8.2
           },
           "radius": 0.46,
           "direction": [
@@ -479,8 +479,8 @@
           "name": "Right 3D TVC Nozzle",
           "position": {
             "x": 1.35,
-            "y": -0.05,
-            "z": -9.45
+            "y": 0.07,
+            "z": -8.2
           },
           "radius": 0.46,
           "direction": [
@@ -509,7 +509,7 @@
           "name": "Forward Funnel Stack",
           "position": {
             "x": 0,
-            "y": 57,
+            "y": -16.552849113673933,
             "z": 20.92
           },
           "radius": 1.2,
@@ -525,7 +525,7 @@
           "name": "Aft Funnel Stack",
           "position": {
             "x": 0,
-            "y": 55.2,
+            "y": -16.552849113673933,
             "z": -31.38
           },
           "radius": 1.2,
@@ -555,7 +555,7 @@
           "name": "Forward Funnel Stack",
           "position": {
             "x": 0,
-            "y": 56.05,
+            "y": -23.454255441120836,
             "z": 20.16
           },
           "radius": 1.2,
@@ -571,7 +571,7 @@
           "name": "Aft Funnel Stack",
           "position": {
             "x": 0,
-            "y": 54.28,
+            "y": -23.454255441120836,
             "z": -30.24
           },
           "radius": 1.2,
@@ -601,7 +601,7 @@
           "name": "Forward Funnel Stack",
           "position": {
             "x": 0,
-            "y": 39.9,
+            "y": -8.81907437960505,
             "z": 12.48
           },
           "radius": 1.2,
@@ -617,7 +617,7 @@
           "name": "Aft Funnel Stack",
           "position": {
             "x": 0,
-            "y": 38.64,
+            "y": -8.81907437960505,
             "z": -18.72
           },
           "radius": 1.2,
@@ -647,7 +647,7 @@
           "name": "Forward Funnel Stack",
           "position": {
             "x": 0,
-            "y": 23.75,
+            "y": -9.858900759566044,
             "z": 8.36
           },
           "radius": 1.2,
@@ -663,7 +663,7 @@
           "name": "Aft Funnel Stack",
           "position": {
             "x": 0,
-            "y": 23,
+            "y": -9.858900759566044,
             "z": -12.54
           },
           "radius": 1.2,
@@ -693,7 +693,7 @@
           "name": "Rear Hull Exhaust Louver",
           "position": {
             "x": 0,
-            "y": 1.215,
+            "y": -0.6670817183165696,
             "z": -3.2399999999999998
           },
           "radius": 0.28,
@@ -723,7 +723,7 @@
           "name": "Rear Hull Exhaust Louver",
           "position": {
             "x": 0,
-            "y": 1.1880000000000002,
+            "y": -0.46911958549223826,
             "z": -3.2399999999999998
           },
           "radius": 0.28,
@@ -753,7 +753,7 @@
           "name": "Rear Hull Exhaust Louver",
           "position": {
             "x": 0,
-            "y": 1.2195,
+            "y": -0.5037577128413823,
             "z": -3.2399999999999998
           },
           "radius": 0.28,
@@ -783,7 +783,7 @@
           "name": "Side Chassis Exhaust Pipe",
           "position": {
             "x": 1.176,
-            "y": 1.0080000000000002,
+            "y": -0.7382659343173983,
             "z": -2.5
           },
           "radius": 0.18,
@@ -813,7 +813,7 @@
           "name": "Outer Left Pod Outboard",
           "position": {
             "x": -18.65,
-            "y": -1.85,
+            "y": -1.4733797375640154,
             "z": -6.8
           },
           "radius": 0.42,
@@ -829,7 +829,7 @@
           "name": "Outer Left Pod Inboard",
           "position": {
             "x": -17.85,
-            "y": -1.85,
+            "y": -1.4733797375640154,
             "z": -6.8
           },
           "radius": 0.42,
@@ -845,7 +845,7 @@
           "name": "Inner Left Pod Outboard",
           "position": {
             "x": -10.95,
-            "y": -2.1,
+            "y": -1.4733797375640154,
             "z": -4.2
           },
           "radius": 0.42,
@@ -861,7 +861,7 @@
           "name": "Inner Left Pod Inboard",
           "position": {
             "x": -10.15,
-            "y": -2.1,
+            "y": -1.4733797375640154,
             "z": -4.2
           },
           "radius": 0.42,
@@ -877,7 +877,7 @@
           "name": "Inner Right Pod Inboard",
           "position": {
             "x": 10.15,
-            "y": -2.1,
+            "y": -1.4733797375640154,
             "z": -4.2
           },
           "radius": 0.42,
@@ -893,7 +893,7 @@
           "name": "Inner Right Pod Outboard",
           "position": {
             "x": 10.95,
-            "y": -2.1,
+            "y": -1.4733797375640154,
             "z": -4.2
           },
           "radius": 0.42,
@@ -909,7 +909,7 @@
           "name": "Outer Right Pod Inboard",
           "position": {
             "x": 17.85,
-            "y": -1.85,
+            "y": -1.4733797375640154,
             "z": -6.8
           },
           "radius": 0.42,
@@ -925,7 +925,7 @@
           "name": "Outer Right Pod Outboard",
           "position": {
             "x": 18.65,
-            "y": -1.85,
+            "y": -1.4733797375640154,
             "z": -6.8
           },
           "radius": 0.42,
@@ -955,7 +955,7 @@
           "name": "Left Nacelle Inner",
           "position": {
             "x": -2.15,
-            "y": -0.65,
+            "y": 0.6782633344548316,
             "z": -7.5
           },
           "radius": 0.45,
@@ -971,7 +971,7 @@
           "name": "Left Nacelle Outer",
           "position": {
             "x": -3.05,
-            "y": -0.65,
+            "y": 0.6782633344548316,
             "z": -7.5
           },
           "radius": 0.45,
@@ -987,7 +987,7 @@
           "name": "Right Nacelle Inner",
           "position": {
             "x": 2.15,
-            "y": -0.65,
+            "y": 0.6782633344548316,
             "z": -7.5
           },
           "radius": 0.45,
@@ -1003,7 +1003,7 @@
           "name": "Right Nacelle Outer",
           "position": {
             "x": 3.05,
-            "y": -0.65,
+            "y": 0.6782633344548316,
             "z": -7.5
           },
           "radius": 0.45,
@@ -1033,8 +1033,8 @@
           "name": "Left Outer Buried Stealth Exhaust",
           "position": {
             "x": -4.35,
-            "y": 0.72,
-            "z": -4.1
+            "y": 1.15,
+            "z": -9.2
           },
           "radius": 0.35,
           "width": 1.2,
@@ -1051,8 +1051,8 @@
           "name": "Left Inner Buried Stealth Exhaust",
           "position": {
             "x": -2.95,
-            "y": 0.72,
-            "z": -4.1
+            "y": 1.15,
+            "z": -9.2
           },
           "radius": 0.35,
           "width": 1.2,
@@ -1069,8 +1069,8 @@
           "name": "Right Inner Buried Stealth Exhaust",
           "position": {
             "x": 2.95,
-            "y": 0.72,
-            "z": -4.1
+            "y": 1.15,
+            "z": -9.2
           },
           "radius": 0.35,
           "width": 1.2,
@@ -1087,8 +1087,8 @@
           "name": "Right Outer Buried Stealth Exhaust",
           "position": {
             "x": 4.35,
-            "y": 0.72,
-            "z": -4.1
+            "y": 1.15,
+            "z": -9.2
           },
           "radius": 0.35,
           "width": 1.2,
@@ -1119,8 +1119,8 @@
           "name": "Left Engine Nozzle",
           "position": {
             "x": -0.85,
-            "y": -0.15,
-            "z": -8.6
+            "y": 0.38676577021174124,
+            "z": -8.971215383885863
           },
           "radius": 0.42,
           "direction": [
@@ -1135,8 +1135,8 @@
           "name": "Right Engine Nozzle",
           "position": {
             "x": 0.85,
-            "y": -0.15,
-            "z": -8.6
+            "y": 0.38676577021174124,
+            "z": -8.971215383885863
           },
           "radius": 0.42,
           "direction": [
@@ -1165,8 +1165,8 @@
           "name": "Left Engine Nozzle",
           "position": {
             "x": -0.52,
-            "y": 0.02,
-            "z": -6.75
+            "y": -0.6224855069296079,
+            "z": -5.602208175426399
           },
           "radius": 0.32,
           "direction": [
@@ -1181,8 +1181,8 @@
           "name": "Right Engine Nozzle",
           "position": {
             "x": 0.52,
-            "y": 0.02,
-            "z": -6.75
+            "y": -0.6224855069296079,
+            "z": -5.602208175426399
           },
           "radius": 0.32,
           "direction": [
@@ -1211,8 +1211,8 @@
           "name": "Left Engine Nozzle",
           "position": {
             "x": -0.92,
-            "y": 0.05,
-            "z": -9.65
+            "y": 0.11,
+            "z": -8.95
           },
           "radius": 0.44,
           "direction": [
@@ -1227,8 +1227,8 @@
           "name": "Right Engine Nozzle",
           "position": {
             "x": 0.92,
-            "y": 0.05,
-            "z": -9.65
+            "y": 0.11,
+            "z": -8.95
           },
           "radius": 0.44,
           "direction": [
@@ -1258,7 +1258,7 @@
           "position": {
             "x": 0,
             "y": 0.05,
-            "z": -7.1
+            "z": -7.45
           },
           "radius": 0.45,
           "direction": [
@@ -1287,8 +1287,8 @@
           "name": "Left Engine Nozzle",
           "position": {
             "x": -0.65,
-            "y": 0.05,
-            "z": -8.84
+            "y": 0.08,
+            "z": -8.05
           },
           "radius": 0.4,
           "direction": [
@@ -1303,8 +1303,8 @@
           "name": "Right Engine Nozzle",
           "position": {
             "x": 0.65,
-            "y": 0.05,
-            "z": -8.84
+            "y": 0.08,
+            "z": -8.05
           },
           "radius": 0.4,
           "direction": [
@@ -1333,7 +1333,7 @@
           "name": "Left 2D Stealth Vectoring Nozzle",
           "position": {
             "x": -1.15,
-            "y": 0.08,
+            "y": -0.39,
             "z": -8.85
           },
           "radius": 0.44,
@@ -1351,7 +1351,7 @@
           "name": "Right 2D Stealth Vectoring Nozzle",
           "position": {
             "x": 1.15,
-            "y": 0.08,
+            "y": -0.39,
             "z": -8.85
           },
           "radius": 0.44,
@@ -1383,7 +1383,7 @@
           "name": "Main Vectoring Nozzle",
           "position": {
             "x": 0,
-            "y": 0.15,
+            "y": -0.03367376876698359,
             "z": -7.45
           },
           "radius": 0.48,
@@ -1413,7 +1413,7 @@
           "name": "Forward Funnel Stack",
           "position": {
             "x": 0,
-            "y": 69.35,
+            "y": -13.514809928016682,
             "z": 26.624000000000002
           },
           "radius": 1.2,
@@ -1429,7 +1429,7 @@
           "name": "Aft Funnel Stack",
           "position": {
             "x": 0,
-            "y": 67.16,
+            "y": -13.514809928016682,
             "z": -39.936
           },
           "radius": 1.2,
@@ -1459,7 +1459,7 @@
           "name": "Forward Funnel Stack",
           "position": {
             "x": 0,
-            "y": 33.25,
+            "y": -4.017526998200509,
             "z": 11.120000000000001
           },
           "radius": 1.2,
@@ -1475,7 +1475,7 @@
           "name": "Aft Funnel Stack",
           "position": {
             "x": 0,
-            "y": 32.2,
+            "y": -4.017526998200509,
             "z": -16.68
           },
           "radius": 1.2,
@@ -1505,7 +1505,7 @@
           "name": "Forward Funnel Stack",
           "position": {
             "x": 0,
-            "y": 53.199999999999996,
+            "y": -19.764513974308297,
             "z": 20.56
           },
           "radius": 1.2,
@@ -1521,7 +1521,7 @@
           "name": "Aft Funnel Stack",
           "position": {
             "x": 0,
-            "y": 51.52,
+            "y": -19.764513974308297,
             "z": -30.84
           },
           "radius": 1.2,
@@ -1551,7 +1551,7 @@
           "name": "Forward Funnel Stack",
           "position": {
             "x": 0,
-            "y": 33.25,
+            "y": -9.435497870368643,
             "z": 10.72
           },
           "radius": 1.2,
@@ -1567,7 +1567,7 @@
           "name": "Aft Funnel Stack",
           "position": {
             "x": 0,
-            "y": 32.2,
+            "y": -9.435497870368643,
             "z": -16.08
           },
           "radius": 1.2,
@@ -1597,7 +1597,7 @@
           "name": "Rear Hull Exhaust Louver",
           "position": {
             "x": 0,
-            "y": 1.305,
+            "y": -0.8258493040351088,
             "z": -3.5999999999999996
           },
           "radius": 0.28,
@@ -1627,7 +1627,7 @@
           "name": "Rear Hull Exhaust Louver",
           "position": {
             "x": 0,
-            "y": 1.116,
+            "y": -1.022867335339713,
             "z": -3.552
           },
           "radius": 0.28,
@@ -1657,7 +1657,7 @@
           "name": "Rear Hull Exhaust Louver",
           "position": {
             "x": 0,
-            "y": 1.4400000000000002,
+            "y": -1.1895717087376148,
             "z": -3.6479999999999997
           },
           "radius": 0.28,
@@ -1747,7 +1747,7 @@
           "name": "Rear Hull Exhaust Louver",
           "position": {
             "x": 0,
-            "y": 1.125,
+            "y": -0.8476047432959747,
             "z": -4.656
           },
           "radius": 0.28,

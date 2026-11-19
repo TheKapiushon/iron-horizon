@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { metersToLocal } from './modelConfig.js';
 
 /**
  * ModelAnimationManager
@@ -74,13 +75,28 @@ export class ModelAnimationManager {
       bayGroup.name = 'proceduralBayDoors';
       const scaleRef = (modelConfig.category === 'bomber' ? 2.8 : 1.0);
 
+      // Locate bay hardpoint position
+      const bayHp = (modelConfig.hardpoints || []).find(h =>
+        h.type === 'bay' || h.mountType === 'internal_bay' || (h.id && (h.id.includes('bay') || h.id.includes('fuselage')))
+      );
+      if (bayHp) {
+        const ox = (bayHp.localPosition ? bayHp.localPosition.x : (bayHp.offset ? bayHp.offset.x : 0));
+        const oy = (bayHp.localPosition ? bayHp.localPosition.y : (bayHp.offset ? bayHp.offset.y : 0));
+        const oz = (bayHp.localPosition ? bayHp.localPosition.z : (bayHp.offset ? bayHp.offset.z : 0));
+        bayGroup.position.set(
+          metersToLocal(ox, modelConfig.scale),
+          metersToLocal(oy, modelConfig.scale),
+          metersToLocal(oz, modelConfig.scale)
+        );
+      }
+
       const doorMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide });
       const cavityMat = new THREE.MeshBasicMaterial({ color: 0x070b10, side: THREE.DoubleSide });
 
       // Dark interior cavity indicator
       const cavity = new THREE.Mesh(new THREE.PlaneGeometry(0.7 * scaleRef, 2.0 * scaleRef), cavityMat);
       cavity.rotateX(-Math.PI * 0.5);
-      cavity.position.set(0, -0.22 * scaleRef, 0);
+      cavity.position.set(0, -0.05 * scaleRef, 0);
       bayGroup.add(cavity);
 
       // Left door (hinged along -X edge)
@@ -88,7 +104,7 @@ export class ModelAnimationManager {
       doorGeoL.rotateX(-Math.PI * 0.5);
       doorGeoL.translate(-0.175 * scaleRef, 0, 0);
       const doorL = new THREE.Mesh(doorGeoL, doorMat);
-      doorL.position.set(-0.175 * scaleRef, -0.23 * scaleRef, 0);
+      doorL.position.set(-0.175 * scaleRef, -0.06 * scaleRef, 0);
       bayGroup.add(doorL);
 
       // Right door (hinged along +X edge)
@@ -96,7 +112,7 @@ export class ModelAnimationManager {
       doorGeoR.rotateX(-Math.PI * 0.5);
       doorGeoR.translate(0.175 * scaleRef, 0, 0);
       const doorR = new THREE.Mesh(doorGeoR, doorMat);
-      doorR.position.set(0.175 * scaleRef, -0.23 * scaleRef, 0);
+      doorR.position.set(0.175 * scaleRef, -0.06 * scaleRef, 0);
       bayGroup.add(doorR);
 
       bayGroup.visible = false;
@@ -322,12 +338,15 @@ export class ModelAnimationManager {
     if (isAir) {
       const bay = anim.bombBay;
 
-      // Trigger bay opening on dropping air-to-ground ordnance
-      if (command && command.dropAirToGround) {
+      // Trigger bay opening on dropping air-to-ground ordnance or explicit door command/state
+      if ((command && (command.dropAirToGround || command.toggleBayDoors)) || (unit && (unit.bayDoorOpen || unit.isBayDoorsOpen || unit.bayDoorsManualOpen || (unit.bayDoorTimer && unit.bayDoorTimer > 0)))) {
         bay.timer = 1.4; // Keep open for 1.4 seconds
       }
 
-      if (bay.timer > 0) {
+      if (unit && unit.bayDoorOpen === true) {
+        bay.openFactor = 1.0;
+        bay.isOpen = true;
+      } else if (bay.timer > 0) {
         bay.timer -= dt;
         bay.openFactor = Math.min(1.0, bay.openFactor + dt * 3.5); // Fast open
         bay.isOpen = true;

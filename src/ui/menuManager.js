@@ -269,6 +269,7 @@ export class MenuManager {
             <div class="preview-interaction-overlay">
               <span class="orbit-badge" data-i18n="orbitInstructions">Drag: 360° Orbit • Wheel: Zoom • Auto-rotation active</span>
               <button id="btn-preview-toggle-afterburner" class="tactical-mini-btn" title="Toggle Afterburner Flame">🔥 Afterburner: OFF</button>
+              <button id="btn-preview-toggle-bay-doors" class="tactical-mini-btn" title="Toggle Internal Bay Doors">🚪 Bay Doors: CLOSED</button>
               <button id="btn-preview-reset-cam" class="tactical-mini-btn" title="Reset View">↺ Reset View</button>
             </div>
           </div>
@@ -932,6 +933,11 @@ export class MenuManager {
           btn.textContent = '🔥 Afterburner: OFF';
           btn.classList.remove('active');
         }
+        const bayBtn = this.wrapper.querySelector('#btn-preview-toggle-bay-doors');
+        if (bayBtn) {
+          bayBtn.textContent = '🚪 Bay Doors: CLOSED';
+          bayBtn.classList.remove('active');
+        }
       }
     });
 
@@ -944,6 +950,19 @@ export class MenuManager {
           const isActive = this.vehiclePreview.toggleAfterburner();
           abBtn.textContent = isActive ? '🔥 Afterburner: ON' : '🔥 Afterburner: OFF';
           abBtn.classList.toggle('active', isActive);
+        }
+      });
+    }
+
+    // Toggle Bay Doors Preview button
+    const bayBtn = this.wrapper.querySelector('#btn-preview-toggle-bay-doors');
+    if (bayBtn) {
+      bayBtn.addEventListener('click', () => {
+        soundManager.playClick();
+        if (this.vehiclePreview) {
+          const isOpen = this.vehiclePreview.toggleBayDoors();
+          bayBtn.textContent = isOpen ? '🚪 Bay Doors: OPEN' : '🚪 Bay Doors: CLOSED';
+          bayBtn.classList.toggle('active', isOpen);
         }
       });
     }
@@ -1259,6 +1278,11 @@ export class MenuManager {
         abBtn.textContent = '🔥 Afterburner: OFF';
         abBtn.classList.remove('active');
       }
+      const bayBtn = this.wrapper.querySelector('#btn-preview-toggle-bay-doors');
+      if (bayBtn) {
+        bayBtn.textContent = '🚪 Bay Doors: CLOSED';
+        bayBtn.classList.remove('active');
+      }
       this.vehiclePreview.resize();
       this.vehiclePreview.start();
     } else if (screenName === 'LOADOUT') {
@@ -1354,6 +1378,11 @@ export class MenuManager {
       if (abBtn) {
         abBtn.textContent = '🔥 Afterburner: OFF';
         abBtn.classList.remove('active');
+      }
+      const bayBtn = this.wrapper.querySelector('#btn-preview-toggle-bay-doors');
+      if (bayBtn) {
+        bayBtn.textContent = '🚪 Bay Doors: CLOSED';
+        bayBtn.classList.remove('active');
       }
         }
         this._renderVehicleSpecs(specsPanel);

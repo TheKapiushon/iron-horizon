@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createUnitMesh } from '../render/unitMesh.js';
 import { updateAfterburner } from '../render/modelLoader.js';
+import { ModelAnimationManager } from '../render/modelAnimationManager.js';
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 
 /**
@@ -70,6 +71,7 @@ export class VehiclePreview {
     this.previousMouse = { x: 0, y: 0 };
     this.autoRotate = true;
     this.afterburnerActive = false;
+    this.bayDoorsOpen = false;
 
     this._bindInteractions();
     this.resize();
@@ -246,8 +248,10 @@ export class VehiclePreview {
 
     // Engines idle with no afterburner by default
     this.afterburnerActive = false;
+    this.bayDoorsOpen = false;
     this._modelCentered = false;
     this.updateAfterburnerState();
+    this.updateBayDoorsState();
 
     this.render();
   }
@@ -274,6 +278,33 @@ export class VehiclePreview {
         updateAfterburner(ab, 0.0, false, 0.016);
       }
     });
+  }
+
+  toggleBayDoors() {
+    this.bayDoorsOpen = !this.bayDoorsOpen;
+    this.updateBayDoorsState();
+    return this.bayDoorsOpen;
+  }
+
+  isBayDoorsOpen() {
+    return this.bayDoorsOpen;
+  }
+
+  updateBayDoorsState() {
+    if (!this.currentMesh) return;
+    const modelMesh = this.currentMesh.getObjectByName('unitModelMesh');
+    if (modelMesh) {
+      ModelAnimationManager.update(modelMesh, {
+        bayDoorOpen: this.bayDoorsOpen,
+        bayDoorFactor: this.bayDoorsOpen ? 1.0 : 0.0,
+        speed: 0
+      }, 0.016);
+      modelMesh.traverse(node => {
+        if (node.userData && node.userData.isInternalBay) {
+          node.visible = this.bayDoorsOpen;
+        }
+      });
+    }
   }
 
   resize() {

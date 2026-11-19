@@ -468,9 +468,9 @@
           "id": "hp_wing_l_out",
           "name": "Station 1: Left Wing Outboard",
           "localPosition": {
-            "x": -6.426200000000001,
-            "y": -0.09640000000000001,
-            "z": -2.004
+            "x": -3.8,
+            "y": -0.35,
+            "z": -1.2
           },
           "localOrientation": [
             0,
@@ -489,9 +489,9 @@
           "id": "hp_wing_r_out",
           "name": "Station 9: Right Wing Outboard",
           "localPosition": {
-            "x": 6.426200000000001,
-            "y": -0.09640000000000001,
-            "z": -2.004
+            "x": 3.8,
+            "y": -0.35,
+            "z": -1.2
           },
           "localOrientation": [
             0,
@@ -510,9 +510,9 @@
           "id": "hp_wing_l_in",
           "name": "Station 3: Left Wing Inboard",
           "localPosition": {
-            "x": -3.0734000000000004,
-            "y": -0.24100000000000002,
-            "z": -1.002
+            "x": -1.85,
+            "y": -0.4,
+            "z": -0.4
           },
           "localOrientation": [
             0,
@@ -533,9 +533,9 @@
           "id": "hp_wing_r_in",
           "name": "Station 7: Right Wing Inboard",
           "localPosition": {
-            "x": 3.0734000000000004,
-            "y": -0.24100000000000002,
-            "z": -1.002
+            "x": 1.85,
+            "y": -0.4,
+            "z": -0.4
           },
           "localOrientation": [
             0,
@@ -1154,7 +1154,7 @@
           "localPosition": {
             "x": 0,
             "y": 6.5,
-            "z": 91.52499999999999
+            "z": 110
           },
           "localOrientation": [
             0,
@@ -1174,7 +1174,7 @@
           "localPosition": {
             "x": 2.8,
             "y": 5.8,
-            "z": 57.53
+            "z": 85
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -1195,7 +1195,7 @@
           "localPosition": {
             "x": -2.8,
             "y": 5.8,
-            "z": 57.53
+            "z": 85
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -1214,9 +1214,9 @@
           "id": "deck_launcher_port",
           "name": "Midships Angled ASM Canisters Port",
           "localPosition": {
-            "x": -24.472,
+            "x": -24,
             "y": 7.2,
-            "z": -13.075000000000001
+            "z": 10
           },
           "localOrientation": [
             -0.45,
@@ -1233,9 +1233,9 @@
           "id": "deck_launcher_stbd",
           "name": "Midships Angled ASM Canisters Starboard",
           "localPosition": {
-            "x": 24.472,
+            "x": 24,
             "y": 7.2,
-            "z": -13.075000000000001
+            "z": 10
           },
           "localOrientation": [
             -0.45,
@@ -1254,7 +1254,7 @@
           "localPosition": {
             "x": 0,
             "y": 5.2,
-            "z": -73.22000000000001
+            "z": -85
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -1410,7 +1410,7 @@
           "localPosition": {
             "x": 0,
             "y": 6.5,
-            "z": 54.599999999999994
+            "z": 45
           },
           "localOrientation": [
             0,
@@ -2146,8 +2146,8 @@
           "name": "Forward Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.4504000000000001,
-            "z": 2.926
+            "y": -1.55,
+            "z": 2.5
           },
           "localOrientation": [
             0,
@@ -2168,7 +2168,7 @@
           "name": "Mid Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.5539999999999998,
+            "y": -1.55,
             "z": 0
           },
           "localOrientation": [
@@ -2190,8 +2190,8 @@
           "name": "Aft Internal Bomb Bay",
           "localPosition": {
             "x": 0,
-            "y": -1.4504000000000001,
-            "z": -2.926
+            "y": -1.55,
+            "z": -2.5
           },
           "localOrientation": [
             0,
@@ -2517,8 +2517,8 @@
           "mountType": "external_pylon",
           "pylonHeight": 0.08,
           "localPosition": {
-            "x": -5.65,
-            "y": -0.15,
+            "x": -4.85,
+            "y": -0.55,
             "z": -1.8
           },
           "localOrientation": [
@@ -2539,8 +2539,8 @@
           "mountType": "external_pylon",
           "pylonHeight": 0.08,
           "localPosition": {
-            "x": 5.65,
-            "y": -0.15,
+            "x": 4.85,
+            "y": -0.55,
             "z": -1.8
           },
           "localOrientation": [
@@ -2561,9 +2561,9 @@
           "mountType": "external_pylon",
           "pylonHeight": 0.14,
           "localPosition": {
-            "x": -2.65,
-            "y": -0.22,
-            "z": -0.9
+            "x": -2.68,
+            "y": -0.65,
+            "z": -0.6
           },
           "localOrientation": [
             0,
@@ -2585,9 +2585,9 @@
           "mountType": "external_pylon",
           "pylonHeight": 0.14,
           "localPosition": {
-            "x": 2.65,
-            "y": -0.22,
-            "z": -0.9
+            "x": 2.68,
+            "y": -0.65,
+            "z": -0.6
           },
           "localOrientation": [
             0,
@@ -2610,8 +2610,8 @@
           "pylonHeight": 0.18,
           "localPosition": {
             "x": 0,
-            "y": -0.58,
-            "z": 0.2
+            "y": -0.85,
+            "z": 0.4
           },
           "localOrientation": [
             0,
@@ -2660,9 +2660,9 @@
           "mountType": "external_pylon",
           "pylonHeight": 0.05,
           "localPosition": {
-            "x": -4.8,
-            "y": 0.01,
-            "z": -1.35
+            "x": -4.75,
+            "y": 0,
+            "z": -0.5
           },
           "localOrientation": [
             0,
@@ -2681,9 +2681,9 @@
           "mountType": "external_pylon",
           "pylonHeight": 0.05,
           "localPosition": {
-            "x": 4.8,
-            "y": 0.01,
-            "z": -1.35
+            "x": 4.75,
+            "y": 0,
+            "z": -0.5
           },
           "localOrientation": [
             0,
@@ -2702,9 +2702,9 @@
           "mountType": "external_pylon",
           "pylonHeight": 0.12,
           "localPosition": {
-            "x": -1.85,
-            "y": -0.36,
-            "z": -0.8
+            "x": -2.4,
+            "y": -0.2,
+            "z": 0
           },
           "localOrientation": [
             0,
@@ -2724,9 +2724,9 @@
           "mountType": "external_pylon",
           "pylonHeight": 0.12,
           "localPosition": {
-            "x": 1.85,
-            "y": -0.36,
-            "z": -0.8
+            "x": 2.4,
+            "y": -0.2,
+            "z": 0
           },
           "localOrientation": [
             0,
@@ -2747,8 +2747,8 @@
           "pylonHeight": 0.18,
           "localPosition": {
             "x": 0,
-            "y": -0.96,
-            "z": 0.2
+            "y": -0.5,
+            "z": 0.5
           },
           "localOrientation": [
             0,
@@ -2798,7 +2798,7 @@
           "pylonHeight": 0.05,
           "localPosition": {
             "x": -6.15,
-            "y": 0.1,
+            "y": -0.15,
             "z": -1.85
           },
           "localOrientation": [
@@ -2820,7 +2820,7 @@
           "pylonHeight": 0.05,
           "localPosition": {
             "x": 6.15,
-            "y": 0.1,
+            "y": -0.15,
             "z": -1.85
           },
           "localOrientation": [
@@ -2842,7 +2842,7 @@
           "pylonHeight": 0.12,
           "localPosition": {
             "x": -2.45,
-            "y": -0.18,
+            "y": -0.55,
             "z": -0.95
           },
           "localOrientation": [
@@ -2866,7 +2866,7 @@
           "pylonHeight": 0.12,
           "localPosition": {
             "x": 2.45,
-            "y": -0.18,
+            "y": -0.55,
             "z": -0.95
           },
           "localOrientation": [
@@ -2890,7 +2890,7 @@
           "pylonHeight": 0.18,
           "localPosition": {
             "x": 0,
-            "y": -0.52,
+            "y": -0.75,
             "z": 0.2
           },
           "localOrientation": [
@@ -2941,8 +2941,8 @@
           "pylonHeight": 0.08,
           "localPosition": {
             "x": -5.15,
-            "y": -0.27,
-            "z": -2.4
+            "y": -0.55,
+            "z": -3.2
           },
           "localOrientation": [
             0,
@@ -2963,8 +2963,8 @@
           "pylonHeight": 0.08,
           "localPosition": {
             "x": 5.15,
-            "y": -0.27,
-            "z": -2.4
+            "y": -0.55,
+            "z": -3.2
           },
           "localOrientation": [
             0,
@@ -2985,8 +2985,8 @@
           "pylonHeight": 0.12,
           "localPosition": {
             "x": -2.85,
-            "y": -0.43,
-            "z": -1.1
+            "y": -0.58,
+            "z": -1.8
           },
           "localOrientation": [
             0,
@@ -3007,8 +3007,8 @@
           "pylonHeight": 0.12,
           "localPosition": {
             "x": 2.85,
-            "y": -0.43,
-            "z": -1.1
+            "y": -0.58,
+            "z": -1.8
           },
           "localOrientation": [
             0,
@@ -3029,8 +3029,8 @@
           "pylonHeight": 0,
           "localPosition": {
             "x": 0,
-            "y": -0.89,
-            "z": 0.6
+            "y": -0.85,
+            "z": 0.5
           },
           "localOrientation": [
             0,
@@ -3193,7 +3193,7 @@
           "localPosition": {
             "x": 0,
             "y": 6.5,
-            "z": 116.47999999999999
+            "z": 145
           },
           "localOrientation": [
             0,
@@ -3211,9 +3211,9 @@
           "id": "vls_bow_01",
           "name": "Mk 41 / 3S14 Forward VLS Array Port",
           "localPosition": {
-            "x": 2.8,
+            "x": 4,
             "y": 5.8,
-            "z": 73.21600000000001
+            "z": 120
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -3232,9 +3232,9 @@
           "id": "vls_bow_02",
           "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
           "localPosition": {
-            "x": -2.8,
+            "x": -4,
             "y": 5.8,
-            "z": 73.21600000000001
+            "z": 120
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -3253,9 +3253,9 @@
           "id": "deck_launcher_port",
           "name": "Midships Angled ASM Canisters Port",
           "localPosition": {
-            "x": -29.183999999999997,
+            "x": -29,
             "y": 7.2,
-            "z": -16.64
+            "z": -20
           },
           "localOrientation": [
             -0.45,
@@ -3272,9 +3272,9 @@
           "id": "deck_launcher_stbd",
           "name": "Midships Angled ASM Canisters Starboard",
           "localPosition": {
-            "x": 29.183999999999997,
+            "x": 29,
             "y": 7.2,
-            "z": -16.64
+            "z": -20
           },
           "localOrientation": [
             -0.45,
@@ -3293,7 +3293,7 @@
           "localPosition": {
             "x": 0,
             "y": 5.2,
-            "z": -93.18400000000001
+            "z": -120
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -3321,7 +3321,7 @@
           "localPosition": {
             "x": 0,
             "y": 6.5,
-            "z": 48.65
+            "z": 55
           },
           "localOrientation": [
             0,
@@ -3339,9 +3339,9 @@
           "id": "vls_bow_01",
           "name": "Mk 41 / 3S14 Forward VLS Array Port",
           "localPosition": {
-            "x": 2.8,
+            "x": 1.5,
             "y": 5.8,
-            "z": 30.580000000000002
+            "z": 45
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -3360,9 +3360,9 @@
           "id": "vls_bow_02",
           "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
           "localPosition": {
-            "x": -2.8,
+            "x": -1.5,
             "y": 5.8,
-            "z": 30.580000000000002
+            "z": 45
           },
           "localOrientation": [
             -1.5707963267948966,
@@ -3381,9 +3381,9 @@
           "id": "deck_launcher_port",
           "name": "Midships Angled ASM Canisters Port",
           "localPosition": {
-            "x": -6.346,
+            "x": -5.5,
             "y": 7.2,
-            "z": -6.95
+            "z": 0
           },
           "localOrientation": [
             -0.45,
@@ -3400,9 +3400,9 @@
           "id": "deck_launcher_stbd",
           "name": "Midships Angled ASM Canisters Starboard",
           "localPosition": {
-            "x": 6.346,
+            "x": 5.5,
             "y": 7.2,
-            "z": -6.95
+            "z": 0
           },
           "localOrientation": [
             -0.45,
@@ -3421,7 +3421,7 @@
           "localPosition": {
             "x": 0,
             "y": 5.2,
-            "z": -38.92
+            "z": -45
           },
           "localOrientation": [
             -1.5707963267948966,
