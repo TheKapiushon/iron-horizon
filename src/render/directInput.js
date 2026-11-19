@@ -297,8 +297,8 @@ export class DirectInputManager {
 
   _onWheel(e) {
     if (!this.isEnabled) return;
+    // Phase 2 behavior: mouse wheel strictly cycles weapons; camera distance is fixed (Settings slider only)
     const delta = Math.sign(e.deltaY);
-    this.zoomDelta += delta;
     this.weaponCycleDelta += delta;
   }
 
@@ -320,7 +320,7 @@ export class DirectInputManager {
           // Suppress error when user gesture has not occurred yet
         });
       }
-      if (navigator.keyboard && typeof navigator.keyboard.lock === 'function') {
+      if (typeof navigator !== 'undefined' && navigator.keyboard && typeof navigator.keyboard.lock === 'function') {
         navigator.keyboard.lock(['ControlLeft', 'ControlRight', 'KeyW', 'KeyQ', 'Space']).catch(() => {});
       }
     } catch (err) {
@@ -330,13 +330,13 @@ export class DirectInputManager {
 
   exitPointerLock() {
     try {
-      if (document.exitPointerLock) {
+      if (typeof document !== 'undefined' && document.exitPointerLock) {
         document.exitPointerLock();
       }
     } catch (err) {
       // Suppress error
     }
-    if (navigator.keyboard && typeof navigator.keyboard.unlock === 'function') {
+    if (typeof navigator !== 'undefined' && navigator.keyboard && typeof navigator.keyboard.unlock === 'function') {
       try {
         navigator.keyboard.unlock();
       } catch (e) {}

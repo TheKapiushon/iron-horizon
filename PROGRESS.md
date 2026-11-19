@@ -3528,3 +3528,79 @@ Executed 30 seconds of 60Hz physics and AI simulation (1,800 ticks) across both 
 ### 4. Evidence Screenshots
 - `movement_restored_t0.png` (462 KB): Match start overview ($t = 0\text{s}$) showing units spawned at tactical staging coordinates with F3 debug overlay active.
 - `movement_restored_t30.png` (462 KB): Battle overview ($t = 30\text{s}$) showing all units actively displaced across the battlefield, engaged in combat maneuvering, deepwater cruising, and aerial dogfighting.
+
+---
+
+## Stage 11: Restored Phase 2 Controls, Landing Gear (G Key), Tactical Map (Tab Key), & Roll-Free Weapon Camera (Shift Key)
+
+### 1. Root Cause Diagnosis & Architectural Deficiencies
+1. **Mouse Wheel Camera Zoom Regression (`src/render/directInput.js` & `src/render/chaseCamera.js`):**
+   - In recent weapon updates, `_onWheel` was modified to increment `this.zoomDelta += delta` alongside `this.weaponCycleDelta += delta`.
+   - In `main.js:536`, `zoomDelta` was passed to `renderer.chaseCamera.handleZoomDelta`, mutating `targetDistance` for ground and naval vehicles.
+   - In Phase 2, the mouse wheel was strictly dedicated to cycling weapon slots, while camera distance was permanently fixed by vehicle profile and adjusted solely via the Settings menu slider (`camera-distance` / `distanceScale`).
+2. **Landing Gear (G Key) Non-Responsiveness (`src/main.js` & `src/render/modelAnimationManager.js`):**
+   - `main.js:549` guarded gear toggle with `selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber'`. Units spawned with specific variant IDs (e.g. `f-15`, `fa-18`, `b-52`, `tu-160`) carry `type = 'f-15'` while `baseClass = 'fighter'`, causing the gear command to be completely skipped.
+   - In addition, browsers natively bind `F1` to browser help, intercepting key presses before game listeners unless captured with `{ capture: true }` and `preventDefault()`.
+3. **Tactical Map (Tab Key) Focus Loss & Instant Pause Bug (`src/main.js:104` & `src/ui/tacticalMap.js`):**
+   - Pressing Tab without `e.preventDefault()` caused the browser to cycle focus out of the canvas to the address bar.
+   - Crucially, `main.js:104` bound `onPointerLockExit` to unconditionally call `menuManager.togglePause(true)`. Whenever the tactical map opened and exited pointer lock to enable mouse target designation, the ESC Pause Menu immediately triggered on top of the map, freezing the entire simulation loop.
+   - Non-ship vehicles (fighters, tanks, SAMs) were excluded from Tab map access in `main.js:565`.
+4. **Shift Weapon Follow Camera Violent Jerk & View Spin (`src/render/chaseCamera.js:470-500`):**
+   - When Shift was engaged, the camera position snapped instantaneously on frame 0 without an ease-in interpolation period.
+   - Orientation was computed via direct `lookAt(lookTarget)` with default up vector, causing gimbal lock singularities when missiles banked or dived vertically. Furthermore, the camera was subject to mouse delta inputs during missile flight, causing violent view twisting.
+
+---
+
+### 2. Implemented Solutions & Technical Architecture
+- **Mouse Wheel Phase 2 Restoration (`src/render/directInput.js` & `src/render/chaseCamera.js`):**
+  - Removed `zoomDelta` accumulation from `_onWheel`; wheel delta is exclusively routed to `weaponCycleDelta`.
+  - Removed `handleZoomDelta` calls from the vehicle control loop in `main.js`.
+  - Cleared vehicle distance mutations from `ChaseCamera.handleZoomDelta`. Vehicle camera follow distance is locked to `cfg.chaseDistance * (this.distanceScale || 1.0)`, controlled exclusively by the Settings slider.
+- **Landing Gear (G Key) & F1 Input Debug Overlay (`src/main.js`, `src/ui/inputDebugOverlay.js`, `src/core/unit.js`):**
+  - Broadened unit condition to `selectedUnit.domain === 'air' || selectedUnit.baseClass === 'fighter' || selectedUnit.baseClass === 'bomber' || selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber'`.
+  - F1 keyhook attached to `window` with `{ capture: true }`, ensuring `preventDefault()` suppresses browser help.
+  - Implemented pointer lock isolation in `InputDebugOverlay.prototype.toggle`: gracefully unlocks pointer lock on open and re-locks on close.
+  - Telemetry overlay displays live key event stream, active handlers, gear state (`UP`, `DOWN`, `RETRACTING`, `EXTENDING`), drag penalty, and model node status.
+  - Models with separable GLB gear nodes (`su-27`, `f-22`, `f-35`) articulate physical nodes; models lacking separate nodes (`f-15`, `f-16`, `b-52`, `tu-160`) automatically deploy procedural struts and wheels and display the `#dbg-gear-procedural-warning` badge.
+  - Spawned-in-air aircraft initialize with `gearState = 'UP'` and `gearProgress = 1.0`. Ground spawns initialize with `gearState = 'DOWN'` and auto-retract when climbing above 12m or exceeding 18 m/s. Aerodynamic drag penalty (+40%) is applied when gear is down.
+- **Tab Key 2D Tactical Map & Pointer Lock Safety (`src/render/directInput.js`, `src/main.js`, `src/ui/tacticalMap.js`):**
+  - `directInput._onKeyDown` calls `e.preventDefault()` on Tab key events immediately, preventing browser focus loss.
+  - `main.js:104` guards `onPointerLockExit`: if `tacticalMap.isOpen() || inputDebugOverlay.isOpen`, simulation pause is strictly suppressed.
+  - `TacticalMap.prototype.open` releases pointer lock to allow mouse target clicking; `close` re-requests pointer lock.
+  - Enabled Tab tactical map for all vehicles: naval ships and bombers access Cruise Missile Salvo Strike mode; fighters, tanks, and SAMs access Theater Observation Mode, rendering friendly/enemy bases, radar contacts, and vehicle positions with status banner: `THEATER RECONNAISSANCE MODE (STRIKE AVAILABLE ON SHIPS & BOMBERS)`.
+- **Shift Weapon Follow Camera: Roll-Free Velocity Frame & Rate Limiter (`src/render/chaseCamera.js`):**
+  - Constructed an orthonormal coordinate frame strictly aligned to projectile velocity vector $\vec{F}$ with World-Up $(0, 1, 0)$ (singularity fallback $(0, 0, -1)$ for vertical dives):
+    $$\vec{R} = \frac{\vec{F} \times \vec{U}_{\text{world}}}{\|\vec{F} \times \vec{U}_{\text{world}}\|}, \quad \vec{U} = \vec{R} \times \vec{F}$$
+    Eliminates all weapon roll around the trajectory axis ($\vec{R}_y = 0$).
+  - Integrated angular rate limiter: quaternion slerp slewing is bounded by $\le 3.2\text{ rad/s} \times dt$ via `Quaternion.rotateTowards`, eliminating sudden snaps.
+  - Implemented 0.3s smoothstep ease-in (`missileCamBlendTimer`) when entering missile cam, smoothly transitioning from vehicle chase camera to missile position.
+  - Added `isMissileCamActive()`: mouse look delta (`handleMouseDelta`) is strictly ignored during missile follow mode.
+  - Maintained 2.0s post-impact explosion hold followed by 0.8s smoothstep return transition back to vehicle chase camera.
+
+---
+
+### 3. Automated Verification Results (`scripts/test_controls_phase2_restore.js`)
+
+| Test Suite Item | Target Component | Verification Logic | Result |
+|---|---|---|---|
+| **Test 1: Mouse Wheel** | `DirectInputManager` & `ChaseCamera` | Wheel scroll updates `weaponCycleDelta`; `zoomDelta = 0`; `targetDistance` immutable | **PASS** |
+| **Test 2: G Key Gear** | `Unit` & `ModelAnimationManager` | Air spawn starts UP (prog 1.0); G toggles EXTENDING -> DOWN; +40% drag penalty; auto-retract after takeoff; procedural fallback flagged | **PASS** |
+| **Test 3: Tab Key Map** | `DirectInputManager` & `TacticalMap` | Tab calls `preventDefault()`; pointer lock exits without triggering pause; salvo strike on ship; observation mode on fighter | **PASS** |
+| **Test 4: Shift Camera** | `ChaseCamera` | Camera right vector $Y \approx 0$ (roll-free); angular slewing rate limited ($\le 0.06\text{ rad/frame}$); 0.3s ease-in; mouse look ignored; 0.8s return transition | **PASS** |
+
+**60-Second Match Soak Test Across All 6 Vehicle Classes (`scripts/test_60s_no_runtime_errors.js`):**
+- 3,600 frames at 60Hz per vehicle class (F-15, F/A-18, B-52, Abrams Tank, Frigate, S-400 SAM).
+- **Runtime Exceptions:** 0 across all 21,600 total simulation frames.
+- **Key Actions Verified:** G key gear state machine active and toggling; Tab key map toggling without freezing simulation; AI and player vehicles maintaining full trajectory displacement.
+
+---
+
+### 4. Captured In-Game Evidence Artifacts
+- `stage_gear_up_fighter.png` (345.8 KB): Fighter in flight with landing gear UP, 0% drag penalty, F1 Input Debug Overlay active displaying live event stream.
+- `stage_gear_down_fighter.png` (162.4 KB): Fighter with landing gear DOWN, +40% aerodynamic drag penalty, F1 overlay showing KeyG consumption.
+- `stage_input_debug_f1_overlay.png` (162.6 KB): Full F1 Input Debug Overlay detailing pointer lock status, active keys, gear telemetry, and procedural node badge.
+- `stage_tactical_map_strike.png` (210.9 KB): 2D top-down tactical strike map open on frigate, displaying coastal terrain, bases, target selection, and BGM-109 Tomahawk salvo readiness with pointer lock released.
+- `stage_missile_rollfree_seq1.png` (326.2 KB): Shift follow camera frame 1 showing smooth blend-in behind BGM-109 Tomahawk cruise missile.
+- `stage_missile_rollfree_seq2.png` (326.0 KB): Shift follow camera frame 2 showing level horizon, roll-free stability, and rocket exhaust trail during flight.
+- `stage_missile_rollfree_seq3.png` (326.0 KB): Shift follow camera frame 3 tracking missile terminal ingress toward coastal radar target.
+- `stage_shift_weapon_explosion_hold.png` (326.0 KB): 2.0s explosion hold view witnessing missile impact, fireball, and smoke before smooth return to ship chase camera.

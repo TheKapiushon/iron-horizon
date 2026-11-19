@@ -102,11 +102,17 @@ const directInput = new DirectInputManager(renderer.renderer.domElement, {
     }
   },
   onPointerLockExit: () => {
+    if (tacticalMap.isOpen() || inputDebugOverlay.isOpen || (tuningPanel && tuningPanel.isOpen)) {
+      return; // Do not pause simulation when UI overlays/map take pointer focus
+    }
     if (menuManager.currentScreen === 'GAME' && !menuManager.endScreenShown) {
       menuManager.togglePause(true);
     }
   }
 });
+
+tacticalMap.directInput = directInput;
+inputDebugOverlay.directInput = directInput;
 
 // Hook key events for F1 Input Debug Overlay
 directInput.onKeyEvent = (ev) => {
@@ -528,17 +534,11 @@ function gameLoop(currentTime) {
       freezeBlackBox.setPhase('INPUT_PROCESS');
       // Process Vehicle Control Input before simulation step
       if (selectedUnit && selectedUnit.health > 0) {
-        // 1. Mouse delta for camera orbit
+        // 1. Mouse delta for camera orbit (ignored while following missile/weapon)
         const { dx, dy } = directInput.consumeMouseDelta();
         renderer.chaseCamera.handleMouseDelta(dx, dy);
 
-        // 2. Wheel zoom
-        const zd = directInput.consumeZoomDelta();
-        if (zd !== 0) {
-          renderer.chaseCamera.handleZoomDelta(zd, selectedUnit);
-        }
-
-        // 3. Aim raycasting information from camera
+        // 2. Aim raycasting information from camera
         const aimInfo = renderer.getAimInfo();
         const isPod = Boolean(renderer.chaseCamera && renderer.chaseCamera.isPodView);
         activeCommand = directInput.getCommand(aimInfo, isPod);
@@ -546,11 +546,12 @@ function gameLoop(currentTime) {
         renderer.chaseCamera.setFreeLook(activeCommand.freeLook);
 
         // Targeting Pod & Weapon Camera Handling
-        if (activeCommand.toggleGear && selectedUnit && (selectedUnit.domain === 'air' || selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber')) {
+        const isAirVehicle = selectedUnit && (selectedUnit.domain === 'air' || selectedUnit.baseClass === 'fighter' || selectedUnit.baseClass === 'bomber' || selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber');
+        if (activeCommand.toggleGear && isAirVehicle) {
           selectedUnit.toggleGear();
           activeCommand.toggleGear = false;
         }
-        if (activeCommand.togglePod && (selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber')) {
+        if (activeCommand.togglePod && (selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber' || selectedUnit.baseClass === 'fighter' || selectedUnit.baseClass === 'bomber')) {
           renderer.chaseCamera.togglePodView(selectedUnit);
         }
         if (activeCommand.toggleThermal) {
@@ -562,7 +563,7 @@ function gameLoop(currentTime) {
         if (activeCommand.lockPodTarget && renderer.chaseCamera.isPodView) {
           renderer.chaseCamera.lockPodTarget(selectedUnit, [renderer.activeTerrainObject || renderer.terrainMesh, renderer.sea.mesh, renderer.unitGroup]);
         }
-        if (activeCommand.tacticalMap && (selectedUnit.type === 'ship' || selectedUnit.type === 'bomber')) {
+        if (activeCommand.tacticalMap) {
           tacticalMap.toggle(gameState, selectedUnit);
         }
         renderer.chaseCamera.setMissileCamHold(activeCommand.holdMissileCam, gameState, selectedUnit);

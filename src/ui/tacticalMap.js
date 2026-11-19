@@ -462,12 +462,16 @@ export class TacticalMap {
     return this.visible;
   }
 
-  open(gameState, playerUnit) {
+  open(gameState, playerUnit, directInput = null) {
     this.gameState = gameState;
     this.playerUnit = playerUnit;
+    if (directInput) this.directInput = directInput;
     this.visible = true;
     if (this.modalEl) {
       this.modalEl.classList.remove('hidden');
+    }
+    if (this.directInput && typeof this.directInput.exitPointerLock === 'function') {
+      this.directInput.exitPointerLock();
     }
 
     this.updateTargetDistances();
@@ -486,6 +490,9 @@ export class TacticalMap {
     if (this.animationFrameId && typeof cancelAnimationFrame !== 'undefined') {
       cancelAnimationFrame(this.animationFrameId);
       this.animationFrameId = null;
+    }
+    if (this.directInput && typeof this.directInput.requestPointerLock === 'function') {
+      this.directInput.requestPointerLock();
     }
   }
 
@@ -515,6 +522,11 @@ export class TacticalMap {
       if (resEl) resEl.textContent = `${wpn.reserveAmmo || 0}`;
       if (idEl) idEl.textContent = wpn.displayName || 'BGM-109 Tomahawk';
       this.maxCruiseRange = wpn.range || 180.0;
+    } else {
+      if (readyEl) readyEl.textContent = '0 / 0';
+      if (resEl) resEl.textContent = 'N/A';
+      if (idEl) idEl.textContent = 'Observation Only';
+      this.maxCruiseRange = 180.0;
     }
     this.updateValidity();
   }
@@ -581,7 +593,11 @@ export class TacticalMap {
 
     if (!this.validityBadge || !this.btnLaunch) return;
 
-    if (check.reason === 'NO_TARGETS') {
+    if (check.reason === 'NO_WEAPON') {
+      this.validityBadge.className = 'tac-validity-box validity-select';
+      this.validityBadge.textContent = 'THEATER RECONNAISSANCE MODE (STRIKE AVAILABLE ON SHIPS & BOMBERS)';
+      this.btnLaunch.disabled = true;
+    } else if (check.reason === 'NO_TARGETS') {
       this.validityBadge.className = 'tac-validity-box validity-select';
       this.validityBadge.textContent = 'SELECT TARGET(S) ON MAP';
       this.btnLaunch.disabled = true;

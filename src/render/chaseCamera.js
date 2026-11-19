@@ -82,6 +82,12 @@ export class ChaseCamera {
     this.missileCamImpactHoldTimer = 0;
     this.missileCamReturnTimer = 0;
     this.missileCamReturnDuration = 0.8;
+    this.missileCamBlendTimer = 0;
+    this.missileCamBlendDuration = 0.3;
+    this.missileCamStartPos = new THREE.Vector3();
+    this.missileCamStartQuat = new THREE.Quaternion();
+    this.missileCamCurQuat = new THREE.Quaternion();
+    this.missileCamInitialized = false;
     this.missileCamLastCamPos = new THREE.Vector3();
     this.missileCamLastLookTarget = new THREE.Vector3();
   }
@@ -232,6 +238,10 @@ export class ChaseCamera {
 
   // --- WEAPON / MISSILE CHASE CAMERA API ---
 
+  isMissileCamActive() {
+    return Boolean(this.missileCamActive || this.missileCamImpactHoldTimer > 0);
+  }
+
   setMissileCamHold(active, gameState = null, unit = null) {
     const wasActive = this.missileCamActive;
     this.missileCamActive = Boolean(active);
@@ -240,15 +250,24 @@ export class ChaseCamera {
       if (!this.trackedProjectileId || !wasActive) {
         this.trackedProjectileId = this._findLatestPlayerProjectile(gameState, unit);
         this.missileCamHadAliveTarget = Boolean(this.trackedProjectileId);
+        if (this.missileCamHadAliveTarget) {
+          this.missileCamBlendTimer = this.missileCamBlendDuration;
+          if (this.camera) {
+            this.missileCamStartPos.copy(this.camera.position);
+            this.missileCamStartQuat.copy(this.camera.quaternion);
+          }
+          this.missileCamInitialized = false;
+        }
       }
     } else if (!this.missileCamActive && wasActive) {
-      // Releasing Shift returns immediately
+      // Releasing Shift returns immediately with smooth easing
       if (this.trackedProjectileId || this.missileCamImpactHoldTimer > 0 || this.missileCamHadAliveTarget) {
         this.missileCamReturnTimer = this.missileCamReturnDuration;
       }
       this.trackedProjectileId = null;
       this.missileCamImpactHoldTimer = 0;
       this.missileCamHadAliveTarget = false;
+      this.missileCamBlendTimer = 0;
     }
   }
 
@@ -375,6 +394,10 @@ export class ChaseCamera {
   }
 
   handleMouseDelta(dx, dy) {
+    if (this.isMissileCamActive()) {
+      return; // Ignore mouse look while following weapon/missile
+    }
+
     if (this.isPodView) {
       this.slewPodGimbal(dx, dy);
       return;
@@ -404,11 +427,8 @@ export class ChaseCamera {
       return;
     }
 
-    if (unit && unit.type === 'fighter') return; // Fixed follow distance derived from wingspan & FOV
-    const cfg = unit ? (unit.cameraConfig || {}) : {};
-    const minD = cfg.minDistance || 6;
-    const maxD = cfg.maxDistance || 40;
-    this.targetDistance = Math.max(minD, Math.min(maxD, this.targetDistance + delta * 2.0));
+    // Phase 2 restore: Remove wheel zoom from vehicle chase camera.
+    // Camera distance stays fixed and can only be changed via Settings slider (distanceScale).
   }
 
   update(dt, unit, sightModeActive, raycastTargets = [], gameState = null) {
@@ -443,65 +463,92 @@ export class ChaseCamera {
         this.missileCamHadAliveTarget = true;
         this.missileCamImpactHoldTimer = 0;
         const pPos = trackedProj.position;
-        let dirX = 0, dirY = 0, dirZ = 1;
 
+        // 1. Calculate weapon velocity forward direction
+        let dir = new THREE.Vector3(0, 0, 1);
         if (trackedProj.velocity) {
-          const vLen = Math.hypot(trackedProj.velocity.x, trackedProj.velocity.y, trackedProj.velocity.z) || 1;
-          dirX = trackedProj.velocity.x / vLen;
-          dirY = trackedProj.velocity.y / vLen;
-          dirZ = trackedProj.velocity.z / vLen;
+          const v = trackedProj.velocity;
+          const vSq = v.x * v.x + v.y * v.y + v.z * v.z;
+          if (vSq > 0.01) {
+            dir.set(v.x, v.y, v.z).normalize();
+          }
         } else if (trackedProj.targetPosition) {
-          const tdx = trackedProj.targetPosition.x - pPos.x;
-          const tdy = trackedProj.targetPosition.y - pPos.y;
-          const tdz = trackedProj.targetPosition.z - pPos.z;
-          const tLen = Math.hypot(tdx, tdy, tdz) || 1;
-          dirX = tdx / tLen; dirY = tdy / tLen; dirZ = tdz / tLen;
-        }
-
-        const isBomb = (trackedProj.projectileType === 'bomb' || trackedProj.category?.includes('bomb'));
-        // User spec: close chase view 15-40 m behind and slightly above
-        const camFollowDist = isBomb ? 28.0 : 20.0;
-        const camFollowHeight = isBomb ? 6.5 : 4.5;
-
-        const desiredX = pPos.x - dirX * camFollowDist;
-        let desiredY = pPos.y - dirY * camFollowDist + camFollowHeight;
-        const desiredZ = pPos.z - dirZ * camFollowDist;
-
-        if (typeof getTerrainHeight === 'function') {
-          const gH = getTerrainHeight(desiredX, desiredZ);
-          if (Number.isFinite(gH) && desiredY < gH + 1.2) {
-            desiredY = gH + 1.2;
+          const tp = trackedProj.targetPosition;
+          dir.set(tp.x - pPos.x, tp.y - pPos.y, tp.z - pPos.z);
+          if (dir.lengthSq() > 0.01) {
+            dir.normalize();
+          } else {
+            dir.set(0, 0, 1);
           }
         }
 
-        this.camera.position.set(desiredX, desiredY, desiredZ);
-
-        // Keep weapon and target in view
-        let lookTarget;
-        if (trackedProj.targetPosition) {
-          lookTarget = new THREE.Vector3(
-            trackedProj.targetPosition.x,
-            trackedProj.targetPosition.y,
-            trackedProj.targetPosition.z
-          );
-        } else {
-          const lookDist = 75.0;
-          lookTarget = new THREE.Vector3(
-            pPos.x + dirX * lookDist,
-            pPos.y + dirY * lookDist,
-            pPos.z + dirZ * lookDist
-          );
+        // 2. Velocity-aligned frame with World-Up (0, 1, 0), purging all weapon roll
+        let worldUp = new THREE.Vector3(0, 1, 0);
+        if (Math.abs(dir.dot(worldUp)) > 0.96) {
+          // Singularity guard when dropping vertically
+          worldUp.set(0, 0, -1);
         }
-        this.camera.lookAt(lookTarget);
+        const right = new THREE.Vector3().crossVectors(dir, worldUp).normalize();
+        const up = new THREE.Vector3().crossVectors(right, dir).normalize();
+
+        // Target orientation matrix (camera looks down -Z)
+        const rotMat = new THREE.Matrix4().makeBasis(right, up, dir.clone().negate());
+        const targetQuat = new THREE.Quaternion().setFromRotationMatrix(rotMat);
+
+        // 3. Angular rate limiter (limit angular slewing rate to avoid sudden spins)
+        if (!this.missileCamInitialized) {
+          this.missileCamCurQuat.copy(targetQuat);
+          this.missileCamInitialized = true;
+        } else {
+          const maxAngleStep = Math.min(3.2 * dt, 0.25);
+          this.missileCamCurQuat.rotateTowards(targetQuat, maxAngleStep);
+        }
+
+        // 4. Follow position placed 15-40m behind and slightly above along smoothed orientation
+        const isBomb = (trackedProj.projectileType === 'bomb' || trackedProj.category?.includes('bomb'));
+        const camFollowDist = isBomb ? 28.0 : 20.0;
+        const camFollowHeight = isBomb ? 6.5 : 4.5;
+
+        const curFwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.missileCamCurQuat);
+        const curUp = new THREE.Vector3(0, 1, 0).applyQuaternion(this.missileCamCurQuat);
+
+        let targetCamPos = new THREE.Vector3(
+          pPos.x - curFwd.x * camFollowDist + curUp.x * camFollowHeight,
+          pPos.y - curFwd.y * camFollowDist + curUp.y * camFollowHeight,
+          pPos.z - curFwd.z * camFollowDist + curUp.z * camFollowHeight
+        );
+
+        // Terrain clamping
+        if (typeof getTerrainHeight === 'function') {
+          const gH = getTerrainHeight(targetCamPos.x, targetCamPos.z);
+          if (Number.isFinite(gH) && targetCamPos.y < gH + 1.2) {
+            targetCamPos.y = gH + 1.2;
+          }
+        }
+
+        // 5. Smooth blend-in over ~0.3s when initiating missile follow
+        if (this.missileCamBlendTimer > 0) {
+          this.missileCamBlendTimer = Math.max(0, this.missileCamBlendTimer - dt);
+          const progress = 1.0 - (this.missileCamBlendTimer / this.missileCamBlendDuration);
+          const ease = progress * progress * (3.0 - 2.0 * progress); // smoothstep
+          this.camera.position.lerpVectors(this.missileCamStartPos, targetCamPos, ease);
+          this.camera.quaternion.slerpQuaternions(this.missileCamStartQuat, this.missileCamCurQuat, ease);
+        } else {
+          this.camera.position.copy(targetCamPos);
+          this.camera.quaternion.copy(this.missileCamCurQuat);
+        }
+
         this.camera.fov = 48;
         this.camera.updateProjectionMatrix();
+        this.camera.updateMatrixWorld(true);
 
         this.missileCamLastCamPos.copy(this.camera.position);
-        this.missileCamLastLookTarget.copy(lookTarget);
+        const lookFwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
+        this.missileCamLastLookTarget.copy(this.camera.position).addScaledVector(lookFwd, 60.0);
 
         this.aimInfo = {
           point: { x: pPos.x, y: pPos.y, z: pPos.z },
-          direction: { x: dirX, y: dirY, z: dirZ },
+          direction: { x: dir.x, y: dir.y, z: dir.z },
           distance: 50,
           hitObject: null
         };

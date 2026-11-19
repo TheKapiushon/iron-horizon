@@ -9,6 +9,7 @@ export class InputDebugOverlay {
     this.isOpen = false;
     this.eventLog = []; // Rolling buffer of last 15 input events
     this.maxEvents = 15;
+    this.directInput = null;
 
     this.wrapper = null;
     this._initDom();
@@ -135,17 +136,26 @@ export class InputDebugOverlay {
     if (typeof window === 'undefined') return;
 
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'F1') {
+      if (e.code === 'F1' || e.key === 'F1') {
         e.preventDefault();
         this.toggle();
       }
-    });
+    }, { capture: true });
   }
 
   toggle(forceState) {
     this.isOpen = (forceState !== undefined) ? Boolean(forceState) : !this.isOpen;
     if (this.wrapper) {
       this.wrapper.style.display = this.isOpen ? 'flex' : 'none';
+    }
+    if (this.isOpen) {
+      if (this.directInput && typeof this.directInput.exitPointerLock === 'function') {
+        this.directInput.exitPointerLock();
+      }
+    } else {
+      if (this.directInput && typeof this.directInput.requestPointerLock === 'function') {
+        this.directInput.requestPointerLock();
+      }
     }
   }
 
