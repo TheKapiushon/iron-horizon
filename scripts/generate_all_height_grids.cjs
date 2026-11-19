@@ -11,7 +11,7 @@ const MAP_CONFIGS = [
     offset: { x: 267.0, y: 0.0, z: -182.0 },
     bounds: { minX: -3200, maxX: 3200, minZ: -3200, maxZ: 3200 },
     seaLevel: 0.0,
-    gridRes: 256
+    gridRes: 512
   },
   {
     id: 'fortress_island',

@@ -37,7 +37,7 @@
         -436.411,
         116.952
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 13.5,
       "realDimensions": {
@@ -2459,7 +2459,7 @@
         -34.063,
         -41.623
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 6.75,
       "realDimensions": {
@@ -2582,7 +2582,7 @@
         -29.732,
         -4.512
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 6.75,
       "realDimensions": {
@@ -2705,7 +2705,7 @@
         -30.302,
         -0.503
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 6.75,
       "realDimensions": {
@@ -2828,7 +2828,7 @@
         -5.488,
         -0.002
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 10,
       "realDimensions": {
@@ -5542,7 +5542,7 @@
         -83.734,
         0.019
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 7.5,
       "realDimensions": {
@@ -5665,7 +5665,7 @@
         0,
         0
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 7.4,
       "realDimensions": {
@@ -5788,7 +5788,7 @@
         0,
         0
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 7.6,
       "realDimensions": {
@@ -5908,7 +5908,7 @@
         0.5,
         0
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 9.8,
       "realDimensions": {
@@ -6021,7 +6021,7 @@
         0.45,
         0
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 6.95,
       "realDimensions": {
@@ -6134,7 +6134,7 @@
         -0.817,
         -0.749
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 9.7,
       "realDimensions": {
@@ -6600,7 +6600,7 @@
         0.4,
         0
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 4.95,
       "realDimensions": {
@@ -6729,7 +6729,7 @@
         0.5,
         0
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 9.5,
       "realDimensions": {
@@ -6842,7 +6842,7 @@
         0.5,
         0
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 10.8,
       "realDimensions": {
@@ -7301,7 +7301,7 @@
         0.45,
         0
       ],
-      "groundOffset": 0.08,
+      "groundOffset": 0.45,
       "waterlineOffset": 0,
       "targetLength": 8.5,
       "realDimensions": {

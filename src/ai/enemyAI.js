@@ -192,10 +192,10 @@ export class EnemyAI {
     const friendlyKnownTargets = this.friendlyPerception ? this.friendlyPerception.getKnownTargets(enemies) : new Map();
     const visibleKnownTargets = Array.from(knownTargetsMap.values()).filter(e => e.memory && e.memory.isVisible);
 
-    // Opening phase: deploy/advance state according to doctrine before any verified contact (Requirement 2 & 3)
-    const openingPhaseDuration = this.personality?.openingDeployTime || this.matchPlan?.openingDeployTime || 12.0;
+    // Opening phase: deploy/advance state according to doctrine before any verified contact (Strict 30s Grace Period)
+    const openingPhaseDuration = Math.max(30.0, this.personality?.openingDeployTime || this.matchPlan?.openingDeployTime || 30.0);
     const isOpeningPhase = (this.matchTime < openingPhaseDuration);
-    const canAttack = !isOpeningPhase && (this.matchTime >= (this.attackTimingDelay || 0));
+    const canAttack = !isOpeningPhase && (this.matchTime >= (this.attackTimingDelay || 30.0));
 
     // 5. Evaluate and execute decisions for ENEMY AI units
     enemies.forEach((unit, index) => {

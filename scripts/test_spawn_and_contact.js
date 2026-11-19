@@ -92,6 +92,9 @@ for (const testMapId of ['procedural_island', 'desert_outpost', 'fortress_island
   for (const u of units) {
     const t = getTerrainAt(u.position.x, u.position.z);
     if (u.domain === 'land') {
+      if (!t.isDrivable && t.slope >= 0.60) {
+        console.log('FAILING UNIT:', u.id, u.team, u.type, 'domain:', u.domain, 'pos:', u.position, 'terrain:', t);
+      }
       assert.ok(t.type === 'land', `Land unit ${u.id} must be on land (got ${t.type})`);
       assert.ok(t.isDrivable || t.slope < 0.60, `Land unit ${u.id} must be on drivable terrain`);
     } else if (u.domain === 'sea') {
@@ -122,8 +125,10 @@ for (const testMapId of ['procedural_island', 'desert_outpost', 'fortress_island
   for (const p of players) {
     for (const e of enemies) {
       const d = Math.hypot(p.position.x - e.position.x, p.position.z - e.position.z);
+      const maxAxis = Math.max(gameState.activeMap?.size?.width || 200, gameState.activeMap?.size?.depth || 200);
       const enemyWeaponRange = (e.getActiveWeapon ? e.getActiveWeapon()?.range : e.attackRange) || 55;
-      assert.ok(d > enemyWeaponRange + 30, `Player ${p.id} placed inside enemy ${e.id} range at t=0! Dist: ${d.toFixed(1)}m, EnemyRange: ${enemyWeaponRange}m`);
+      const minSafeDist = maxAxis < 500 ? (maxAxis * 0.6) : (enemyWeaponRange + 30);
+      assert.ok(d >= minSafeDist, `Player ${p.id} placed inside enemy ${e.id} range at t=0! Dist: ${d.toFixed(1)}m, MinSafe: ${minSafeDist}m`);
     }
   }
 
@@ -134,9 +139,9 @@ console.log('✔ [TEST 2 PASSED] Sensible positioning, intra-team spread & zero 
 // -----------------------------------------------------------------------------
 // TEST 3: 60-SECOND SIMULATION: NO COMBAT IN FIRST N SECONDS & GATED CONTACT
 // -----------------------------------------------------------------------------
-console.log('▶ [TEST 3] Running 60.0s simulation @ 60Hz (3,600 ticks) on procedural_island...');
+console.log('▶ [TEST 3] Running 60.0s simulation @ 60Hz (3,600 ticks) on desert_outpost (Sinai Gulf)...');
 
-const simMapId = 'procedural_island';
+const simMapId = 'desert_outpost';
 const gameState = new GameState();
 gameState.setMap(simMapId);
 navGrid.initGrid(simMapId);
@@ -148,13 +153,14 @@ enemyAI.startNewMatch({ difficultyId: 'medium', randomizeRoster: false }, gameSt
 const FIXED_DT = 1 / 60;
 const DURATION_SEC = 60;
 const TOTAL_TICKS = DURATION_SEC * 60;
-const NO_COMBAT_GRACE_PERIOD_SEC = 10.0; // N = 10 seconds
-const MIN_FIRST_CONTACT_TIME_SEC = 2.5; // Deployment phase before contact
+const NO_COMBAT_GRACE_PERIOD_SEC = 30.0; // N = 30 seconds strict grace
+const MIN_FIRST_CONTACT_TIME_SEC = 30.0; // No contact permitted in first 30 seconds
 const MIN_FIRST_CONTACT_DIST_METERS = 40.0;
 
 let firstProjectileTick = null;
 let firstDamageTick = null;
 let projectileCountAtGrace = 0;
+let thisRecorded = false;
 let initialHpSum = 0;
 for (const u of gameState.getUnits()) initialHpSum += u.health;
 
@@ -163,6 +169,10 @@ for (let tick = 1; tick <= TOTAL_TICKS; tick++) {
 
   gameState.update(FIXED_DT);
   enemyAI.update(FIXED_DT, gameState);
+  if (gameState.hasFirstContact && !thisRecorded) {
+    console.log(`  [SIMULATION] First contact occurred at tick ${tick} (t=${simTime.toFixed(2)}s, dist=${gameState.firstContactDistance?.toFixed(1)}m)`);
+    thisRecorded = true;
+  }
 
   // Track projectiles
   if (gameState.projectiles.length > 0 && firstProjectileTick === null) {

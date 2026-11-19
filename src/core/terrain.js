@@ -11,7 +11,7 @@ import goldenCityHeightsData from '../../data/golden_city_heights.json' assert {
 import sector78HeightsData from '../../data/sector_78_heights.json' assert { type: 'json' };
 import seaCaveHeightsData from '../../data/sea_cave_heights.json' assert { type: 'json' };
 
-const MAP_HEIGHT_GRIDS = {
+export const MAP_HEIGHT_GRIDS = {
   desert_outpost: desertHeightsData,
   industrial_airbase: industrialHeightsData,
   fortress_island: fortressHeightsData,
@@ -138,8 +138,10 @@ export function lookupGridHeight(grid, x, z) {
     return -20.0 - Math.min(25.0, Math.max(0.0, (dist - borderR) * 0.04));
   }
 
-  const gx = (x - grid.minX) / grid.stepX;
-  const gz = (z - grid.minZ) / grid.stepZ;
+  const stepX = (grid.maxX - grid.minX) / (grid.gridRes - 1);
+  const stepZ = (grid.maxZ - grid.minZ) / (grid.gridRes - 1);
+  const gx = (x - grid.minX) / stepX;
+  const gz = (z - grid.minZ) / stepZ;
 
   const x0 = Math.max(0, Math.min(grid.gridRes - 1, Math.floor(gx)));
   const x1 = Math.max(0, Math.min(grid.gridRes - 1, x0 + 1));

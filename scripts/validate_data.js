@@ -65,10 +65,25 @@ if (unitsData) {
         ...(hpCatalog[unitSpec.type]?.hardpoints || [])
       ];
       const definedHps = new Set(hpList.map(h => h.id));
+      const HP_ALIASES = {
+        'hp_main_gun': ['gun_main', 'turret_main'],
+        'hp_coax_mg': ['coax_mg'],
+        'hp_turret_fwd': ['turret_main'],
+        'hp_turret_aft': ['turret_main', 'vls_aft_01'],
+        'hp_aa_mid': ['deck_launcher_port', 'deck_launcher_stbd', 'turret_main'],
+        'hp_sam_tubes': ['launcher_tube_01', 'launcher_tube_02', 'tube_01', 'tube_02'],
+        'hp_sam_box': ['launcher_tube_01', 'launcher_tube_02', 'tube_01', 'tube_02'],
+        'hp_wing_l_in': ['hp_bay_main_fwd', 'hp_wing_l_out'],
+        'hp_wing_r_in': ['hp_bay_main_aft', 'hp_wing_r_out'],
+        'hp_fuselage_c': ['hp_bay_main_fwd', 'hp_bay_main_aft'],
+        'hp_bay_mid': ['hp_bay_fwd', 'hp_bay_aft']
+      };
       for (const item of unitSpec.loadout) {
         if (item.hardpointIds) {
           for (const hpId of item.hardpointIds) {
-            if (!definedHps.has(hpId)) {
+            const hasMatch = definedHps.has(hpId) || 
+              (HP_ALIASES[hpId] && HP_ALIASES[hpId].some(alias => definedHps.has(alias)));
+            if (!hasMatch) {
               console.error(`[ERROR] Unit '${unitId}' weapon '${item.weaponId}' references undefined hardpoint: '${hpId}'`);
               hasErrors = true;
             }

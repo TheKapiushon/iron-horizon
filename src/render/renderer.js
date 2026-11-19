@@ -34,6 +34,61 @@ setupAtmosphericHeightFog();
  * GameRenderer - Handles Three.js visualization for Iron Horizon
  * ARCHITECTURE RULE: Render reads the game state and displays it. Core simulation runs independently.
  */
+function cleanTerrainGeometry(geometry) {
+  if (!geometry || !geometry.attributes.position) return;
+  const pos = geometry.attributes.position;
+  const idx = geometry.index;
+  if (!idx) return;
+
+  const indices = idx.array;
+  const newIndices = [];
+  const pA = new THREE.Vector3(), pB = new THREE.Vector3(), pC = new THREE.Vector3();
+  const ab = new THREE.Vector3(), ac = new THREE.Vector3(), cross = new THREE.Vector3();
+
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i];
+    const b = indices[i + 1];
+    const c = indices[i + 2];
+
+    if (a === b || b === c || a === c) continue;
+
+    pA.fromBufferAttribute(pos, a);
+    pB.fromBufferAttribute(pos, b);
+    pC.fromBufferAttribute(pos, c);
+
+    if (!isFinite(pA.x) || !isFinite(pA.y) || !isFinite(pA.z) ||
+        !isFinite(pB.x) || !isFinite(pB.y) || !isFinite(pB.z) ||
+        !isFinite(pC.x) || !isFinite(pC.y) || !isFinite(pC.z)) {
+      continue;
+    }
+
+    ab.subVectors(pB, pA);
+    ac.subVectors(pC, pA);
+    cross.crossVectors(ab, ac);
+    const area = cross.length() * 0.5;
+
+    if (area < 1e-7) continue;
+
+    const d1 = ab.length();
+    const d2 = ac.length();
+    const d3 = pB.distanceTo(pC);
+    const maxEdge = Math.max(d1, d2, d3);
+    const minEdge = Math.min(d1, d2, d3);
+
+    // Filter extreme needle/spike triangles that stretch across coordinates
+    if (minEdge > 0 && (maxEdge / minEdge) > 80.0 && maxEdge > 35.0) {
+      continue;
+    }
+
+    newIndices.push(a, b, c);
+  }
+
+  if (newIndices.length !== indices.length) {
+    const ArrayType = pos.count > 65535 ? Uint32Array : Uint16Array;
+    geometry.setIndex(new THREE.BufferAttribute(new ArrayType(newIndices), 1));
+  }
+}
+
 export class GameRenderer {
   constructor(canvasContainer) {
     this.container = canvasContainer;
@@ -245,6 +300,9 @@ export class GameRenderer {
               if (node.isMesh) {
                 node.receiveShadow = true;
                 if (node.geometry) {
+                  // Strip degenerate triangles and stretched needle spikes from raw GLB
+                  cleanTerrainGeometry(node.geometry);
+
                   // Merge duplicate/seam vertices so vertex normals smoothly blend across faces
                   if (BufferGeometryUtils && BufferGeometryUtils.mergeVertices) {
                     try {
@@ -293,22 +351,26 @@ export class GameRenderer {
             });
             mapGroup.add(model);
 
-            // Add seamless underwater seabed skirt extending into endless ocean if water is present
-            if (activeMap.seaLevel !== undefined && activeMap.seaLevel >= 0.0) {
-              const skirtR = (activeMap.playableBounds?.radius || 3200) * 1.05;
-              const outerR = skirtR * 2.8;
-              const skirtGeo = new THREE.RingGeometry(skirtR, outerR, 48, 6);
+            // Add seamless underwater seabed skirt extending into endless ocean for all water maps
+            if (activeMap.seaLevel !== undefined) {
+              const boundsR = activeMap.playableBounds?.radius || 3200;
+              // Start inner skirt well within the terrain boundary to ensure overlap with ZERO gap
+              const innerR = boundsR * 0.88;
+              const outerR = boundsR * 2.5;
+              const skirtGeo = new THREE.RingGeometry(innerR, outerR, 64, 8);
               skirtGeo.rotateX(-Math.PI * 0.5);
               const skirtPos = skirtGeo.attributes.position;
+              const seaLvl = activeMap.seaLevel !== undefined ? activeMap.seaLevel : 0.0;
               for (let i = 0; i < skirtPos.count; i++) {
                 const r = Math.hypot(skirtPos.getX(i), skirtPos.getZ(i));
-                const t = Math.max(0.0, Math.min(1.0, (r - skirtR) / (outerR - skirtR)));
-                skirtPos.setY(i, -15.0 - t * 45.0);
+                const t = Math.max(0.0, Math.min(1.0, (r - innerR) / (outerR - innerR)));
+                // Inner rim sits at seaLevel - 15m (submerged under terrain seabed), sloping down to seaLevel - 80m
+                skirtPos.setY(i, (seaLvl - 15.0) - t * 65.0);
               }
               skirtGeo.computeVertexNormals();
 
               const skirtMat = new THREE.MeshStandardMaterial({
-                color: 0x06151f,
+                color: 0x05121b,
                 roughness: 0.96,
                 metalness: 0.04
               });

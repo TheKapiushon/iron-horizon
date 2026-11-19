@@ -204,7 +204,12 @@ export class GameState {
         heading: transform.heading,
         spawnOnGround: (transform.gearState === 'DOWN')
       });
-      if (transform.y !== undefined) {
+      if (unit.domain === 'land') {
+        const gh = getTerrainHeight(unit.position.x, unit.position.z);
+        const gClr = (unit.groundOffset !== undefined && unit.groundOffset >= 0.2) ? unit.groundOffset : 0.45;
+        unit.position.y = gh + gClr;
+        unit.hasSnappedGround = true;
+      } else if (transform.y !== undefined) {
         unit.position.y = transform.y;
         unit.hasSnappedGround = true;
       }
@@ -253,7 +258,12 @@ export class GameState {
         heading: transform.heading,
         spawnOnGround: (transform.gearState === 'DOWN')
       });
-      if (transform.y !== undefined) {
+      if (unit.domain === 'land') {
+        const gh = getTerrainHeight(unit.position.x, unit.position.z);
+        const gClr = (unit.groundOffset !== undefined && unit.groundOffset >= 0.2) ? unit.groundOffset : 0.45;
+        unit.position.y = gh + gClr;
+        unit.hasSnappedGround = true;
+      } else if (transform.y !== undefined) {
         unit.position.y = transform.y;
         unit.hasSnappedGround = true;
       }
@@ -641,7 +651,12 @@ export class GameState {
       loadout: loadout || null
     });
 
-    if (transform.y !== undefined) {
+    if (newUnit.domain === 'land') {
+      const gh = getTerrainHeight(newUnit.position.x, newUnit.position.z);
+      const gClr = (newUnit.groundOffset !== undefined && newUnit.groundOffset >= 0.2) ? newUnit.groundOffset : 0.45;
+      newUnit.position.y = gh + gClr;
+      newUnit.hasSnappedGround = true;
+    } else if (transform.y !== undefined) {
       newUnit.position.y = transform.y;
       newUnit.hasSnappedGround = true;
     }

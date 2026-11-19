@@ -10,8 +10,8 @@ import { computeEffectiveRange, checkScanCone } from '../core/sensorSystem.js';
 
 export class PerceptionManager {
   constructor(config = {}) {
-    this.visionRanges = config.visionRange || { air: 120, land: 75, sea: 85 };
-    this.radarRanges = config.radarRange || { air: 160, land: 90, sea: 140, sam: 190 };
+    this.visionRanges = config.visionRange || { air: 800, land: 400, sea: 600 };
+    this.radarRanges = config.radarRange || { air: 3200, land: 1800, sea: 3500, sam: 4200 };
     this.occlusionBuffer = config.terrainOcclusionHeightBuffer || 1.2;
     this.lostTargetSearchRadius = config.lostTargetSearchRadius || 35;
 
@@ -35,6 +35,10 @@ export class PerceptionManager {
    * @param {number} visionMultiplier
    */
   update(matchTime, friendlyUnits, candidateTargets, memoryDuration = 18.0, visionMultiplier = 1.0) {
+    // 30-Second Opening Deployment Grace Period: Sensors and perception remain cold
+    if (matchTime < 30.0) {
+      return;
+    }
     const aliveFriendlies = friendlyUnits.filter(u => u.health > 0);
     const aliveTargets = candidateTargets.filter(u => u.health > 0);
 

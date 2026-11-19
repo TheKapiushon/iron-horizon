@@ -360,8 +360,9 @@ class ModelLoader {
     if (config.rotation) {
       meshVisual.rotation.set(config.rotation[0], config.rotation[1], config.rotation[2]);
     }
-    if (config.offset) {
-      clone.position.set(config.offset[0], config.offset[1], config.offset[2]);
+    const visualOffset = config.offset || config.pivot;
+    if (visualOffset) {
+      clone.position.set(visualOffset[0], visualOffset[1], visualOffset[2]);
     }
     meshVisual.add(clone);
     scaledModelNode.add(meshVisual);

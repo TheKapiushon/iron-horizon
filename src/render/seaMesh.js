@@ -1,6 +1,59 @@
 import * as THREE from 'three';
-import { MAP_SIZE, SEA_LEVEL, getWaterHeight, getActiveTerrainMap } from '../core/terrain.js';
+import { MAP_SIZE, SEA_LEVEL, getWaterHeight, getActiveTerrainMap, MAP_HEIGHT_GRIDS } from '../core/terrain.js';
 import desertHeightsData from '../../data/desert_map_heights.json' assert { type: 'json' };
+
+const depthTextureCache = new Map();
+
+function getOrCreateMapDepthTexture(mapId, grid) {
+  if (depthTextureCache.has(mapId)) {
+    return depthTextureCache.get(mapId);
+  }
+  if (!grid || !grid.heights) return null;
+  let minElev = Infinity, maxElev = -Infinity;
+  for (let i = 0; i < grid.heights.length; i++) {
+    const h = grid.heights[i];
+    if (h < minElev) minElev = h;
+    if (h > maxElev) maxElev = h;
+  }
+  const tex = createMapDepthTexture(grid, minElev, maxElev);
+  depthTextureCache.set(mapId, { texture: tex, minElev, maxElev });
+  return { texture: tex, minElev, maxElev };
+}
+
+function createMapDepthTexture(grid, minElev, maxElev) {
+  if (typeof document === 'undefined') return new THREE.Texture();
+  if (!grid || !grid.heights) return null;
+  const size = grid.gridRes || 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const imgData = ctx.createImageData(size, size);
+  const data = imgData.data;
+
+  const range = (maxElev - minElev) || 1.0;
+
+  for (let z = 0; z < size; z++) {
+    for (let x = 0; x < size; x++) {
+      const h = grid.heights[z * size + x];
+      const norm = Math.max(0.0, Math.min(1.0, (h - minElev) / range));
+      const val = Math.round(norm * 255);
+      const idx = (z * size + x) * 4;
+      data[idx] = val;
+      data[idx + 1] = val;
+      data[idx + 2] = val;
+      data[idx + 3] = 255;
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.flipY = false;
+  texture.generateMipmaps = true;
+  return texture;
+}
 
 /**
  * Creates a procedural seamless normal map for water micro-ripples.
@@ -115,18 +168,19 @@ export class Sea {
     this.geometry = new THREE.PlaneGeometry(this.seaSize, this.seaSize, this.segments, this.segments);
     this.geometry.rotateX(-Math.PI / 2);
 
-    this.normalTexture = createWaterNormalTexture();
-    this.depthTexture = createDesertDepthTexture();
-
     const g = desertHeightsData || {};
+    const initialDepth = getOrCreateMapDepthTexture('desert_outpost', g);
+    this.normalTexture = createWaterNormalTexture();
+    this.depthTexture = initialDepth ? initialDepth.texture : new THREE.Texture();
+
     this.uniforms = {
       uTime: { value: 0 },
       uNormalMap: { value: this.normalTexture },
       uDepthMap: { value: this.depthTexture },
       uUseDepthMap: { value: 1.0 }, // 1.0 = GLB height grid, 0.0 = procedural island
-      uDepthMapMin: { value: new THREE.Vector2(g.minX || -1300, g.minZ || -1200) },
-      uDepthMapMax: { value: new THREE.Vector2(g.maxX || 1300, g.maxZ || 1200) },
-      uElevationRange: { value: new THREE.Vector2(-40.0, 130.0) },
+      uDepthMapMin: { value: new THREE.Vector2(g.minX || -3200, g.minZ || -3200) },
+      uDepthMapMax: { value: new THREE.Vector2(g.maxX || 3200, g.maxZ || 3200) },
+      uElevationRange: { value: new THREE.Vector2(initialDepth?.minElev || -93.1, initialDepth?.maxElev || 312.7) },
       uSeaLevel: { value: SEA_LEVEL },
       uSunDir: { value: new THREE.Vector3(70, 95, 60).normalize() },
       uSunColor: { value: new THREE.Color(0xfff6dc) },
@@ -154,6 +208,7 @@ export class Sea {
         uniform float uTime;
         uniform vec3 uCameraPos;
         uniform float uWaveHeightMult;
+        uniform float uSeaLevel;
         varying vec3 vWorldPos;
         varying vec3 vNormal;
         varying vec2 vUv;
@@ -191,7 +246,7 @@ export class Sea {
 
           float baseWave = sin(phase1) * a1 + (sin(phase2) * a2 + sin(phase3) * a3) * lodWaveFactor;
           float waveHeight = baseWave * uWaveHeightMult;
-          worldPos.y = waveHeight;
+          worldPos.y = uSeaLevel + waveHeight;
           vWaveElev = waveHeight;
 
           // Analytical surface normal from wave derivatives
@@ -277,25 +332,26 @@ export class Sea {
               waterDepth = max(0.0, uSeaLevel - terrainY);
             }
           } else {
-            // Procedural Island radial depth approximation
+            // Procedural Island radial depth calculation (island radius 80m, elevation drops smoothly into sea)
             float distToCenter = length(vWorldPos.xz);
-            waterDepth = max(0.0, (distToCenter - 78.5) * 0.65);
+            float terrainY = (distToCenter < 80.0) ? (80.0 - distToCenter) * 0.15 : -(distToCenter - 80.0) * 0.25;
+            waterDepth = max(0.0, uSeaLevel - terrainY);
           }
 
           // Coastal Depth-based Gradient:
-          // 0m - 4m: Shallow shoreline turquoise
-          // 4m - 14m: Deep coastal teal
-          // > 14m: Realistic dark deep navy
-          float shallowT = clamp(waterDepth / 4.5, 0.0, 1.0);
+          // 0m - 3.5m: Shallow shoreline turquoise
+          // 3.5m - 12m: Deep coastal teal
+          // > 12m: Realistic dark deep navy
+          float shallowT = clamp(waterDepth / 3.5, 0.0, 1.0);
           vec3 shoreColor = mix(uTurquoiseColor, uShallowColor, shallowT);
-          float deepT = clamp((waterDepth - 4.5) / 12.0, 0.0, 1.0);
+          float deepT = clamp((waterDepth - 3.5) / 10.0, 0.0, 1.0);
           vec3 baseWaterCol = mix(shoreColor, uDeepColor, deepT);
 
-          // Soft Shoreline Foam where terrain meets the water
+          // Realistic Soft Shoreline Foam where terrain meets the water
           float shoreFoam = 0.0;
-          if (waterDepth < 2.0 && waterDepth > 0.02) {
-            float foamBand = smoothstep(2.0, 0.08, waterDepth);
-            float wavePulse = 0.55 + 0.45 * sin(uTime * 2.8 + vWorldPos.x * 0.35 + vWorldPos.z * 0.25);
+          if (waterDepth < 1.2 && waterDepth > 0.04) {
+            float foamBand = smoothstep(1.2, 0.05, waterDepth) * 0.42;
+            float wavePulse = 0.60 + 0.40 * sin(uTime * 2.8 + vWorldPos.x * 0.35 + vWorldPos.z * 0.25);
             shoreFoam = foamBand * wavePulse;
           }
 
@@ -396,14 +452,7 @@ export class Sea {
       const snap = 10.0;
       this.mesh.position.x = Math.floor(camera.position.x / snap) * snap;
       this.mesh.position.z = Math.floor(camera.position.z / snap) * snap;
-    }
-
-    // Update active map dynamically if changed in core
-    const activeMap = getActiveTerrainMap();
-    if (activeMap) {
-      const isGlb = activeMap.id === 'desert_outpost';
-      this.uniforms.uUseDepthMap.value = isGlb ? 1.0 : 0.0;
-      this.uniforms.uSeaLevel.value = activeMap.seaLevel !== undefined ? activeMap.seaLevel : SEA_LEVEL;
+      this.mesh.position.y = this.uniforms.uSeaLevel.value;
     }
 
     // Update ship wake uniforms from game state
@@ -419,6 +468,27 @@ export class Sea {
           uWake.set(0, 0, 0, 0);
         }
       }
+    }
+  }
+
+  setMap(activeMap) {
+    if (!activeMap) return;
+    const seaLvl = activeMap.seaLevel !== undefined ? activeMap.seaLevel : SEA_LEVEL;
+    this.uniforms.uSeaLevel.value = seaLvl;
+    this.mesh.position.y = seaLvl;
+
+    const grid = MAP_HEIGHT_GRIDS ? MAP_HEIGHT_GRIDS[activeMap.id] : null;
+    if (grid && grid.heights) {
+      const depthData = getOrCreateMapDepthTexture(activeMap.id, grid);
+      if (depthData) {
+        this.uniforms.uUseDepthMap.value = 1.0;
+        this.uniforms.uDepthMap.value = depthData.texture;
+        this.uniforms.uDepthMapMin.value.set(grid.minX, grid.minZ);
+        this.uniforms.uDepthMapMax.value.set(grid.maxX, grid.maxZ);
+        this.uniforms.uElevationRange.value.set(depthData.minElev, depthData.maxElev);
+      }
+    } else {
+      this.uniforms.uUseDepthMap.value = 0.0;
     }
   }
 

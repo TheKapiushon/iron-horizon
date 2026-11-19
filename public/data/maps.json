@@ -48,9 +48,9 @@
             "heading": 0.8
           },
           "sea": {
-            "x": -72,
+            "x": -90,
             "y": 0,
-            "z": -56,
+            "z": -70,
             "heading": 0.8
           },
           "air": {
@@ -68,9 +68,9 @@
             "heading": -2.3
           },
           "sea": {
-            "x": 72,
+            "x": 90,
             "y": 0,
-            "z": 56,
+            "z": 70,
             "heading": -2.3
           },
           "air": {
@@ -732,42 +732,42 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -1400,
-            "y": 69.8,
-            "z": 600,
+            "x": -1700,
+            "y": 5.05,
+            "z": 1400,
             "heading": 0.9
           },
           "sea": {
-            "x": -1600,
+            "x": -2200,
             "y": 0,
-            "z": -1000,
-            "heading": 0.7
+            "z": -1600,
+            "heading": 0.8
           },
           "air": {
-            "x": -1800,
-            "y": 220,
-            "z": -1200,
-            "heading": 0.75
+            "x": -2100,
+            "y": 150,
+            "z": 1600,
+            "heading": 0.8
           }
         },
         "enemy": {
           "land": {
-            "x": 1400,
-            "y": 12.9,
-            "z": -600,
+            "x": 1700,
+            "y": 23.75,
+            "z": -1400,
             "heading": -2.2
           },
           "sea": {
-            "x": 1600,
+            "x": 2200,
             "y": 0,
-            "z": 1000,
-            "heading": -2.4
+            "z": 1600,
+            "heading": -2.3
           },
           "air": {
-            "x": 1800,
-            "y": 220,
-            "z": 1200,
-            "heading": -2.35
+            "x": 2100,
+            "y": 150,
+            "z": -1600,
+            "heading": -2.3
           }
         }
       },
@@ -907,18 +907,18 @@
             "nameFa": "پایگاه زرهی عملیاتی براوو",
             "team": "player",
             "position": {
-              "x": -1400,
-              "y": 69.8,
-              "z": 600
+              "x": -1700,
+              "y": 5.05,
+              "z": 1400
             },
             "spawnPoint": {
               "id": "spawn_sinai_player_ground",
               "name": "Armor Staging Ground Zone",
               "nameFa": "مقر استقرار زرهی و دفاع ساحلی",
               "position": {
-                "x": -750,
-                "y": 35,
-                "z": 200
+                "x": -1700,
+                "y": 5.05,
+                "z": 1400
               },
               "radius": 35,
               "heading": 1.4,
@@ -1169,18 +1169,18 @@
             "nameFa": "پادگان و سنگر خط‌مقدم متخاصم",
             "team": "enemy",
             "position": {
-              "x": 650,
-              "y": 15.6,
-              "z": -500
+              "x": 1700,
+              "y": 23.75,
+              "z": -1400
             },
             "spawnPoint": {
               "id": "spawn_sinai_enemy_ground",
               "name": "Hostile Armor Staging Zone",
               "nameFa": "منطقه استقرار زرهی متخاصم",
               "position": {
-                "x": 650,
-                "y": 15.6,
-                "z": -500
+                "x": 1700,
+                "y": 23.75,
+                "z": -1400
               },
               "radius": 35,
               "heading": -1.7,
@@ -1363,7 +1363,7 @@
         "sea"
       ],
       "minSpawnDistanceRatio": 0.6,
-      "minSpawnDistance": 1460,
+      "minSpawnDistance": 3840,
       "sourceFile": "assets/maps/new_map.glb",
       "debugOnly": false,
       "hidden": false
@@ -1394,9 +1394,9 @@
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
-        "width": 6000,
+        "width": 5500,
         "height": 400,
-        "depth": 6000
+        "depth": 5500
       },
       "playableBounds": {
         "type": "circle",
@@ -1411,42 +1411,42 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -800,
-            "y": -24,
-            "z": -400,
+            "x": -2050,
+            "y": -1.8499999999999999,
+            "z": 1150,
             "heading": 0.8
           },
           "sea": {
-            "x": -1100,
+            "x": -2200,
             "y": -25,
-            "z": -1000,
-            "heading": 0.6
+            "z": -1800,
+            "heading": 0.8
           },
           "air": {
-            "x": -1600,
-            "y": 220,
-            "z": -1600,
-            "heading": 0.7
+            "x": -2000,
+            "y": 160,
+            "z": 1700,
+            "heading": 0.8
           }
         },
         "enemy": {
           "land": {
-            "x": 800,
-            "y": -24,
-            "z": 400,
+            "x": 2050,
+            "y": -21.45,
+            "z": -1150,
             "heading": -2.3
           },
           "sea": {
-            "x": 1100,
+            "x": 2200,
             "y": -25,
-            "z": 1000,
-            "heading": -2.5
+            "z": 1800,
+            "heading": -2.3
           },
           "air": {
-            "x": 1600,
-            "y": 220,
-            "z": 1600,
-            "heading": -2.4
+            "x": 2000,
+            "y": 160,
+            "z": -1700,
+            "heading": -2.3
           }
         }
       },
@@ -1586,18 +1586,18 @@
             "nameFa": "پادگان زرهی آبی پایگاه هوایی و منطقه صنعتی",
             "team": "player",
             "position": {
-              "x": -800,
-              "y": -24,
-              "z": -400
+              "x": -2050,
+              "y": -1.8499999999999999,
+              "z": 1150
             },
             "spawnPoint": {
               "id": "spawn_industrial_airbase_p_ground",
               "name": "Ground Staging Depot",
               "nameFa": "مقر استقرار زرهی آبی",
               "position": {
-                "x": -550,
-                "y": 12,
-                "z": -250
+                "x": -2050,
+                "y": -1.8499999999999999,
+                "z": 1150
               },
               "radius": 20,
               "heading": 0.8,
@@ -1848,18 +1848,18 @@
             "nameFa": "پادگان زرهی قرمز پایگاه هوایی و منطقه صنعتی",
             "team": "enemy",
             "position": {
-              "x": 800,
-              "y": -24,
-              "z": 400
+              "x": 2050,
+              "y": -21.45,
+              "z": -1150
             },
             "spawnPoint": {
               "id": "spawn_industrial_airbase_e_ground",
               "name": "Hostile Staging Depot",
               "nameFa": "مقر استقرار زرهی قرمز",
               "position": {
-                "x": 550,
-                "y": 12,
-                "z": 250
+                "x": 2050,
+                "y": -21.45,
+                "z": -1150
               },
               "radius": 20,
               "heading": -2.3,
@@ -2042,7 +2042,7 @@
         "sea"
       ],
       "minSpawnDistanceRatio": 0.6,
-      "minSpawnDistance": 1020,
+      "minSpawnDistance": 3300,
       "sourceFile": "assets/maps/chicken_shoot_gun_-_industrial_map.glb",
       "debugOnly": false,
       "hidden": false
@@ -2073,9 +2073,9 @@
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
-        "width": 7000,
+        "width": 4800,
         "height": 800,
-        "depth": 7000
+        "depth": 4800
       },
       "playableBounds": {
         "type": "circle",
@@ -2090,42 +2090,42 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -800,
-            "y": 64.6,
-            "z": -500,
+            "x": -1050,
+            "y": 34.75,
+            "z": -1100,
             "heading": 0.8
           },
           "sea": {
-            "x": -1500,
+            "x": -2100,
             "y": 0,
-            "z": -1200,
-            "heading": 0.6
+            "z": 2100,
+            "heading": 0.8
           },
           "air": {
             "x": -2000,
-            "y": 250,
-            "z": -1800,
-            "heading": 0.7
+            "y": 180,
+            "z": -2000,
+            "heading": 0.8
           }
         },
         "enemy": {
           "land": {
-            "x": 800,
-            "y": 1,
-            "z": 500,
+            "x": 1050,
+            "y": 11.85,
+            "z": 1750,
             "heading": -2.3
           },
           "sea": {
-            "x": 1500,
+            "x": 2100,
             "y": 0,
-            "z": 1200,
-            "heading": -2.5
+            "z": -2100,
+            "heading": -2.3
           },
           "air": {
             "x": 2000,
-            "y": 250,
-            "z": 1800,
-            "heading": -2.4
+            "y": 180,
+            "z": 2000,
+            "heading": -2.3
           }
         }
       },
@@ -2265,18 +2265,18 @@
             "nameFa": "پادگان زرهی آبی جزیره دژ مستحکم (سنگر دریایی)",
             "team": "player",
             "position": {
-              "x": -800,
-              "y": 64.6,
-              "z": -500
+              "x": -1050,
+              "y": 34.75,
+              "z": -1100
             },
             "spawnPoint": {
               "id": "spawn_fortress_island_p_ground",
               "name": "Ground Staging Depot",
               "nameFa": "مقر استقرار زرهی آبی",
               "position": {
-                "x": -550,
-                "y": 5,
-                "z": -350
+                "x": -1050,
+                "y": 34.75,
+                "z": -1100
               },
               "radius": 20,
               "heading": 0.8,
@@ -2527,18 +2527,18 @@
             "nameFa": "پادگان زرهی قرمز جزیره دژ مستحکم (سنگر دریایی)",
             "team": "enemy",
             "position": {
-              "x": 800,
-              "y": 1,
-              "z": 500
+              "x": 1050,
+              "y": 11.85,
+              "z": 1750
             },
             "spawnPoint": {
               "id": "spawn_fortress_island_e_ground",
               "name": "Hostile Staging Depot",
               "nameFa": "مقر استقرار زرهی قرمز",
               "position": {
-                "x": 550,
-                "y": 5,
-                "z": 350
+                "x": 1050,
+                "y": 11.85,
+                "z": 1750
               },
               "radius": 20,
               "heading": -2.3,
@@ -2721,7 +2721,7 @@
         "sea"
       ],
       "minSpawnDistanceRatio": 0.6,
-      "minSpawnDistance": 1140,
+      "minSpawnDistance": 2880,
       "sourceFile": "assets/maps/fortress_island.glb",
       "debugOnly": false,
       "hidden": false
@@ -2752,9 +2752,9 @@
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
-        "width": 6000,
+        "width": 5500,
         "height": 600,
-        "depth": 6000
+        "depth": 5500
       },
       "playableBounds": {
         "type": "circle",
@@ -2769,42 +2769,42 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -1000,
-            "y": 1685.8,
-            "z": -400,
+            "x": -1800,
+            "y": 606.45,
+            "z": -1600,
             "heading": 0.8
           },
           "sea": {
-            "x": -1800,
+            "x": -2300,
             "y": 0,
-            "z": -1400,
-            "heading": 0.6
+            "z": 2100,
+            "heading": 0.8
           },
           "air": {
-            "x": -1600,
-            "y": 240,
-            "z": -1600,
-            "heading": 0.7
+            "x": -2000,
+            "y": 1800,
+            "z": -1900,
+            "heading": 0.8
           }
         },
         "enemy": {
           "land": {
-            "x": 1000,
-            "y": 1685.7,
-            "z": 400,
+            "x": 1100,
+            "y": 1468.05,
+            "z": 1000,
             "heading": -2.3
           },
           "sea": {
-            "x": 1800,
+            "x": 2300,
             "y": 0,
-            "z": 1400,
-            "heading": -2.5
+            "z": -2100,
+            "heading": -2.3
           },
           "air": {
-            "x": 1600,
-            "y": 240,
-            "z": 1600,
-            "heading": -2.4
+            "x": 2000,
+            "y": 1800,
+            "z": 1900,
+            "heading": -2.3
           }
         }
       },
@@ -2944,18 +2944,18 @@
             "nameFa": "پادگان زرهی آبی شهر طلایی (کلان‌شهر ساحلی)",
             "team": "player",
             "position": {
-              "x": -1000,
-              "y": 1685.8,
-              "z": -400
+              "x": -1800,
+              "y": 606.45,
+              "z": -1600
             },
             "spawnPoint": {
               "id": "spawn_golden_city_p_ground",
               "name": "Ground Staging Depot",
               "nameFa": "مقر استقرار زرهی آبی",
               "position": {
-                "x": 200,
-                "y": 5,
-                "z": -550
+                "x": -1800,
+                "y": 606.45,
+                "z": -1600
               },
               "radius": 20,
               "heading": 0.8,
@@ -3206,18 +3206,18 @@
             "nameFa": "پادگان زرهی قرمز شهر طلایی (کلان‌شهر ساحلی)",
             "team": "enemy",
             "position": {
-              "x": 1000,
-              "y": 1685.7,
-              "z": 400
+              "x": 1100,
+              "y": 1468.05,
+              "z": 1000
             },
             "spawnPoint": {
               "id": "spawn_golden_city_e_ground",
               "name": "Hostile Staging Depot",
               "nameFa": "مقر استقرار زرهی قرمز",
               "position": {
-                "x": 200,
-                "y": 5,
-                "z": 550
+                "x": 1100,
+                "y": 1468.05,
+                "z": 1000
               },
               "radius": 20,
               "heading": -2.3,
@@ -3398,7 +3398,7 @@
         "land"
       ],
       "minSpawnDistanceRatio": 0.6,
-      "minSpawnDistance": 1080,
+      "minSpawnDistance": 3300,
       "sourceFile": "assets/maps/gm_goldencity_map_3_-_32.glb",
       "debugOnly": false,
       "hidden": false
@@ -3429,9 +3429,9 @@
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
-        "width": 6000,
+        "width": 4800,
         "height": 500,
-        "depth": 6000
+        "depth": 4800
       },
       "playableBounds": {
         "type": "circle",
@@ -3446,42 +3446,42 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -900,
-            "y": 1870,
-            "z": -500,
+            "x": -1150,
+            "y": 1624.05,
+            "z": -950,
             "heading": 0.8
           },
           "sea": {
-            "x": -1700,
+            "x": -1950,
             "y": -30,
-            "z": -1300,
-            "heading": 0.6
+            "z": 2000,
+            "heading": 0.8
           },
           "air": {
-            "x": -1600,
-            "y": 250,
-            "z": -1600,
-            "heading": 0.7
+            "x": -2000,
+            "y": 1980,
+            "z": -1900,
+            "heading": 0.8
           }
         },
         "enemy": {
           "land": {
-            "x": 900,
-            "y": 1870,
-            "z": 500,
+            "x": 1200,
+            "y": 1619.05,
+            "z": 900,
             "heading": -2.3
           },
           "sea": {
-            "x": 1700,
+            "x": 1850,
             "y": -30,
-            "z": 1300,
-            "heading": -2.5
+            "z": -2050,
+            "heading": -2.3
           },
           "air": {
-            "x": 1600,
-            "y": 250,
-            "z": 1600,
-            "heading": -2.4
+            "x": 2000,
+            "y": 1980,
+            "z": 1900,
+            "heading": -2.3
           }
         }
       },
@@ -3621,18 +3621,18 @@
             "nameFa": "پادگان زرهی آبی پایگاه نظامی بخش ۷۸",
             "team": "player",
             "position": {
-              "x": -900,
-              "y": 1870,
-              "z": -500
+              "x": -1150,
+              "y": 1624.05,
+              "z": -950
             },
             "spawnPoint": {
               "id": "spawn_sector_78_p_ground",
               "name": "Ground Staging Depot",
               "nameFa": "مقر استقرار زرهی آبی",
               "position": {
-                "x": -550,
-                "y": 12,
-                "z": -250
+                "x": -1150,
+                "y": 1624.05,
+                "z": -950
               },
               "radius": 20,
               "heading": 0.8,
@@ -3883,18 +3883,18 @@
             "nameFa": "پادگان زرهی قرمز پایگاه نظامی بخش ۷۸",
             "team": "enemy",
             "position": {
-              "x": 900,
-              "y": 1870,
-              "z": 500
+              "x": 1200,
+              "y": 1619.05,
+              "z": 900
             },
             "spawnPoint": {
               "id": "spawn_sector_78_e_ground",
               "name": "Hostile Staging Depot",
               "nameFa": "مقر استقرار زرهی قرمز",
               "position": {
-                "x": 550,
-                "y": 12,
-                "z": 250
+                "x": 1200,
+                "y": 1619.05,
+                "z": 900
               },
               "radius": 20,
               "heading": -2.3,
@@ -4075,7 +4075,7 @@
         "land"
       ],
       "minSpawnDistanceRatio": 0.6,
-      "minSpawnDistance": 1020,
+      "minSpawnDistance": 2880,
       "sourceFile": "assets/maps/map_78.glb",
       "debugOnly": false,
       "hidden": false
@@ -4106,9 +4106,9 @@
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
-        "width": 6000,
+        "width": 5600,
         "height": 500,
-        "depth": 6000
+        "depth": 5600
       },
       "playableBounds": {
         "type": "circle",
@@ -4123,42 +4123,42 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -700,
-            "y": 125.4,
-            "z": -300,
+            "x": -1800,
+            "y": 833.85,
+            "z": -1600,
             "heading": 0.8
           },
           "sea": {
-            "x": -800,
+            "x": -2200,
             "y": 0,
-            "z": 1600,
-            "heading": 0.6
+            "z": 2200,
+            "heading": 0.8
           },
           "air": {
-            "x": -1600,
-            "y": 240,
-            "z": -1600,
-            "heading": 0.7
+            "x": -2100,
+            "y": 220,
+            "z": -2100,
+            "heading": 0.8
           }
         },
         "enemy": {
           "land": {
-            "x": 700,
-            "y": 161.6,
-            "z": 300,
+            "x": 1800,
+            "y": -5.25,
+            "z": 1600,
             "heading": -2.3
           },
           "sea": {
-            "x": 1600,
+            "x": 2200,
             "y": 0,
-            "z": 800,
-            "heading": -2.5
+            "z": -2200,
+            "heading": -2.3
           },
           "air": {
-            "x": 1600,
-            "y": 240,
-            "z": 1600,
-            "heading": -2.4
+            "x": 2100,
+            "y": 220,
+            "z": 2100,
+            "heading": -2.3
           }
         }
       },
@@ -4298,18 +4298,18 @@
             "nameFa": "پادگان زرهی آبی صخره و غار دریایی اومانوئوسه",
             "team": "player",
             "position": {
-              "x": -700,
-              "y": 125.4,
-              "z": -300
+              "x": -1800,
+              "y": 833.85,
+              "z": -1600
             },
             "spawnPoint": {
               "id": "spawn_sea_cave_p_ground",
               "name": "Ground Staging Depot",
               "nameFa": "مقر استقرار زرهی آبی",
               "position": {
-                "x": -500,
-                "y": 5,
-                "z": -400
+                "x": -1800,
+                "y": 833.85,
+                "z": -1600
               },
               "radius": 20,
               "heading": 0.8,
@@ -4560,18 +4560,18 @@
             "nameFa": "پادگان زرهی قرمز صخره و غار دریایی اومانوئوسه",
             "team": "enemy",
             "position": {
-              "x": 700,
-              "y": 161.6,
-              "z": 300
+              "x": 1800,
+              "y": -5.25,
+              "z": 1600
             },
             "spawnPoint": {
               "id": "spawn_sea_cave_e_ground",
               "name": "Hostile Staging Depot",
               "nameFa": "مقر استقرار زرهی قرمز",
               "position": {
-                "x": 500,
-                "y": 5,
-                "z": 400
+                "x": 1800,
+                "y": -5.25,
+                "z": 1600
               },
               "radius": 20,
               "heading": -2.3,
@@ -4754,7 +4754,7 @@
         "sea"
       ],
       "minSpawnDistanceRatio": 0.6,
-      "minSpawnDistance": 1080,
+      "minSpawnDistance": 3360,
       "sourceFile": "assets/maps/umanosehorseback_sea_cave.glb",
       "debugOnly": false,
       "hidden": false

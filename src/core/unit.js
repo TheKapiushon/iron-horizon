@@ -806,7 +806,10 @@ export class Unit {
       const hRR = getTerrainHeight(pRR.x, pRR.z);
 
       const avgH = (hFL + hFR + hRL + hRR) * 0.25;
-      const targetY = avgH + (this.groundOffset !== undefined ? this.groundOffset : 0.08);
+      const maxH = Math.max(hFL, hFR, hRL, hRR);
+      const effectiveBaseH = Math.max(avgH, maxH - 0.15);
+      const groundClr = (this.groundOffset !== undefined && this.groundOffset >= 0.2) ? this.groundOffset : 0.45;
+      const targetY = effectiveBaseH + groundClr;
 
       // Pitch: front vs rear height difference.
       // If front is higher than rear (frontH > rearH, climbing uphill),
@@ -911,6 +914,13 @@ export class Unit {
    * @param {import('./gameState.js').GameState} [gameState]
    */
   _updateWeaponsAndAbilities(dt, gameState) {
+    // 30-Second Opening Deployment Grace Period: Weapons disabled
+    if (gameState && gameState.time < 30.0 && this.directCommand) {
+      this.directCommand.primaryFire = false;
+      this.directCommand.fireSecondary = false;
+      this.directCommand.dropAirToGround = false;
+    }
+
     // 1. Resupply zone status check
     if (gameState && gameState.isUnitInResupplyZone) {
       this.isInResupplyZone = gameState.isUnitInResupplyZone(this);
@@ -1460,6 +1470,11 @@ export class Unit {
   canDetectTarget(target, gameState) {
     if (!target || target.health <= 0 || target.team === this.team) return false;
 
+    // Strict 30-Second Opening Deployment Grace Period: Sensors and detection cold
+    if (gameState && gameState.time < 30.0) {
+      return false;
+    }
+
     // Avionics / radar warmup at match start
     const isWarmingUp = (this.sensorWarmupTime && this.sensorWarmupTime > 0);
 
@@ -1477,7 +1492,7 @@ export class Unit {
     }
 
     // 2. Visual detection within visual horizon
-    const visualHorizon = (this.domain === 'air') ? 95 : (this.domain === 'sea' ? 80 : 65);
+    const visualHorizon = (this.domain === 'air') ? 1800 : (this.domain === 'sea' ? 1200 : 800);
     if (dist <= visualHorizon) {
       return true;
     }
@@ -3618,7 +3633,7 @@ export class Unit {
   }
 
   takeDamage(amount) {
-    if (this.isSpawnProtected) {
+    if (this.isSpawnProtected || (this.matchTime !== undefined && this.matchTime < 30.0)) {
       return this.health;
     }
     this.suppressionTimer = 2.0;

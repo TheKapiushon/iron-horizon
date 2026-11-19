@@ -23,6 +23,7 @@ freezeBlackBox.init();
 
 const urlParams = new URLSearchParams(window.location.search);
 const isModelLab = urlParams.get('lab') === '1' || urlParams.has('lab');
+const isMapLab = urlParams.get('maplab') === '1' || urlParams.has('maplab');
 
 if (isModelLab) {
   const container = document.getElementById('game-container');
@@ -38,6 +39,18 @@ if (isModelLab) {
       modelConfig: MODEL_CONFIG,
       modelCatalog: MODEL_CATALOG,
       modelLab: lab
+    };
+  });
+} else if (isMapLab) {
+  const container = document.getElementById('game-container');
+  const uiContainer = document.getElementById('ui-container');
+  if (uiContainer) uiContainer.style.display = 'none';
+
+  import('./render/mapLab.js').then(({ initMapLab }) => {
+    const lab = initMapLab(container);
+    window.__ironHorizon = {
+      THREE,
+      mapLab: lab
     };
   });
 } else {
