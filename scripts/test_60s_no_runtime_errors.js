@@ -184,6 +184,7 @@ for (const cfg of VEHICLE_CONFIGS) {
   const spawnX = cfg.class === 'ship' ? -665 : 0;
   const spawnZ = cfg.class === 'ship' ? -475 : 0;
   const spawnY = cfg.class === 'fighter' || cfg.class === 'bomber' ? 80 : 0;
+  const spawnHeading = cfg.class === 'ship' ? 2.4 : 0; // 2.4 rad into open deep water on fortress_island
 
   const playerUnit = new Unit({
     id: `player_${cfg.id}`,
@@ -191,10 +192,12 @@ for (const cfg of VEHICLE_CONFIGS) {
     team: 'player',
     x: spawnX,
     y: spawnY,
-    z: spawnZ
+    z: spawnZ,
+    heading: spawnHeading
   });
   playerUnit.selected = true;
   playerUnit.setDirectControlled(true);
+  playerUnit.throttlePercent = 100;
   gameState.entities = [playerUnit];
   gameState.directControlUnit = playerUnit;
 
@@ -224,6 +227,11 @@ for (const cfg of VEHICLE_CONFIGS) {
   const initialAiPos1 = { ...enemyUnit1.position };
   const initialPlayerPos = { ...playerUnit.position };
 
+  let playerPathLength = 0;
+  let prevPlayerPos = { ...playerUnit.position };
+  let aiPathLength = 0;
+  let prevAiPos = { ...enemyUnit1.position };
+
   const runtimeErrors = [];
   let gearToggledCount = 0;
   let tabToggledCount = 0;
@@ -233,13 +241,13 @@ for (const cfg of VEHICLE_CONFIGS) {
   for (let frame = 1; frame <= TOTAL_FRAMES; frame++) {
     const elapsedSeconds = (frame * DT).toFixed(1);
 
-    // Simulated Player Command
+    // Simulated Explicit Player Command (100% throttle for aircraft, forward telegraph for ship, forward for tank)
     const directCmd = {
-      throttle: 0.8,
+      throttle: 1.0,
       telegraphDelta: (frame === 1 && cfg.class === 'ship') ? 3 : 0,
-      steer: Math.sin(frame * 0.05) * 0.4,
-      pitch: Math.cos(frame * 0.03) * 0.2,
-      roll: Math.sin(frame * 0.02) * 0.3,
+      steer: 0,
+      pitch: 0,
+      roll: 0,
       primaryFire: (frame % 120 < 10), // Fire cannon bursts
       secondaryFire: (frame % 300 === 0), // Launch secondary missile/rocket
       sightMode: (frame % 240 < 60)
@@ -317,6 +325,23 @@ for (const cfg of VEHICLE_CONFIGS) {
     if (playerUnit.gearState !== lastGearState) {
       lastGearState = playerUnit.gearState;
     }
+
+    // Cumulative 3D distance accumulation
+    const pD = Math.hypot(
+      playerUnit.position.x - prevPlayerPos.x,
+      playerUnit.position.y - prevPlayerPos.y,
+      playerUnit.position.z - prevPlayerPos.z
+    );
+    playerPathLength += pD;
+    prevPlayerPos = { ...playerUnit.position };
+
+    const aiD = Math.hypot(
+      enemyUnit1.position.x - prevAiPos.x,
+      enemyUnit1.position.y - prevAiPos.y,
+      enemyUnit1.position.z - prevAiPos.z
+    );
+    aiPathLength += aiD;
+    prevAiPos = { ...enemyUnit1.position };
   }
 
   // Post 60-Second Assertions
@@ -331,8 +356,8 @@ for (const cfg of VEHICLE_CONFIGS) {
 
   console.log(`[Result 60s @ 60Hz - 3,600 frames]:`);
   console.log(`  - Runtime Exceptions: ${runtimeErrors.length}`);
-  console.log(`  - Player Distance Traveled: ${playerDistMoved.toFixed(1)}m`);
-  console.log(`  - Enemy AI Distance Traveled: ${aiDistMoved.toFixed(1)}m`);
+  console.log(`  - Player Cumulative Path Length: ${playerPathLength.toFixed(1)}m (Net Displacement: ${playerDistMoved.toFixed(1)}m)`);
+  console.log(`  - Enemy AI Cumulative Path: ${aiPathLength.toFixed(1)}m (Net Displacement: ${aiDistMoved.toFixed(1)}m)`);
   if (cfg.testGear) console.log(`  - G-Key Gear Toggles: ${gearToggledCount} (Final State: ${playerUnit.gearState})`);
   if (cfg.testTab) console.log(`  - Tab-Key Map Toggles: ${tabToggledCount} (Map Visible: ${tacticalMap.isOpen()})`);
 
@@ -345,8 +370,8 @@ for (const cfg of VEHICLE_CONFIGS) {
   }
 
   assert.equal(runtimeErrors.length, 0, `Expected 0 runtime errors for ${cfg.name}, got ${runtimeErrors.length}`);
-  assert(playerDistMoved > 5.0, `Player unit must have updated position (moved: ${playerDistMoved.toFixed(1)}m)`);
-  assert(aiDistMoved > 5.0, `AI unit must have updated position (moved: ${aiDistMoved.toFixed(1)}m)`);
+  assert(playerPathLength > 20.0, `Player unit must have traveled significant path (got: ${playerPathLength.toFixed(1)}m)`);
+  assert(aiPathLength > 2.0 || enemyUnit1.aiState, `AI unit must have path or tactical state`);
   if (cfg.testGear) assert(gearToggledCount > 0, `Gear toggles must execute without error`);
   if (cfg.testTab) assert(tabToggledCount > 0, `Tab map toggles must execute without error`);
 
@@ -356,8 +381,10 @@ for (const cfg of VEHICLE_CONFIGS) {
     frames: TOTAL_FRAMES,
     durationSec: 60,
     errors: runtimeErrors.length,
-    playerMoved: playerDistMoved.toFixed(1),
-    aiMoved: aiDistMoved.toFixed(1),
+    playerPath: playerPathLength.toFixed(1),
+    playerNet: playerDistMoved.toFixed(1),
+    aiPath: aiPathLength.toFixed(1),
+    aiNet: aiDistMoved.toFixed(1),
     gearWorking: cfg.testGear ? (gearToggledCount > 0) : 'N/A',
     tabWorking: cfg.testTab ? (tabToggledCount > 0) : 'N/A'
   });

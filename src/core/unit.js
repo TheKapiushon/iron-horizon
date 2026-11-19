@@ -209,7 +209,7 @@ export class Unit {
     this.airCruisingAltitude = 18.0;
 
     // Ship specific naval telegraph & compartments
-    if (this.type === 'ship') {
+    if (this.type === 'ship' || this.baseClass === 'ship' || this.domain === 'sea') {
       const cfg = this.directControlConfig || {};
       const baseSteps = cfg.telegraphSteps || [
         { name: 'REV', maxSpeed: -1.8, speedRatio: -0.35 },
@@ -979,18 +979,23 @@ export class Unit {
     this._updateWeaponsAndAbilities(dt, gameState);
 
     if (this.isDirectControlled && this.directCommand) {
-      if (this.type === 'tank') {
+      const isTank = (this.type === 'tank' || this.baseClass === 'tank');
+      const isShip = (this.type === 'ship' || this.baseClass === 'ship' || this.domain === 'sea');
+      const isAir = (this.domain === 'air' || this.type === 'fighter' || this.type === 'bomber' || this.baseClass === 'fighter' || this.baseClass === 'bomber');
+      const isSamUnit = (this.isSam || this.baseClass === 'sam_long' || this.baseClass === 'sam_medium');
+
+      if (isTank && !isSamUnit) {
         this._updateTankDirectPhysics(dt, gameState);
         this._updateDirectTurret(dt);
         this._updateDirectShooting(dt, gameState);
-      } else if (this.type === 'ship') {
+      } else if (isShip) {
         this._updateShipDirectPhysics(dt, gameState);
         this._updateShipTurrets(dt);
         this._updateShipShooting(dt, gameState);
-      } else if (this.type === 'fighter' || this.type === 'bomber') {
+      } else if (isAir) {
         this._updateFighterDirectPhysics(dt, gameState);
         this._updateFighterGuns(dt, gameState);
-      } else if (this.isSam) {
+      } else if (isSamUnit) {
         this._updateTankDirectPhysics(dt, gameState);
         this._updateDirectTurret(dt);
         this._updateSamDirectControl(dt, gameState);
@@ -1163,7 +1168,7 @@ export class Unit {
     const simTime = (gameState && gameState.time !== undefined) ? gameState.time : 0;
     const att = this._calculateHeightAndAttitude(this.position.x, this.position.z, simTime, dt);
 
-    if (this.type === 'tank') {
+    if (this.type === 'tank' || this.baseClass === 'tank') {
       // Dynamic hull pitch on acceleration & braking (Squat & Dive <= 1.5 deg)
       const currentAccel = (this.speed - (this.prevSpeed !== undefined ? this.prevSpeed : this.speed)) / Math.max(0.0001, dt);
       this.prevSpeed = this.speed;
@@ -1190,7 +1195,7 @@ export class Unit {
       this.pitch = att.pitch + this.pitchDynamic;
       this.roll = att.roll;
 
-    } else if (this.type === 'fighter' || this.type === 'bomber') {
+    } else if (this.domain === 'air' || this.type === 'fighter' || this.type === 'bomber' || this.baseClass === 'fighter' || this.baseClass === 'bomber') {
       // Banking proportional to turn rate
       const bankTarget = -this.angularVelocity * this.bankingFactor;
       this.roll += (bankTarget - this.roll) * (1 - Math.exp(-this.rollDamping * dt));
@@ -1239,7 +1244,7 @@ export class Unit {
       const qRoll = quatFromAxisAngle(0, 0, 1, this.roll);
       this.quaternion = quatNormalize(quatMultiply(qYaw, quatMultiply(qPitch, qRoll)));
 
-    } else if (this.type === 'ship') {
+    } else if (this.type === 'ship' || this.baseClass === 'ship' || this.domain === 'sea') {
       // Hull roll (heel) into turns proportional to turn rate and speed
       const speedRatio = Math.abs(this.speed) / Math.max(0.1, this.maxSpeed);
       const heelTarget = -this.angularVelocity * speedRatio * this.shipHeelFactor;
@@ -1265,7 +1270,7 @@ export class Unit {
     }
 
     // Ship progressive flooding damage if hull is destroyed & secondary AA defense
-    if (this.type === 'ship' && this.compartments) {
+    if ((this.type === 'ship' || this.baseClass === 'ship' || this.domain === 'sea') && this.compartments) {
       const hullComp = this.compartments.find(c => c.id === 'hull');
       if (hullComp && hullComp.currentHp <= 0) {
         this.floodingDamageTimer = (this.floodingDamageTimer || 0) + dt;
