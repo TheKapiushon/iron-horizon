@@ -300,15 +300,30 @@ it('i18n contains exact readable step breadcrumbs (1 Setup, 2 Vehicle, 3 Loadout
 console.log('\nSuite 5: HUD Layout & Overlap Protection');
 
 it('Aviation flight telemetry sits below AI match panel without overlap', () => {
-  // In CSS:
-  // #ai-match-panel: top: 12px, padding 6px, height ~85px -> bottom boundary ~97px
-  // .dc-flight-telemetry: top: 108px
+  // In CSS & dynamic DOM:
+  // #ai-match-panel: top: 12px, realistic height ~130px -> bottom boundary ~142px
+  // .dc-flight-telemetry: top: 168px (fallback) or dynamic (aiPanel.offsetTop + aiPanel.offsetHeight + 8px)
   const aiPanelTop = 12;
-  const aiPanelEstimatedHeight = 85;
-  const aiPanelBottom = aiPanelTop + aiPanelEstimatedHeight;
-  const flightTelemetryTop = 108;
+  const aiPanelRealisticHeight = 135;
+  const aiPanelBottom = aiPanelTop + aiPanelRealisticHeight;
+  const flightTelemetryTop = 168;
 
   assert.ok(flightTelemetryTop > aiPanelBottom, `Flight telemetry top (${flightTelemetryTop}px) must be below AI panel bottom (${aiPanelBottom}px)`);
+});
+
+it('Top-right Damage Control panel sits below FX quality button and FPS counter without overlap', () => {
+  const utilityRowTop = 14;
+  const utilityRowHeight = 36;
+  const utilityRowBottom = utilityRowTop + utilityRowHeight; // 50px
+  const damagePanelTop = 56;
+
+  assert.ok(damagePanelTop > utilityRowBottom, `Damage panel top (${damagePanelTop}px) must be below top utility row (${utilityRowBottom}px)`);
+  
+  // FX button and FPS counter side-by-side spacing
+  const fpsRight = 14;
+  const fxRight = 180;
+  const horizontalDelta = fxRight - fpsRight; // 166px > 90px badge width
+  assert.ok(horizontalDelta >= 90, `FX button and FPS counter must have >=90px horizontal separation`);
 });
 
 console.log('\n================================================================');

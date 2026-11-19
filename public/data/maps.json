@@ -1169,9 +1169,9 @@
             "nameFa": "پادگان و سنگر خط‌مقدم متخاصم",
             "team": "enemy",
             "position": {
-              "x": 1400,
-              "y": 12.9,
-              "z": -600
+              "x": 650,
+              "y": 15.6,
+              "z": -500
             },
             "spawnPoint": {
               "id": "spawn_sinai_enemy_ground",

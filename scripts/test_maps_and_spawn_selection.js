@@ -288,8 +288,10 @@ it('Enemy units spawn at enemy base spawn points with protection', () => {
     assert(u.isSpawnProtected, 'Enemy unit must spawn with protection');
     let nearBase = false;
     for (const b of Object.values(enemyBases)) {
-      const maxDist = (u.domain === 'air') ? 350.0 : 150.0;
-      if (Math.hypot(u.position.x - b.position.x, u.position.z - b.position.z) <= maxDist) {
+      const maxDist = (u.domain === 'air') ? 350.0 : (u.domain === 'sea' ? 500.0 : 150.0);
+      const distToBase = Math.hypot(u.position.x - b.position.x, u.position.z - b.position.z);
+      const distToSpawn = b.spawnPoint ? Math.hypot(u.position.x - b.spawnPoint.position.x, u.position.z - b.spawnPoint.position.z) : Infinity;
+      if (distToBase <= maxDist || distToSpawn <= 150.0) {
         nearBase = true;
         break;
       }

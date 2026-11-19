@@ -10,7 +10,7 @@ import factionsConfig from '../../data/factions.json' assert { type: 'json' };
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 import weaponsConfig from '../../data/weapons.json' assert { type: 'json' };
 import mapsConfig from '../../data/maps.json' assert { type: 'json' };
-import { rollMatchEnvironment } from '../core/environmentConfig.js';
+import { rollMatchEnvironment, WEATHER_PRESETS } from '../core/environmentConfig.js';
 
 /**
  * MenuManager - War Thunder-style Tactical UI and Multi-Screen Flow Manager.
@@ -1781,6 +1781,10 @@ export class MenuManager {
     this.activeMatchWeather = env.weather;
     this.activeMatchTimeOfDay = env.timeOfDay;
 
+    const wPreset = WEATHER_PRESETS[env.weather] || {};
+    const visPct = Math.round((wPreset.visibilityFactor !== undefined ? wPreset.visibilityFactor : 1.0) * 100);
+    console.log(`[Match Start Environment] Weather: ${env.weather} (${wPreset.name || env.weather}) | Visibility: ${visPct}% | TimeOfDay: ${env.timeOfDay} | Map: ${this.effectiveMapId || this.selectedMapId}`);
+
     if (this.callbacks.onStartGame) {
       this.callbacks.onStartGame({
         playerCount: this.playerCount,
@@ -1816,6 +1820,10 @@ export class MenuManager {
     });
     this.activeMatchWeather = env.weather;
     this.activeMatchTimeOfDay = env.timeOfDay;
+
+    const wPreset = WEATHER_PRESETS[env.weather] || {};
+    const visPct = Math.round((wPreset.visibilityFactor !== undefined ? wPreset.visibilityFactor : 1.0) * 100);
+    console.log(`[Match Restart Environment] Weather: ${env.weather} (${wPreset.name || env.weather}) | Visibility: ${visPct}% | TimeOfDay: ${env.timeOfDay} | Map: ${this.effectiveMapId || this.selectedMapId}`);
 
     if (this.callbacks.onRestart) {
       this.callbacks.onRestart({

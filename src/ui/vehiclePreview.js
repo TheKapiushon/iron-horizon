@@ -213,13 +213,17 @@ export class VehiclePreview {
     const mesh = createUnitMesh(mockUnit);
     this.currentMesh = mesh;
 
-    // Hide gameplay HUD elements attached to mesh
-    const hb = mesh.getObjectByName('healthBar');
-    if (hb) hb.visible = false;
-    const sel = mesh.getObjectByName('selectionCircle');
-    if (sel) sel.visible = false;
-    const ind = mesh.getObjectByName('teamIndicator');
-    if (ind) ind.visible = false;
+    // Hide gameplay HUD elements and floating health bars attached to mesh
+    mesh.traverse((child) => {
+      if (child.name && (
+        child.name.toLowerCase().includes('healthbar') ||
+        child.name === 'selectionCircle' ||
+        child.name === 'teamIndicator' ||
+        child.name === 'failedModelIndicator'
+      )) {
+        child.visible = false;
+      }
+    });
 
     // Compute bounding box and center model
     mesh.updateMatrixWorld(true);

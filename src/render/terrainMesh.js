@@ -91,16 +91,24 @@ export function createTerrainMesh() {
 
   // Detail textures & normal map with smooth organic noise
   const { detailTexture, normalTexture } = createTerrainDetailMaps();
-  if (detailTexture.repeat) detailTexture.repeat.set(12, 12);
-  if (normalTexture.repeat) normalTexture.repeat.set(12, 12);
-  if (detailTexture) detailTexture.anisotropy = 8;
-  if (normalTexture) normalTexture.anisotropy = 8;
+  if (detailTexture.repeat) detailTexture.repeat.set(16, 16);
+  if (normalTexture.repeat) normalTexture.repeat.set(16, 16);
+  if (detailTexture) {
+    detailTexture.anisotropy = 16;
+    detailTexture.wrapS = THREE.RepeatWrapping;
+    detailTexture.wrapT = THREE.RepeatWrapping;
+  }
+  if (normalTexture) {
+    normalTexture.anisotropy = 16;
+    normalTexture.wrapS = THREE.RepeatWrapping;
+    normalTexture.wrapT = THREE.RepeatWrapping;
+  }
 
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,
     map: detailTexture,
     normalMap: normalTexture,
-    normalScale: new THREE.Vector2(0.40, 0.40),
+    normalScale: new THREE.Vector2(0.55, 0.55),
     roughness: 0.88,
     metalness: 0.04,
     flatShading: false

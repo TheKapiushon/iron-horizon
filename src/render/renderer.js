@@ -4,6 +4,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
 import { createPhysicalSky } from './sky.js';
 import { setupAtmosphericHeightFog } from './atmosphericFog.js';
 import { createTerrainMesh } from './terrainMesh.js';
@@ -244,6 +245,12 @@ export class GameRenderer {
               if (node.isMesh) {
                 node.receiveShadow = true;
                 if (node.geometry) {
+                  // Merge duplicate/seam vertices so vertex normals smoothly blend across faces
+                  if (BufferGeometryUtils && BufferGeometryUtils.mergeVertices) {
+                    try {
+                      node.geometry = BufferGeometryUtils.mergeVertices(node.geometry, 1e-4);
+                    } catch (_) {}
+                  }
                   // Ensure smooth vertex normals across terrain meshes to eliminate faceted polygon shading
                   node.geometry.computeVertexNormals();
                   node.geometry.computeBoundingBox();
@@ -267,10 +274,19 @@ export class GameRenderer {
                   node.material.roughness = 0.88;
                   node.material.metalness = 0.04;
                   if (node.material.map) {
-                    node.material.map.anisotropy = 8;
+                    node.material.map.anisotropy = 16;
+                    node.material.map.wrapS = THREE.RepeatWrapping;
+                    node.material.map.wrapT = THREE.RepeatWrapping;
+                    node.material.map.minFilter = THREE.LinearMipmapLinearFilter;
+                    node.material.map.magFilter = THREE.LinearFilter;
+                    node.material.map.needsUpdate = true;
                   }
                   if (node.material.normalMap) {
-                    node.material.normalScale.set(0.45, 0.45);
+                    node.material.normalMap.anisotropy = 16;
+                    node.material.normalMap.wrapS = THREE.RepeatWrapping;
+                    node.material.normalMap.wrapT = THREE.RepeatWrapping;
+                    node.material.normalScale.set(0.65, 0.65);
+                    node.material.normalMap.needsUpdate = true;
                   }
                 }
               }
@@ -554,9 +570,17 @@ export class GameRenderer {
     if (this.scene.fog) {
       const fogHex = (weather.fogColorHex !== undefined) ? weather.fogColorHex : parseInt(tod.fogColor);
       this.scene.fog.color.setHex(fogHex);
-      const isGlb = (this.currentMapId === 'desert_outpost');
-      const densityScale = isGlb ? 1.0 : 2.5;
-      this.scene.fog.density = weather.fogDensityBase * densityScale;
+      const isSmallMap = (this.currentMapId === 'procedural_island');
+      let targetDensity = weather.fogDensityBase;
+      if (normalizedWeather === 'clear') {
+        // Crystal clear: mountain ranges and horizon 15km away are sharp and crisp (no milky blanket)
+        targetDensity = isSmallMap ? 0.00005 : 0.00002;
+      } else if (normalizedWeather === 'partly_cloudy') {
+        targetDensity = isSmallMap ? 0.00015 : 0.00007;
+      } else if (isSmallMap) {
+        targetDensity *= 2.2;
+      }
+      this.scene.fog.density = targetDensity;
     }
 
     // 5. Preetham Sky Model, Sun Disk Glare, and Night Stars
@@ -1359,17 +1383,36 @@ export class GameRenderer {
         // Update health bar billboard
         const healthBar = mesh.getObjectByName('healthBarGroup');
         if (healthBar) {
-          healthBar.quaternion.copy(this.camera.quaternion);
-          const fill = healthBar.getObjectByName('healthBarFill');
-          if (fill) {
+          // Rule: Never show floating health bar over the direct-controlled player vehicle
+          // The player's health is already tracked in the dedicated direct control HUD.
+          const isDirectControlled = (
+            (this.directControlManager && this.directControlManager.activeUnit && this.directControlManager.activeUnit.id === unit.id) ||
+            (this.game && this.game.directControlUnitId === unit.id) ||
+            unit.isDirectControlled
+          );
+
+          if (isDirectControlled) {
+            healthBar.visible = false;
+          } else {
             const pct = Math.max(0, Math.min(1, unit.health / unit.maxHp));
-            fill.scale.x = pct;
-            if (pct > 0.5) {
-              fill.material.color.setHex(0x00e676);
-            } else if (pct > 0.25) {
-              fill.material.color.setHex(0xffb300);
+            const isSelected = (this.game && this.game.selectedUnitId === unit.id);
+            // Hide full-health floating bars in simulation to prevent arcade clutter floating in sky
+            if (pct >= 0.999 && !isSelected) {
+              healthBar.visible = false;
             } else {
-              fill.material.color.setHex(0xff1744);
+              healthBar.visible = true;
+              healthBar.quaternion.copy(this.camera.quaternion);
+              const fill = healthBar.getObjectByName('healthBarFill');
+              if (fill) {
+                fill.scale.x = pct;
+                if (pct > 0.5) {
+                  fill.material.color.setHex(0x00e676);
+                } else if (pct > 0.25) {
+                  fill.material.color.setHex(0xffb300);
+                } else {
+                  fill.material.color.setHex(0xff1744);
+                }
+              }
             }
           }
         }

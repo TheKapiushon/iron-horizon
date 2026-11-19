@@ -677,6 +677,11 @@ export function createUnitMesh(unit) {
  * @returns {THREE.Sprite}
  */
 export function createFailedModelLabel(modelKey) {
+  if (typeof document === 'undefined') {
+    const s = new THREE.Sprite();
+    s.name = 'failedModelIndicator';
+    return s;
+  }
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 128;

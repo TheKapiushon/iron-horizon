@@ -63,6 +63,7 @@ export class DirectControlHud {
           display: flex;
           align-items: center;
           gap: 12px;
+          max-width: min(60vw, 760px);
           background: rgba(12, 22, 34, 0.88);
           border: 1px solid rgba(0, 255, 204, 0.4);
           box-shadow: 0 0 16px rgba(0, 255, 204, 0.2);
@@ -74,6 +75,9 @@ export class DirectControlHud {
           letter-spacing: 1.5px;
           font-weight: 600;
           text-transform: uppercase;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .dc-mode-pill {
@@ -83,11 +87,16 @@ export class DirectControlHud {
           padding: 2px 8px;
           border-radius: 2px;
           font-size: 11px;
+          flex-shrink: 0;
         }
 
         .dc-hint {
           color: #94a3b8;
           font-size: 11px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          max-width: 480px;
         }
 
         /* 2. Top Compass Strip (War Thunder Naval inspired) */
@@ -473,13 +482,13 @@ export class DirectControlHud {
           text-align: right;
         }
 
-        /* 6. Naval Top-Right Damage Panel (X-Ray Silhouette) */
+        /* 6. Naval Top-Right Damage Panel (X-Ray Silhouette, below utility row) */
         .dc-naval-damage-panel {
           position: absolute;
-          top: 20px;
-          right: 24px;
+          top: 56px;
+          right: 14px;
           width: 260px;
-          background: rgba(8, 16, 26, 0.88);
+          background: rgba(8, 16, 26, 0.92);
           border: 1px solid rgba(0, 255, 204, 0.35);
           box-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
           backdrop-filter: blur(8px);
@@ -488,6 +497,7 @@ export class DirectControlHud {
           display: none;
           flex-direction: column;
           gap: 6px;
+          z-index: 40;
         }
 
         .dc-damage-header {
@@ -994,7 +1004,7 @@ export class DirectControlHud {
         /* 11. Fighter & Bomber Aviation Flight Telemetry Panel (Top-Left, non-overlapping) */
         .dc-flight-telemetry {
           position: absolute;
-          top: 108px;
+          top: 165px;
           left: 14px;
           background: rgba(8, 16, 26, 0.90);
           border: 1px solid rgba(0, 255, 204, 0.35);
@@ -1006,7 +1016,8 @@ export class DirectControlHud {
           flex-direction: column;
           gap: 5px;
           min-width: 175px;
-          z-index: 10;
+          z-index: 20;
+          transition: top 0.15s ease-out;
         }
 
         .dc-telemetry-row {
@@ -2830,6 +2841,16 @@ export class DirectControlHud {
     // 2. Mode Switching: Toggle Tank vs Naval vs Air vs SAM widgets
     if (isAir) {
       this.flightTelemetry.style.display = 'flex';
+      // Anchor flight telemetry cleanly below #ai-match-panel without overlap
+      const aiPanel = document.getElementById('ai-match-panel');
+      if (aiPanel && !aiPanel.classList.contains('hidden') && aiPanel.offsetHeight > 0) {
+        const targetTop = aiPanel.offsetTop + aiPanel.offsetHeight + 8;
+        if (Math.abs(parseFloat(this.flightTelemetry.style.top || '0') - targetTop) > 2) {
+          this.flightTelemetry.style.top = `${targetTop}px`;
+        }
+      } else {
+        this.flightTelemetry.style.top = '14px';
+      }
       this.attitudeWidget.style.display = 'flex';
       if (this.samWidgetEl) this.samWidgetEl.style.display = 'none';
       this.dialWidget.style.display = 'none';

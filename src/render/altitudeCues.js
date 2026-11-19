@@ -126,6 +126,7 @@ export class AltitudeCues {
   }
 
   _createDeckLayer(altitude, count, scaleBase, extent, baseOpacity) {
+    const deckIdx = this.deckMeshes.length;
     const cloudMat = new THREE.MeshBasicMaterial({
       map: this.cloudTexture,
       transparent: true,
@@ -138,7 +139,7 @@ export class AltitudeCues {
     const puffGeo = new THREE.PlaneGeometry(1, 1);
     const instMesh = new THREE.InstancedMesh(puffGeo, cloudMat, count);
     instMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    instMesh.userData = { altitude, count, scaleBase, baseOpacity };
+    instMesh.userData = { altitude, count, scaleBase, baseOpacity, deckIndex: deckIdx };
 
     const dummy = new THREE.Object3D();
 
@@ -162,7 +163,9 @@ export class AltitudeCues {
       // Register puff for in-cloud proximity checks
       this.cloudPuffPositions.push({
         x, y, z,
-        radius: scale * 0.45
+        radius: scale * 0.45,
+        deckIndex: deckIdx,
+        active: true
       });
     }
 
@@ -215,8 +218,8 @@ export class AltitudeCues {
     this.windSpeed = weatherConfig.windSpeed !== undefined ? weatherConfig.windSpeed : 1.0;
     this.windDirection = weatherConfig.windDirection || [0.707, 0.707];
 
-    const isClear = Boolean(weatherConfig.sparseCloudsOnly || this.cloudCover <= 0.1);
-    const isPartly = (this.cloudCover > 0.1 && this.cloudCover <= 0.45);
+    const isClear = Boolean(weatherConfig.sparseCloudsOnly || this.cloudCover <= 0.1 || weatherConfig.id === 'clear');
+    const isPartly = !isClear && (this.cloudCover > 0.1 && this.cloudCover <= 0.45);
     const isStormy = (weatherConfig.id === 'storm' || weatherConfig.id === 'rain');
 
     // Adjust deck visibility, opacity and color based on cloud cover & weather
@@ -248,6 +251,20 @@ export class AltitudeCues {
         }
       }
     }
+
+    // Update active status for all cloud puffs based on deck visibility
+    for (let i = 0; i < this.cloudPuffPositions.length; i++) {
+      const p = this.cloudPuffPositions[i];
+      const deckMesh = this.deckMeshes[p.deckIndex];
+      p.active = Boolean(deckMesh && deckMesh.visible);
+    }
+
+    // Clear weather guarantees ZERO in-cloud mist overlay on camera
+    if (isClear) {
+      this.inCloudFactor = 0.0;
+      if (this.mistQuad) this.mistQuad.visible = false;
+      if (this.mistMat) this.mistMat.opacity = 0.0;
+    }
   }
 
   setQuality(level) {
@@ -262,27 +279,32 @@ export class AltitudeCues {
     this.group.position.z += this.windDirection[1] * driftSpeed;
 
     // 2. In-Cloud Detection & Cockpit Visibility Reduction
+    const isClear = Boolean(this.weatherConfig?.sparseCloudsOnly || this.cloudCover <= 0.1 || this.weatherConfig?.id === 'clear');
     let insidePuff = false;
     let closestDistSq = Infinity;
-    const testPos = (activeUnit && activeUnit.domain === 'air') ? activeUnit.position : this.camera.position;
 
-    // Check proximity to cloud puffs (accounting for group wind drift)
-    const localX = testPos.x - this.group.position.x;
-    const localZ = testPos.z - this.group.position.z;
-    const localY = testPos.y;
+    if (!isClear) {
+      const testPos = (activeUnit && activeUnit.domain === 'air') ? activeUnit.position : this.camera.position;
 
-    for (let i = 0; i < this.cloudPuffPositions.length; i++) {
-      const p = this.cloudPuffPositions[i];
-      const dy = Math.abs(localY - p.y);
-      if (dy < p.radius * 0.65) {
-        const dx = localX - p.x;
-        const dz = localZ - p.z;
-        const dSq = dx * dx + dz * dz;
-        const rSq = p.radius * p.radius;
-        if (dSq < rSq) {
-          insidePuff = true;
-          const distNorm = Math.sqrt(dSq) / p.radius;
-          if (distNorm < closestDistSq) closestDistSq = distNorm;
+      // Check proximity only to cloud puffs in active visible decks
+      const localX = testPos.x - this.group.position.x;
+      const localZ = testPos.z - this.group.position.z;
+      const localY = testPos.y;
+
+      for (let i = 0; i < this.cloudPuffPositions.length; i++) {
+        const p = this.cloudPuffPositions[i];
+        if (!p.active) continue; // Only check puffs from currently active decks
+        const dy = Math.abs(localY - p.y);
+        if (dy < p.radius * 0.65) {
+          const dx = localX - p.x;
+          const dz = localZ - p.z;
+          const dSq = dx * dx + dz * dz;
+          const rSq = p.radius * p.radius;
+          if (dSq < rSq) {
+            insidePuff = true;
+            const distNorm = Math.sqrt(dSq) / p.radius;
+            if (distNorm < closestDistSq) closestDistSq = distNorm;
+          }
         }
       }
     }
