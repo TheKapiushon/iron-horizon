@@ -1159,13 +1159,15 @@ export class GameRenderer {
   }
 
   _updateShipWake(unit, mesh) {
+    const shipLen = unit.length || (unit.spec && unit.spec.length) || 155.0;
+    const shipWid = unit.width || (unit.spec && unit.spec.width) || 20.0;
     let wakeGroup = mesh.getObjectByName('shipWakeEffect');
     if (!wakeGroup) {
       wakeGroup = new THREE.Group();
       wakeGroup.name = 'shipWakeEffect';
 
       // Bow wave (V-shape foam plane near water level at bow)
-      const bowGeo = new THREE.PlaneGeometry(2.4, 2.0);
+      const bowGeo = new THREE.PlaneGeometry(shipWid * 1.5, shipLen * 0.22);
       bowGeo.rotateX(-Math.PI * 0.5);
       const bowMat = new THREE.MeshBasicMaterial({
         color: 0xebf7fc,
@@ -1176,13 +1178,14 @@ export class GameRenderer {
       });
       const bowMesh = new THREE.Mesh(bowGeo, bowMat);
       bowMesh.name = 'bowWaveMesh';
-      bowMesh.position.set(0, -0.25, 3.2);
+      bowMesh.position.set(0, 0.05, shipLen * 0.48);
       wakeGroup.add(bowMesh);
 
       // Stern wake (expanding foam wake behind stern)
-      const sternGeo = new THREE.PlaneGeometry(3.0, 7.5);
+      const sternWakeLen = shipLen * 0.75;
+      const sternGeo = new THREE.PlaneGeometry(shipWid * 1.3, sternWakeLen);
       sternGeo.rotateX(-Math.PI * 0.5);
-      sternGeo.translate(0, 0, -4.5);
+      sternGeo.translate(0, 0, -sternWakeLen * 0.5);
       const sternMat = new THREE.MeshBasicMaterial({
         color: 0xdff0f8,
         transparent: true,
@@ -1192,7 +1195,7 @@ export class GameRenderer {
       });
       const sternMesh = new THREE.Mesh(sternGeo, sternMat);
       sternMesh.name = 'sternWakeMesh';
-      sternMesh.position.set(0, -0.28, -2.0);
+      sternMesh.position.set(0, 0.02, -shipLen * 0.48);
       wakeGroup.add(sternMesh);
 
       mesh.add(wakeGroup);

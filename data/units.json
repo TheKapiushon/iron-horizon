@@ -974,7 +974,7 @@
       "id": "ship",
       "name": "Naval Frigate",
       "domain": "sea",
-      "waterlineOffset": 0.45,
+      "waterlineOffset": 0,
       "hp": 198,
       "speed": 3.5,
       "minSpeed": 0,
@@ -1158,7 +1158,7 @@
           "ammo": 2
         }
       ],
-      "modelScale": 4.2,
+      "modelScale": 1,
       "modelRotation": [
         0,
         0,
@@ -1170,11 +1170,11 @@
         0
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 162.8,
+        "chaseHeight": 30,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 85.3,
+        "maxDistance": 341,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -1618,7 +1618,12 @@
           ]
         }
       },
-      "modelId": "arleigh_burke_destroyer"
+      "modelId": "arleigh_burke_destroyer",
+      "length": 155,
+      "width": 20,
+      "height": 40,
+      "draftRatio": 0.2,
+      "selectionRadius": 85.3
     },
     "sam_long": {
       "id": "sam_long",
@@ -8888,7 +8893,7 @@
       "id": "makin-island",
       "name": "USS Makin Island Escort",
       "domain": "sea",
-      "waterlineOffset": 0.45,
+      "waterlineOffset": 0,
       "hp": 820,
       "speed": 8.5,
       "minSpeed": 0,
@@ -9084,11 +9089,11 @@
         -6.826
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 269.9,
+        "chaseHeight": 42,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 141.4,
+        "maxDistance": 565.4,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -9540,13 +9545,18 @@
             }
           ]
         }
-      }
+      },
+      "length": 257,
+      "width": 32,
+      "height": 56,
+      "draftRatio": 0.2,
+      "selectionRadius": 141.4
     },
     "brandenburg_class_frigate": {
       "id": "brandenburg_class_frigate",
       "name": "Brandenburg Frigate (NATO)",
       "domain": "sea",
-      "waterlineOffset": 0.4,
+      "waterlineOffset": 0,
       "hp": 760,
       "speed": 9,
       "minSpeed": 0,
@@ -9742,11 +9752,11 @@
         -0.599
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 146,
+        "chaseHeight": 26.3,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 76.5,
+        "maxDistance": 305.8,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -10198,13 +10208,18 @@
             }
           ]
         }
-      }
+      },
+      "length": 139,
+      "width": 16.7,
+      "height": 35,
+      "draftRatio": 0.2,
+      "selectionRadius": 76.5
     },
     "roose-type-054a_class_frigate": {
       "id": "roose-type-054a_class_frigate",
       "name": "Type 054A Evaluator",
       "domain": "sea",
-      "waterlineOffset": 0.4,
+      "waterlineOffset": 0,
       "hp": 740,
       "speed": 9.2,
       "minSpeed": 0,
@@ -10400,11 +10415,11 @@
         -13.192
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 140.7,
+        "chaseHeight": 26.3,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 73.7,
+        "maxDistance": 294.8,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -10856,13 +10871,18 @@
             }
           ]
         }
-      }
+      },
+      "length": 134,
+      "width": 16,
+      "height": 35,
+      "draftRatio": 0.2,
+      "selectionRadius": 73.7
     },
     "uss_nimitz_cvn-68_aircraft_carrier": {
       "id": "uss_nimitz_cvn-68_aircraft_carrier",
       "name": "USS Nimitz (CVN-68)",
       "domain": "sea",
-      "waterlineOffset": 1.2,
+      "waterlineOffset": 0,
       "hp": 1900,
       "speed": 7.8,
       "minSpeed": 0,
@@ -11058,11 +11078,11 @@
         -1001.146
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 349.4,
+        "chaseHeight": 54.8,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 183,
+        "maxDistance": 732.2,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -11514,7 +11534,12 @@
             }
           ]
         }
-      }
+      },
+      "length": 332.8,
+      "width": 76.8,
+      "height": 73,
+      "draftRatio": 0.2,
+      "selectionRadius": 183
     },
     "su-57": {
       "id": "su-57",
@@ -17374,7 +17399,7 @@
       "id": "kirov-class_cruiser",
       "name": "Kirov Battlecruiser",
       "domain": "sea",
-      "waterlineOffset": 0.8,
+      "waterlineOffset": 0,
       "hp": 1250,
       "speed": 7.2,
       "minSpeed": 0,
@@ -17570,11 +17595,11 @@
         -0.022
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 264.6,
+        "chaseHeight": 44.3,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 138.6,
+        "maxDistance": 554.4,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -18028,13 +18053,18 @@
             }
           ]
         }
-      }
+      },
+      "length": 252,
+      "width": 28.5,
+      "height": 59,
+      "draftRatio": 0.2,
+      "selectionRadius": 138.6
     },
     "sovremenny-class_destroyer": {
       "id": "sovremenny-class_destroyer",
       "name": "Sovremenny Destroyer",
       "domain": "sea",
-      "waterlineOffset": 0.45,
+      "waterlineOffset": 0,
       "hp": 880,
       "speed": 8.4,
       "minSpeed": 0,
@@ -18230,11 +18260,11 @@
         -0.133
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 163.8,
+        "chaseHeight": 31.5,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 85.8,
+        "maxDistance": 343.2,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -18688,13 +18718,18 @@
             }
           ]
         }
-      }
+      },
+      "length": 156,
+      "width": 17.3,
+      "height": 42,
+      "draftRatio": 0.2,
+      "selectionRadius": 85.8
     },
     "steregushchiy_class_corvette": {
       "id": "steregushchiy_class_corvette",
       "name": "Steregushchiy Corvette",
       "domain": "sea",
-      "waterlineOffset": 0.35,
+      "waterlineOffset": 0,
       "hp": 580,
       "speed": 10.5,
       "minSpeed": 0,
@@ -18890,11 +18925,11 @@
         -0.667
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 109.7,
+        "chaseHeight": 18.8,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 57.5,
+        "maxDistance": 229.9,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -19348,13 +19383,18 @@
             }
           ]
         }
-      }
+      },
+      "length": 104.5,
+      "width": 13,
+      "height": 25,
+      "draftRatio": 0.2,
+      "selectionRadius": 57.5
     },
     "charles_de_gaulle_aircraft_carrier": {
       "id": "charles_de_gaulle_aircraft_carrier",
       "name": "Fleet Carrier Flagship",
       "domain": "sea",
-      "waterlineOffset": 1.2,
+      "waterlineOffset": 0,
       "hp": 1800,
       "speed": 7.6,
       "minSpeed": 0,
@@ -19550,11 +19590,11 @@
         -8641.306
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 274.6,
+        "chaseHeight": 45,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 143.8,
+        "maxDistance": 575.3,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -20008,7 +20048,12 @@
             }
           ]
         }
-      }
+      },
+      "length": 261.5,
+      "width": 64.4,
+      "height": 60,
+      "draftRatio": 0.2,
+      "selectionRadius": 143.8
     },
     "m1a2_abrams": {
       "id": "m1a2_abrams",
@@ -21718,7 +21763,7 @@
       "id": "arleigh_burke_destroyer",
       "name": "Arleigh Burke Guided Missile Destroyer (DDG)",
       "domain": "sea",
-      "waterlineOffset": 0.45,
+      "waterlineOffset": 0,
       "hp": 900,
       "speed": 6.8,
       "minSpeed": 0,
@@ -21886,11 +21931,11 @@
         0
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 162.8,
+        "chaseHeight": 33.8,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 85.3,
+        "maxDistance": 341,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -22341,7 +22386,12 @@
             }
           ]
         }
-      }
+      },
+      "length": 155,
+      "width": 20,
+      "height": 45,
+      "draftRatio": 0.2,
+      "selectionRadius": 85.3
     },
     "avenger_shorad": {
       "id": "avenger_shorad",
@@ -23309,7 +23359,7 @@
       "id": "admiral_gorshkov_frigate",
       "name": "Admiral Gorshkov Guided Missile Frigate",
       "domain": "sea",
-      "waterlineOffset": 0.45,
+      "waterlineOffset": 0,
       "hp": 720,
       "speed": 6.5,
       "minSpeed": 0,
@@ -23477,11 +23527,11 @@
         0
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 141.8,
+        "chaseHeight": 26.3,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 74.3,
+        "maxDistance": 297,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -23934,13 +23984,18 @@
             }
           ]
         }
-      }
+      },
+      "length": 135,
+      "width": 16,
+      "height": 35,
+      "draftRatio": 0.2,
+      "selectionRadius": 74.3
     },
     "slava_class_cruiser": {
       "id": "slava_class_cruiser",
       "name": "Slava-class Guided Missile Cruiser",
       "domain": "sea",
-      "waterlineOffset": 0.45,
+      "waterlineOffset": 0,
       "hp": 900,
       "speed": 6,
       "minSpeed": 0,
@@ -24108,11 +24163,11 @@
         0
       ],
       "cameraConfig": {
-        "chaseDistance": 32,
-        "chaseHeight": 2.5,
+        "chaseDistance": 195.3,
+        "chaseHeight": 31.5,
         "pitchOffset": 0,
-        "minDistance": 14,
-        "maxDistance": 65,
+        "minDistance": 102.3,
+        "maxDistance": 409.2,
         "normalFov": 50,
         "sightFov": 18,
         "fovTransitionSpeed": 5,
@@ -24565,7 +24620,12 @@
             }
           ]
         }
-      }
+      },
+      "length": 186,
+      "width": 20.8,
+      "height": 42,
+      "draftRatio": 0.2,
+      "selectionRadius": 102.3
     },
     "pantsir_s1": {
       "id": "pantsir_s1",

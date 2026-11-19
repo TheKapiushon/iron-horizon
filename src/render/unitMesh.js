@@ -266,58 +266,69 @@ export function createPlaceholderVisual(unit) {
 
     container.add(turretGroup);
 
-  // 5. Arleigh Burke Destroyer / Gorshkov Frigate / Slava Cruiser
+  // 5. Arleigh Burke Destroyer / Gorshkov Frigate / Slava Cruiser (True 1:1 Scale Naval Architecture)
   } else if (modelKey === 'arleigh_burke_destroyer' || modelKey === 'admiral_gorshkov_frigate' || modelKey === 'slava_class_cruiser' || baseClass === 'ship') {
     const isCruiser = (modelKey === 'slava_class_cruiser');
-    const isDestroyer = (modelKey === 'arleigh_burke_destroyer');
-    const hullLength = isCruiser ? 7.6 : (isDestroyer ? 6.4 : 5.4);
-    const hullWidth = isCruiser ? 2.2 : 2.0;
+    const isDestroyer = (modelKey === 'arleigh_burke_destroyer' || modelKey === 'ship' || baseClass === 'ship');
+    // Real Dimensions (Meters):
+    // Slava Cruiser: length 186m, width 20.8m, height 42m, draft 8.4m
+    // Arleigh Burke Destroyer: length 155m, width 20.0m, height 45m, draft 9.0m
+    // Admiral Gorshkov Frigate: length 135m, width 16.0m, height 35m, draft 7.0m
+    const hullLength = isCruiser ? 186.0 : (isDestroyer ? 155.0 : 135.0);
+    const hullWidth = isCruiser ? 20.8 : (isDestroyer ? 20.0 : 16.0);
+    const draft = isCruiser ? 8.4 : (isDestroyer ? 9.0 : 7.0);
+    const freeboard = isCruiser ? 4.5 : (isDestroyer ? 4.2 : 3.8);
+    const hullTotalH = draft + freeboard;
+    const deckY = freeboard; // Deck sits above waterline at Y=freeboard
 
-    // Hydrodynamic Hull: bottom at Y=-0.45, deck at Y=0.45, waterline at Y=0
-    const hullGeo = new THREE.BoxGeometry(hullWidth, 0.9, hullLength);
+    // Hydrodynamic Hull: keel at Y = -draft, deck at Y = deckY, waterline at Y = 0
+    const hullGeo = new THREE.BoxGeometry(hullWidth, hullTotalH, hullLength * 0.82);
     const hullMesh = new THREE.Mesh(hullGeo, darkMat);
-    hullMesh.position.set(0, 0.1, 0);
+    hullMesh.position.set(0, (deckY - draft) * 0.5, -hullLength * 0.05);
     hullMesh.castShadow = true;
     container.add(hullMesh);
 
-    // Tapered Wedge Prow at +Z
-    const bowGeo = new THREE.ConeGeometry(hullWidth * 0.6, 2.4, 4);
+    // Tapered Wedge Prow at +Z (Bow)
+    const bowLen = hullLength * 0.22;
+    const bowGeo = new THREE.ConeGeometry(hullWidth * 0.58, bowLen, 4);
     bowGeo.rotateX(Math.PI * 0.5);
     bowGeo.rotateY(Math.PI * 0.25);
     const bowMesh = new THREE.Mesh(bowGeo, darkMat);
-    bowMesh.scale.set(1.2, 0.45, 1.0);
-    bowMesh.position.set(0, 0.1, hullLength * 0.5 + 1.1);
+    bowMesh.scale.set(1.15, hullTotalH / (hullWidth * 0.58), 1.0);
+    bowMesh.position.set(0, (deckY - draft) * 0.5, hullLength * 0.36 + bowLen * 0.45);
     bowMesh.castShadow = true;
     container.add(bowMesh);
 
     // Forward Superstructure & Stealth Bridge
-    const bridgeHeight = isCruiser ? 1.4 : 1.2;
-    const bridgeGeo = new THREE.BoxGeometry(hullWidth * 0.75, bridgeHeight, isCruiser ? 2.8 : 2.2);
+    const bridgeHeight = isCruiser ? 12.5 : 11.2;
+    const bridgeLen = isCruiser ? 28.0 : 22.0;
+    const bridgeGeo = new THREE.BoxGeometry(hullWidth * 0.72, bridgeHeight, bridgeLen);
     const bridgeMesh = new THREE.Mesh(bridgeGeo, mainMat);
-    bridgeMesh.position.set(0, 0.55 + bridgeHeight * 0.5, -0.2);
+    bridgeMesh.position.set(0, deckY + bridgeHeight * 0.5, 6.0);
     bridgeMesh.castShadow = true;
     container.add(bridgeMesh);
 
     // Stealth Radar Mast
-    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 1.8, 6), metalMat);
+    const mastHeight = isCruiser ? 22.0 : 24.0;
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.6, mastHeight, 6), metalMat);
     mast.name = 'mast';
-    mast.position.set(0, 0.55 + bridgeHeight + 0.9, -0.2);
+    mast.position.set(0, deckY + bridgeHeight + mastHeight * 0.5, 6.0);
     container.add(mast);
 
-    // Forward Main Naval Gun Turret (turret_fwd)
+    // Main Naval Gun Turret (turret_fwd)
     const fwdTurret = new THREE.Group();
     fwdTurret.name = 'turret_fwd';
-    fwdTurret.position.set(0, 0.55, hullLength * 0.32);
+    fwdTurret.position.set(0, deckY, hullLength * 0.32);
 
-    const fwdTurretBox = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.4, 0.95), mainMat);
-    fwdTurretBox.position.set(0, 0.2, 0);
+    const fwdTurretBox = new THREE.Mesh(new THREE.BoxGeometry(hullWidth * 0.35, 4.2, 8.5), mainMat);
+    fwdTurretBox.position.set(0, 2.1, 0);
     fwdTurretBox.castShadow = true;
     fwdTurret.add(fwdTurretBox);
 
-    const fwdBarrelGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.6, 8);
+    const fwdBarrelGeo = new THREE.CylinderGeometry(0.45, 0.45, 12.0, 8);
     fwdBarrelGeo.rotateX(Math.PI * 0.5);
     const fwdBarrel = new THREE.Mesh(fwdBarrelGeo, accentMat);
-    fwdBarrel.position.set(0, 0.2, 1.0);
+    fwdBarrel.position.set(0, 2.3, 7.5);
     fwdBarrel.castShadow = true;
     fwdTurret.add(fwdBarrel);
 
@@ -325,12 +336,12 @@ export function createPlaceholderVisual(unit) {
 
     // Slava-class: Distinctive Slanted Deck Anti-Ship Missile Tubes (8 pairs along flanks)
     if (isCruiser) {
-      [-1.15, 1.15].forEach(x => {
-        [-0.8, -0.2, 0.4, 1.0].forEach((z, idx) => {
-          const tubeGeo = new THREE.CylinderGeometry(0.12, 0.12, 1.4, 8);
+      [-hullWidth * 0.42, hullWidth * 0.42].forEach(x => {
+        [-12.0, -3.0, 6.0, 15.0].forEach((z) => {
+          const tubeGeo = new THREE.CylinderGeometry(1.2, 1.2, 14.0, 8);
           tubeGeo.rotateX(Math.PI * 0.42); // 16-degree angle
           const tube = new THREE.Mesh(tubeGeo, accentMat);
-          tube.position.set(x, 0.75, z);
+          tube.position.set(x, deckY + 3.2, z);
           tube.castShadow = true;
           container.add(tube);
         });
@@ -338,16 +349,16 @@ export function createPlaceholderVisual(unit) {
     }
 
     // VLS Missile Deck Plate Indicators
-    const vlsPlate = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.05, 1.2), metalMat);
-    vlsPlate.position.set(0, 0.56, hullLength * 0.15);
+    const vlsPlate = new THREE.Mesh(new THREE.BoxGeometry(hullWidth * 0.45, 0.4, 14.0), metalMat);
+    vlsPlate.position.set(0, deckY + 0.2, hullLength * 0.16);
     container.add(vlsPlate);
 
     // Aft Turret or CIWS Mount
     const aftTurret = new THREE.Group();
     aftTurret.name = 'turret_aft';
-    aftTurret.position.set(0, 0.55, -hullLength * 0.35);
-    const aftBox = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.35, 0.8), mainMat);
-    aftBox.position.set(0, 0.18, 0);
+    aftTurret.position.set(0, deckY, -hullLength * 0.32);
+    const aftBox = new THREE.Mesh(new THREE.BoxGeometry(hullWidth * 0.30, 3.5, 7.0), mainMat);
+    aftBox.position.set(0, 1.75, 0);
     aftBox.castShadow = true;
     aftTurret.add(aftBox);
     container.add(aftTurret);

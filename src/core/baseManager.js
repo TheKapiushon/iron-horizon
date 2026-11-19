@@ -462,10 +462,11 @@ export class BaseManager {
       initialSpeed = 0;
       gearState = 'DOWN';
     } else if (spawnPoint.spawnMode === 'naval') {
-      // Mooring staggered rows in deep water (36m spacing)
+      // Mooring staggered rows in deep water (140m spacing for real-scale warships)
+      const isSmallMap = Math.hypot(pos.x, pos.z) < 120.0;
       const col = (stackIndex % 2 === 0) ? 1 : -1;
       const row = Math.floor(stackIndex / 2);
-      const spacing = 36.0;
+      const spacing = isSmallMap ? 16.0 : 140.0;
 
       const nx = -Math.sin(heading);
       const nz = Math.cos(heading);
@@ -476,11 +477,12 @@ export class BaseManager {
       // Verify spawn candidate is navigable deep water
       let navCheck = getTerrainAt(targetX, targetZ);
       if (!navCheck.isNavigable) {
+        const stepDist = isSmallMap ? 15.0 : 60.0;
         const seaFallbacks = [
           { x: pos.x, z: pos.z },
-          { x: pos.x - 20, z: pos.z + 10 },
-          { x: pos.x - 30, z: pos.z + 20 },
-          { x: pos.x + 20, z: pos.z + 20 }
+          { x: pos.x - stepDist, z: pos.z + stepDist * 0.5 },
+          { x: pos.x - stepDist * 1.5, z: pos.z + stepDist },
+          { x: pos.x + stepDist, z: pos.z + stepDist }
         ];
         for (const sfb of seaFallbacks) {
           const sfbT = getTerrainAt(sfb.x, sfb.z);
@@ -492,20 +494,24 @@ export class BaseManager {
         }
       }
 
-      const waterlineOffset = spec.waterlineOffset !== undefined ? spec.waterlineOffset : 0.45;
+      const waterlineOffset = spec.waterlineOffset !== undefined ? spec.waterlineOffset : 0.0;
       targetY = 0.0 + waterlineOffset; // Waterline at sea level
       initialSpeed = 0;
       gearState = 'DOWN';
     }
 
     // Global anti-clustering conflict resolver across all modes
+    const isNavalMode = (spawnPoint.spawnMode === 'naval');
+    const isSmallMap = Math.hypot(pos.x, pos.z) < 120.0;
+    const minSeparation = isNavalMode ? (isSmallMap ? 16.0 : 110.0) : 16.0;
+
     let finalAttempts = 0;
     while (finalAttempts < 8) {
-      const conflict = existingUnits.find(u => u && u.health > 0 && Math.hypot(u.position.x - targetX, u.position.z - targetZ) < 16.0);
+      const conflict = existingUnits.find(u => u && u.health > 0 && Math.hypot(u.position.x - targetX, u.position.z - targetZ) < minSeparation);
       if (!conflict) break;
       finalAttempts++;
       const offsetAngle = heading + finalAttempts * (Math.PI * 0.5);
-      const shiftDist = (spawnPoint.spawnMode === 'air') ? 38.0 : 20.0;
+      const shiftDist = (spawnPoint.spawnMode === 'air') ? 38.0 : (isNavalMode ? 120.0 : 20.0);
       targetX += Math.cos(offsetAngle) * shiftDist;
       targetZ += Math.sin(offsetAngle) * shiftDist;
     }

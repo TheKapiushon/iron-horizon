@@ -126,6 +126,15 @@ export class GameState {
     const pSp = sp.player || {};
     const eSp = sp.enemy || {};
 
+    const isSmallMap = (activeMap.playableBounds && activeMap.playableBounds.radius < 500);
+    const pNavalHead = (pSp.sea && pSp.sea.heading) || 0.8;
+    const eNavalHead = (eSp.sea && eSp.sea.heading) || -2.3;
+    const pNx = -Math.sin(pNavalHead);
+    const pNz = Math.cos(pNavalHead);
+    const eNx = -Math.sin(eNavalHead);
+    const eNz = Math.cos(eNavalHead);
+    const nSpacing = isSmallMap ? 14.0 : 150.0;
+
     const playerSlots = {
       air: [
         pSp.air ? { x: pSp.air.x, z: pSp.air.z, heading: pSp.air.heading || 0 } : { x: -65, z: -65, heading: 0.8 },
@@ -138,9 +147,9 @@ export class GameState {
         pSp.land ? { x: pSp.land.x + 18, z: pSp.land.z + 12, heading: pSp.land.heading || 0 } : { x: -32, z: -28, heading: 0.8 }
       ],
       sea: [
-        pSp.sea ? { x: pSp.sea.x, z: pSp.sea.z, heading: pSp.sea.heading || 0 } : { x: -85, z: -50, heading: 0.8 },
-        pSp.sea ? { x: pSp.sea.x - 35, z: pSp.sea.z + 25, heading: pSp.sea.heading || 0 } : { x: -120, z: -25, heading: 0.8 },
-        pSp.sea ? { x: pSp.sea.x + 25, z: pSp.sea.z - 35, heading: pSp.sea.heading || 0 } : { x: -60, z: -85, heading: 0.8 }
+        pSp.sea ? { x: pSp.sea.x, z: pSp.sea.z, heading: pNavalHead } : { x: -72, z: -56, heading: 0.8 },
+        pSp.sea ? { x: pSp.sea.x + pNx * nSpacing, z: pSp.sea.z + pNz * nSpacing, heading: pNavalHead } : { x: -72 + pNx * nSpacing, z: -56 + pNz * nSpacing, heading: 0.8 },
+        pSp.sea ? { x: pSp.sea.x - pNx * nSpacing, z: pSp.sea.z - pNz * nSpacing, heading: pNavalHead } : { x: -72 - pNx * nSpacing, z: -56 - pNz * nSpacing, heading: 0.8 }
       ]
     };
 
@@ -156,9 +165,9 @@ export class GameState {
         eSp.land ? { x: eSp.land.x + 18, z: eSp.land.z - 12, heading: eSp.land.heading || -Math.PI * 0.75 } : { x: 68, z: 33, heading: -2.3 }
       ],
       sea: [
-        eSp.sea ? { x: eSp.sea.x, z: eSp.sea.z, heading: eSp.sea.heading || -Math.PI * 0.5 } : { x: 85, z: 50, heading: -2.3 },
-        eSp.sea ? { x: eSp.sea.x + 35, z: eSp.sea.z + 25, heading: eSp.sea.heading || -Math.PI * 0.5 } : { x: 120, z: 75, heading: -2.3 },
-        eSp.sea ? { x: eSp.sea.x - 25, z: eSp.sea.z - 35, heading: eSp.sea.heading || -Math.PI * 0.5 } : { x: 60, z: 15, heading: -2.3 }
+        eSp.sea ? { x: eSp.sea.x, z: eSp.sea.z, heading: eNavalHead } : { x: 72, z: 56, heading: -2.3 },
+        eSp.sea ? { x: eSp.sea.x + eNx * nSpacing, z: eSp.sea.z + eNz * nSpacing, heading: eNavalHead } : { x: 72 + eNx * nSpacing, z: 56 + eNz * nSpacing, heading: -2.3 },
+        eSp.sea ? { x: eSp.sea.x - eNx * nSpacing, z: eSp.sea.z - eNz * nSpacing, heading: eNavalHead } : { x: 72 - eNx * nSpacing, z: 56 - eNz * nSpacing, heading: -2.3 }
       ]
     };
 

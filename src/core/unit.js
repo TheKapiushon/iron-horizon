@@ -729,11 +729,13 @@ export class Unit {
     }
 
     if (this.domain === 'sea') {
-      // 4 points on the ship (bow, stern, port, starboard) derived from real scaled bounding box (~39m length, ~7.6m width)
+      // 4 points on the ship (bow, stern, port, starboard) derived from real scaled bounding box (METERS_PER_UNIT = 1.0)
       const sinH = Math.sin(this.heading);
       const cosH = Math.cos(this.heading);
-      const halfLen = 19.5;
-      const halfWid = 3.8;
+      const shipLen = this.length || (this.spec && this.spec.length) || 155.0;
+      const shipWid = this.width || (this.spec && this.spec.width) || 20.0;
+      const halfLen = shipLen * 0.45;
+      const halfWid = shipWid * 0.45;
 
       const pBow = { x: x + sinH * halfLen, z: z + cosH * halfLen };
       const pStern = { x: x - sinH * halfLen, z: z - cosH * halfLen };

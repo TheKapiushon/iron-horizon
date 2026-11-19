@@ -46,16 +46,16 @@ const baseDefaults = {
     selectionRadius: 2.4
   },
   ship: {
-    path: '/models/Ship.glb',
-    scale: u.ship?.modelScale || 4.2,
-    rotation: u.ship?.modelRotation || [0, 0, 0],
-    offset: u.ship?.modelOffset || [0, 0, 0],
+    path: '/models/runtime/USA/USA-Navy/Ships/Brandenburg_class_frigate.glb',
+    scale: 33.301021,
+    rotation: [0, Math.PI * 0.5, 0],
+    offset: [0.022, -0.26, -0.277],
     groundOffset: 0.0,
-    waterlineOffset: 0.45,
+    waterlineOffset: 0.0,
     castShadow: true,
     receiveShadow: true,
-    healthBarY: 3.8,
-    selectionRadius: 4.5
+    healthBarY: 42.0,
+    selectionRadius: 85.0
   },
   sam_long: {
     path: '/models/sam_s400.glb',
@@ -132,8 +132,8 @@ Object.entries(cat).forEach(([id, m]) => {
     proceduralFallback: m.proceduralFallback,
     castShadow: true,
     receiveShadow: true,
-    healthBarY: isSea ? 4.5 : (isAir ? 2.5 : 2.8),
-    selectionRadius: isSea ? 6.0 : (isAir ? 3.0 : 2.5)
+    healthBarY: isSea ? (m.realDimensions?.height ? m.realDimensions.height * 1.15 : 45.0) : (isAir ? 2.5 : 2.8),
+    selectionRadius: isSea ? (m.realDimensions?.length ? m.realDimensions.length * 0.55 : 85.0) : (isAir ? 3.0 : 2.5)
   };
 });
 
