@@ -63,7 +63,89 @@
         ]
       },
       "hasSeparableParts": true,
-      "proceduralFallback": false
+      "proceduralFallback": false,
+      "hardpoints": [
+        {
+          "id": "launcher_tube_01",
+          "name": "5P85 Tube 1 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 3.23,
+            "z": -2.025
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_02",
+          "name": "5P85 Tube 2 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.23,
+            "z": -2.025
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_03",
+          "name": "5P85 Tube 3 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 3.23,
+            "z": -4.725
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_04",
+          "name": "5P85 Tube 4 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.23,
+            "z": -4.725
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "offset": [
+            1.302,
+            1.064,
+            -3.375
+          ],
+          "radius": 0.18,
+          "diameter": 0.36,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "tu-160": {
       "id": "tu-160",
@@ -114,48 +196,64 @@
       "hasAfterburner": true,
       "nozzles": [
         {
-          "id": "nozzle_l",
+          "id": "nozzle_l1",
+          "name": "Left Nacelle Inner",
           "offset": [
-            -2.228,
-            -0.655,
-            -25.968
+            -2.45,
+            -0.8,
+            -10.8
           ],
-          "diameter": 1.1
+          "radius": 0.52,
+          "diameter": 1.04,
+          "shape": "circular"
         },
         {
-          "id": "nozzle_r",
+          "id": "nozzle_l2",
+          "name": "Left Nacelle Outer",
           "offset": [
-            2.228,
-            -0.655,
-            -25.968
+            -3.55,
+            -0.8,
+            -10.8
           ],
-          "diameter": 1.1
+          "radius": 0.52,
+          "diameter": 1.04,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r1",
+          "name": "Right Nacelle Inner",
+          "offset": [
+            2.45,
+            -0.8,
+            -10.8
+          ],
+          "radius": 0.52,
+          "diameter": 1.04,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r2",
+          "name": "Right Nacelle Outer",
+          "offset": [
+            3.55,
+            -0.8,
+            -10.8
+          ],
+          "radius": 0.52,
+          "diameter": 1.04,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_bay_fwd",
-          "name": "Forward Internal Bomb Bay",
+          "name": "Forward Rotary Weapons Bay (MKU-6-5U)",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.9649999999999999,
-            "z": 6.492
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_bay_mid",
-          "name": "Mid Internal Bomb Bay",
-          "type": "bay",
-          "offset": {
-            "x": 0,
-            "y": -2.096,
-            "z": 0
+            "y": -1.45,
+            "z": 6.5
           },
           "rotation": [
             0,
@@ -165,12 +263,13 @@
         },
         {
           "id": "hp_bay_aft",
-          "name": "Aft Internal Bomb Bay",
+          "name": "Aft Rotary Weapons Bay (MKU-6-5U)",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.9649999999999999,
-            "z": -6.492
+            "y": -1.45,
+            "z": -6.5
           },
           "rotation": [
             0,
@@ -178,7 +277,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 4
     },
     "tu-22": {
       "id": "tu-22",
@@ -230,21 +330,27 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
           "offset": [
-            -1.3712,
-            -0.5525000000000001,
-            -20.352
+            -1.15,
+            0.65,
+            -13.2
           ],
-          "diameter": 1.1
+          "radius": 0.5,
+          "diameter": 1,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
           "offset": [
-            1.3712,
-            -0.5525000000000001,
-            -20.352
+            1.15,
+            0.65,
+            -13.2
           ],
-          "diameter": 1.1
+          "radius": 0.5,
+          "diameter": 1,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
@@ -252,10 +358,11 @@
           "id": "hp_bay_fwd",
           "name": "Forward Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.6575,
-            "z": 5.088
+            "y": -3.0940000000000003,
+            "z": 5.936
           },
           "rotation": [
             0,
@@ -267,9 +374,10 @@
           "id": "hp_bay_mid",
           "name": "Mid Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.7680000000000002,
+            "y": -3.315,
             "z": 0
           },
           "rotation": [
@@ -282,10 +390,11 @@
           "id": "hp_bay_aft",
           "name": "Aft Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.6575,
-            "z": -5.088
+            "y": -3.0940000000000003,
+            "z": -5.936
           },
           "rotation": [
             0,
@@ -293,7 +402,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "tu-95": {
       "id": "tu-95",
@@ -342,16 +452,66 @@
       "hasSeparableParts": false,
       "proceduralFallback": true,
       "hasAfterburner": false,
-      "nozzles": [],
+      "nozzles": [
+        {
+          "id": "nozzle_nacelle_l1",
+          "name": "Inboard Left Nacelle Exhaust",
+          "offset": [
+            -7.2,
+            0.4,
+            -3.1
+          ],
+          "radius": 0.35,
+          "diameter": 0.7,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_l2",
+          "name": "Outboard Left Nacelle Exhaust",
+          "offset": [
+            -13.8,
+            0.6,
+            -6.4
+          ],
+          "radius": 0.35,
+          "diameter": 0.7,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_r1",
+          "name": "Inboard Right Nacelle Exhaust",
+          "offset": [
+            7.2,
+            0.4,
+            -3.1
+          ],
+          "radius": 0.35,
+          "diameter": 0.7,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_r2",
+          "name": "Outboard Right Nacelle Exhaust",
+          "offset": [
+            13.8,
+            0.6,
+            -6.4
+          ],
+          "radius": 0.35,
+          "diameter": 0.7,
+          "shape": "circular"
+        }
+      ],
       "hardpoints": [
         {
           "id": "hp_bay_fwd",
           "name": "Forward Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.815,
-            "z": 5.5440000000000005
+            "y": -3.3880000000000003,
+            "z": 6.468000000000001
           },
           "rotation": [
             0,
@@ -363,9 +523,10 @@
           "id": "hp_bay_mid",
           "name": "Mid Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.936,
+            "y": -3.63,
             "z": 0
           },
           "rotation": [
@@ -378,10 +539,11 @@
           "id": "hp_bay_aft",
           "name": "Aft Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.815,
-            "z": -5.5440000000000005
+            "y": -3.3880000000000003,
+            "z": -6.468000000000001
           },
           "rotation": [
             0,
@@ -389,7 +551,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 4
     },
     "mig-21": {
       "id": "mig-21",
@@ -441,19 +604,23 @@
       "nozzles": [
         {
           "id": "nozzle_c",
+          "name": "Centerline Nozzle",
           "offset": [
             0,
             0.05,
-            -6.768
+            -6.9
           ],
-          "diameter": 0.95
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Cannon",
+          "name": "Internal Gun Port",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0.5720000000000001,
             "y": 0.3296,
@@ -467,23 +634,7 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard",
-          "type": "pylon",
-          "pylonHeight": 0.06,
-          "offset": {
-            "x": 3.289,
-            "y": -0.0824,
-            "z": -1.692
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard",
+          "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
@@ -498,14 +649,14 @@
           ]
         },
         {
-          "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard",
+          "id": "hp_wing_r_out",
+          "name": "Station 9: Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 1.5730000000000002,
-            "y": -0.20600000000000002,
-            "z": -0.846
+            "x": 3.289,
+            "y": -0.0824,
+            "z": -1.692
           },
           "rotation": [
             0,
@@ -514,8 +665,8 @@
           ]
         },
         {
-          "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard",
+          "id": "hp_wing_l_in",
+          "name": "Station 3: Left Wing Inboard",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
@@ -530,8 +681,24 @@
           ]
         },
         {
+          "id": "hp_wing_r_in",
+          "name": "Station 7: Right Wing Inboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 1.5730000000000002,
+            "y": -0.20600000000000002,
+            "z": -0.846
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
@@ -545,7 +712,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 1
     },
     "mig-23": {
       "id": "mig-23",
@@ -597,19 +765,23 @@
       "nozzles": [
         {
           "id": "nozzle_c",
+          "name": "Centerline Nozzle",
           "offset": [
             0,
-            0.05,
-            -8.016
+            0.08,
+            -7.8
           ],
-          "diameter": 0.95
+          "radius": 0.48,
+          "diameter": 0.96,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Cannon",
+          "name": "Internal Gun Port",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 1.1176000000000001,
             "y": 0.38560000000000005,
@@ -623,23 +795,7 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard",
-          "type": "pylon",
-          "pylonHeight": 0.06,
-          "offset": {
-            "x": 6.426200000000001,
-            "y": -0.09640000000000001,
-            "z": -2.004
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard",
+          "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
@@ -654,14 +810,14 @@
           ]
         },
         {
-          "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard",
+          "id": "hp_wing_r_out",
+          "name": "Station 9: Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 3.0734000000000004,
-            "y": -0.24100000000000002,
-            "z": -1.002
+            "x": 6.426200000000001,
+            "y": -0.09640000000000001,
+            "z": -2.004
           },
           "rotation": [
             0,
@@ -670,8 +826,8 @@
           ]
         },
         {
-          "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard",
+          "id": "hp_wing_l_in",
+          "name": "Station 3: Left Wing Inboard",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
@@ -686,8 +842,24 @@
           ]
         },
         {
+          "id": "hp_wing_r_in",
+          "name": "Station 7: Right Wing Inboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 3.0734000000000004,
+            "y": -0.24100000000000002,
+            "z": -1.002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
@@ -701,7 +873,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 1
     },
     "mig-29": {
       "id": "mig-29",
@@ -753,32 +926,39 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
           "offset": [
-            -0.85,
-            0.05,
-            -11.97
+            -1.05,
+            0,
+            -7.95
           ],
-          "diameter": 0.85
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
           "offset": [
-            0.85,
-            0.05,
-            -11.97
+            1.05,
+            0,
+            -7.95
           ],
-          "diameter": 0.85
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "GSh-30-1 30mm Cannon",
+          "name": "Internal Gun Port",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.95,
-            "y": 0.4,
-            "z": 3.2
+            "x": 0.912,
+            "y": 0.376,
+            "z": 3.114
           },
           "rotation": [
             0,
@@ -788,13 +968,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Station (R-73)",
+          "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
-            "x": 4.85,
-            "y": -0.12,
-            "z": -1.95
+            "x": -5.244000000000001,
+            "y": -0.094,
+            "z": -2.076
           },
           "rotation": [
             0,
@@ -804,13 +984,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Station (R-73)",
+          "name": "Station 9: Right Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
-            "x": -4.85,
-            "y": -0.12,
-            "z": -1.95
+            "x": 5.244000000000001,
+            "y": -0.094,
+            "z": -2.076
           },
           "rotation": [
             0,
@@ -820,13 +1000,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Station (R-77)",
+          "name": "Station 3: Left Wing Inboard",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 2.15,
-            "y": -0.18,
-            "z": -0.85
+            "x": -2.508,
+            "y": -0.23500000000000001,
+            "z": -1.038
           },
           "rotation": [
             0,
@@ -836,13 +1016,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Station (R-77)",
+          "name": "Station 7: Right Wing Inboard",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -2.15,
-            "y": -0.18,
-            "z": -0.85
+            "x": 2.508,
+            "y": -0.23500000000000001,
+            "z": -1.038
           },
           "rotation": [
             0,
@@ -852,13 +1032,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Drop Tank / Bomb Station",
+          "name": "Station 5: Centerline Station",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.52,
-            "z": 0.2
+            "y": -0.564,
+            "z": 0.34600000000000003
           },
           "rotation": [
             0,
@@ -866,7 +1046,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "su-27": {
       "id": "su-27",
@@ -939,28 +1120,35 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
           "offset": [
-            -0.8819999999999999,
-            0.05,
-            -10.511999999999999
+            -1.25,
+            -0.02,
+            -10.35
           ],
-          "diameter": 0.85
+          "radius": 0.45,
+          "diameter": 0.9,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
           "offset": [
-            0.8819999999999999,
-            0.05,
-            -10.511999999999999
+            1.25,
+            -0.02,
+            -10.35
           ],
-          "diameter": 0.85
+          "radius": 0.45,
+          "diameter": 0.9,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Cannon",
+          "name": "Internal Gun Port",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 1.176,
             "y": 0.47200000000000003,
@@ -974,23 +1162,7 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard",
-          "type": "pylon",
-          "pylonHeight": 0.06,
-          "offset": {
-            "x": 6.762,
-            "y": -0.11800000000000001,
-            "z": -2.6279999999999997
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard",
+          "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
@@ -1005,14 +1177,14 @@
           ]
         },
         {
-          "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard",
+          "id": "hp_wing_r_out",
+          "name": "Station 9: Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 3.234,
-            "y": -0.29500000000000004,
-            "z": -1.3139999999999998
+            "x": 6.762,
+            "y": -0.11800000000000001,
+            "z": -2.6279999999999997
           },
           "rotation": [
             0,
@@ -1021,8 +1193,8 @@
           ]
         },
         {
-          "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard",
+          "id": "hp_wing_l_in",
+          "name": "Station 3: Left Wing Inboard",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
@@ -1037,8 +1209,24 @@
           ]
         },
         {
+          "id": "hp_wing_r_in",
+          "name": "Station 7: Right Wing Inboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 3.234,
+            "y": -0.29500000000000004,
+            "z": -1.3139999999999998
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
@@ -1052,7 +1240,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "su-35": {
       "id": "su-35",
@@ -1104,32 +1293,39 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left TVC Engine Nozzle",
           "offset": [
-            -1.15,
-            0.05,
-            -13.82
+            -1.25,
+            -0.02,
+            -10.4
           ],
-          "diameter": 0.95
+          "radius": 0.46,
+          "diameter": 0.92,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right TVC Engine Nozzle",
           "offset": [
-            1.15,
-            0.05,
-            -13.82
+            1.25,
+            -0.02,
+            -10.4
           ],
-          "diameter": 0.95
+          "radius": 0.46,
+          "diameter": 0.92,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "GSh-30-1 30mm Cannon",
+          "name": "Internal Gun Port",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -1.25,
-            "y": 0.45,
-            "z": 3.8
+            "x": 1.224,
+            "y": 0.47200000000000003,
+            "z": 3.9419999999999997
           },
           "rotation": [
             0,
@@ -1139,13 +1335,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Station 1: Left Wingtip (R-73)",
+          "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.05,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 7.25,
-            "y": 0.12,
-            "z": -2.85
+            "x": -7.038,
+            "y": -0.11800000000000001,
+            "z": -2.6279999999999997
           },
           "rotation": [
             0,
@@ -1155,13 +1351,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Station 12: Right Wingtip (R-73)",
+          "name": "Station 9: Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.05,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": -7.25,
-            "y": 0.12,
-            "z": -2.85
+            "x": 7.038,
+            "y": -0.11800000000000001,
+            "z": -2.6279999999999997
           },
           "rotation": [
             0,
@@ -1171,13 +1367,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station 3: Left Inboard (R-77)",
+          "name": "Station 3: Left Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.14,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 3.15,
-            "y": -0.22,
-            "z": -1.15
+            "x": -3.366,
+            "y": -0.29500000000000004,
+            "z": -1.3139999999999998
           },
           "rotation": [
             0,
@@ -1187,13 +1383,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station 10: Right Inboard (R-77)",
+          "name": "Station 7: Right Wing Inboard",
           "type": "pylon",
-          "pylonHeight": 0.14,
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -3.15,
-            "y": -0.22,
-            "z": -1.15
+            "x": 3.366,
+            "y": -0.29500000000000004,
+            "z": -1.3139999999999998
           },
           "rotation": [
             0,
@@ -1203,13 +1399,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Station 6: Centerline Belly Station",
+          "name": "Station 5: Centerline Station",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.62,
-            "z": 0.2
+            "y": -0.708,
+            "z": 0.438
           },
           "rotation": [
             0,
@@ -1217,7 +1413,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "su-57": {
       "id": "su-57",
@@ -1269,31 +1466,38 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left 3D TVC Nozzle",
           "offset": [
-            -1.05,
-            0.05,
-            -11.17
+            -1.35,
+            -0.05,
+            -9.45
           ],
-          "diameter": 0.95
+          "radius": 0.46,
+          "diameter": 0.92,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right 3D TVC Nozzle",
           "offset": [
-            1.05,
-            0.05,
-            -11.17
+            1.35,
+            -0.05,
+            -9.45
           ],
-          "diameter": 0.95
+          "radius": 0.46,
+          "diameter": 0.92,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "GSh-30-1 30mm Cannon",
+          "name": "GSh-30-1 30mm Cannon Port",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -1.15,
-            "y": 0.4,
+            "x": 1.15,
+            "y": 0.35,
             "z": 3.4
           },
           "rotation": [
@@ -1303,14 +1507,78 @@
           ]
         },
         {
-          "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard (R-73)",
-          "type": "pylon",
-          "pylonHeight": 0.06,
+          "id": "hp_bay_main_fwd",
+          "name": "Forward Tandem Internal Bay (R-77M)",
+          "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 5.65,
-            "y": -0.15,
-            "z": -2.6
+            "x": 0,
+            "y": -0.45,
+            "z": 1.2
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_bay_main_aft",
+          "name": "Aft Tandem Internal Bay (R-77M)",
+          "type": "bay",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": -0.45,
+            "z": -1.2
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_bay_side_l",
+          "name": "Left Wing-Root Quick-Reaction Bay (R-73)",
+          "type": "bay",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.1,
+            "y": -0.05,
+            "z": 0.5
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_bay_side_r",
+          "name": "Right Wing-Root Quick-Reaction Bay (R-73)",
+          "type": "bay",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.1,
+            "y": -0.05,
+            "z": 0.5
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "hp_wing_l_out",
+          "name": "Left Wing Outboard Pylon",
+          "type": "pylon",
+          "pylonHeight": 0.08,
+          "offset": {
+            "x": -5.6,
+            "y": -0.12,
+            "z": -2.1
           },
           "rotation": [
             0,
@@ -1320,61 +1588,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard (R-73)",
+          "name": "Right Wing Outboard Pylon",
           "type": "pylon",
-          "pylonHeight": 0.06,
+          "pylonHeight": 0.08,
           "offset": {
-            "x": -5.65,
-            "y": -0.15,
-            "z": -2.6
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard (R-77)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 2.95,
-            "y": -0.22,
-            "z": -1.2
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard (R-77)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -2.95,
-            "y": -0.22,
-            "z": -1.2
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_fuselage_c",
-          "name": "Tandem Internal Weapons Bay",
-          "type": "pylon",
-          "pylonHeight": 0.16,
-          "offset": {
-            "x": 0,
-            "y": -0.48,
-            "z": 0.5
+            "x": 5.6,
+            "y": -0.12,
+            "z": -2.1
           },
           "rotation": [
             0,
@@ -1382,7 +1602,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "charles_de_gaulle_aircraft_carrier": {
       "id": "charles_de_gaulle_aircraft_carrier",
@@ -1429,7 +1650,133 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 91.52499999999999
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 57.53
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 57.53
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -24.472,
+            "y": 7.2,
+            "z": -13.075000000000001
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 24.472,
+            "y": 7.2,
+            "z": -13.075000000000001
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -73.22000000000001
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            57,
+            20.92
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            55.2,
+            -31.38
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "kirov-class_cruiser": {
       "id": "kirov-class_cruiser",
@@ -1476,7 +1823,133 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 88.19999999999999
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 55.44
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 55.44
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -10.83,
+            "y": 7.2,
+            "z": -12.600000000000001
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 10.83,
+            "y": 7.2,
+            "z": -12.600000000000001
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -70.56
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            56.05,
+            20.16
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            54.28,
+            -30.24
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "sovremenny-class_destroyer": {
       "id": "sovremenny-class_destroyer",
@@ -1523,7 +1996,133 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 54.599999999999994
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 34.32
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 34.32
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -6.574000000000001,
+            "y": 7.2,
+            "z": -7.800000000000001
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 6.574000000000001,
+            "y": 7.2,
+            "z": -7.800000000000001
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -43.68000000000001
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            39.9,
+            12.48
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            38.64,
+            -18.72
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "steregushchiy_class_corvette": {
       "id": "steregushchiy_class_corvette",
@@ -1570,7 +2169,133 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 36.574999999999996
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 22.99
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 22.99
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -4.94,
+            "y": 7.2,
+            "z": -5.2250000000000005
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 4.94,
+            "y": 7.2,
+            "z": -5.2250000000000005
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -29.26
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            23.75,
+            8.36
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            23,
+            -12.54
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "russian_tank_kv-122_prototype": {
       "id": "russian_tank_kv-122_prototype",
@@ -1617,7 +2342,73 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.944,
+            "z": 3.5100000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.998,
+            "z": 1.35
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.565,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.215,
+            -3.2399999999999998
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "russian_tank_kv-1s": {
       "id": "russian_tank_kv-1s",
@@ -1664,7 +2455,73 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.9008,
+            "z": 3.5100000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.9536,
+            "z": 1.35
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.508,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.1880000000000002,
+            -3.2399999999999998
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "russian_tank_kv1_up-_armored": {
       "id": "russian_tank_kv1_up-_armored",
@@ -1711,7 +2568,73 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.9511999999999998,
+            "z": 3.5100000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 2.0054,
+            "z": 1.35
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.5745,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.2195,
+            -3.2399999999999998
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "patriot": {
       "id": "patriot",
@@ -1760,7 +2683,89 @@
         ]
       },
       "hasSeparableParts": true,
-      "proceduralFallback": false
+      "proceduralFallback": false,
+      "hardpoints": [
+        {
+          "id": "launcher_tube_01",
+          "name": "M901 Canister 1 (MIM-104)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 3.06,
+            "z": -1.5
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_02",
+          "name": "M901 Canister 2 (MIM-104)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.06,
+            "z": -1.5
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_03",
+          "name": "M901 Canister 3 (MIM-104)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 3.06,
+            "z": -3.5
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_04",
+          "name": "M901 Canister 4 (MIM-104)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.06,
+            "z": -3.5
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "offset": [
+            1.176,
+            1.0080000000000002,
+            -2.5
+          ],
+          "radius": 0.18,
+          "diameter": 0.36,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "b-52": {
       "id": "b-52",
@@ -1811,12 +2816,110 @@
       "hasSeparableParts": true,
       "proceduralFallback": false,
       "hasAfterburner": false,
-      "nozzles": [],
+      "nozzles": [
+        {
+          "id": "nozzle_pod2_l4",
+          "name": "Outer Left Pod Outboard",
+          "offset": [
+            -18.65,
+            -1.85,
+            -6.8
+          ],
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_l3",
+          "name": "Outer Left Pod Inboard",
+          "offset": [
+            -17.85,
+            -1.85,
+            -6.8
+          ],
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_l2",
+          "name": "Inner Left Pod Outboard",
+          "offset": [
+            -10.95,
+            -2.1,
+            -4.2
+          ],
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_l1",
+          "name": "Inner Left Pod Inboard",
+          "offset": [
+            -10.15,
+            -2.1,
+            -4.2
+          ],
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_r1",
+          "name": "Inner Right Pod Inboard",
+          "offset": [
+            10.15,
+            -2.1,
+            -4.2
+          ],
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_r2",
+          "name": "Inner Right Pod Outboard",
+          "offset": [
+            10.95,
+            -2.1,
+            -4.2
+          ],
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_r3",
+          "name": "Outer Right Pod Inboard",
+          "offset": [
+            17.85,
+            -1.85,
+            -6.8
+          ],
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_r4",
+          "name": "Outer Right Pod Outboard",
+          "offset": [
+            18.65,
+            -1.85,
+            -6.8
+          ],
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
+        }
+      ],
       "hardpoints": [
         {
           "id": "hp_bay_fwd",
           "name": "Forward Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
             "y": -1.65,
@@ -1830,8 +2933,9 @@
         },
         {
           "id": "hp_bay_mid",
-          "name": "Mid Internal Bomb Bay",
+          "name": "Center Internal Bomb Bay (CSRL Rotary Launcher)",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
             "y": -1.75,
@@ -1847,6 +2951,7 @@
           "id": "hp_bay_aft",
           "name": "Aft Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
             "y": -1.65,
@@ -1864,7 +2969,7 @@
           "type": "pylon",
           "pylonHeight": 0.25,
           "offset": {
-            "x": 6.2,
+            "x": -6.2,
             "y": -0.85,
             "z": -1.5
           },
@@ -1880,7 +2985,7 @@
           "type": "pylon",
           "pylonHeight": 0.25,
           "offset": {
-            "x": -6.2,
+            "x": 6.2,
             "y": -0.85,
             "z": -1.5
           },
@@ -1890,7 +2995,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 8
     },
     "b1": {
       "id": "b1",
@@ -1941,22 +3047,52 @@
       "hasAfterburner": true,
       "nozzles": [
         {
-          "id": "nozzle_l",
+          "id": "nozzle_l1",
+          "name": "Left Nacelle Inner",
           "offset": [
-            -1.672,
-            -0.52,
-            -21.36
+            -2.15,
+            -0.65,
+            -7.5
           ],
-          "diameter": 1.1
+          "radius": 0.45,
+          "diameter": 0.9,
+          "shape": "circular"
         },
         {
-          "id": "nozzle_r",
+          "id": "nozzle_l2",
+          "name": "Left Nacelle Outer",
           "offset": [
-            1.672,
-            -0.52,
-            -21.36
+            -3.05,
+            -0.65,
+            -7.5
           ],
-          "diameter": 1.1
+          "radius": 0.45,
+          "diameter": 0.9,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r1",
+          "name": "Right Nacelle Inner",
+          "offset": [
+            2.15,
+            -0.65,
+            -7.5
+          ],
+          "radius": 0.45,
+          "diameter": 0.9,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r2",
+          "name": "Right Nacelle Outer",
+          "offset": [
+            3.05,
+            -0.65,
+            -7.5
+          ],
+          "radius": 0.45,
+          "diameter": 0.9,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
@@ -1964,10 +3100,11 @@
           "id": "hp_bay_fwd",
           "name": "Forward Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.56,
-            "z": 5.34
+            "y": -2.9120000000000004,
+            "z": 6.23
           },
           "rotation": [
             0,
@@ -1979,9 +3116,10 @@
           "id": "hp_bay_mid",
           "name": "Mid Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.6640000000000001,
+            "y": -3.12,
             "z": 0
           },
           "rotation": [
@@ -1994,10 +3132,11 @@
           "id": "hp_bay_aft",
           "name": "Aft Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -1.56,
-            "z": -5.34
+            "y": -2.9120000000000004,
+            "z": -6.23
           },
           "rotation": [
             0,
@@ -2005,7 +3144,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 4
     },
     "b2": {
       "id": "b2",
@@ -2054,16 +3194,66 @@
       "hasSeparableParts": false,
       "proceduralFallback": true,
       "hasAfterburner": false,
-      "nozzles": [],
+      "nozzles": [
+        {
+          "id": "slot_exhaust_l2",
+          "name": "Left Outer Buried Stealth Exhaust",
+          "offset": [
+            -4.35,
+            0.72,
+            -4.1
+          ],
+          "radius": 0.35,
+          "diameter": 0.7,
+          "shape": "slot"
+        },
+        {
+          "id": "slot_exhaust_l1",
+          "name": "Left Inner Buried Stealth Exhaust",
+          "offset": [
+            -2.95,
+            0.72,
+            -4.1
+          ],
+          "radius": 0.35,
+          "diameter": 0.7,
+          "shape": "slot"
+        },
+        {
+          "id": "slot_exhaust_r1",
+          "name": "Right Inner Buried Stealth Exhaust",
+          "offset": [
+            2.95,
+            0.72,
+            -4.1
+          ],
+          "radius": 0.35,
+          "diameter": 0.7,
+          "shape": "slot"
+        },
+        {
+          "id": "slot_exhaust_r2",
+          "name": "Right Outer Buried Stealth Exhaust",
+          "offset": [
+            4.35,
+            0.72,
+            -4.1
+          ],
+          "radius": 0.35,
+          "diameter": 0.7,
+          "shape": "slot"
+        }
+      ],
       "hardpoints": [
         {
           "id": "hp_bay_fwd",
           "name": "Forward Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -0.7769999999999999,
-            "z": 2.5079999999999996
+            "y": -1.4504000000000001,
+            "z": 2.926
           },
           "rotation": [
             0,
@@ -2075,9 +3265,10 @@
           "id": "hp_bay_mid",
           "name": "Mid Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -0.8288,
+            "y": -1.5539999999999998,
             "z": 0
           },
           "rotation": [
@@ -2090,10 +3281,11 @@
           "id": "hp_bay_aft",
           "name": "Aft Internal Bomb Bay",
           "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -0.7769999999999999,
-            "z": -2.5079999999999996
+            "y": -1.4504000000000001,
+            "z": -2.926
           },
           "rotation": [
             0,
@@ -2101,7 +3293,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 4
     },
     "f-4": {
       "id": "f-4",
@@ -2155,28 +3348,35 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
           "offset": [
-            -0.702,
-            0.05,
-            -9.216
+            -0.85,
+            -0.15,
+            -8.6
           ],
-          "diameter": 0.85
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
           "offset": [
-            0.702,
-            0.05,
-            -9.216
+            0.85,
+            -0.15,
+            -8.6
           ],
-          "diameter": 0.85
+          "radius": 0.42,
+          "diameter": 0.84,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Cannon",
+          "name": "Internal Gun Port",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0.9359999999999999,
             "y": 0.4,
@@ -2190,23 +3390,7 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard",
-          "type": "pylon",
-          "pylonHeight": 0.06,
-          "offset": {
-            "x": 5.382,
-            "y": -0.1,
-            "z": -2.304
-          },
-          "rotation": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard",
+          "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
@@ -2221,14 +3405,14 @@
           ]
         },
         {
-          "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard",
+          "id": "hp_wing_r_out",
+          "name": "Station 9: Right Wing Outboard",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.06,
           "offset": {
-            "x": 2.574,
-            "y": -0.25,
-            "z": -1.152
+            "x": 5.382,
+            "y": -0.1,
+            "z": -2.304
           },
           "rotation": [
             0,
@@ -2237,8 +3421,8 @@
           ]
         },
         {
-          "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard",
+          "id": "hp_wing_l_in",
+          "name": "Station 3: Left Wing Inboard",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
@@ -2253,8 +3437,24 @@
           ]
         },
         {
+          "id": "hp_wing_r_in",
+          "name": "Station 7: Right Wing Inboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.574,
+            "y": -0.25,
+            "z": -1.152
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 5: Centerline Station",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
@@ -2268,7 +3468,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "f-5": {
       "id": "f-5",
@@ -2320,21 +3521,27 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
           "offset": [
-            -0.42,
+            -0.52,
             0.02,
-            -6.1
+            -6.75
           ],
-          "diameter": 0.65
+          "radius": 0.32,
+          "diameter": 0.64,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
           "offset": [
-            0.42,
+            0.52,
             0.02,
-            -6.1
+            -6.75
           ],
-          "diameter": 0.65
+          "radius": 0.32,
+          "diameter": 0.64,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
@@ -2342,6 +3549,7 @@
           "id": "hp_internal_gun",
           "name": "Twin M39A2 20mm Cannons",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0.25,
             "y": 0.3,
@@ -2359,7 +3567,7 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": 3.95,
+            "x": -3.95,
             "y": 0.08,
             "z": -1.45
           },
@@ -2375,7 +3583,7 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": -3.95,
+            "x": 3.95,
             "y": 0.08,
             "z": -1.45
           },
@@ -2387,11 +3595,11 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Underwing (AIM-120)",
+          "name": "Left Inboard Underwing Pylon",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 1.65,
+            "x": -1.65,
             "y": -0.12,
             "z": -0.75
           },
@@ -2403,11 +3611,11 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Underwing (AIM-120)",
+          "name": "Right Inboard Underwing Pylon",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -1.65,
+            "x": 1.65,
             "y": -0.12,
             "z": -0.75
           },
@@ -2433,7 +3641,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "f-15": {
       "id": "f-15",
@@ -2485,21 +3694,27 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
           "offset": [
             -0.92,
             0.05,
             -9.65
           ],
-          "diameter": 0.95
+          "radius": 0.44,
+          "diameter": 0.88,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
           "offset": [
             0.92,
             0.05,
             -9.65
           ],
-          "diameter": 0.95
+          "radius": 0.44,
+          "diameter": 0.88,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
@@ -2507,8 +3722,9 @@
           "id": "hp_internal_gun",
           "name": "M61A1 Vulcan 20mm Cannon",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": -1.15,
+            "x": 1.15,
             "y": 0.45,
             "z": 3.2
           },
@@ -2524,7 +3740,7 @@
           "type": "pylon",
           "pylonHeight": 0.08,
           "offset": {
-            "x": 5.65,
+            "x": -5.65,
             "y": -0.15,
             "z": -1.8
           },
@@ -2540,7 +3756,7 @@
           "type": "pylon",
           "pylonHeight": 0.08,
           "offset": {
-            "x": -5.65,
+            "x": 5.65,
             "y": -0.15,
             "z": -1.8
           },
@@ -2556,7 +3772,7 @@
           "type": "pylon",
           "pylonHeight": 0.14,
           "offset": {
-            "x": 2.65,
+            "x": -2.65,
             "y": -0.22,
             "z": -0.9
           },
@@ -2572,7 +3788,7 @@
           "type": "pylon",
           "pylonHeight": 0.14,
           "offset": {
-            "x": -2.65,
+            "x": 2.65,
             "y": -0.22,
             "z": -0.9
           },
@@ -2584,7 +3800,7 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Station 5: Centerline Pylon",
+          "name": "Station 5: Centerline Heavy Pylon",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
@@ -2598,7 +3814,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "f-16": {
       "id": "f-16",
@@ -2650,12 +3867,15 @@
       "nozzles": [
         {
           "id": "nozzle_c",
+          "name": "Main Centerline Exhaust Nozzle",
           "offset": [
             0,
             0.05,
-            -4.85
+            -7.1
           ],
-          "diameter": 0.95
+          "radius": 0.45,
+          "diameter": 0.9,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
@@ -2663,8 +3883,9 @@
           "id": "hp_internal_gun",
           "name": "M61A1 Vulcan 20mm Cannon",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.85,
+            "x": -0.85,
             "y": 0.35,
             "z": 2.4
           },
@@ -2680,8 +3901,8 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": 4.8,
-            "y": 0.12,
+            "x": -4.8,
+            "y": 0.01,
             "z": -1.35
           },
           "rotation": [
@@ -2696,8 +3917,8 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": -4.8,
-            "y": 0.12,
+            "x": 4.8,
+            "y": 0.01,
             "z": -1.35
           },
           "rotation": [
@@ -2712,8 +3933,8 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 1.85,
-            "y": -0.15,
+            "x": -1.85,
+            "y": -0.36,
             "z": -0.8
           },
           "rotation": [
@@ -2728,8 +3949,8 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -1.85,
-            "y": -0.15,
+            "x": 1.85,
+            "y": -0.36,
             "z": -0.8
           },
           "rotation": [
@@ -2740,12 +3961,12 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Station 5: Centerline Pylon (Bombs/Pods)",
+          "name": "Station 5: Centerline Station",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.55,
+            "y": -0.96,
             "z": 0.2
           },
           "rotation": [
@@ -2754,7 +3975,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 1
     },
     "f-18": {
       "id": "f-18",
@@ -2806,21 +4028,27 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
           "offset": [
             -0.65,
             0.05,
             -8.84
           ],
-          "diameter": 0.88
+          "radius": 0.4,
+          "diameter": 0.8,
+          "shape": "circular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
           "offset": [
             0.65,
             0.05,
             -8.84
           ],
-          "diameter": 0.88
+          "radius": 0.4,
+          "diameter": 0.8,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
@@ -2828,6 +4056,7 @@
           "id": "hp_internal_gun",
           "name": "M61A2 Vulcan 20mm Cannon",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
             "y": 0.35,
@@ -2845,7 +4074,7 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": 5.55,
+            "x": -6.15,
             "y": 0.1,
             "z": -1.85
           },
@@ -2861,7 +4090,7 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": -5.55,
+            "x": 6.15,
             "y": 0.1,
             "z": -1.85
           },
@@ -2877,8 +4106,8 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 2.15,
-            "y": -0.15,
+            "x": -2.45,
+            "y": -0.18,
             "z": -0.95
           },
           "rotation": [
@@ -2893,8 +4122,8 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -2.15,
-            "y": -0.15,
+            "x": 2.45,
+            "y": -0.18,
             "z": -0.95
           },
           "rotation": [
@@ -2919,7 +4148,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "f-22": {
       "id": "f-22",
@@ -2979,21 +4209,27 @@
       "nozzles": [
         {
           "id": "nozzle_l",
+          "name": "Left 2D Stealth Vectoring Nozzle",
           "offset": [
-            -0.85,
+            -1.15,
             0.08,
-            -9.45
+            -8.85
           ],
-          "diameter": 0.9
+          "radius": 0.44,
+          "diameter": 0.88,
+          "shape": "rectangular"
         },
         {
           "id": "nozzle_r",
+          "name": "Right 2D Stealth Vectoring Nozzle",
           "offset": [
-            0.85,
+            1.15,
             0.08,
-            -9.45
+            -8.85
           ],
-          "diameter": 0.9
+          "radius": 0.44,
+          "diameter": 0.88,
+          "shape": "rectangular"
         }
       ],
       "hardpoints": [
@@ -3001,6 +4237,7 @@
           "id": "hp_internal_gun",
           "name": "M61A2 Vulcan 20mm Cannon",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
             "x": -1.25,
             "y": 0.45,
@@ -3014,12 +4251,12 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Station (AIM-9)",
+          "name": "Left Wing Outboard Ferry Station",
           "type": "pylon",
-          "pylonHeight": 0.06,
+          "pylonHeight": 0.08,
           "offset": {
-            "x": 5.15,
-            "y": -0.15,
+            "x": -5.15,
+            "y": -0.27,
             "z": -2.4
           },
           "rotation": [
@@ -3030,12 +4267,12 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Station (AIM-9)",
+          "name": "Right Wing Outboard Ferry Station",
           "type": "pylon",
-          "pylonHeight": 0.06,
+          "pylonHeight": 0.08,
           "offset": {
-            "x": -5.15,
-            "y": -0.15,
+            "x": 5.15,
+            "y": -0.27,
             "z": -2.4
           },
           "rotation": [
@@ -3046,12 +4283,12 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Station (AIM-120)",
+          "name": "Left Wing Inboard Ferry Station",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 2.85,
-            "y": -0.22,
+            "x": -2.85,
+            "y": -0.43,
             "z": -1.1
           },
           "rotation": [
@@ -3062,12 +4299,12 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Station (AIM-120)",
+          "name": "Right Wing Inboard Ferry Station",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -2.85,
-            "y": -0.22,
+            "x": 2.85,
+            "y": -0.43,
             "z": -1.1
           },
           "rotation": [
@@ -3078,12 +4315,12 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Main Internal Weapons Bay (GBU/AIM-120)",
-          "type": "pylon",
-          "pylonHeight": 0.16,
+          "name": "Internal Main Weapons Bay",
+          "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -0.5,
+            "y": -0.89,
             "z": 0.6
           },
           "rotation": [
@@ -3092,7 +4329,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "f-35": {
       "id": "f-35",
@@ -3154,21 +4392,25 @@
       "nozzles": [
         {
           "id": "nozzle_c",
+          "name": "Main Vectoring Nozzle",
           "offset": [
             0,
-            0.08,
-            -7.73
+            0.15,
+            -7.45
           ],
-          "diameter": 1.05
+          "radius": 0.48,
+          "diameter": 0.96,
+          "shape": "circular"
         }
       ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "GAU-22/A 25mm Cannon",
+          "name": "GAU-22/A 25mm Equalizer Cannon",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 0.95,
+            "x": -0.95,
             "y": 0.4,
             "z": 2.6
           },
@@ -3180,12 +4422,12 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Outboard Station (AIM-9)",
+          "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
-            "x": 4.95,
-            "y": -0.1,
+            "x": -4.95,
+            "y": -0.22,
             "z": -1.6
           },
           "rotation": [
@@ -3196,12 +4438,12 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Outboard Station (AIM-9)",
+          "name": "Station 11: Right Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
-            "x": -4.95,
-            "y": -0.1,
+            "x": 4.95,
+            "y": -0.22,
             "z": -1.6
           },
           "rotation": [
@@ -3212,12 +4454,12 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Inboard Station (AIM-120)",
+          "name": "Station 3: Left Inboard Pylon",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 2.25,
-            "y": -0.18,
+            "x": -2.25,
+            "y": -0.39,
             "z": -0.9
           },
           "rotation": [
@@ -3228,12 +4470,12 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Inboard Station (AIM-120)",
+          "name": "Station 9: Right Inboard Pylon",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -2.25,
-            "y": -0.18,
+            "x": 2.25,
+            "y": -0.39,
             "z": -0.9
           },
           "rotation": [
@@ -3244,12 +4486,12 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Internal Weapon Bay",
-          "type": "pylon",
-          "pylonHeight": 0.16,
+          "name": "Internal Weapons Bay",
+          "type": "bay",
+          "pylonHeight": 0.12,
           "offset": {
             "x": 0,
-            "y": -0.52,
+            "y": -0.91,
             "z": 0.4
           },
           "rotation": [
@@ -3258,7 +4500,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 1
     },
     "uss_nimitz_cvn-68_aircraft_carrier": {
       "id": "uss_nimitz_cvn-68_aircraft_carrier",
@@ -3305,7 +4548,133 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 116.47999999999999
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 73.21600000000001
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 73.21600000000001
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -29.183999999999997,
+            "y": 7.2,
+            "z": -16.64
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 29.183999999999997,
+            "y": 7.2,
+            "z": -16.64
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -93.18400000000001
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            69.35,
+            26.624000000000002
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            67.16,
+            -39.936
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "brandenburg_class_frigate": {
       "id": "brandenburg_class_frigate",
@@ -3352,7 +4721,133 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 48.65
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 30.580000000000002
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 30.580000000000002
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -6.346,
+            "y": 7.2,
+            "z": -6.95
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 6.346,
+            "y": 7.2,
+            "z": -6.95
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -38.92
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            33.25,
+            11.120000000000001
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            32.2,
+            -16.68
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "makin-island": {
       "id": "makin-island",
@@ -3404,7 +4899,133 @@
         "missiles": []
       },
       "hasSeparableParts": true,
-      "proceduralFallback": false
+      "proceduralFallback": false,
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 89.94999999999999
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 56.54
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 56.54
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -12.16,
+            "y": 7.2,
+            "z": -12.850000000000001
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 12.16,
+            "y": 7.2,
+            "z": -12.850000000000001
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -71.96000000000001
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            53.199999999999996,
+            20.56
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            51.52,
+            -30.84
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "roose-type-054a_class_frigate": {
       "id": "roose-type-054a_class_frigate",
@@ -3451,7 +5072,133 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 46.9
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 29.48
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 29.48
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -6.08,
+            "y": 7.2,
+            "z": -6.7
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 6.08,
+            "y": 7.2,
+            "z": -6.7
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -37.52
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            33.25,
+            10.72
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            32.2,
+            -16.08
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "chieftain_mk-5": {
       "id": "chieftain_mk-5",
@@ -3498,7 +5245,73 @@
         "missiles": []
       },
       "hasSeparableParts": true,
-      "proceduralFallback": false
+      "proceduralFallback": false,
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 2.088,
+            "z": 3.9000000000000004
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 2.146,
+            "z": 1.5
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.755,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.305,
+            -3.5999999999999996
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "is-7_heavy_tank": {
       "id": "is-7_heavy_tank",
@@ -3545,7 +5358,73 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.7855999999999999,
+            "z": 3.8480000000000003
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.8352,
+            "z": 1.4800000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.356,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.116,
+            -3.552
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "t29_heavy_tank": {
       "id": "t29_heavy_tank",
@@ -3592,7 +5471,73 @@
         "missiles": []
       },
       "hasSeparableParts": false,
-      "proceduralFallback": true
+      "proceduralFallback": true,
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 2.304,
+            "z": 3.952
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 2.368,
+            "z": 1.52
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 3.04,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.4400000000000002,
+            -3.6479999999999997
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "m1a2_abrams": {
       "id": "m1a2_abrams",
@@ -3637,7 +5582,73 @@
         "dx": 3.66,
         "dy": 2.44,
         "dz": 9.8
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.7568,
+            "z": 5.096000000000001
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.8055999999999999,
+            "z": 1.9600000000000002
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.318,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.098,
+            -4.704
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "m1128_stryker": {
       "id": "m1128_stryker",
@@ -3682,7 +5693,73 @@
         "dx": 2.72,
         "dy": 2.64,
         "dz": 6.95
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.9008,
+            "z": 3.6140000000000003
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.9536,
+            "z": 1.3900000000000001
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.508,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.1880000000000002,
+            -3.336
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "leopard_2a7v": {
       "id": "leopard_2a7v",
@@ -3727,7 +5804,73 @@
         "dx": 4.55,
         "dy": 3.27,
         "dz": 9.7
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.7999999999999998,
+            "z": 5.044
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.85,
+            "z": 1.94
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.375,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.125,
+            -4.656
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "a-10": {
       "id": "a-10",
@@ -3774,16 +5917,42 @@
         "dz": 16.3
       },
       "hasAfterburner": false,
-      "nozzles": [],
+      "nozzles": [
+        {
+          "id": "nozzle_nacelle_l",
+          "name": "Left Nacelle Exhaust",
+          "offset": [
+            -1.85,
+            1.15,
+            -3.4
+          ],
+          "radius": 0.48,
+          "diameter": 0.96,
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_r",
+          "name": "Right Nacelle Exhaust",
+          "offset": [
+            1.85,
+            1.15,
+            -3.4
+          ],
+          "radius": 0.48,
+          "diameter": 0.96,
+          "shape": "circular"
+        }
+      ],
       "hardpoints": [
         {
           "id": "hp_internal_gun",
-          "name": "Cannon",
+          "name": "GAU-8/A 30mm Avenger Gatling Gun",
           "type": "gun",
+          "pylonHeight": 0.12,
           "offset": {
-            "x": 1.4000000000000001,
-            "y": 0.36,
-            "z": 2.934
+            "x": 0,
+            "y": -0.25,
+            "z": 6.2
           },
           "rotation": [
             0,
@@ -3793,13 +5962,13 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Left Wing Outboard",
+          "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
-            "x": 8.05,
-            "y": -0.09,
-            "z": -1.956
+            "x": -8.05,
+            "y": -0.15,
+            "z": -1.6
           },
           "rotation": [
             0,
@@ -3809,13 +5978,13 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Right Wing Outboard",
+          "name": "Station 11: Right Wing Outboard",
           "type": "pylon",
           "pylonHeight": 0.06,
           "offset": {
-            "x": -8.05,
-            "y": -0.09,
-            "z": -1.956
+            "x": 8.05,
+            "y": -0.15,
+            "z": -1.6
           },
           "rotation": [
             0,
@@ -3825,13 +5994,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Left Wing Inboard",
+          "name": "Station 4: Left Heavy Inboard",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.14,
           "offset": {
-            "x": 3.85,
-            "y": -0.225,
-            "z": -0.978
+            "x": -3.85,
+            "y": -0.25,
+            "z": -0.8
           },
           "rotation": [
             0,
@@ -3841,13 +6010,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Right Wing Inboard",
+          "name": "Station 8: Right Heavy Inboard",
           "type": "pylon",
-          "pylonHeight": 0.12,
+          "pylonHeight": 0.14,
           "offset": {
-            "x": -3.85,
-            "y": -0.225,
-            "z": -0.978
+            "x": 3.85,
+            "y": -0.25,
+            "z": -0.8
           },
           "rotation": [
             0,
@@ -3857,13 +6026,13 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Centerline Station",
+          "name": "Station 6: Centerline Station",
           "type": "pylon",
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.54,
-            "z": 0.326
+            "y": -0.85,
+            "z": 0.2
           },
           "rotation": [
             0,
@@ -3871,7 +6040,8 @@
             0
           ]
         }
-      ]
+      ],
+      "nozzleCount": 2
     },
     "arleigh_burke_destroyer": {
       "id": "arleigh_burke_destroyer",
@@ -3916,7 +6086,133 @@
         "dx": 20,
         "dy": 45,
         "dz": 155
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 54.25
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 34.1
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 34.1
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -7.6,
+            "y": 7.2,
+            "z": -7.75
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 7.6,
+            "y": 7.2,
+            "z": -7.75
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -43.400000000000006
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            42.75,
+            12.4
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            41.4,
+            -18.599999999999998
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "avenger_shorad": {
       "id": "avenger_shorad",
@@ -3961,7 +6257,89 @@
         "dx": 2.18,
         "dy": 2.64,
         "dz": 4.95
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "launcher_tube_01",
+          "name": "5P85 Tube 1 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 2.244,
+            "z": -0.7425
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_02",
+          "name": "5P85 Tube 2 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 2.244,
+            "z": -0.7425
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_03",
+          "name": "5P85 Tube 3 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 2.244,
+            "z": -1.7325
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_04",
+          "name": "5P85 Tube 4 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 2.244,
+            "z": -1.7325
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "offset": [
+            0.9156000000000001,
+            0.7392000000000001,
+            -1.2375
+          ],
+          "radius": 0.18,
+          "diameter": 0.36,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "t-90m": {
       "id": "t-90m",
@@ -4006,7 +6384,73 @@
         "dx": 3.78,
         "dy": 2.22,
         "dz": 9.5
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 1.5984,
+            "z": 4.94
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 1.6428,
+            "z": 1.9000000000000001
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 2.109,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            0.9990000000000001,
+            -4.56
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "t-14_armata": {
       "id": "t-14_armata",
@@ -4051,7 +6495,73 @@
         "dx": 3.5,
         "dy": 3.3,
         "dz": 10.8
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "gun_main",
+          "name": "120mm/125mm Smoothbore Main Gun Muzzle",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 2.376,
+            "z": 5.6160000000000005
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "coax_mg",
+          "name": "7.62mm Coaxial Machine Gun Port",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.22,
+            "y": 2.4419999999999997,
+            "z": 2.16
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "commander_mg",
+          "name": "12.7mm Commander Heavy MG Mount",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.45,
+            "y": 3.135,
+            "z": 0.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_main",
+          "name": "Rear Hull Exhaust Louver",
+          "offset": [
+            0,
+            1.4849999999999999,
+            -5.184
+          ],
+          "radius": 0.28,
+          "diameter": 0.56,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     },
     "admiral_gorshkov_frigate": {
       "id": "admiral_gorshkov_frigate",
@@ -4096,7 +6606,133 @@
         "dx": 16,
         "dy": 35,
         "dz": 135
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 47.25
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 29.7
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 29.7
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -6.08,
+            "y": 7.2,
+            "z": -6.75
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 6.08,
+            "y": 7.2,
+            "z": -6.75
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -37.800000000000004
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            33.25,
+            10.8
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            32.2,
+            -16.2
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "slava_class_cruiser": {
       "id": "slava_class_cruiser",
@@ -4141,7 +6777,133 @@
         "dx": 20.8,
         "dy": 42,
         "dz": 186
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "turret_main",
+          "name": "127mm/130mm Naval Gun Turret",
+          "type": "gun",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 6.5,
+            "z": 65.1
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_01",
+          "name": "Mk 41 / 3S14 Forward VLS Array Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 2.8,
+            "y": 5.8,
+            "z": 40.92
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "vls_bow_02",
+          "name": "Mk 41 / 3S14 Forward VLS Array Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -2.8,
+            "y": 5.8,
+            "z": 40.92
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_port",
+          "name": "Midships Angled ASM Canisters Port",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -7.904000000000001,
+            "y": 7.2,
+            "z": -9.3
+          },
+          "rotation": [
+            -0.45,
+            1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "deck_launcher_stbd",
+          "name": "Midships Angled ASM Canisters Starboard",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 7.904000000000001,
+            "y": 7.2,
+            "z": -9.3
+          },
+          "rotation": [
+            -0.45,
+            -1.5707963267948966,
+            0
+          ]
+        },
+        {
+          "id": "vls_aft_01",
+          "name": "Aft VLS Strike Module",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0,
+            "y": 5.2,
+            "z": -52.080000000000005
+          },
+          "rotation": [
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "funnel_fwd",
+          "name": "Forward Funnel Stack",
+          "offset": [
+            0,
+            39.9,
+            14.88
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        },
+        {
+          "id": "funnel_aft",
+          "name": "Aft Funnel Stack",
+          "offset": [
+            0,
+            38.64,
+            -22.32
+          ],
+          "radius": 1.2,
+          "diameter": 2.4,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 2,
+      "hasAfterburner": false
     },
     "pantsir_s1": {
       "id": "pantsir_s1",
@@ -4186,7 +6948,89 @@
         "dx": 2.5,
         "dy": 3.8,
         "dz": 8.5
-      }
+      },
+      "hardpoints": [
+        {
+          "id": "launcher_tube_01",
+          "name": "5P85 Tube 1 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 3.23,
+            "z": -1.275
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_02",
+          "name": "5P85 Tube 2 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.23,
+            "z": -1.275
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_03",
+          "name": "5P85 Tube 3 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": 0.65,
+            "y": 3.23,
+            "z": -2.9749999999999996
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "launcher_tube_04",
+          "name": "5P85 Tube 4 (48N6E2)",
+          "type": "pylon",
+          "pylonHeight": 0.12,
+          "offset": {
+            "x": -0.65,
+            "y": 3.23,
+            "z": -2.9749999999999996
+          },
+          "rotation": [
+            -0.65,
+            0,
+            0
+          ]
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "exhaust_chassis",
+          "name": "Side Chassis Exhaust Pipe",
+          "offset": [
+            1.05,
+            1.064,
+            -2.125
+          ],
+          "radius": 0.18,
+          "diameter": 0.36,
+          "shape": "circular"
+        }
+      ],
+      "nozzleCount": 1,
+      "hasAfterburner": false
     }
   }
 }

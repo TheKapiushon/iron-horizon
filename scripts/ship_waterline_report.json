@@ -1,0 +1,210 @@
+{
+  "brandenburg_class_frigate": {
+    "key": "brandenburg_class_frigate",
+    "realDimensions": {
+      "length": 139,
+      "width": 16.7,
+      "height": 35,
+      "longestAxis": "length",
+      "source": "estimated (Deutsche Marine F123 Brandenburg specs)"
+    },
+    "scaledDimensions": {
+      "length": 139,
+      "width": 17.03,
+      "height": 37.65
+    },
+    "lengthAxis": "Z",
+    "bounds": {
+      "minY": -18.84,
+      "maxY": 18.81,
+      "totalHeight": 37.65
+    },
+    "currentSubmergedDraft": 18.84,
+    "currentDraftRatio": "50%",
+    "targetDraftRatio": "20.0%",
+    "targetDraftMeters": 7.53,
+    "recommendedOffsetAdjustmentY": 11.31
+  },
+  "makin-island": {
+    "key": "makin-island",
+    "realDimensions": {
+      "length": 257,
+      "width": 32,
+      "height": 56,
+      "longestAxis": "length",
+      "source": "estimated (US Navy Wasp-class LHD-8 Makin Island specs)"
+    },
+    "scaledDimensions": {
+      "length": 257,
+      "width": 34.03,
+      "height": 70.91
+    },
+    "lengthAxis": "Z",
+    "bounds": {
+      "minY": -35.48,
+      "maxY": 35.42,
+      "totalHeight": 70.91
+    },
+    "currentSubmergedDraft": 35.48,
+    "currentDraftRatio": "50%",
+    "targetDraftRatio": "20.0%",
+    "targetDraftMeters": 14.18,
+    "recommendedOffsetAdjustmentY": 21.302
+  },
+  "roose-type-054a_class_frigate": {
+    "key": "roose-type-054a_class_frigate",
+    "realDimensions": {
+      "length": 134,
+      "width": 16,
+      "height": 35,
+      "longestAxis": "length",
+      "source": "estimated (Type 054A Jiangkai II specs)"
+    },
+    "scaledDimensions": {
+      "length": 134,
+      "width": 17.56,
+      "height": 33.93
+    },
+    "lengthAxis": "Z",
+    "bounds": {
+      "minY": -16.97,
+      "maxY": 16.97,
+      "totalHeight": 33.93
+    },
+    "currentSubmergedDraft": 16.97,
+    "currentDraftRatio": "50%",
+    "targetDraftRatio": "20.0%",
+    "targetDraftMeters": 6.79,
+    "recommendedOffsetAdjustmentY": 10.179
+  },
+  "sovremenny-class_destroyer": {
+    "key": "sovremenny-class_destroyer",
+    "realDimensions": {
+      "length": 156,
+      "width": 17.3,
+      "height": 42,
+      "longestAxis": "length",
+      "source": "estimated (Project 956 Sarych Sovremenny specs)"
+    },
+    "scaledDimensions": {
+      "length": 156,
+      "width": 22.99,
+      "height": 37.48
+    },
+    "lengthAxis": "Z",
+    "bounds": {
+      "minY": -18.7,
+      "maxY": 18.78,
+      "totalHeight": 37.48
+    },
+    "currentSubmergedDraft": 18.7,
+    "currentDraftRatio": "49.9%",
+    "targetDraftRatio": "20.0%",
+    "targetDraftMeters": 7.5,
+    "recommendedOffsetAdjustmentY": 11.202
+  },
+  "kirov-class_cruiser": {
+    "key": "kirov-class_cruiser",
+    "realDimensions": {
+      "length": 252,
+      "width": 28.5,
+      "height": 59,
+      "longestAxis": "length",
+      "source": "estimated (Project 1144 Orlan Kirov specs)"
+    },
+    "scaledDimensions": {
+      "length": 252,
+      "width": 31.24,
+      "height": 62.77
+    },
+    "lengthAxis": "Z",
+    "bounds": {
+      "minY": -32.03,
+      "maxY": 30.74,
+      "totalHeight": 62.77
+    },
+    "currentSubmergedDraft": 32.03,
+    "currentDraftRatio": "51%",
+    "targetDraftRatio": "20.0%",
+    "targetDraftMeters": 12.55,
+    "recommendedOffsetAdjustmentY": 19.478
+  },
+  "steregushchiy_class_corvette": {
+    "key": "steregushchiy_class_corvette",
+    "realDimensions": {
+      "length": 104.5,
+      "width": 13,
+      "height": 25,
+      "longestAxis": "length",
+      "source": "estimated (Project 20380 Steregushchiy specs)"
+    },
+    "scaledDimensions": {
+      "length": 104.5,
+      "width": 13.57,
+      "height": 33.2
+    },
+    "lengthAxis": "Z",
+    "bounds": {
+      "minY": -16.6,
+      "maxY": 16.6,
+      "totalHeight": 33.2
+    },
+    "currentSubmergedDraft": 16.6,
+    "currentDraftRatio": "50%",
+    "targetDraftRatio": "20.0%",
+    "targetDraftMeters": 6.64,
+    "recommendedOffsetAdjustmentY": 9.96
+  },
+  "uss_nimitz_cvn-68_aircraft_carrier": {
+    "key": "uss_nimitz_cvn-68_aircraft_carrier",
+    "realDimensions": {
+      "length": 332.8,
+      "width": 76.8,
+      "height": 73,
+      "longestAxis": "length",
+      "source": "estimated (US Navy Nimitz-class CVN-68 official specs)"
+    },
+    "scaledDimensions": {
+      "length": 332.81,
+      "width": 90.18,
+      "height": 73
+    },
+    "lengthAxis": "Z",
+    "bounds": {
+      "minY": -36.5,
+      "maxY": 36.5,
+      "totalHeight": 73
+    },
+    "currentSubmergedDraft": 36.5,
+    "currentDraftRatio": "50%",
+    "targetDraftRatio": "20.0%",
+    "targetDraftMeters": 14.6,
+    "recommendedOffsetAdjustmentY": 21.901
+  },
+  "charles_de_gaulle_aircraft_carrier": {
+    "key": "charles_de_gaulle_aircraft_carrier",
+    "realDimensions": {
+      "length": 261.5,
+      "width": 64.4,
+      "height": 60,
+      "longestAxis": "length",
+      "source": "estimated (Marine Nationale Charles de Gaulle specs)"
+    },
+    "scaledDimensions": {
+      "length": 261.52,
+      "width": 82.05,
+      "height": 79.63
+    },
+    "lengthAxis": "Z",
+    "bounds": {
+      "minY": -39.81,
+      "maxY": 39.81,
+      "totalHeight": 79.63
+    },
+    "currentSubmergedDraft": 39.81,
+    "currentDraftRatio": "50%",
+    "targetDraftRatio": "20.0%",
+    "targetDraftMeters": 15.93,
+    "recommendedOffsetAdjustmentY": 23.888
+  }
+}

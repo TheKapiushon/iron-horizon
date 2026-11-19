@@ -1,0 +1,194 @@
+{
+  "brandenburg_class_frigate": {
+    "key": "brandenburg_class_frigate",
+    "scale": 33.301021,
+    "rotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "originalOffset": [
+      0.022,
+      -0.26,
+      -0.277
+    ],
+    "calibratedOffset": [
+      0.022,
+      -0.26,
+      -0.277
+    ],
+    "totalHeight": 37.65,
+    "keelY": -7.53,
+    "mastTopY": 30.12,
+    "draftMeters": 7.53,
+    "draftRatioPercent": "20%"
+  },
+  "makin-island": {
+    "key": "makin-island",
+    "scale": 151.650055,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "originalOffset": [
+      0.026,
+      -0.034,
+      0
+    ],
+    "calibratedOffset": [
+      0.026,
+      -0.034,
+      0
+    ],
+    "totalHeight": 70.91,
+    "keelY": -14.18,
+    "mastTopY": 56.73,
+    "draftMeters": 14.18,
+    "draftRatioPercent": "20%"
+  },
+  "roose-type-054a_class_frigate": {
+    "key": "roose-type-054a_class_frigate",
+    "scale": 0.988983,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "originalOffset": [
+      0.002,
+      -2.891,
+      5.323
+    ],
+    "calibratedOffset": [
+      0.002,
+      -2.891,
+      5.323
+    ],
+    "totalHeight": 33.93,
+    "keelY": -6.79,
+    "mastTopY": 27.14,
+    "draftMeters": 6.79,
+    "draftRatioPercent": "20%"
+  },
+  "sovremenny-class_destroyer": {
+    "key": "sovremenny-class_destroyer",
+    "scale": 141.080633,
+    "rotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "originalOffset": [
+      0,
+      -0.053,
+      -0.152
+    ],
+    "calibratedOffset": [
+      0,
+      -0.053,
+      -0.152
+    ],
+    "totalHeight": 37.48,
+    "keelY": -7.5,
+    "mastTopY": 29.99,
+    "draftMeters": 7.5,
+    "draftRatioPercent": "20%"
+  },
+  "kirov-class_cruiser": {
+    "key": "kirov-class_cruiser",
+    "scale": 1450.398504,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "originalOffset": [
+      0,
+      -0.009,
+      0.152
+    ],
+    "calibratedOffset": [
+      0,
+      -0.009,
+      0.152
+    ],
+    "totalHeight": 62.77,
+    "keelY": -12.55,
+    "mastTopY": 50.22,
+    "draftMeters": 12.55,
+    "draftRatioPercent": "20%"
+  },
+  "steregushchiy_class_corvette": {
+    "key": "steregushchiy_class_corvette",
+    "scale": 32.132507,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "originalOffset": [
+      0.007,
+      -0.357,
+      -0.035
+    ],
+    "calibratedOffset": [
+      0.007,
+      -0.357,
+      -0.035
+    ],
+    "totalHeight": 33.2,
+    "keelY": -6.64,
+    "mastTopY": 26.56,
+    "draftMeters": 6.64,
+    "draftRatioPercent": "20%"
+  },
+  "uss_nimitz_cvn-68_aircraft_carrier": {
+    "key": "uss_nimitz_cvn-68_aircraft_carrier",
+    "scale": 0.024958,
+    "rotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "originalOffset": [
+      469.103,
+      -124.584,
+      6361.251
+    ],
+    "calibratedOffset": [
+      469.103,
+      -124.584,
+      6361.251
+    ],
+    "totalHeight": 73,
+    "keelY": -14.6,
+    "mastTopY": 58.4,
+    "draftMeters": 14.6,
+    "draftRatioPercent": "20%"
+  },
+  "charles_de_gaulle_aircraft_carrier": {
+    "key": "charles_de_gaulle_aircraft_carrier",
+    "scale": 0.004736,
+    "rotation": [
+      0,
+      3.141592653589793,
+      0
+    ],
+    "originalOffset": [
+      -9675.304,
+      -3394.611,
+      -679.942
+    ],
+    "calibratedOffset": [
+      -9675.304,
+      -3394.611,
+      -679.942
+    ],
+    "totalHeight": 79.63,
+    "keelY": -15.93,
+    "mastTopY": 63.7,
+    "draftMeters": 15.93,
+    "draftRatioPercent": "20%"
+  }
+}

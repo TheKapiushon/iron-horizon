@@ -131,6 +131,112 @@ class ModelLoader {
    * Implements strict match-level lazy-loading: cached after first load.
    * Returns null if loading fails, registering failure details.
    */
+  createProceduralTemplate(key, config) {
+    const root = new THREE.Group();
+    root.name = `${key}_template`;
+
+    const realDims = config.realDimensions || { length: 16.3, width: 17.5, height: 4.5 };
+    const length = realDims.length || 16.0;
+    const span = realDims.width || 17.0;
+    const height = realDims.height || 4.0;
+
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: 0x475569,
+      roughness: 0.5,
+      metalness: 0.3
+    });
+    const darkMat = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.6,
+      metalness: 0.4
+    });
+    const glassMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      roughness: 0.1,
+      metalness: 0.9,
+      transparent: true,
+      opacity: 0.75
+    });
+
+    // 1. Fuselage Body
+    const fuseGeo = new THREE.CylinderGeometry(height * 0.22, height * 0.28, length * 0.78, 16);
+    fuseGeo.rotateX(Math.PI * 0.5);
+    const fuselage = new THREE.Mesh(fuseGeo, bodyMat);
+    fuselage.name = 'fuselage';
+    fuselage.castShadow = true;
+    fuselage.receiveShadow = true;
+    root.add(fuselage);
+
+    // 2. Cockpit Canopy
+    const canopyGeo = new THREE.SphereGeometry(height * 0.25, 12, 10);
+    canopyGeo.scale(0.8, 1.0, 1.8);
+    const canopy = new THREE.Mesh(canopyGeo, glassMat);
+    canopy.name = 'canopy';
+    canopy.position.set(0, height * 0.22, length * 0.22);
+    root.add(canopy);
+
+    // 3. Main Wings (Straight high-aspect wings)
+    const wingGeo = new THREE.BoxGeometry(span, height * 0.06, length * 0.22);
+    const wings = new THREE.Mesh(wingGeo, bodyMat);
+    wings.name = 'mainWings';
+    wings.position.set(0, 0, length * 0.05);
+    wings.castShadow = true;
+    wings.receiveShadow = true;
+    root.add(wings);
+
+    // 4. Horizontal Stabilizer & Twin Vertical Fins (Iconic A-10 tail)
+    const hStabGeo = new THREE.BoxGeometry(span * 0.38, height * 0.05, length * 0.14);
+    const hStab = new THREE.Mesh(hStabGeo, bodyMat);
+    hStab.name = 'horizontalStabilizer';
+    hStab.position.set(0, height * 0.12, -length * 0.38);
+    hStab.castShadow = true;
+    root.add(hStab);
+
+    const vFinGeo = new THREE.BoxGeometry(0.12, height * 0.55, length * 0.18);
+    const vFinL = new THREE.Mesh(vFinGeo, bodyMat);
+    vFinL.name = 'verticalFin_l';
+    vFinL.position.set(-span * 0.19, height * 0.35, -length * 0.38);
+    vFinL.castShadow = true;
+    root.add(vFinL);
+
+    const vFinR = new THREE.Mesh(vFinGeo, bodyMat);
+    vFinR.name = 'verticalFin_r';
+    vFinR.position.set(span * 0.19, height * 0.35, -length * 0.38);
+    vFinR.castShadow = true;
+    root.add(vFinR);
+
+    // 5. Twin Turbofan Nacelles (TF34 nacelles mounted on rear upper fuselage)
+    const nacelleRadius = 0.55;
+    const nacelleLength = 3.2;
+    const nacelleGeo = new THREE.CylinderGeometry(nacelleRadius, nacelleRadius * 0.95, nacelleLength, 16);
+    nacelleGeo.rotateX(Math.PI * 0.5);
+
+    const nacelleL = new THREE.Mesh(nacelleGeo, darkMat);
+    nacelleL.name = 'engine_nacelle_l';
+    nacelleL.position.set(-1.85, 1.15, -1.8);
+    nacelleL.castShadow = true;
+    nacelleL.receiveShadow = true;
+    root.add(nacelleL);
+
+    const nacelleR = new THREE.Mesh(nacelleGeo, darkMat);
+    nacelleR.name = 'engine_nacelle_r';
+    nacelleR.position.set(1.85, 1.15, -1.8);
+    nacelleR.castShadow = true;
+    nacelleR.receiveShadow = true;
+    root.add(nacelleR);
+
+    // 6. GAU-8 Avenger Gatling Cannon Muzzle in nose
+    const gunGeo = new THREE.CylinderGeometry(0.15, 0.15, 1.2, 12);
+    gunGeo.rotateX(Math.PI * 0.5);
+    const gun = new THREE.Mesh(gunGeo, darkMat);
+    gun.name = 'gau8_cannon_muzzle';
+    gun.position.set(0, -0.25, length * 0.42);
+    gun.castShadow = true;
+    root.add(gun);
+
+    return root;
+  }
+
   async loadModel(key) {
     if (this.modelsCache.has(key)) {
       return this.modelsCache.get(key);
@@ -145,6 +251,12 @@ class ModelLoader {
       console.warn(`[ModelLoader] No config or path found for model key: "${key}"`);
       this.failedModels.set(key, { key, path: null, error: 'NO_CONFIG_OR_PATH', status: 'FAILED' });
       return null;
+    }
+
+    if (config.isPlaceholder || config.proceduralFallback) {
+      const template = this.createProceduralTemplate(key, config);
+      this.modelsCache.set(key, template);
+      return template;
     }
 
     const tStart = performance.now();
@@ -187,6 +299,12 @@ class ModelLoader {
         this.loadingPromises.delete(key);
         return root;
       } catch (error) {
+        if (config.proceduralFallback) {
+          const template = this.createProceduralTemplate(key, config);
+          this.modelsCache.set(key, template);
+          this.loadingPromises.delete(key);
+          return template;
+        }
         console.warn(`[ModelLoader] Failed to load model for "${key}" at ${config.path}: ${error.message}`);
         this.failedModels.set(key, {
           key,
@@ -255,8 +373,13 @@ class ModelLoader {
     scaledModelNode.add(meshVisual);
 
     // 3. Hardpoint and Nozzle Nodes (Level 3 & 4 in hierarchy)
-    const unitSpec = options.unitSpec || config.unitSpec || config;
-    const hpVisual = createFighterHardpointsVisual(unitSpec, modelScale, options);
+    const hpOptions = {
+      ...options,
+      hardpoints: (config.hardpoints && config.hardpoints.length > 0)
+        ? config.hardpoints
+        : (options.hardpoints || [])
+    };
+    const hpVisual = createFighterHardpointsVisual(config, modelScale, hpOptions);
     if (hpVisual && hpVisual.children.length > 0) {
       scaledModelNode.add(hpVisual);
     }

@@ -1,0 +1,6800 @@
+{
+  "f-15": {
+    "cfg": {
+      "scale": 0.08871,
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "offset": [
+        -0.013,
+        -7.033,
+        -0.559
+      ],
+      "targetLength": 19.4
+    },
+    "rootBox": {
+      "min": [
+        -5.87,
+        -1.54,
+        -14.65
+      ],
+      "max": [
+        5.87,
+        0.49,
+        1.98
+      ],
+      "size": [
+        11.75,
+        2.03,
+        16.63
+      ]
+    },
+    "meshBox": {
+      "min": [
+        -0.73,
+        -0.74,
+        -0.78
+      ],
+      "max": [
+        0.61,
+        -0.37,
+        0.78
+      ],
+      "size": [
+        1.34,
+        0.36,
+        1.55
+      ]
+    },
+    "nodes": [
+      {
+        "name": "unitModelMesh",
+        "parent": null,
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -5.87,
+            -1.54,
+            -14.65
+          ],
+          "max": [
+            5.87,
+            0.49,
+            1.98
+          ],
+          "size": [
+            11.75,
+            2.03,
+            16.63
+          ]
+        }
+      },
+      {
+        "name": "innerModelTransform",
+        "parent": "unitModelMesh",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            -5.87,
+            -1.54,
+            -14.65
+          ],
+          "max": [
+            5.87,
+            0.49,
+            1.98
+          ],
+          "size": [
+            11.75,
+            2.03,
+            16.63
+          ]
+        }
+      },
+      {
+        "name": "meshVisual",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          1.571,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            -0.73,
+            -0.74,
+            -0.78
+          ],
+          "max": [
+            0.61,
+            -0.37,
+            0.78
+          ],
+          "size": [
+            1.34,
+            0.36,
+            1.55
+          ]
+        }
+      },
+      {
+        "name": "fighterHardpoints",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            -5.87,
+            -1.54,
+            -3.08
+          ],
+          "max": [
+            5.87,
+            -0.07,
+            1.98
+          ],
+          "size": [
+            11.75,
+            1.47,
+            5.05
+          ]
+        }
+      },
+      {
+        "name": "hp_internal_gun",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          12.964,
+          5.073,
+          36.073
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          1.15,
+          0.45,
+          3.2
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_internal_gun",
+        "parent": "hp_internal_gun",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          1.15,
+          0.45,
+          3.2
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -63.691,
+          -1.691,
+          -20.291
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -5.65,
+          -0.15,
+          -1.8
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            -5.87,
+            -0.52,
+            -3.08
+          ],
+          "max": [
+            -5.43,
+            -0.07,
+            -0.41
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.451,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -5.65,
+          -0.19,
+          -1.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -5.68,
+            -0.23,
+            -2.27
+          ],
+          "max": [
+            -5.62,
+            -0.15,
+            -1.33
+          ],
+          "size": [
+            0.05,
+            0.08,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -1.618,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -5.65,
+          -0.293,
+          -1.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -5.87,
+            -0.52,
+            -3.08
+          ],
+          "max": [
+            -5.43,
+            -0.07,
+            -0.41
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          63.691,
+          -1.691,
+          -20.291
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          5.65,
+          -0.15,
+          -1.8
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            5.43,
+            -0.52,
+            -3.08
+          ],
+          "max": [
+            5.87,
+            -0.07,
+            -0.41
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.451,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          5.65,
+          -0.19,
+          -1.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            5.62,
+            -0.23,
+            -2.27
+          ],
+          "max": [
+            5.68,
+            -0.15,
+            -1.33
+          ],
+          "size": [
+            0.05,
+            0.08,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -1.618,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          5.65,
+          -0.293,
+          -1.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            5.43,
+            -0.52,
+            -3.08
+          ],
+          "max": [
+            5.87,
+            -0.07,
+            -0.41
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -29.873,
+          -2.48,
+          -10.145
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.65,
+          -0.22,
+          -0.9
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            -2.91,
+            -0.71,
+            -2.48
+          ],
+          "max": [
+            -2.39,
+            -0.18,
+            1.22
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.789,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.65,
+          -0.29,
+          -0.9
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.69,
+            -0.36,
+            -1.55
+          ],
+          "max": [
+            -2.61,
+            -0.22,
+            -0.25
+          ],
+          "size": [
+            0.08,
+            0.14,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -2.581,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.65,
+          -0.449,
+          -0.9
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.91,
+            -0.71,
+            -2.48
+          ],
+          "max": [
+            -2.39,
+            -0.18,
+            1.22
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          29.873,
+          -2.48,
+          -10.145
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.65,
+          -0.22,
+          -0.9
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            2.39,
+            -0.71,
+            -2.48
+          ],
+          "max": [
+            2.91,
+            -0.18,
+            1.22
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.789,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.65,
+          -0.29,
+          -0.9
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            2.61,
+            -0.36,
+            -1.55
+          ],
+          "max": [
+            2.69,
+            -0.22,
+            -0.25
+          ],
+          "size": [
+            0.08,
+            0.14,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -2.581,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.65,
+          -0.449,
+          -0.9
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            2.39,
+            -0.71,
+            -2.48
+          ],
+          "max": [
+            2.91,
+            -0.18,
+            1.22
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_fuselage_c",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          0,
+          -6.538,
+          2.255
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.58,
+          0.2
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.54,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -0.58,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.96,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          -1.015,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.67,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.06,
+            -0.76,
+            -0.6
+          ],
+          "max": [
+            0.06,
+            -0.58,
+            1
+          ],
+          "size": [
+            0.12,
+            0.18,
+            1.6
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          -4.622,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.99,
+          0.2
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.54,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -0.9,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "mesh_bomb_2000lb",
+        "parent": "weapon_hp_fuselage_c",
+        "localPos": [
+          0,
+          -2.593,
+          0
+        ],
+        "localScale": [
+          11.273,
+          11.273,
+          11.273
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -1.22,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.54,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -0.9,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_l",
+        "parent": "innerModelTransform",
+        "localPos": [
+          -10.371,
+          0.564,
+          -108.781
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -0.92,
+          0.05,
+          -9.65
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            -1.36,
+            -0.39,
+            -14.65
+          ],
+          "max": [
+            -0.48,
+            0.49,
+            -9.65
+          ],
+          "size": [
+            0.88,
+            0.88,
+            5
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_r",
+        "parent": "innerModelTransform",
+        "localPos": [
+          10.371,
+          0.564,
+          -108.781
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0.92,
+          0.05,
+          -9.65
+        ],
+        "worldScale": [
+          0.089,
+          0.089,
+          0.089
+        ],
+        "worldBox": {
+          "min": [
+            0.48,
+            -0.39,
+            -14.65
+          ],
+          "max": [
+            1.36,
+            0.49,
+            -9.65
+          ],
+          "size": [
+            0.88,
+            0.88,
+            5
+          ]
+        }
+      }
+    ]
+  },
+  "f-18": {
+    "cfg": {
+      "scale": 0.092204,
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "offset": [
+        0.008,
+        -5.516,
+        3.178
+      ],
+      "targetLength": 17.1
+    },
+    "rootBox": {
+      "min": [
+        -6.37,
+        -1.48,
+        -13.44
+      ],
+      "max": [
+        6.37,
+        0.45,
+        1.98
+      ],
+      "size": [
+        12.75,
+        1.93,
+        15.42
+      ]
+    },
+    "meshBox": {
+      "min": [
+        -0.41,
+        -0.62,
+        -0.81
+      ],
+      "max": [
+        0.98,
+        -0.25,
+        0.81
+      ],
+      "size": [
+        1.39,
+        0.38,
+        1.61
+      ]
+    },
+    "nodes": [
+      {
+        "name": "unitModelMesh",
+        "parent": null,
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -6.37,
+            -1.48,
+            -13.44
+          ],
+          "max": [
+            6.37,
+            0.45,
+            1.98
+          ],
+          "size": [
+            12.75,
+            1.93,
+            15.42
+          ]
+        }
+      },
+      {
+        "name": "innerModelTransform",
+        "parent": "unitModelMesh",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            -6.37,
+            -1.48,
+            -13.44
+          ],
+          "max": [
+            6.37,
+            0.45,
+            1.98
+          ],
+          "size": [
+            12.75,
+            1.93,
+            15.42
+          ]
+        }
+      },
+      {
+        "name": "meshVisual",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          1.571,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            -0.41,
+            -0.62,
+            -0.81
+          ],
+          "max": [
+            0.98,
+            -0.25,
+            0.81
+          ],
+          "size": [
+            1.39,
+            0.38,
+            1.61
+          ]
+        }
+      },
+      {
+        "name": "fighterHardpoints",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            -6.37,
+            -1.48,
+            -3.13
+          ],
+          "max": [
+            6.37,
+            0.21,
+            1.98
+          ],
+          "size": [
+            12.75,
+            1.69,
+            5.1
+          ]
+        }
+      },
+      {
+        "name": "hp_internal_gun",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          0,
+          3.796,
+          52.058
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0.35,
+          4.8
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_internal_gun",
+        "parent": "hp_internal_gun",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0.35,
+          4.8
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -66.7,
+          1.085,
+          -20.064
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -6.15,
+          0.1,
+          -1.85
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            -6.37,
+            -0.24,
+            -3.13
+          ],
+          "max": [
+            -5.93,
+            0.21,
+            -0.46
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.271,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -6.15,
+          0.075,
+          -1.85
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -6.18,
+            0.05,
+            -2.32
+          ],
+          "max": [
+            -6.12,
+            0.1,
+            -1.38
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -1.231,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -6.15,
+          -0.013,
+          -1.85
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -6.37,
+            -0.24,
+            -3.13
+          ],
+          "max": [
+            -5.93,
+            0.21,
+            -0.46
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          66.7,
+          1.085,
+          -20.064
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          6.15,
+          0.1,
+          -1.85
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            5.93,
+            -0.24,
+            -3.13
+          ],
+          "max": [
+            6.37,
+            0.21,
+            -0.46
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.271,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          6.15,
+          0.075,
+          -1.85
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            6.12,
+            0.05,
+            -2.32
+          ],
+          "max": [
+            6.18,
+            0.1,
+            -1.38
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -1.231,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          6.15,
+          -0.013,
+          -1.85
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            5.93,
+            -0.24,
+            -3.13
+          ],
+          "max": [
+            6.37,
+            0.21,
+            -0.46
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -26.572,
+          -1.952,
+          -10.303
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.45,
+          -0.18,
+          -0.95
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            -2.71,
+            -0.65,
+            -2.53
+          ],
+          "max": [
+            -2.19,
+            -0.12,
+            1.17
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.651,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.45,
+          -0.24,
+          -0.95
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.49,
+            -0.3,
+            -1.6
+          ],
+          "max": [
+            -2.41,
+            -0.18,
+            -0.3
+          ],
+          "size": [
+            0.08,
+            0.12,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -2.267,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.45,
+          -0.389,
+          -0.95
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.71,
+            -0.65,
+            -2.53
+          ],
+          "max": [
+            -2.19,
+            -0.12,
+            1.17
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          26.572,
+          -1.952,
+          -10.303
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.45,
+          -0.18,
+          -0.95
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            2.19,
+            -0.65,
+            -2.53
+          ],
+          "max": [
+            2.71,
+            -0.12,
+            1.17
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.651,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.45,
+          -0.24,
+          -0.95
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            2.41,
+            -0.3,
+            -1.6
+          ],
+          "max": [
+            2.49,
+            -0.18,
+            -0.3
+          ],
+          "size": [
+            0.08,
+            0.12,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -2.267,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.45,
+          -0.389,
+          -0.95
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            2.19,
+            -0.65,
+            -2.53
+          ],
+          "max": [
+            2.71,
+            -0.12,
+            1.17
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_fuselage_c",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          0,
+          -5.64,
+          2.169
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.52,
+          0.2
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.48,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -0.52,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.96,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          -0.976,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.61,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.06,
+            -0.7,
+            -0.6
+          ],
+          "max": [
+            0.06,
+            -0.52,
+            1
+          ],
+          "size": [
+            0.12,
+            0.18,
+            1.6
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          -4.447,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.93,
+          0.2
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.48,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -0.84,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "mesh_bomb_2000lb",
+        "parent": "weapon_hp_fuselage_c",
+        "localPos": [
+          0,
+          -2.494,
+          0
+        ],
+        "localScale": [
+          10.846,
+          10.846,
+          10.846
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -1.16,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.48,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -0.84,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_l",
+        "parent": "innerModelTransform",
+        "localPos": [
+          -7.05,
+          0.542,
+          -95.874
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -0.65,
+          0.05,
+          -8.84
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            -1.05,
+            -0.35,
+            -13.44
+          ],
+          "max": [
+            -0.25,
+            0.45,
+            -8.84
+          ],
+          "size": [
+            0.8,
+            0.8,
+            4.6
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_r",
+        "parent": "innerModelTransform",
+        "localPos": [
+          7.05,
+          0.542,
+          -95.874
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0.65,
+          0.05,
+          -8.84
+        ],
+        "worldScale": [
+          0.092,
+          0.092,
+          0.092
+        ],
+        "worldBox": {
+          "min": [
+            0.25,
+            -0.35,
+            -13.44
+          ],
+          "max": [
+            1.05,
+            0.45,
+            -8.84
+          ],
+          "size": [
+            0.8,
+            0.8,
+            4.6
+          ]
+        }
+      }
+    ]
+  },
+  "f-16": {
+    "cfg": {
+      "scale": 1.641034,
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "offset": [
+        -0.003,
+        -10.828,
+        -0.806
+      ],
+      "targetLength": 15
+    },
+    "rootBox": {
+      "min": [
+        -14.35,
+        -19.84,
+        -11.6
+      ],
+      "max": [
+        14.36,
+        0.5,
+        13.89
+      ],
+      "size": [
+        28.72,
+        20.34,
+        25.49
+      ]
+    },
+    "meshBox": {
+      "min": [
+        -14.35,
+        -19.84,
+        -10.9
+      ],
+      "max": [
+        14.36,
+        -13.15,
+        13.89
+      ],
+      "size": [
+        28.72,
+        6.68,
+        24.79
+      ]
+    },
+    "nodes": [
+      {
+        "name": "unitModelMesh",
+        "parent": null,
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -14.35,
+            -19.84,
+            -11.6
+          ],
+          "max": [
+            14.36,
+            0.5,
+            13.89
+          ],
+          "size": [
+            28.72,
+            20.34,
+            25.49
+          ]
+        }
+      },
+      {
+        "name": "innerModelTransform",
+        "parent": "unitModelMesh",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            -14.35,
+            -19.84,
+            -11.6
+          ],
+          "max": [
+            14.36,
+            0.5,
+            13.89
+          ],
+          "size": [
+            28.72,
+            20.34,
+            25.49
+          ]
+        }
+      },
+      {
+        "name": "meshVisual",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          3.142,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            -14.35,
+            -19.84,
+            -10.9
+          ],
+          "max": [
+            14.36,
+            -13.15,
+            13.89
+          ],
+          "size": [
+            28.72,
+            6.68,
+            24.79
+          ]
+        }
+      },
+      {
+        "name": "fighterHardpoints",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            -5.02,
+            -1.92,
+            -2.63
+          ],
+          "max": [
+            5.02,
+            0.12,
+            1.98
+          ],
+          "size": [
+            10.05,
+            2.04,
+            4.6
+          ]
+        }
+      },
+      {
+        "name": "hp_internal_gun",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -0.518,
+          0.213,
+          1.462
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -0.85,
+          0.35,
+          2.4
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_internal_gun",
+        "parent": "hp_internal_gun",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -0.85,
+          0.35,
+          2.4
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -2.925,
+          0.006,
+          -0.823
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -4.8,
+          0.01,
+          -1.35
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            -5.02,
+            -0.33,
+            -2.63
+          ],
+          "max": [
+            -4.58,
+            0.12,
+            0.04
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.015,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -4.8,
+          -0.015,
+          -1.35
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -4.83,
+            -0.04,
+            -1.82
+          ],
+          "max": [
+            -4.77,
+            0.01,
+            -0.88
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.069,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -4.8,
+          -0.104,
+          -1.35
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -5.02,
+            -0.33,
+            -2.63
+          ],
+          "max": [
+            -4.58,
+            0.12,
+            0.04
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          2.925,
+          0.006,
+          -0.823
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          4.8,
+          0.01,
+          -1.35
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            4.58,
+            -0.33,
+            -2.63
+          ],
+          "max": [
+            5.02,
+            0.12,
+            0.04
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.015,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          4.8,
+          -0.015,
+          -1.35
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            4.77,
+            -0.04,
+            -1.82
+          ],
+          "max": [
+            4.83,
+            0.01,
+            -0.88
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.069,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          4.8,
+          -0.104,
+          -1.35
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            4.58,
+            -0.33,
+            -2.63
+          ],
+          "max": [
+            5.02,
+            0.12,
+            0.04
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -1.127,
+          -0.219,
+          -0.487
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -1.85,
+          -0.36,
+          -0.8
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            -2.11,
+            -0.83,
+            -2.38
+          ],
+          "max": [
+            -1.59,
+            -0.3,
+            1.32
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.037,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -1.85,
+          -0.42,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -1.89,
+            -0.48,
+            -1.45
+          ],
+          "max": [
+            -1.81,
+            -0.36,
+            -0.15
+          ],
+          "size": [
+            0.08,
+            0.12,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.127,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -1.85,
+          -0.569,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.11,
+            -0.83,
+            -2.38
+          ],
+          "max": [
+            -1.59,
+            -0.3,
+            1.32
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          1.127,
+          -0.219,
+          -0.487
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          1.85,
+          -0.36,
+          -0.8
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            1.59,
+            -0.83,
+            -2.38
+          ],
+          "max": [
+            2.11,
+            -0.3,
+            1.32
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.037,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          1.85,
+          -0.42,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            1.81,
+            -0.48,
+            -1.45
+          ],
+          "max": [
+            1.89,
+            -0.36,
+            -0.15
+          ],
+          "size": [
+            0.08,
+            0.12,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.127,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          1.85,
+          -0.569,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            1.59,
+            -0.83,
+            -2.38
+          ],
+          "max": [
+            2.11,
+            -0.3,
+            1.32
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_fuselage_c",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          0,
+          -0.585,
+          0.122
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.96,
+          0.2
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.92,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -0.96,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.96,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          -0.055,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -1.05,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.06,
+            -1.14,
+            -0.6
+          ],
+          "max": [
+            0.06,
+            -0.96,
+            1
+          ],
+          "size": [
+            0.12,
+            0.18,
+            1.6
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          -0.25,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -1.37,
+          0.2
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.92,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -1.28,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "mesh_bomb_2000lb",
+        "parent": "weapon_hp_fuselage_c",
+        "localPos": [
+          0,
+          -0.14,
+          0
+        ],
+        "localScale": [
+          0.609,
+          0.609,
+          0.609
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -1.6,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.92,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -1.28,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_c",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0.03,
+          -4.327
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0.05,
+          -7.1
+        ],
+        "worldScale": [
+          1.641,
+          1.641,
+          1.641
+        ],
+        "worldBox": {
+          "min": [
+            -0.45,
+            -0.4,
+            -11.6
+          ],
+          "max": [
+            0.45,
+            0.5,
+            -7.1
+          ],
+          "size": [
+            0.9,
+            0.9,
+            4.5
+          ]
+        }
+      }
+    ]
+  },
+  "f-22": {
+    "cfg": {
+      "scale": 0.999133,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "offset": [
+        0,
+        -1.112,
+        0.815
+      ],
+      "targetLength": 18.9
+    },
+    "rootBox": {
+      "min": [
+        -6.82,
+        -2.7,
+        -14.05
+      ],
+      "max": [
+        6.83,
+        2.7,
+        9.45
+      ],
+      "size": [
+        13.65,
+        5.39,
+        23.5
+      ]
+    },
+    "meshBox": {
+      "min": [
+        -6.82,
+        -2.7,
+        -9.45
+      ],
+      "max": [
+        6.83,
+        2.7,
+        9.45
+      ],
+      "size": [
+        13.65,
+        5.39,
+        18.9
+      ]
+    },
+    "nodes": [
+      {
+        "name": "unitModelMesh",
+        "parent": null,
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -6.82,
+            -2.7,
+            -14.05
+          ],
+          "max": [
+            6.83,
+            2.7,
+            9.45
+          ],
+          "size": [
+            13.65,
+            5.39,
+            23.5
+          ]
+        }
+      },
+      {
+        "name": "innerModelTransform",
+        "parent": "unitModelMesh",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            -6.82,
+            -2.7,
+            -14.05
+          ],
+          "max": [
+            6.83,
+            2.7,
+            9.45
+          ],
+          "size": [
+            13.65,
+            5.39,
+            23.5
+          ]
+        }
+      },
+      {
+        "name": "meshVisual",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            -6.82,
+            -2.7,
+            -9.45
+          ],
+          "max": [
+            6.83,
+            2.7,
+            9.45
+          ],
+          "size": [
+            13.65,
+            5.39,
+            18.9
+          ]
+        }
+      },
+      {
+        "name": "weapon_1a_rot_31",
+        "parent": "GLTF_SceneRootNode",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -1.111,
+          0.814
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            1.54,
+            -0.37,
+            -0.32
+          ],
+          "max": [
+            1.74,
+            -0.16,
+            0.44
+          ],
+          "size": [
+            0.21,
+            0.21,
+            0.76
+          ]
+        }
+      },
+      {
+        "name": "fighterHardpoints",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            -5.37,
+            -1.21,
+            -3.68
+          ],
+          "max": [
+            5.37,
+            -0.19,
+            2.38
+          ],
+          "size": [
+            10.75,
+            1.02,
+            6.05
+          ]
+        }
+      },
+      {
+        "name": "hp_internal_gun",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -1.251,
+          0.45,
+          3.203
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -1.25,
+          0.45,
+          3.2
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_internal_gun",
+        "parent": "hp_internal_gun",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -1.25,
+          0.45,
+          3.2
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -5.154,
+          -0.27,
+          -2.402
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -5.15,
+          -0.27,
+          -2.4
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            -5.37,
+            -0.64,
+            -3.68
+          ],
+          "max": [
+            -4.93,
+            -0.19,
+            -1.01
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.04,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -5.15,
+          -0.31,
+          -2.4
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -5.18,
+            -0.35,
+            -2.87
+          ],
+          "max": [
+            -5.12,
+            -0.27,
+            -1.93
+          ],
+          "size": [
+            0.05,
+            0.08,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.144,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -5.15,
+          -0.414,
+          -2.4
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -5.37,
+            -0.64,
+            -3.68
+          ],
+          "max": [
+            -4.93,
+            -0.19,
+            -1.01
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          5.154,
+          -0.27,
+          -2.402
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          5.15,
+          -0.27,
+          -2.4
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            4.93,
+            -0.64,
+            -3.68
+          ],
+          "max": [
+            5.37,
+            -0.19,
+            -1.01
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.04,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          5.15,
+          -0.31,
+          -2.4
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            5.12,
+            -0.35,
+            -2.87
+          ],
+          "max": [
+            5.18,
+            -0.27,
+            -1.93
+          ],
+          "size": [
+            0.05,
+            0.08,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.144,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          5.15,
+          -0.414,
+          -2.4
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            4.93,
+            -0.64,
+            -3.68
+          ],
+          "max": [
+            5.37,
+            -0.19,
+            -1.01
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -2.852,
+          -0.43,
+          -1.101
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.85,
+          -0.43,
+          -1.1
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            -3.11,
+            -0.9,
+            -2.68
+          ],
+          "max": [
+            -2.59,
+            -0.37,
+            1.02
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.06,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.85,
+          -0.49,
+          -1.1
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.89,
+            -0.55,
+            -1.75
+          ],
+          "max": [
+            -2.81,
+            -0.43,
+            -0.45
+          ],
+          "size": [
+            0.08,
+            0.12,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.209,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.85,
+          -0.639,
+          -1.1
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -3.11,
+            -0.9,
+            -2.68
+          ],
+          "max": [
+            -2.59,
+            -0.37,
+            1.02
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          2.852,
+          -0.43,
+          -1.101
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.85,
+          -0.43,
+          -1.1
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            2.59,
+            -0.9,
+            -2.68
+          ],
+          "max": [
+            3.11,
+            -0.37,
+            1.02
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.06,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.85,
+          -0.49,
+          -1.1
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            2.81,
+            -0.55,
+            -1.75
+          ],
+          "max": [
+            2.89,
+            -0.43,
+            -0.45
+          ],
+          "size": [
+            0.08,
+            0.12,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.209,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.85,
+          -0.639,
+          -1.1
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            2.59,
+            -0.9,
+            -2.68
+          ],
+          "max": [
+            3.11,
+            -0.37,
+            1.02
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_fuselage_c",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          0,
+          -0.891,
+          0.601
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.89,
+          0.6
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.21,
+            -1.09
+          ],
+          "max": [
+            0.32,
+            -0.57,
+            2.38
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.89,
+          0.6
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.21,
+            -1.09
+          ],
+          "max": [
+            0.32,
+            -0.57,
+            2.38
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "mesh_bomb_2000lb",
+        "parent": "weapon_hp_fuselage_c",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.89,
+          0.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.21,
+            -1.09
+          ],
+          "max": [
+            0.32,
+            -0.57,
+            2.38
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_l",
+        "parent": "innerModelTransform",
+        "localPos": [
+          -1.151,
+          0.08,
+          -8.858
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -1.15,
+          0.08,
+          -8.85
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            -1.59,
+            -0.15,
+            -14.05
+          ],
+          "max": [
+            -0.71,
+            0.31,
+            -8.85
+          ],
+          "size": [
+            0.88,
+            0.46,
+            5.2
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_r",
+        "parent": "innerModelTransform",
+        "localPos": [
+          1.151,
+          0.08,
+          -8.858
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          1.15,
+          0.08,
+          -8.85
+        ],
+        "worldScale": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "worldBox": {
+          "min": [
+            0.71,
+            -0.15,
+            -14.05
+          ],
+          "max": [
+            1.59,
+            0.31,
+            -8.85
+          ],
+          "size": [
+            0.88,
+            0.46,
+            5.2
+          ]
+        }
+      }
+    ]
+  },
+  "f-35": {
+    "cfg": {
+      "scale": 0.849028,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "offset": [
+        0,
+        -0.488,
+        -0.136
+      ],
+      "targetLength": 15.7
+    },
+    "rootBox": {
+      "min": [
+        -5.45,
+        -2.54,
+        -12.25
+      ],
+      "max": [
+        5.68,
+        2.54,
+        7.97
+      ],
+      "size": [
+        11.14,
+        5.08,
+        20.22
+      ]
+    },
+    "meshBox": {
+      "min": [
+        -5.45,
+        -2.54,
+        -7.73
+      ],
+      "max": [
+        5.68,
+        2.54,
+        7.97
+      ],
+      "size": [
+        11.14,
+        5.08,
+        15.7
+      ]
+    },
+    "nodes": [
+      {
+        "name": "unitModelMesh",
+        "parent": null,
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -5.45,
+            -2.54,
+            -12.25
+          ],
+          "max": [
+            5.68,
+            2.54,
+            7.97
+          ],
+          "size": [
+            11.14,
+            5.08,
+            20.22
+          ]
+        }
+      },
+      {
+        "name": "innerModelTransform",
+        "parent": "unitModelMesh",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            -5.45,
+            -2.54,
+            -12.25
+          ],
+          "max": [
+            5.68,
+            2.54,
+            7.97
+          ],
+          "size": [
+            11.14,
+            5.08,
+            20.22
+          ]
+        }
+      },
+      {
+        "name": "meshVisual",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          -1.571,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            -5.45,
+            -2.54,
+            -7.73
+          ],
+          "max": [
+            5.68,
+            2.54,
+            7.97
+          ],
+          "size": [
+            11.14,
+            5.08,
+            15.7
+          ]
+        }
+      },
+      {
+        "name": "fighterHardpoints",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            -5.17,
+            -1.23,
+            -2.88
+          ],
+          "max": [
+            5.17,
+            -0.12,
+            2.18
+          ],
+          "size": [
+            10.35,
+            1.11,
+            5.05
+          ]
+        }
+      },
+      {
+        "name": "hp_internal_gun",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -1.119,
+          0.471,
+          3.062
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -0.95,
+          0.4,
+          2.6
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_internal_gun",
+        "parent": "hp_internal_gun",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -0.95,
+          0.4,
+          2.6
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -5.83,
+          -0.259,
+          -1.885
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -4.95,
+          -0.22,
+          -1.6
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            -5.17,
+            -0.57,
+            -2.88
+          ],
+          "max": [
+            -4.73,
+            -0.12,
+            -0.21
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.035,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -4.95,
+          -0.25,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -4.98,
+            -0.28,
+            -2.07
+          ],
+          "max": [
+            -4.92,
+            -0.22,
+            -1.13
+          ],
+          "size": [
+            0.05,
+            0.06,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.145,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -4.95,
+          -0.343,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -5.17,
+            -0.57,
+            -2.88
+          ],
+          "max": [
+            -4.73,
+            -0.12,
+            -0.21
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          5.83,
+          -0.259,
+          -1.885
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          4.95,
+          -0.22,
+          -1.6
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            4.73,
+            -0.57,
+            -2.88
+          ],
+          "max": [
+            5.17,
+            -0.12,
+            -0.21
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.035,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          4.95,
+          -0.25,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            4.92,
+            -0.28,
+            -2.07
+          ],
+          "max": [
+            4.98,
+            -0.22,
+            -1.13
+          ],
+          "size": [
+            0.05,
+            0.06,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.145,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          4.95,
+          -0.343,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            4.73,
+            -0.57,
+            -2.88
+          ],
+          "max": [
+            5.17,
+            -0.12,
+            -0.21
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -2.65,
+          -0.459,
+          -1.06
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.25,
+          -0.39,
+          -0.9
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            -2.51,
+            -0.86,
+            -2.48
+          ],
+          "max": [
+            -1.99,
+            -0.33,
+            1.22
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.071,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.25,
+          -0.45,
+          -0.9
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.29,
+            -0.51,
+            -1.55
+          ],
+          "max": [
+            -2.21,
+            -0.39,
+            -0.25
+          ],
+          "size": [
+            0.08,
+            0.12,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.246,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -2.25,
+          -0.599,
+          -0.9
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.51,
+            -0.86,
+            -2.48
+          ],
+          "max": [
+            -1.99,
+            -0.33,
+            1.22
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          2.65,
+          -0.459,
+          -1.06
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.25,
+          -0.39,
+          -0.9
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            1.99,
+            -0.86,
+            -2.48
+          ],
+          "max": [
+            2.51,
+            -0.33,
+            1.22
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.071,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.25,
+          -0.45,
+          -0.9
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            2.21,
+            -0.51,
+            -1.55
+          ],
+          "max": [
+            2.29,
+            -0.39,
+            -0.25
+          ],
+          "size": [
+            0.08,
+            0.12,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.246,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          2.25,
+          -0.599,
+          -0.9
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            1.99,
+            -0.86,
+            -2.48
+          ],
+          "max": [
+            2.51,
+            -0.33,
+            1.22
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_fuselage_c",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          0,
+          -1.072,
+          0.471
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.91,
+          0.4
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.23,
+            -1.29
+          ],
+          "max": [
+            0.32,
+            -0.59,
+            2.18
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.91,
+          0.4
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.23,
+            -1.29
+          ],
+          "max": [
+            0.32,
+            -0.59,
+            2.18
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "mesh_bomb_2000lb",
+        "parent": "weapon_hp_fuselage_c",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1.178,
+          1.178,
+          1.178
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.91,
+          0.4
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.23,
+            -1.29
+          ],
+          "max": [
+            0.32,
+            -0.59,
+            2.18
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_c",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0.177,
+          -8.775
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0.15,
+          -7.45
+        ],
+        "worldScale": [
+          0.849,
+          0.849,
+          0.849
+        ],
+        "worldBox": {
+          "min": [
+            -0.48,
+            -0.33,
+            -12.25
+          ],
+          "max": [
+            0.48,
+            0.63,
+            -7.45
+          ],
+          "size": [
+            0.96,
+            0.96,
+            4.8
+          ]
+        }
+      }
+    ]
+  },
+  "a-10": {
+    "cfg": {
+      "scale": 1,
+      "rotation": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "targetLength": 16.3
+    },
+    "rootBox": {
+      "min": [
+        -8.27,
+        -1.81,
+        -8.75
+      ],
+      "max": [
+        8.27,
+        2.81,
+        8.75
+      ],
+      "size": [
+        16.55,
+        4.62,
+        17.5
+      ]
+    },
+    "meshBox": {
+      "min": [
+        -7.45,
+        -1.26,
+        -8.75
+      ],
+      "max": [
+        7.66,
+        2.81,
+        8.75
+      ],
+      "size": [
+        15.11,
+        4.07,
+        17.5
+      ]
+    },
+    "nodes": [
+      {
+        "name": "unitModelMesh",
+        "parent": null,
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -8.27,
+            -1.81,
+            -8.75
+          ],
+          "max": [
+            8.27,
+            2.81,
+            8.75
+          ],
+          "size": [
+            16.55,
+            4.62,
+            17.5
+          ]
+        }
+      },
+      {
+        "name": "innerModelTransform",
+        "parent": "unitModelMesh",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -8.27,
+            -1.81,
+            -8.75
+          ],
+          "max": [
+            8.27,
+            2.81,
+            8.75
+          ],
+          "size": [
+            16.55,
+            4.62,
+            17.5
+          ]
+        }
+      },
+      {
+        "name": "meshVisual",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          -1.571,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -7.45,
+            -1.26,
+            -8.75
+          ],
+          "max": [
+            7.66,
+            2.81,
+            8.75
+          ],
+          "size": [
+            15.11,
+            4.07,
+            17.5
+          ]
+        }
+      },
+      {
+        "name": "fighterHardpoints",
+        "parent": "innerModelTransform",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          0,
+          0
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -8.27,
+            -1.81,
+            -2.88
+          ],
+          "max": [
+            8.27,
+            -0.05,
+            1.98
+          ],
+          "size": [
+            16.55,
+            1.76,
+            4.85
+          ]
+        }
+      },
+      {
+        "name": "hp_internal_gun",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          0,
+          -0.25,
+          6.2
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.25,
+          6.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_internal_gun",
+        "parent": "hp_internal_gun",
+        "localPos": [
+          0,
+          0,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.25,
+          6.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            null,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            null,
+            null
+          ],
+          "size": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -8.05,
+          -0.15,
+          -1.6
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -8.05,
+          -0.15,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -8.27,
+            -0.5,
+            -2.88
+          ],
+          "max": [
+            -7.83,
+            -0.05,
+            -0.21
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.03,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -8.05,
+          -0.18,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -8.08,
+            -0.21,
+            -2.07
+          ],
+          "max": [
+            -8.02,
+            -0.15,
+            -1.13
+          ],
+          "size": [
+            0.05,
+            0.06,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_out",
+        "parent": "hp_wing_l_out",
+        "localPos": [
+          0,
+          -0.123,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -8.05,
+          -0.273,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -8.27,
+            -0.5,
+            -2.88
+          ],
+          "max": [
+            -7.83,
+            -0.05,
+            -0.21
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_out",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          8.05,
+          -0.15,
+          -1.6
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          8.05,
+          -0.15,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            7.83,
+            -0.5,
+            -2.88
+          ],
+          "max": [
+            8.27,
+            -0.05,
+            -0.21
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.03,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          8.05,
+          -0.18,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            8.02,
+            -0.21,
+            -2.07
+          ],
+          "max": [
+            8.08,
+            -0.15,
+            -1.13
+          ],
+          "size": [
+            0.05,
+            0.06,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_out",
+        "parent": "hp_wing_r_out",
+        "localPos": [
+          0,
+          -0.123,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          8.05,
+          -0.273,
+          -1.6
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            7.83,
+            -0.5,
+            -2.88
+          ],
+          "max": [
+            8.27,
+            -0.05,
+            -0.21
+          ],
+          "size": [
+            0.45,
+            0.45,
+            2.67
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_l_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          -3.85,
+          -0.25,
+          -0.8
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -3.85,
+          -0.25,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -4.11,
+            -0.74,
+            -2.38
+          ],
+          "max": [
+            -3.59,
+            -0.21,
+            1.32
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.07,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -3.85,
+          -0.32,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -3.89,
+            -0.39,
+            -1.45
+          ],
+          "max": [
+            -3.81,
+            -0.25,
+            -0.15
+          ],
+          "size": [
+            0.08,
+            0.14,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_l_in",
+        "parent": "hp_wing_l_in",
+        "localPos": [
+          0,
+          -0.229,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -3.85,
+          -0.479,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -4.11,
+            -0.74,
+            -2.38
+          ],
+          "max": [
+            -3.59,
+            -0.21,
+            1.32
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_wing_r_in",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          3.85,
+          -0.25,
+          -0.8
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          3.85,
+          -0.25,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            3.59,
+            -0.74,
+            -2.38
+          ],
+          "max": [
+            4.11,
+            -0.21,
+            1.32
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.07,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          3.85,
+          -0.32,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            3.81,
+            -0.39,
+            -1.45
+          ],
+          "max": [
+            3.89,
+            -0.25,
+            -0.15
+          ],
+          "size": [
+            0.08,
+            0.14,
+            1.3
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_wing_r_in",
+        "parent": "hp_wing_r_in",
+        "localPos": [
+          0,
+          -0.229,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          3.85,
+          -0.479,
+          -0.8
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            3.59,
+            -0.74,
+            -2.38
+          ],
+          "max": [
+            4.11,
+            -0.21,
+            1.32
+          ],
+          "size": [
+            0.53,
+            0.53,
+            3.7
+          ]
+        }
+      },
+      {
+        "name": "hp_fuselage_c",
+        "parent": "fighterHardpoints",
+        "localPos": [
+          0,
+          -0.85,
+          0.2
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.85,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.81,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -0.85,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.96,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "pylon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          -0.09,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -0.94,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.06,
+            -1.03,
+            -0.6
+          ],
+          "max": [
+            0.06,
+            -0.85,
+            1
+          ],
+          "size": [
+            0.12,
+            0.18,
+            1.6
+          ]
+        }
+      },
+      {
+        "name": "weapon_hp_fuselage_c",
+        "parent": "hp_fuselage_c",
+        "localPos": [
+          0,
+          -0.41,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -1.26,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.81,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -1.17,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "mesh_bomb_2000lb",
+        "parent": "weapon_hp_fuselage_c",
+        "localPos": [
+          0,
+          -0.23,
+          0
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          0,
+          -1.49,
+          0.2
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -0.32,
+            -1.81,
+            -1.49
+          ],
+          "max": [
+            0.32,
+            -1.17,
+            1.98
+          ],
+          "size": [
+            0.64,
+            0.64,
+            3.47
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_nacelle_l",
+        "parent": "innerModelTransform",
+        "localPos": [
+          -1.85,
+          1.15,
+          -3.4
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          -1.85,
+          1.15,
+          -3.4
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            -2.23,
+            0.77,
+            -6.07
+          ],
+          "max": [
+            -1.47,
+            1.53,
+            -3.45
+          ],
+          "size": [
+            0.77,
+            0.77,
+            2.62
+          ]
+        }
+      },
+      {
+        "name": "nozzleNode_nozzle_nacelle_r",
+        "parent": "innerModelTransform",
+        "localPos": [
+          1.85,
+          1.15,
+          -3.4
+        ],
+        "localScale": [
+          1,
+          1,
+          1
+        ],
+        "localRot": [
+          0,
+          0,
+          0
+        ],
+        "worldPos": [
+          1.85,
+          1.15,
+          -3.4
+        ],
+        "worldScale": [
+          1,
+          1,
+          1
+        ],
+        "worldBox": {
+          "min": [
+            1.47,
+            0.77,
+            -6.35
+          ],
+          "max": [
+            2.23,
+            1.53,
+            -3.45
+          ],
+          "size": [
+            0.77,
+            0.77,
+            2.9
+          ]
+        }
+      }
+    ]
+  }
+}

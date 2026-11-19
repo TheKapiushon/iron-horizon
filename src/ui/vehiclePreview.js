@@ -242,6 +242,7 @@ export class VehiclePreview {
 
     // Engines idle with no afterburner by default
     this.afterburnerActive = false;
+    this._modelCentered = false;
     this.updateAfterburnerState();
 
     this.render();
@@ -307,6 +308,28 @@ export class VehiclePreview {
     if (this.autoRotate && !this.isDragging) {
       this.targetAzimuth += 0.005;
     }
+
+    // Check if model finished loading asynchronously to center real geometry
+    if (this.currentMesh && !this._modelCentered) {
+      const modelMesh = this.currentMesh.getObjectByName('unitModelMesh');
+      if (modelMesh) {
+        this.currentMesh.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(this.currentMesh);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z, 2.5);
+        this.baseDistance = maxDim * 1.85;
+        this.targetDistance = this.baseDistance;
+        this.orbitDistance = this.baseDistance;
+        this.currentMesh.position.set(-center.x, -box.min.y, -center.z);
+        const tableScale = Math.max(1.0, maxDim / 6.0);
+        this.turntable.scale.set(tableScale, 1, tableScale);
+        this._modelCentered = true;
+      }
+    }
+
+    // Keep afterburner flames strictly synchronized with preview toggle
+    this.updateAfterburnerState();
 
     // Smooth spherical orbit interpolation
     this.orbitAzimuth += (this.targetAzimuth - this.orbitAzimuth) * 0.1;

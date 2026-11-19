@@ -10,7 +10,16 @@
 
 import * as THREE from 'three';
 import { hardpointsCatalog, enginesCatalog, metersToLocal, localToMeters, MODEL_CATALOG } from './modelConfig.js';
-import { createFighterHardpointsVisual } from './weaponVisuals.js';
+import {
+  createFighterHardpointsVisual,
+  createAim9Mesh,
+  createAim120Mesh,
+  createBomb2000Mesh,
+  createBomb500Mesh,
+  createRocketPodMesh,
+  createR73Mesh,
+  createR77Mesh
+} from './weaponVisuals.js';
 import { updateEngineNozzleVisual, createEngineNozzleVisual } from './engineVisuals.js';
 
 export class HardpointEditor {
@@ -32,6 +41,8 @@ export class HardpointEditor {
     this.selectedHpId = null;
     this.loadoutMode = 'full'; // 'full' | 'partial' | 'empty'
     this.doorsOpen = false;
+    this.ghostWeaponType = 'aim9'; // 'none' | 'aim9' | 'aim120' | 'mk84' | 'mk82' | 'hydra70' | 'r73' | 'r77'
+    this.snapToSurfaceEnabled = true;
 
     // Engine nozzle state
     this.selectedNozzleId = null;
@@ -173,6 +184,7 @@ export class HardpointEditor {
                 <select id="insp-select-mount" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 4px; padding: 4px; font-size: 11px; box-sizing: border-box;">
                   <option value="external_pylon">External Pylon</option>
                   <option value="internal_bay">Internal Bay</option>
+                  <option value="nozzle">Engine Nozzle (Exhaust)</option>
                   <option value="vls_cell">VLS Cell</option>
                   <option value="launcher_tube">Launcher Tube</option>
                   <option value="turret">Turret / Muzzle</option>
@@ -182,7 +194,7 @@ export class HardpointEditor {
 
             <!-- Position Coordinates X, Y, Z -->
             <div>
-              <label style="color: #64748b; font-size: 10px; display: block; margin-bottom: 3px;">LOCAL POSITION (Meters) [Hold Shift to drag Y height]</label>
+              <label style="color: #64748b; font-size: 10px; display: block; margin-bottom: 3px;">LOCAL POSITION (Meters) [Click surface to snap / drag]</label>
               <div style="display: flex; gap: 6px;">
                 <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
                   <span style="font-size: 10px; color: #ef4444; font-weight: bold;">X (Lateral)</span>
@@ -196,6 +208,47 @@ export class HardpointEditor {
                   <span style="font-size: 10px; color: #3b82f6; font-weight: bold;">Z (Longitudinal)</span>
                   <input id="insp-pos-z" type="number" step="0.05" style="background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 4px; padding: 4px; font-size: 11px; width: 100%; box-sizing: border-box;" />
                 </div>
+              </div>
+            </div>
+
+            <!-- Orientation / Rotation (Pitch, Yaw, Roll) -->
+            <div>
+              <label style="color: #64748b; font-size: 10px; display: block; margin-bottom: 3px;">LOCAL ORIENTATION (Degrees) [Nose forward along +Z]</label>
+              <div style="display: flex; gap: 6px;">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 10px; color: #a855f7; font-weight: bold;">Pitch (X)</span>
+                  <input id="insp-rot-pitch" type="number" step="1" value="0" style="background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 4px; padding: 4px; font-size: 11px; width: 100%; box-sizing: border-box;" />
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 10px; color: #ec4899; font-weight: bold;">Yaw (Y)</span>
+                  <input id="insp-rot-yaw" type="number" step="1" value="0" style="background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 4px; padding: 4px; font-size: 11px; width: 100%; box-sizing: border-box;" />
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 10px; color: #06b6d4; font-weight: bold;">Roll (Z)</span>
+                  <input id="insp-rot-roll" type="number" step="1" value="0" style="background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 4px; padding: 4px; font-size: 11px; width: 100%; box-sizing: border-box;" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Ghost Weapon Preview & Surface Snap -->
+            <div style="display: flex; gap: 6px; align-items: flex-end;">
+              <div style="flex: 1.2;">
+                <label style="color: #64748b; font-size: 10px; display: block; margin-bottom: 2px;">GHOST WEAPON (Real Size)</label>
+                <select id="insp-ghost-select" style="width: 100%; background: #0f172a; color: #38bdf8; border: 1px solid #0284c7; border-radius: 4px; padding: 4px; font-size: 11px; box-sizing: border-box;">
+                  <option value="aim9">AIM-9 Sidewinder (2.9m)</option>
+                  <option value="aim120">AIM-120 AMRAAM (3.7m)</option>
+                  <option value="mk84">Mk 84 2000lb Bomb (3.8m)</option>
+                  <option value="mk82">Mk 82 500lb Bomb (2.2m)</option>
+                  <option value="hydra70">Hydra 70 Pod (2.2m)</option>
+                  <option value="r73">R-73 Archer (2.9m)</option>
+                  <option value="r77">R-77 Adder (3.6m)</option>
+                  <option value="none">Ghost: None</option>
+                </select>
+              </div>
+              <div style="flex: 0.9;">
+                <button id="btn-toggle-surface-snap" style="width: 100%; padding: 5px 6px; font-size: 10px; font-weight: bold; background: #059669; color: white; border: none; border-radius: 4px; cursor: pointer; white-space: nowrap;">
+                  📍 SNAP SURFACE: ON
+                </button>
               </div>
             </div>
 
@@ -446,8 +499,24 @@ export class HardpointEditor {
     p.querySelector('#insp-pos-x').addEventListener('input', applyInspectorChanges);
     p.querySelector('#insp-pos-y').addEventListener('input', applyInspectorChanges);
     p.querySelector('#insp-pos-z').addEventListener('input', applyInspectorChanges);
+    p.querySelector('#insp-rot-pitch').addEventListener('input', applyInspectorChanges);
+    p.querySelector('#insp-rot-yaw').addEventListener('input', applyInspectorChanges);
+    p.querySelector('#insp-rot-roll').addEventListener('input', applyInspectorChanges);
     p.querySelector('#insp-select-mount').addEventListener('change', applyInspectorChanges);
     p.querySelector('#insp-input-id').addEventListener('change', applyInspectorChanges);
+
+    p.querySelector('#insp-ghost-select').addEventListener('change', (e) => {
+      this.ghostWeaponType = e.target.value;
+      this.rebuildMarkers();
+    });
+
+    const snapBtn = p.querySelector('#btn-toggle-surface-snap');
+    snapBtn.addEventListener('click', () => {
+      this.snapToSurfaceEnabled = !this.snapToSurfaceEnabled;
+      snapBtn.textContent = this.snapToSurfaceEnabled ? '📍 SNAP SURFACE: ON' : '📍 SNAP SURFACE: OFF';
+      snapBtn.style.background = this.snapToSurfaceEnabled ? '#059669' : '#475569';
+      this.showToast(this.snapToSurfaceEnabled ? 'Surface raycast snapping ENABLED' : 'Surface raycast snapping DISABLED');
+    });
 
     p.querySelector('#btn-export-json').addEventListener('click', () => {
       this.exportJSONFile();
@@ -842,6 +911,24 @@ export class HardpointEditor {
         badge.position.set(0, 0.8, 0);
         markerGroup.add(badge);
 
+        // Orientation from localOrientation (Forward along +Z)
+        if (hp.localOrientation) {
+          markerGroup.rotation.set(
+            hp.localOrientation[0] || 0,
+            hp.localOrientation[1] || 0,
+            hp.localOrientation[2] || 0
+          );
+        }
+
+        // Real-size Ghost Weapon Preview
+        if (hp.id === this.selectedHpId && this.ghostWeaponType && this.ghostWeaponType !== 'none') {
+          const ghost = this.createGhostWeaponVisual(this.ghostWeaponType, modelScale);
+          if (ghost) {
+            ghost.position.set(0, -(hp.pylonHeight || 0.12) - 0.08, 0);
+            markerGroup.add(ghost);
+          }
+        }
+
         // Position in world space
         const lx = hp.localPosition.x || 0;
         const ly = hp.localPosition.y || 0;
@@ -857,6 +944,52 @@ export class HardpointEditor {
         this.markers.set(hp.id, { group: markerGroup, handleMesh: sphere, badgeSprite: badge, data: hp });
       });
     }
+  }
+
+  createGhostWeaponVisual(type, modelScale) {
+    let mesh = null;
+    switch (type) {
+      case 'aim9':
+        mesh = createAim9Mesh(modelScale);
+        break;
+      case 'aim120':
+        mesh = createAim120Mesh(modelScale);
+        break;
+      case 'mk84':
+        mesh = createBomb2000Mesh(modelScale);
+        break;
+      case 'mk82':
+        mesh = createBomb500Mesh(modelScale);
+        break;
+      case 'hydra70':
+        mesh = createRocketPodMesh(modelScale);
+        break;
+      case 'r73':
+        mesh = createR73Mesh(modelScale);
+        break;
+      case 'r77':
+        mesh = createR77Mesh(modelScale);
+        break;
+      default:
+        return null;
+    }
+
+    if (mesh) {
+      mesh.name = `ghost_${type}`;
+      mesh.traverse(child => {
+        if (child.isMesh) {
+          child.material = child.material.clone();
+          child.material.transparent = true;
+          child.material.opacity = 0.65;
+          child.material.wireframe = false;
+          if (child.material.emissive) {
+            child.material.emissive.setHex(0x0284c7);
+            child.material.emissiveIntensity = 0.35;
+          }
+        }
+      });
+    }
+    return mesh;
   }
 
   createMarkerBadge(title, subtitle, colorHex) {
@@ -1208,17 +1341,17 @@ export class HardpointEditor {
     const nz = (eng.nozzles || []).find(n => n.id === this.selectedNozzleId);
     if (!nz) return;
 
-    const isLeft = nz.id.endsWith('_l');
-    const isRight = nz.id.endsWith('_r');
+    const isLeft = nz.id.includes('_l_') || nz.id.endsWith('_l') || nz.id.includes('_port');
+    const isRight = nz.id.includes('_r_') || nz.id.endsWith('_r') || nz.id.includes('_stbd');
     let mirroredId = `${nz.id}_mirror`;
     let mirroredName = `${nz.name || nz.id} (Mirror)`;
 
     if (isLeft) {
-      mirroredId = nz.id.replace(/_l$/, '_r');
-      mirroredName = (nz.name || '').replace(/left/i, 'Right');
+      mirroredId = nz.id.replace(/_l_/, '_r_').replace(/_l$/, '_r').replace(/_port/, '_stbd');
+      mirroredName = (nz.name || '').replace(/left/i, 'Right').replace(/port/i, 'Starboard');
     } else if (isRight) {
-      mirroredId = nz.id.replace(/_r$/, '_l');
-      mirroredName = (nz.name || '').replace(/right/i, 'Left');
+      mirroredId = nz.id.replace(/_r_/, '_l_').replace(/_r$/, '_l').replace(/_stbd/, '_port');
+      mirroredName = (nz.name || '').replace(/right/i, 'Left').replace(/stbd/i, 'Port');
     }
 
     const pos = nz.position || { x: 0, y: 0, z: 0 };
@@ -1365,6 +1498,12 @@ export class HardpointEditor {
     p.querySelector('#insp-pos-x').value = hp.localPosition.x.toFixed(3);
     p.querySelector('#insp-pos-y').value = hp.localPosition.y.toFixed(3);
     p.querySelector('#insp-pos-z').value = hp.localPosition.z.toFixed(3);
+
+    const rot = hp.localOrientation || [0, 0, 0];
+    p.querySelector('#insp-rot-pitch').value = Math.round((rot[0] || 0) * (180 / Math.PI));
+    p.querySelector('#insp-rot-yaw').value = Math.round((rot[1] || 0) * (180 / Math.PI));
+    p.querySelector('#insp-rot-roll').value = Math.round((rot[2] || 0) * (180 / Math.PI));
+    p.querySelector('#insp-ghost-select').value = this.ghostWeaponType || 'aim9';
   }
 
   getSelectedHardpoint() {
@@ -1384,10 +1523,45 @@ export class HardpointEditor {
       this.selectedHpId = newId;
     }
 
-    hp.mountType = p.querySelector('#insp-select-mount').value;
+    const mountType = p.querySelector('#insp-select-mount').value;
+    if (mountType === 'nozzle') {
+      // Migrate station to engine nozzles
+      if (!enginesCatalog.models[this.activeModelId]) {
+        enginesCatalog.models[this.activeModelId] = { modelId: this.activeModelId, nozzles: [] };
+      }
+      const eng = enginesCatalog.models[this.activeModelId];
+      if (!eng.nozzles) eng.nozzles = [];
+      const nzId = hp.id.replace(/^hp_/, 'nozzle_');
+      eng.nozzles.push({
+        id: nzId,
+        name: hp.name || nzId,
+        position: { ...hp.localPosition },
+        radius: 0.44,
+        direction: [0, 0, -1],
+        shape: 'circular'
+      });
+      eng.nozzleCount = eng.nozzles.length;
+      this.deleteSelectedStation();
+      this.switchMode('nozzles');
+      this.selectedNozzleId = nzId;
+      this.updateNozzlesUI();
+      this.showToast(`Converted station to engine nozzle: ${nzId}`);
+      return;
+    }
+
+    hp.mountType = mountType;
     hp.localPosition.x = parseFloat(p.querySelector('#insp-pos-x').value) || 0;
     hp.localPosition.y = parseFloat(p.querySelector('#insp-pos-y').value) || 0;
     hp.localPosition.z = parseFloat(p.querySelector('#insp-pos-z').value) || 0;
+
+    const pitchDeg = parseFloat(p.querySelector('#insp-rot-pitch').value) || 0;
+    const yawDeg = parseFloat(p.querySelector('#insp-rot-yaw').value) || 0;
+    const rollDeg = parseFloat(p.querySelector('#insp-rot-roll').value) || 0;
+    hp.localOrientation = [
+      Number((pitchDeg * (Math.PI / 180)).toFixed(4)),
+      Number((yawDeg * (Math.PI / 180)).toFixed(4)),
+      Number((rollDeg * (Math.PI / 180)).toFixed(4))
+    ];
 
     this.rebuildMarkers();
     this.updateStationsListUI();
@@ -1537,18 +1711,25 @@ export class HardpointEditor {
     const hp = this.getSelectedHardpoint();
     if (!hp) return;
 
-    const isLeft = hp.id.endsWith('_l');
-    const isRight = hp.id.endsWith('_r');
+    const isLeft = hp.id.includes('_l_') || hp.id.endsWith('_l') || hp.id.includes('_port');
+    const isRight = hp.id.includes('_r_') || hp.id.endsWith('_r') || hp.id.includes('_stbd');
     let mirroredId = `${hp.id}_mirror`;
     let mirroredName = `${hp.name} (Mirror)`;
 
     if (isLeft) {
-      mirroredId = hp.id.replace(/_l$/, '_r');
-      mirroredName = hp.name.replace(/left/i, 'Right');
+      mirroredId = hp.id.replace(/_l_/, '_r_').replace(/_l$/, '_r').replace(/_port/, '_stbd');
+      mirroredName = (hp.name || '').replace(/left/i, 'Right').replace(/port/i, 'Starboard');
     } else if (isRight) {
-      mirroredId = hp.id.replace(/_r$/, '_l');
-      mirroredName = hp.name.replace(/right/i, 'Left');
+      mirroredId = hp.id.replace(/_r_/, '_l_').replace(/_r$/, '_l').replace(/_stbd/, '_port');
+      mirroredName = (hp.name || '').replace(/right/i, 'Left').replace(/stbd/i, 'Port');
     }
+
+    const curRot = hp.localOrientation || [0, 0, 0];
+    const mirroredRot = [
+      curRot[0],      // Pitch stays identical
+      -curRot[1],     // Yaw is mirrored
+      -curRot[2]      // Roll is mirrored
+    ];
 
     const hps = hardpointsCatalog.models[this.activeModelId].hardpoints;
     let existing = hps.find(h => h.id === mirroredId);
@@ -1557,7 +1738,9 @@ export class HardpointEditor {
         id: mirroredId,
         name: mirroredName,
         localPosition: { x: -hp.localPosition.x, y: hp.localPosition.y, z: hp.localPosition.z },
+        localOrientation: mirroredRot,
         mountType: hp.mountType,
+        pylonHeight: hp.pylonHeight,
         maxWeight: hp.maxWeight,
         allowedCategories: [...(hp.allowedCategories || [])]
       };
@@ -1566,6 +1749,7 @@ export class HardpointEditor {
       existing.localPosition.x = -hp.localPosition.x;
       existing.localPosition.y = hp.localPosition.y;
       existing.localPosition.z = hp.localPosition.z;
+      existing.localOrientation = mirroredRot;
     }
 
     this.selectedHpId = existing.id;
@@ -1574,7 +1758,7 @@ export class HardpointEditor {
     this.updateInspectorUI();
     this.refreshCurrentModelVisuals();
 
-    this.showToast(`🪞 Mirrored station created: ${existing.id}`);
+    this.showToast(`🪞 Mirrored station: ${existing.id}`);
   }
 
   deleteSelectedStation() {
@@ -1666,6 +1850,52 @@ export class HardpointEditor {
 
       this.dragOffset.copy(hit.point).sub(this.draggedMarker.position);
       event.stopPropagation();
+    } else if (this.snapToSurfaceEnabled) {
+      // Raycast against the 3D model surface to snap or place marker
+      const item = this.modelLab.modelRegistry.get(this.activeModelId);
+      if (item && item.group) {
+        const hits = this.raycaster.intersectObject(item.group, true).filter(h => {
+          let o = h.object;
+          while (o) {
+            if (o === this.editorGroup || o.name?.includes('marker') || o.name?.includes('badge') || o.name?.includes('handle')) return false;
+            o = o.parent;
+          }
+          return true;
+        });
+
+        if (hits.length > 0) {
+          const hit = hits[0];
+          const modelPos = item.group.position;
+          const modelScale = item.config.scale || 1.0;
+          const localX = (hit.point.x - modelPos.x) / modelScale;
+          const localY = (hit.point.y - modelPos.y) / modelScale;
+          const localZ = (hit.point.z - modelPos.z) / modelScale;
+
+          if (this.editorMode === 'nozzles') {
+            const eng = enginesCatalog.models?.[this.activeModelId];
+            const nz = (eng?.nozzles || []).find(n => n.id === this.selectedNozzleId);
+            if (nz) {
+              nz.position = { x: Number(localX.toFixed(3)), y: Number(localY.toFixed(3)), z: Number(localZ.toFixed(3)) };
+              this.rebuildMarkers();
+              this.updateNozzleInspectorUI();
+              this.updateLiveAfterburnerState();
+              this.showToast(`📍 Nozzle snapped to surface: [${nz.position.x}, ${nz.position.y}, ${nz.position.z}]`);
+            }
+          } else {
+            const hp = this.getSelectedHardpoint();
+            if (hp) {
+              hp.localPosition.x = Number(localX.toFixed(3));
+              hp.localPosition.y = Number(localY.toFixed(3));
+              hp.localPosition.z = Number(localZ.toFixed(3));
+              this.rebuildMarkers();
+              this.updateInspectorUI();
+              this.refreshCurrentModelVisuals();
+              this.showToast(`📍 Hardpoint snapped to surface: [${hp.localPosition.x}, ${hp.localPosition.y}, ${hp.localPosition.z}]`);
+            }
+          }
+          event.stopPropagation();
+        }
+      }
     }
   }
 

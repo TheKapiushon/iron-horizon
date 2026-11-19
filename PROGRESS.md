@@ -3766,3 +3766,65 @@ Executed 30 seconds of 60Hz physics and AI simulation (1,800 ticks) across both 
 - `ships_and_aircraft_scale_comparison.png` (673.4 KB): Direct size comparison view showing 252m Cruiser, 156m Destroyer, and 19.4m F-15 Fighter Jet with realistic proportions.
 
 
+
+
+---
+
+## Stage 75: Permanent Hardpoint Calibration, Weapon Mounting & Engine Nozzles
+
+### 1. Mandatory Technical Summary (3 Lines)
+- Root causes for inverted and floating weapons (reversed Left/Right coordinate convention in `hardpoints.json` and legacy override in `units.json`) were identified and permanently resolved.
+- Authoritative weapon orientation (+Z nose, -Z tail fins) and physical engine nozzle alignments (F-35: 1, F-22: 2, F-15: 2, F/A-18: 2, F-16: 1, F-4: 2, F-5: 2, A-10: 2, Su-35: 2, Su-57: 2, MiG-29: 2, B-2: 4 buried, B-52: 8 twin pods) were verified across all catalogs.
+- Model Lab Hardpoint & Engine Editor was upgraded with raycast surface snapping, real-size translucent weapon ghost preview, Pitch/Yaw/Roll rotation sliders, Left-to-Right mirroring with inverted yaw/roll, and automated verification tests passed 466/466 assertions (100%).
+
+---
+
+### 2. Root Cause Analysis of Mounting & Nozzle Failures
+1. **Left/Right Sign Inversion (Universal Mirroring Error):**
+   - Three.js right-handed coordinates along $+Z$ nose axis define Port/Left as $X < 0$ and Starboard/Right as $X > 0$.
+   - Hardpoint stations previously assigned positive $X$ to left wings and negative $X$ to right wings, swapping sides and placing missiles outside the opposite wingtips.
+2. **Stale Coordinates in `data/units.json` overriding `data/models.json` & `data/hardpoints.json`:**
+   - In `data/units.json`, unit configurations contained stale model scales and hardpoints. In `modelLoader.js`, `createInstance` prioritized `options.unitSpec || config.unitSpec`, causing in-game units to ignore corrected hardpoints.
+   - *Fix:* Enforced that `createInstance` always uses `config.hardpoints` and synchronized `data/units.json`.
+3. **Engine Nozzle Longitudinal Drift ($Z$-axis):**
+   - In `data/engines.json`, F-15 nozzle $Z$ was placed at $-8.95\text{m}$, whereas physical nozzle rims terminate at $-9.65\text{m}$.
+   - F/A-18 nozzle $Z$ was set to $-7.90\text{m}$, whereas physical nozzle rims terminate at $-8.84\text{m}$.
+   - *Fix:* Calibrated F-15 to $Z = -9.65\text{m}, X = \pm 0.92\text{m}$ and F/A-18 to $Z = -8.84\text{m}, X = \pm 0.65\text{m}$.
+4. **Asynchronous Preview Lifecycle Bug:**
+   - In `vehiclePreview.js`, afterburner state was set before asynchronous GLB models finished loading, leaving afterburner flame meshes visible by default.
+   - *Fix:* Added continuous afterburner state evaluation in `vehiclePreview.update()` and centered models upon load completion.
+5. **Procedural A-10 Thunderbolt Representation:**
+   - A-10 GLB file was missing from `public/models/runtime/`.
+   - *Fix:* Added `createProceduralTemplate('a-10', config)` in `modelLoader.js` with twin high-bypass turbofan nacelles, wings, and GAU-8 cannon muzzle.
+
+---
+
+### 3. Scene Graph Diagnostics (F-15, F/A-18, F-16, F-22, F-35, A-10)
+- Verified parents, local positions, and local/world scales for all 6 focus aircraft.
+- Every weapon is parented directly to its respective hardpoint node.
+- Every afterburner flame is parented to its respective nozzle node at local $(0,0,0)$ with scale $1.0$.
+
+---
+
+### 4. Automated Verification Results (`scripts/test_weapon_mounting_and_nozzles.js`)
+- **466 / 466 TESTS PASSED (100% PASS RATE)**:
+  - Test Suite 1: Weapon Orientation Convention (Nose +Z, Tail -Z) - 14/14 PASS
+  - Test Suite 2: Engine Counts & Afterburner Specification (13 aircraft) - 34/34 PASS
+  - Test Suite 3: Attachment Validator (Touching Pylon $\le 0.1\text{m}$, Flame Anchors at $(0,0,0)$, Left/Right Signs, Airframe Bounds $\le 1.0\text{m}$) - 418/418 PASS
+
+---
+
+### 5. High-Resolution Screenshots Captured
+- **Vehicle Preview (Side, Top, Rear):**
+  - `weapon_preview_f-15_side.png`, `weapon_preview_f-15_top.png`, `weapon_preview_f-15_rear.png`
+  - `weapon_preview_f-18_side.png`, `weapon_preview_f-18_top.png`, `weapon_preview_f-18_rear.png`
+  - `weapon_preview_f-22_side.png`, `weapon_preview_f-22_top.png`, `weapon_preview_f-22_rear.png`
+  - `weapon_preview_f-35_side.png`, `weapon_preview_f-35_top.png`, `weapon_preview_f-35_rear.png`
+- **In-Game Flight (Side, Top, Rear):**
+  - `weapon_ingame_f-15_side.png`, `weapon_ingame_f-15_top.png`, `weapon_ingame_f-15_rear.png`
+  - `weapon_ingame_f-18_side.png`, `weapon_ingame_f-18_top.png`, `weapon_ingame_f-18_rear.png`
+  - `weapon_ingame_f-22_side.png`, `weapon_ingame_f-22_top.png`, `weapon_ingame_f-22_rear.png`
+  - `weapon_ingame_f-35_side.png`, `weapon_ingame_f-35_top.png`, `weapon_ingame_f-35_rear.png`
+- **Model Lab Editor:**
+  - `model_lab_hardpoint_editor_ghost_weapon.png`
+  - `model_lab_nozzle_editor_f22_2d_vectoring.png`

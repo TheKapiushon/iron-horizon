@@ -1,0 +1,373 @@
+{
+  "ship": {
+    "key": "ship",
+    "hasGlb": true,
+    "glbUrl": "/models/Ship.glb",
+    "rawSize": {
+      "x": 0.224,
+      "y": 0.468,
+      "z": 1.695
+    },
+    "rawCenter": {
+      "x": -0.026,
+      "y": 0.174,
+      "z": 0
+    },
+    "primaryLengthAxis": "z",
+    "primaryLength": 1.695,
+    "targetReal": {},
+    "idealScale": 91.4621,
+    "currentConfig": {
+      "scale": 4.2,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "waterlineOffset": 0.45
+    }
+  },
+  "arleigh_burke_destroyer": {
+    "key": "arleigh_burke_destroyer",
+    "hasGlb": false,
+    "glbUrl": "/models/runtime/USA/USA-Navy/Ships/arleigh_burke_destroyer.glb",
+    "targetReal": {
+      "length": 155,
+      "width": 20,
+      "height": 45,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "note": "Failed to load GLB"
+  },
+  "admiral_gorshkov_frigate": {
+    "key": "admiral_gorshkov_frigate",
+    "hasGlb": false,
+    "glbUrl": "/models/runtime/Russia/Russia-Navy/Ships/admiral_gorshkov_frigate.glb",
+    "targetReal": {
+      "length": 135,
+      "width": 16,
+      "height": 35,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "note": "Failed to load GLB"
+  },
+  "slava_class_cruiser": {
+    "key": "slava_class_cruiser",
+    "hasGlb": false,
+    "glbUrl": "/models/runtime/Russia/Russia-Navy/Ships/slava_class_cruiser.glb",
+    "targetReal": {
+      "length": 186,
+      "width": 20.8,
+      "height": 42,
+      "longestAxis": "length",
+      "source": "official / prompt"
+    },
+    "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "note": "Failed to load GLB"
+  },
+  "brandenburg_class_frigate": {
+    "key": "brandenburg_class_frigate",
+    "hasGlb": true,
+    "glbUrl": "/models/runtime/USA/USA-Navy/Ships/Brandenburg_class_frigate.glb",
+    "rawSize": {
+      "x": 4.174,
+      "y": 1.131,
+      "z": 0.511
+    },
+    "rawCenter": {
+      "x": -0.277,
+      "y": 0.6,
+      "z": -0.022
+    },
+    "primaryLengthAxis": "x",
+    "primaryLength": 4.174,
+    "targetReal": {
+      "length": 139,
+      "width": 16.7,
+      "height": 35
+    },
+    "idealScale": 33.301,
+    "currentConfig": {
+      "scale": 33.301021,
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "offset": [
+        0.022,
+        -0.6,
+        -0.277
+      ],
+      "waterlineOffset": 6.3
+    }
+  },
+  "makin-island": {
+    "key": "makin-island",
+    "hasGlb": true,
+    "glbUrl": "/models/runtime/USA/USA-Navy/Ships/Makin-Island.glb",
+    "rawSize": {
+      "x": 0.224,
+      "y": 0.468,
+      "z": 1.695
+    },
+    "rawCenter": {
+      "x": -0.026,
+      "y": 0.174,
+      "z": 0
+    },
+    "primaryLengthAxis": "z",
+    "primaryLength": 1.695,
+    "targetReal": {
+      "length": 257,
+      "width": 32,
+      "height": 56
+    },
+    "idealScale": 151.65,
+    "currentConfig": {
+      "scale": 151.650055,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "offset": [
+        0.026,
+        -0.174,
+        0
+      ],
+      "waterlineOffset": 10.08
+    }
+  },
+  "roose-type-054a_class_frigate": {
+    "key": "roose-type-054a_class_frigate",
+    "hasGlb": true,
+    "glbUrl": "/models/runtime/USA/USA-Navy/Ships/Roose-type-054a_class_frigate.glb",
+    "rawSize": {
+      "x": 17.756,
+      "y": 34.309,
+      "z": 135.493
+    },
+    "rawCenter": {
+      "x": -0.002,
+      "y": 13.184,
+      "z": -5.323
+    },
+    "primaryLengthAxis": "z",
+    "primaryLength": 135.493,
+    "targetReal": {
+      "length": 134,
+      "width": 16,
+      "height": 35
+    },
+    "idealScale": 0.988983,
+    "currentConfig": {
+      "scale": 0.988983,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "offset": [
+        0.002,
+        -13.184,
+        5.323
+      ],
+      "waterlineOffset": 6.3
+    }
+  },
+  "sovremenny-class_destroyer": {
+    "key": "sovremenny-class_destroyer",
+    "hasGlb": true,
+    "glbUrl": "/models/runtime/Russia/Russia-Navy/Ships/sovremenny-class_destroyer.glb",
+    "rawSize": {
+      "x": 0.163,
+      "y": 0.266,
+      "z": 1.106
+    },
+    "rawCenter": {
+      "x": 0,
+      "y": 0.132,
+      "z": -0.152
+    },
+    "primaryLengthAxis": "z",
+    "primaryLength": 1.106,
+    "targetReal": {
+      "length": 156,
+      "width": 17.3,
+      "height": 42
+    },
+    "idealScale": 141.081,
+    "currentConfig": {
+      "scale": 141.080633,
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "offset": [
+        0,
+        -0.132,
+        -0.152
+      ],
+      "waterlineOffset": 7.56
+    }
+  },
+  "kirov-class_cruiser": {
+    "key": "kirov-class_cruiser",
+    "hasGlb": true,
+    "glbUrl": "/models/runtime/Russia/Russia-Navy/Ships/kirov-class_cruiser.glb",
+    "rawSize": {
+      "x": 0.022,
+      "y": 0.043,
+      "z": 0.174
+    },
+    "rawCenter": {
+      "x": 0,
+      "y": 0.022,
+      "z": -0.152
+    },
+    "primaryLengthAxis": "z",
+    "primaryLength": 0.174,
+    "targetReal": {
+      "length": 252,
+      "width": 28.5,
+      "height": 59
+    },
+    "idealScale": 1450.4,
+    "currentConfig": {
+      "scale": 1450.398504,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "offset": [
+        0,
+        -0.022,
+        0.152
+      ],
+      "waterlineOffset": 10.62
+    }
+  },
+  "steregushchiy_class_corvette": {
+    "key": "steregushchiy_class_corvette",
+    "hasGlb": true,
+    "glbUrl": "/models/runtime/Russia/Russia-Navy/Ships/steregushchiy_class_corvette.glb",
+    "rawSize": {
+      "x": 0.422,
+      "y": 1.033,
+      "z": 3.252
+    },
+    "rawCenter": {
+      "x": -0.007,
+      "y": 0.667,
+      "z": 0.035
+    },
+    "primaryLengthAxis": "z",
+    "primaryLength": 3.252,
+    "targetReal": {
+      "length": 104.5,
+      "width": 13,
+      "height": 25
+    },
+    "idealScale": 32.1325,
+    "currentConfig": {
+      "scale": 32.132507,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "offset": [
+        0.007,
+        -0.667,
+        -0.035
+      ],
+      "waterlineOffset": 4.5
+    }
+  },
+  "uss_nimitz_cvn-68_aircraft_carrier": {
+    "key": "uss_nimitz_cvn-68_aircraft_carrier",
+    "hasGlb": true,
+    "glbUrl": "/models/runtime/USA/USA-Navy/Aircraft Carrier/uss_nimitz_cvn-68_aircraft_carrier.glb",
+    "rawSize": {
+      "x": 13334.62,
+      "y": 2925.102,
+      "z": 3613.288
+    },
+    "rawCenter": {
+      "x": 6361.251,
+      "y": 1002.114,
+      "z": -469.103
+    },
+    "primaryLengthAxis": "x",
+    "primaryLength": 13334.62,
+    "targetReal": {
+      "length": 332.8,
+      "width": 76.8,
+      "height": 73
+    },
+    "idealScale": 0.0249576,
+    "currentConfig": {
+      "scale": 0.024958,
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "offset": [
+        469.103,
+        -1002.114,
+        6361.251
+      ],
+      "waterlineOffset": 13.14
+    }
+  },
+  "charles_de_gaulle_aircraft_carrier": {
+    "key": "charles_de_gaulle_aircraft_carrier",
+    "hasGlb": true,
+    "glbUrl": "/models/runtime/Russia/Russia-Navy/Aircraft Carrier/charles_de_gaulle_aircraft_carrier.glb",
+    "rawSize": {
+      "x": 17325.014,
+      "y": 16813.077,
+      "z": 55219.797
+    },
+    "rawCenter": {
+      "x": -9675.304,
+      "y": 8438.534,
+      "z": -679.942
+    },
+    "primaryLengthAxis": "z",
+    "primaryLength": 55219.797,
+    "targetReal": {
+      "length": 261.5,
+      "width": 64.4,
+      "height": 60
+    },
+    "idealScale": 0.00473562,
+    "currentConfig": {
+      "scale": 0.004736,
+      "rotation": [
+        0,
+        3.141592653589793,
+        0
+      ],
+      "offset": [
+        -9675.304,
+        -8438.534,
+        -679.942
+      ],
+      "waterlineOffset": 10.8
+    }
+  }
+}
