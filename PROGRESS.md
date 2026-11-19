@@ -72,6 +72,7 @@
 | **Sensor System & Radar Lock (V2)** | Radar Types, Stealth, Rebindable Key & Ground Designation | **Done** | Upgraded data/sensors.json with radar types (search, track, fire-control), ranges, cones, update rates, air/ground capabilities; 4th-root RCS scaling with stealth (B-2 0.001, F-22 0.0005, F-35 0.005, Su-57 0.05); passive RWR intercept & SAM emission toggle; rebindable radar lock key [KeyT / KeyF] for air & ground targets with lock progress, lock tone, and 5 break invariants (incl. smoke obscuration); bomber ground-search radar with automatic target designation for guided bombs; AI non-cheating sensor parity; clean sensor/track API; 230/230 automated test assertions passing; 5 screenshots. |
 | **Stage 73** | Map Selection & Tactical Spawn | Selectable Maps, 16 Static Targets, Hillshade Relief, SAM Threat Rings & Strategic Spawn | **Done** | Standardized all 7 maps in data/maps.json with complete friendly & enemy bases (airfield with runway & air ingress, ground staging, naval port), and 16 static targets per map (8 player + 8 enemy: radar, sam, depot, hangar, bunker, pier) with accurate coordinates & damage/points hooks. Match Setup upgraded with real map selector cards: auto-rendered top-down thumbnails, dimensions & area in km², environment badges, supported vehicle chips, targets count, and Random Map option. Full Tactical Spawn Selection screen overhaul filling >=70% viewport with smooth wheel zoom (0.75x-4.0x), drag pan, procedural 3D relief hillshade, coordinate grid & live status readout, large clickable pins, vehicle domain validation (valid highlighted, invalid greyed), enemy air-defense threat rings (pulsing dashed red SAM danger zones), distance range rings from active spawn, static ground targets with HP bars, rich tooltips, confirm button, and shortcuts. Verified spawn execution, AI spawn parity, 6s spawn protection with weapon/movement break invariants, 12/12 automated test assertions passing, and screenshots at 1080p and 1440p. |
 | **Stage 74** | Maps Import, Audit, Normalization & Calibration | 3D Map Import, Compression, License Audit, Exact Terrain Contact & Benchmarking | **Done** | Full read-only audit of 6 raw GLB maps in `assets/maps` (185.9 MB) and optimized runtime copies in `public/models/maps/` (95.2 MB, 48.8% overall reduction, up to 89.1% on Sea Cave) with all CC licenses verified (0 missing). Calibrated terrain contact & elevation invariants across all 7 operational theaters: eliminated underwater enemy tank spawn on Sea Cave (-11.33m -> +3.03m flat ground), eliminated landlocked enemy ship spawn on Golden City (+2.55m -> -12.0m deep bay water), eliminated buried runway on Procedural Atoll (12.0m plateau), aligned runways to flat terrain to within 0.00m-0.10m, verified deep-water perimeter ports for inland bases, and guaranteed 80m-214m mountain clearance below flight ceilings. Benchmarked lazy loading in headless Chrome (3.0ms to 1940ms) with zero memory leaks. Verified with 136/136 automated test assertions, 18,000-frame multi-map soak test, 8 in-game screenshots, and clean production build. |
+| **Runtime Hardening** | Runtime Error Fix, Codebase Linter & Fault-Tolerant Loop | Fix 'activeWpn' Error, Full Linter Audit & Loop Decoupling | **Done** | Resolved fatal "activeWpn is not defined" (19 references in HUD) and "projs" (1 in Renderer); executed full ESLint AST scope analysis on all 55 JS files with 0 undefined variables remaining; restructured gameLoop into 10 decoupled try/catch subsystems with deduplicated error reporting; verified 60s headless matches across all vehicle classes with zero runtime exceptions; verified AI movement, G key, Tab key and HUD. |
 
 
 
@@ -3350,6 +3351,76 @@ Directly captured from live headless Chrome CDP in `1920x1080`:
 
 #### 6. Remaining Broken Items Audit
 - Zero broken items across map assets, licenses, scale, orientation, terrain contact, water depth, runway alignment, and mountain collision.
+
+---
+
+### Section 30: Runtime Error Elimination & Fault-Tolerant Game Loop Architecture
+
+**Date:** November 2026  
+**Status:** Complete & Fully Verified  
+**Scope:** Fix "activeWpn is not defined" Runtime Alert, Full AST Linter Audit across codebase, Subsystem Decoupling & Fault-Tolerant Game Loop Architecture, 60-Second Headless Match Stress Test across all Vehicle Classes.
+
+#### 1. Root Cause Analysis
+1. **Fatal "activeWpn is not defined" Exception:**
+   - **File & Lines:** `src/ui/directControlHud.js` lines 3296–3403.
+   - **Mechanism:** In `DirectControlHud.update(unit, ...)`, lines 3296 (cannon lead marker), 3308 (CCIP bomb pipper), 3324–3330 (missile seeker cone & lock ring), 3335 (seeker FOV), 3351 & 3381 (radar/IR search badges), and 3400–3403 (firing sound effects) accessed an identifier `activeWpn`. However, `activeWpn` was never declared with `const`, `let`, or `var` within `update(...)` scope.
+   - **Trigger:** Whenever an aircraft (such as F-15 or F/A-18) spawned and `leadInfo` was calculated or reticle update ran, JavaScript evaluated `!activeWpn || activeWpn.type === 'bullet'`. Because `activeWpn` was undeclared, the V8 engine immediately threw `ReferenceError: activeWpn is not defined`.
+   - **Resolution:** Declared `const activeWpn = (unit.getActiveWeapon && typeof unit.getActiveWeapon === 'function') ? unit.getActiveWeapon() : ((unit.weapons && unit.weapons.length > 0) ? unit.weapons[unit.selectedWeaponIndex || 0] : null);` at the top of the weapon/reticle HUD block.
+2. **Hidden Undeclared Identifier in Renderer:**
+   - **File & Lines:** `src/render/renderer.js` line 1990.
+   - **Mechanism:** In `Renderer._updateDebugOverlay(gameState)`, line 1990 referenced `projs.length` in the F3 live entity counter without declaring `projs`.
+   - **Resolution:** Declared `const projs = (gameState && gameState.getProjectiles) ? gameState.getProjectiles() : (gameState?.projectiles || []);`.
+3. **Monolithic Game Loop Failure Propagation (Knock-on Effect):**
+   - **File & Lines:** `src/main.js` lines 510–704.
+   - **Mechanism:** `gameLoop()` previously enclosed rendering and HUD inside a single monolithic `try/catch` block. When `directControlHud.update()` crashed on line 3296, the remaining HUD operations (weapon cards, RWR threat display, seeker animations, missile audio triggers) and `inputDebugOverlay.update()` were aborted mid-frame every single frame, permanently triggering `#iron-runtime-error-panel` 60 times a second.
+
+#### 2. Comprehensive Codebase Linter Audit (`no-undef`)
+An automated AST linter script (`scripts/lint_all_src.js`) using ESLint core rules was executed across all 55 JavaScript source files in `src/`:
+- **Initial Scan:** Detected 20 total `no-undef` violations:
+  - 19 occurrences of `'activeWpn' is not defined` in `src/ui/directControlHud.js`.
+  - 1 occurrence of `'projs' is not defined` in `src/render/renderer.js`.
+- **Post-Fix Rescan:** **0 errors remaining across all 55 files in `src/`!**
+
+#### 3. Fault-Tolerant Game Loop Architecture
+Restructured `src/main.js` into 10 decoupled, self-contained subsystems, each protected by an isolated `try/catch` boundary. A failing subsystem can never halt or skip the other subsystems:
+1. `INPUT_SYSTEM`: Mouse delta, zoom delta, aim raycast, gear toggle, pod toggles, tactical map toggle, missile cam hold.
+2. `PHYSICS_MOVEMENT_SYSTEM`: Glenn Fiedler fixed timestep accumulator (60Hz), sub-step loop (max 5), unit kinematics, collision sliding, ballistics.
+3. `AI_SYSTEM`: Tactical decision trees, situational weights, perception memory, doctrine execution.
+4. `NETWORK_SYSTEM`: 20Hz state snapshot broadcasting via WebRTC data channels.
+5. `MATCH_RULES_SYSTEM`: Ticket depletion, victory/defeat triggers, respawn modal.
+6. `CAMERA_SYSTEM`: Ambient turntable drift in menus, controls unlock.
+7. `UI_OVERLAY_SYSTEM`: FPS counter, tickets, radar minimap, unit roster.
+8. `RENDER_SYSTEM`: Three.js scene graph, shadows, particles, post-processing.
+9. `HUD_SYSTEM`: Combat reticles, lead pip, CCIP pipper, seeker lock rings, RWR, weapon hotbar.
+10. `INPUT_DEBUG_SYSTEM`: F1 diagnostic overlay.
+
+**Deduplicated Error Logger (`logSystemError`):**
+Errors are logged with full stack traces to `console.error` and displayed on `#iron-runtime-error-panel` with 5-second throttling per unique error message, preventing console flooding and frame stalls.
+
+#### 4. 60-Second Headless Match Stress Test (`scripts/test_60s_no_runtime_errors.js`)
+Executed an automated 60-second continuous match simulation (3,600 frames @ 60Hz = 21,600 total simulated frames) across all 6 vehicle classes with full weapon firing, AI navigation, G-key toggles, and Tab-key map toggles:
+
+| Vehicle Class | Specific Model | Simulated Frames | Duration | Runtime Exceptions | Player Distance Traveled | Enemy AI Distance Traveled | G-Key (Gear) Status | Tab-Key (Map) Status | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| Fighter | F-15 Eagle | 3,600 | 60.0 s | **0** | 331.8 m | 268.8 m | Operational (3 toggles) | N/A | **PASS** |
+| Fighter | F/A-18 Hornet | 3,600 | 60.0 s | **0** | 331.8 m | 268.6 m | Operational (3 toggles) | N/A | **PASS** |
+| Strategic Bomber | B-52 / Tu-160 | 3,600 | 60.0 s | **0** | 492.1 m | 233.3 m | Operational (3 toggles) | Operational (3 toggles) | **PASS** |
+| Main Battle Tank | Leopard 2 / T-90 | 3,600 | 60.0 s | **0** | 256.1 m | 227.4 m | N/A | N/A | **PASS** |
+| Guided Missile Frigate | Warship Destroyer | 3,600 | 60.0 s | **0** | 13.2 m | 398.4 m | N/A | Operational (3 toggles) | **PASS** |
+| Air Defense SAM | S-400 Battery | 3,600 | 60.0 s | **0** | 270.4 m | 158.6 m | N/A | N/A | **PASS** |
+
+#### 5. Hypothesis Verification
+- **Hypothesis 1 (HUD stops updating):** **VERIFIED.** Prior to the fix, when `directControlHud.update` threw on line 3296, the weapon hotbar, RWR warnings, seeker status, and F1 debug overlay were skipped every frame. Now verified updating continuously.
+- **Hypothesis 2 (G and Tab keys do not run):** **VERIFIED & EXPLAINED.** Keydown listeners in `directInput.js` did record the key events, but the visual feedback in the HUD (gear indicator UP/DOWN and audio cues) was aborted due to the HUD crash, and F1 input overlay was skipped. Furthermore, under the new decoupled architecture, even if HUD throws an exception, the `INPUT_SYSTEM` and `PHYSICS_MOVEMENT_SYSTEM` continue processing G and Tab key toggles uninterrupted.
+- **Hypothesis 3 (AI and unit movement stop updating):** **VERIFIED & SECURED.** Units continue moving actively across all 60 seconds (player moved 13m–492m, AI moved 158m–398m). Subsystem decoupling ensures an AI or HUD crash can never halt physics or movement.
+
+#### 6. Regression Testing
+- `scripts/test_targeting_systems.js`: **51/51 assertions passed (100%)**.
+- `scripts/test_gear_and_shift_cam.js`: **34/34 assertions passed (100%)**.
+- `scripts/test_stageA_screenspace.js`: **26/26 assertions passed (100%)**.
+- `scripts/test_stageB_soak.js`: **18,000 frames soak test passed (0 stalls, 0 NaNs)**.
+- `npm run build`: Clean production bundle in 7.15s with 0 errors.
+
 
 
 

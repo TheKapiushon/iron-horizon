@@ -1958,6 +1958,7 @@ export class GameRenderer {
       const speedVal = (unit.speed || 0).toFixed(1);
       const throttleVal = unit.throttle !== undefined ? `${(unit.throttle * 100).toFixed(0)}%` : (unit.telegraph || 'N/A');
       const cmd = unit.directCommand || {};
+      const projs = (gameState && gameState.getProjectiles) ? gameState.getProjectiles() : (gameState?.projectiles || []);
 
       const actions = [
         { label: 'W (Throttle+)', active: cmd.throttle > 0 },

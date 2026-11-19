@@ -198,7 +198,7 @@
 <tr><td><strong>Stage 7 (V2)</strong></td><td>Two Factions (USA vs Russia), Real Models Only & Duel Balance Matrix</td><td><strong>Done</strong></td><td>Data-driven factions USA & Russia (<code>data/factions.json</code>, <code>data/units.json</code>, <code>data/models.json</code>) with expanded modern variants per category (tanks, fighters, bombers, ships, air defense); total 52 units, 36 real GLB models, 10 marked placeholders with zero invented models; 6 dynamic AI doctrines with randomized picks, auto-reload, defensive countermeasures, and standoff cruise missiles; Duel Balance Matrix simulator (<code>scripts/duel_balance_matrix.js</code>) 18 matchups with 0 non-counter violations $\le 65\%$ (peer duels $41.7\% - 58.3\%$); verified with 607/607 roster checks, 230 sensor tests, 51 weapon tests, and clean Vite production build.</td></tr>
 <tr><td><strong>Bases & Spawn Selection</strong></td><td>War Thunder Bases, Spawn Points & Structures</td><td><strong>Done</strong></td><td>Data-driven base infrastructure in <code>data/maps.json</code> (Airfield with paved runway & airborne ingress, Army Operating Base, Naval Port & Anchorage) for friendly & enemy teams across both maps; capturable/destroyable structures (radar site, SAM site, fuel/munitions depots, hangars, command bunkers, piers) with ticket penalties; interactive War Thunder-style Tactical Spawn Selector (<code>src/ui/spawnSelector.js</code>) with top-down canvas tactical map, domain validation, anti-stacking jitter offsets ($\ge 10\text{m}$), temporary spawn protection (6.0s immunity broken by fire or distance $>35\text{m}$), AI parity, and Tab tactical map data API. Verified with 13/13 automated tests (100%), 4 visual screenshots, and clean production build.</td></tr>
 <tr><td><strong>Targeting & Weapon Cam</strong></td><td>FLIR Pod, Tab Tactical Map & Missile Tracking Cam</td><td><strong>Done</strong></td><td>Electro-optical FLIR targeting pod on Key V with thermal shader (white-hot/black-hot/off on N), 4 stepped zoom levels (1x/4x/12x/24x on Z), mouse gimbal slewing with strict physical clamps ([-150°, +150°] az, [-90°, +20°] el), laser target lock on F steering GBU-12 bombs; flight controls isolation (W/S/A/D/Q/E remain 100% active in pod view, no nose dive); bomber ground radar-to-pod refinement; Tab tactical map for ships & bombers with 180m Tomahawk range circle, multi-target assignment, salvo launch, and validity badges (READY, OUT OF RANGE, RELOADING, NO AMMO); missile tracking camera holding Shift/U following fired weapon, 2.0s explosion crater hold, and 0.8s smooth return interpolation without snapping. Bilingual EN/FA RTL. 51/51 automated tests passed.</td></tr>
-<tr><td><strong>Graphics & Explosions</strong></td><td>Realistic Layered VFX, Performance Presets & Environment Polish</td><td><strong>Done</strong></td><td>Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (<code>ExplosionSystem</code>) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, and trail polish. Verified with 43/43 automated tests, 18,000-frame soak test, 12 browser screenshots, and clean build.</td></tr>
+<tr><td><strong>Graphics & Explosions</strong></td><td>Realistic Layered VFX, Performance Presets, Smooth Terrain & Polish</td><td><strong>Done</strong></td><td>Comprehensive graphics upgrade respecting Low/Medium/High presets; Gerstner ocean waves with normal maps, Fresnel, foam crests, ship wakes and pitch/roll bobbing; dynamic sky/weather with concrete sensor visibility impact; zero-GC layered explosion engine (<code>ExplosionSystem</code>) with pre-allocated object pools, black-body cooling fireballs, rising smoke columns, gravity sparks, tumbling debris, supersonic shockwave rings, land dust/scorch decals & naval water geysers; scaled across 7 weapon classes; persistent burning wrecks with secondary ammo cook-offs; distance-scaled camera trauma shake & procedural synthesized audio; ACES Filmic tone mapping, subtle bloom, missile/afterburner trails, and smoothed terrain shading eliminating streaky diagonal artifacts and faceted polygon hills (fractal value noise detail maps, 200x200 mesh resolution, smooth vertex normals & anisotropic filtering). Verified with 51/51 graphics test assertions, 9,000-frame multi-preset soak test (Low/Med/High), 10 in-game screenshots, and clean production build.</td></tr>
 <tr><td><strong>Maps & Models Integration</strong></td><td>6 Maps & 35 Models Full Pipeline Import</td><td><strong>Done</strong></td><td>Draco-compressed 6 GLB maps into <code>public/models/maps/</code> (Industrial Airbase, Fortress Island, Golden City, Sector 78, Sea Cave, Sinai Gulf); unified 7-map registry in <code>data/maps.json</code> with bases, runways, anchorages, and AI nav routes; dynamic GLB map loader in <code>src/render/renderer.js</code> and fast height sampling in <code>src/core/terrain.js</code>; verified 17/17 imported model tests, all map height samples, screenshots, 18k soak test, and clean production build.</td></tr>
 <tr><td><strong>Menu & HUD Redesign</strong></td><td>War Thunder Dark Tactical Flow & 3D Preview</td><td><strong>Done</strong></td><td>Complete War Thunder dark military UI overhaul: charcoal/steel palette, chamfered cut corners, bilingual offline Persian RTL (Vazirmatn) & English (Chakra Petch). Full sequential flow: Main Menu -> Match Setup (Factions, 7 Maps, Weather, TOD, Difficulty) -> 3D Vehicle Selection (interactive Three.js turntable preview, orbit drag, zoom, structural specs, RCS) -> Loadout Configuration (hardpoint picker per slot, live weight gauge, <code>LoadoutManager</code> validation) -> Tactical Spawn Selection -> Direct Play. Comprehensive Controls Help screen, Settings (graphics presets Low/Med/High, audio volume, controls), Multi-Unit HUD, Pause (ESC), and Victory/Defeat debriefing screens. Verified with 23/23 automated test assertions, 0 stalls at 1080p/1440p, and 12 screenshots.</td></tr>
 <tr><td><strong>Input & Controls Fix</strong></td><td>Landing Gear (G) & Weapon Follow Cam (Shift) Fix</td><td><strong>Done</strong></td><td>Fixed G key (landing gear toggle & animation) and Shift key (weapon follow cam & 2.0s explosion hold view). Added F1 Input Debug Overlay showing real-time key events, handlers, gear state, camera mode, and root cause audit report. 34/34 tests passed, 26/26 controls tests passed, 18,000-frame soak passed.</td></tr>
@@ -213,7 +213,9 @@
 <tr><td><strong>Stage 70 (V2)</strong></td><td>Per-Aircraft Engine Nozzles & Afterburners</td><td><strong>Done</strong></td><td>Pure data-driven <code>data/engines.json</code> covering 58 catalog models and fallback aliases; real engine counts and nozzle geometries (F-35 1 circular AB, F-22 2 rectangular 2D vectoring stealth nozzles, Su-57 & Su-35 2 circular 3D TVC nozzles, F-15 2 circular, F-16 1 circular, B-2 2 slot exhausts with heat shimmer only and ZERO afterburner flames, B-52 8 turbofans with thin smoke and shimmer, A-10 2 nacelles); engine visuals scaled in physical meters with core flame, outer glow, shock diamonds (ring vs planar wafers), glow disks/plates, point light, and particles; strictly inactive below 85% throttle and when hasAfterburner is false; Model Lab Calibrator with segmented Mode toggle ([Hardpoints] / [Engine Nozzles]), 3D interactive nozzle markers, live afterburner test (0%-110% WEP), auto-suggest from rear geometry and engine nodes with mandatory visual confirmation notice, and JSON export; verified with 133 automated test assertions and 14 high-resolution screenshots.</td></tr>
 <tr><td><strong>Weapon & Loadout Expansion</strong></td><td>Data-Driven Weapons, Hardpoints & Presets</td><td><strong>Done</strong></td><td>Expanded data/weapons.json to 76 weapons with 14 mandatory fields; minimum options exceeded (Fighters 23, Bombers 10, Tanks 15, Ships 16, SAMs 6); 5 validated presets across all 52 units; boost/coast, proximity fuse, seeker cone, cruise missile terrain-following & dive; abilities (APS, smoke obscuration, flares/chaff, ship decoys, SAM radar toggle); 18/18 automated tests passing, 5 screenshots.</td></tr>
 <tr><td><strong>Sensor System & Radar Lock (V2)</strong></td><td>Radar Types, Stealth, Rebindable Key & Ground Designation</td><td><strong>Done</strong></td><td>Upgraded data/sensors.json with radar types (search, track, fire-control), ranges, cones, update rates, air/ground capabilities; 4th-root RCS scaling with stealth (B-2 0.001, F-22 0.0005, F-35 0.005, Su-57 0.05); passive RWR intercept & SAM emission toggle; rebindable radar lock key [KeyT / KeyF] for air & ground targets with lock progress, lock tone, and 5 break invariants (incl. smoke obscuration); bomber ground-search radar with automatic target designation for guided bombs; AI non-cheating sensor parity; clean sensor/track API; 230/230 automated test assertions passing; 5 screenshots.</td></tr>
-<tr><td><strong>Map Selection & Tactical Spawn</strong></td><td>Selectable Maps, 16 Static Targets, Hillshade Relief, SAM Threat Rings & Strategic Spawn</td><td><strong>Done</strong></td><td>Standardized all 7 maps in data/maps.json with complete friendly & enemy bases (airfield with runway & air ingress, ground staging, naval port), and 16 static targets per map (8 player + 8 enemy: radar, sam, depot, hangar, bunker, pier) with accurate coordinates & damage/points hooks. Match Setup upgraded with real map selector cards: auto-rendered top-down thumbnails, dimensions & area in km², environment badges, supported vehicle chips, targets count, and Random Map option. Full Tactical Spawn Selection screen overhaul filling >=70% viewport with smooth wheel zoom (0.75x-4.0x), drag pan, procedural 3D relief hillshade, coordinate grid & live status readout, large clickable pins, vehicle domain validation (valid highlighted, invalid greyed), enemy air-defense threat rings (pulsing dashed red SAM danger zones), distance range rings from active spawn, static ground targets with HP bars, rich tooltips, confirm button, and shortcuts. Verified spawn execution, AI spawn parity, 6s spawn protection with weapon/movement break invariants, 12/12 automated test assertions passing, and screenshots at 1080p and 1440p.</td></tr>
+<tr><td><strong>Stage 73</strong></td><td>Map Selection & Tactical Spawn</td><td>Selectable Maps, 16 Static Targets, Hillshade Relief, SAM Threat Rings & Strategic Spawn</td><td><strong>Done</strong></td><td>Standardized all 7 maps in data/maps.json with complete friendly & enemy bases (airfield with runway & air ingress, ground staging, naval port), and 16 static targets per map (8 player + 8 enemy: radar, sam, depot, hangar, bunker, pier) with accurate coordinates & damage/points hooks. Match Setup upgraded with real map selector cards: auto-rendered top-down thumbnails, dimensions & area in km², environment badges, supported vehicle chips, targets count, and Random Map option. Full Tactical Spawn Selection screen overhaul filling >=70% viewport with smooth wheel zoom (0.75x-4.0x), drag pan, procedural 3D relief hillshade, coordinate grid & live status readout, large clickable pins, vehicle domain validation (valid highlighted, invalid greyed), enemy air-defense threat rings (pulsing dashed red SAM danger zones), distance range rings from active spawn, static ground targets with HP bars, rich tooltips, confirm button, and shortcuts. Verified spawn execution, AI spawn parity, 6s spawn protection with weapon/movement break invariants, 12/12 automated test assertions passing, and screenshots at 1080p and 1440p.</td></tr>
+<tr><td><strong>Stage 74</strong></td><td>Maps Import, Audit, Normalization & Calibration</td><td>3D Map Import, Compression, License Audit, Exact Terrain Contact & Benchmarking</td><td><strong>Done</strong></td><td>Full read-only audit of 6 raw GLB maps in <code>assets/maps</code> (185.9 MB) and optimized runtime copies in <code>public/models/maps/</code> (95.2 MB, 48.8% overall reduction, up to 89.1% on Sea Cave) with all CC licenses verified (0 missing). Calibrated terrain contact & elevation invariants across all 7 operational theaters: eliminated underwater enemy tank spawn on Sea Cave (-11.33m -> +3.03m flat ground), eliminated landlocked enemy ship spawn on Golden City (+2.55m -> -12.0m deep bay water), eliminated buried runway on Procedural Atoll (12.0m plateau), aligned runways to flat terrain to within 0.00m-0.10m, verified deep-water perimeter ports for inland bases, and guaranteed 80m-214m mountain clearance below flight ceilings. Benchmarked lazy loading in headless Chrome (3.0ms to 1940ms) with zero memory leaks. Verified with 136/136 automated test assertions, 18,000-frame multi-map soak test, 8 in-game screenshots, and clean production build.</td></tr>
+<tr><td><strong>Runtime Hardening</strong></td><td>Runtime Error Fix, Codebase Linter & Fault-Tolerant Loop</td><td>Fix 'activeWpn' Error, Full Linter Audit & Loop Decoupling</td><td><strong>Done</strong></td><td>Resolved fatal "activeWpn is not defined" (19 references in HUD) and "projs" (1 in Renderer); executed full ESLint AST scope analysis on all 55 JS files with 0 undefined variables remaining; restructured gameLoop into 10 decoupled try/catch subsystems with deduplicated error reporting; verified 60s headless matches across all vehicle classes with zero runtime exceptions; verified AI movement, G key, Tab key and HUD.</td></tr>
 <p></tbody></table></p>
 
 
@@ -2610,7 +2612,7 @@ unitModelMesh (model root, scale: 1, 1, 1, world coordinates)
 <li>Stealth Slot Exhaust (B-2): Emerald/Teal (<code>#14b8a6</code>)</li>
 <li>Turbofan / Non-AB Smoke (B-52, A-10): Sky Blue (<code>#38bdf8</code>)</li>
 <li>Live raycasted pointer drag in XZ plane (and hold Shift for Y height) updating physical meter coordinates live.</li>
-<li>Auto-suggest button: <code>🪄 AUTO-SUGGEST FROM REAR GEOMETRY &amp; NODES</code> with mandatory visual confirmation notice: </em>"⚠️ Visual Confirmation Required: Initial nozzle positions estimated from rearmost 3D geometry and engine nodes. Always inspect markers visually and confirm coordinates before saving; do not assume automatic placement is exact."*</li>
+<li>Auto-suggest button: <code>🪄 AUTO-SUGGEST FROM REAR GEOMETRY &amp; NODES</code> with mandatory visual confirmation notice: </em>"⚠️ Visual Confirmation Required: Initial nozzle positions estimated from rearmost 3D geometry and engine nodes. Always inspect markers visually and confirm coordinates before saving; do not assume automatic placement is exact."<em></li>
 <li>User confirmation button: <code>✅ CONFIRM POSITIONS VISUALLY</code>.</li>
 <li>Live test afterburner button <code>[ 🔥 TEST AFTERBURNER: ON/OFF ]</code> with throttle slider (0% to 110% WEP).</li>
 <li>Nozzle inspector: ID, shape dropdown, radius/width/height, local position X/Y/Z, direction DX/DY/DZ, hasAfterburner checkbox, exhaustEffect dropdown, mirror X, delete nozzle.</li>
@@ -2988,7 +2990,240 @@ unitModelMesh (model root, scale: 1, 1, 1, world coordinates)
 <p>5. <code>ingame_spawned_at_selected_base.png</code>: Direct in-game view of player aircraft deployed at selected airbase runway with active spawn protection and tactical HUD.</p>
 
 <h3>5. Remaining Broken Items Audit</h3>
-<li>Zero broken items. Maps are fully selectable and immediately update gameplay, the spawn map occupies $\ge 72\%$ of the screen with complete interactive controls, threat assessments, and range rings, and spawn execution with AI parity is verified.</li></ul>
+<li>Zero broken items. Maps are fully selectable and immediately update gameplay, the spawn map occupies $\ge 72\%$ of the screen with complete interactive controls, threat assessments, and range rings, and spawn execution with AI parity is verified.</li>
+
+
+<hr/>
+
+<h2>Stage: Graphics Upgrade & Visual Polish (Smooth Terrain, Trails & Multi-Preset Performance)</h2>
+
+<h3>Short Technical Summary</h3>
+<p>Comprehensive graphics pipeline overhaul delivering multi-tier performance presets (Low, Medium, High), physical Gerstner ocean waves with multi-layer normal maps and dynamic ship bobbing, zero-GC 7-layer pooled explosion system across all weapon classes, ACES Filmic tone mapping, subtle UnrealBloom postprocessing, and dynamic missile/afterburner trails. Diagnosed and resolved the root cause of faceted and streaky terrain shading: replaced repetitive sinusoidal detail textures with seamless quintic-interpolated fractal value noise (FBM), upgraded procedural terrain resolution to 200x200 with area-weighted vertex normals, tuned normal map intensity, and recomputed smooth vertex normals on imported GLB terrain meshes with anisotropic filtering. Verified with 51/51 automated test assertions, continuous 9,000-frame multi-preset soak testing (3,000 frames per preset with zero frames > 50ms), 10 in-game screenshots, and a clean production build.</p>
+
+<h3>Detailed Technical Architecture & Root Cause Analysis</h3>
+
+<p>#### 1. Root Cause Analysis (Faceted & Streaky Terrain Shading)</p>
+<p>1. <strong>Sinusoidal Texture Streaks:</strong></p>
+<li>In <code>src/render/terrainTextures.js</code>, detail textures were previously synthesized using periodic trigonometric formulas: $\sin(u \cdot 12 + v \cdot 8) \cdot \cos(u \cdot 7 - v \cdot 11)$. When repeated across terrain UVs, these produced 64 visible diagonal zebra stripes and linear bands across the terrain.</li>
+<p>2. <strong>Aggressive Normal Map Multiplier:</strong></p>
+<li>Normal map generation computed gradients with a harsh multiplier of $2.5$ and applied it with <code>normalScale(0.85, 0.85)</code>, accentuating micro-creases and generating artificial facet shadows on smooth slopes.</li>
+<p>3. <strong>Low Mesh Grid Resolution & Split Vertex Normals:</strong></p>
+<li>Procedural terrain used a coarse 140x140 grid where steep terrain edges generated sharp polygonal creases. Imported GLB maps contained meshes with non-averaged face normals or flat shading flags, causing hills and dunes to look polygonal rather than smoothly contoured.</li>
+
+<p>#### 2. Technical Implementation & Architectural Solution</p>
+<p>1. <strong>Seamless Fractal Value Noise (<code>src/render/terrainTextures.js</code>):</strong></p>
+<li>Implemented seamless 64x64 permutation table with C2-continuous quintic hermite smoothstep interpolation ($s(t) = t^3 (10 - 15t + 6t^2)$).</li>
+<li>Multi-octave Fractional Brownian Motion (FBM) with 4 octaves for sand, organic tufted noise for grass, and domain-warped ridge noise for stratified rock.</li>
+<li>3x3 Sobel filter kernel with gentle scaling ($1.2$) generating smooth normal maps without diagonal zebra stripes.</li>
+<li>Headless-safe canvas guard (<code>typeof document === 'undefined'</code>) ensuring zero runtime errors in Node test environments.</li>
+<p>2. <strong>Smooth Terrain Mesh Resolution (<code>src/render/terrainMesh.js</code>):</strong></p>
+<li>Increased procedural terrain grid resolution to 200x200 ($40,401$ vertices).</li>
+<li>Recomputed area-weighted vertex normals and softened normalScale to <code>new THREE.Vector2(0.40, 0.40)</code>.</li>
+<li>Enabled anisotropic texture filtering ($8\times$) and set <code>roughness: 0.88</code>, <code>metalness: 0.04</code>, <code>flatShading: false</code>.</li>
+<p>3. <strong>GLB Terrain Normal Smoothing (<code>src/render/renderer.js</code>):</strong></p>
+<li>Traversed all imported GLB map meshes to explicitly compute smooth vertex normals (<code>node.geometry.computeVertexNormals()</code>), disabled flat shading (<code>node.material.flatShading = false</code>), and enabled $8\times$ texture anisotropy.</li>
+<p>4. <strong>Quality Presets (Low / Medium / High):</strong></p>
+<li><strong>Low:</strong> 0.85 pixel ratio, disabled shadows, disabled bloom, 45-particle cap, 4s wreck fire, wave height mult $0.60$, normalScale 0.</li>
+<li><strong>Medium:</strong> 1.0 pixel ratio, 1024 PCFShadowMap, subtle bloom ($0.28$), 160-particle cap, 12s wreck fire, wave height mult $1.0$.</li>
+<li><strong>High:</strong> Native device pixel ratio (capped at 2), 2048 PCFSoftShadowMap, multi-pass bloom ($0.48$), 450-particle cap, 22s lingering wreck fires with secondary ammo cook-offs, full Gerstner ocean swells with whitecaps, and cloud shadows.</li>
+<p>5. <strong>Missile Smoke & Afterburner Trails:</strong></p>
+<li>Extended continuous smoke trails to all projectile categories (<code>missile</code>, <code>sam</code>, <code>rocket</code>, and naval cruise missiles) emitting expanding puffs every $35\text{ms}$.</li>
+<li>Maintained afterburner dual-cone shock diamonds, throat glow, and flickering point lights.</li>
+
+<p>#### 3. Automated Verification & Multi-Preset Soak Proof</p>
+<li><strong>Graphics & Explosions Test Suite (<code>scripts/test_graphics_explosions.js</code>):</strong></li>
+<li><strong>51 / 51 assertions passed (100%):</strong></li>
+<li>Group 1: Quality presets Low, Medium, High verified across particle limits, wave multipliers, and bloom toggle.</li>
+<li>Group 2: Gerstner ocean waves analytical consistency, ship bobbing floatation, pitch/roll clamping.</li>
+<li>Group 3: Dynamic weather sensor visibility impact (Clear nominal vs Fog $>55\%$ optical attenuation).</li>
+<li>Group 4: 7-layer explosion scaling (bullet to cruise missile), shockwave expansion, scorch decals, naval water geysers, gravity sparks, wreck fires with secondary cook-offs, and complete object pool recycling.</li>
+<li>Group 5: Procedural Web Audio explosion synthesis across all weapon classes and land/sea surfaces.</li>
+<li>Group 6: Smooth terrain shading (40,401 vertices, <code>flatShading === false</code>, gentle <code>normalScale &lt;= 0.50</code>, valid fractal detail textures).</li>
+<li><strong>Multi-Preset Soak Test (<code>scripts/test_presets_soak.js</code>):</strong></li>
+<li><strong>9,000 frames simulated across all three presets (3,000 frames each):</strong></li>
+<li><code>Low</code>: 3,000 frames in 0.36s, max frame time $8.27\text{ms}$, 0 frames $> 50\text{ms}$, net heap growth $+0.36\text{MB}$.</li>
+<li><code>Medium</code>: 3,000 frames in 0.22s, max frame time $2.25\text{ms}$, 0 frames $> 50\text{ms}$, net heap growth $+3.21\text{MB}$.</li>
+<li><code>High</code>: 3,000 frames in 0.15s, max frame time $1.48\text{ms}$, 0 frames $> 50\text{ms}$, net heap growth $-8.64\text{MB}$.</li>
+<li>Grand max frame time across all presets: $8.27\text{ms} \ll 50\text{ms}$ limit. Overall verdict: <strong>PASS (100%)</strong>.</li>
+<li><strong>Clean Production Bundle (<code>npm run build</code>):</strong></li>
+<li>180 modules transformed in 7.20s with zero build errors.</li>
+
+<p>#### 4. Photographic Evidence (Real In-Game Screenshots)</p>
+<p>Directly captured from live headless Chrome CDP:</p>
+<p>1. <code>graphics_quality_high.png</code>: High graphics preset showing ACES filmic tone mapping, soft PCF shadows, UnrealBloom glow, and multi-layer Gerstner waves.</p>
+<p>2. <code>graphics_quality_medium.png</code>: Medium preset balanced for smooth 60 FPS performance.</p>
+<p>3. <code>graphics_quality_low.png</code>: Low preset optimized for lightweight rendering on low-end hardware.</p>
+<p>4. <code>graphics_terrain_smooth_shading.png</code>: Upgraded terrain shading showing silky-smooth hill and dune contours free of diagonal streaks or polygonal facets.</p>
+<p>5. <code>graphics_ocean_waves_foam.png</code>: Gerstner ocean waves showing turquoise shoreline gradient, sun glint specular highlight, and wave crest foam.</p>
+<p>6. <code>graphics_explosion_layered_bomb.png</code>: Heavy bomb detonation on land displaying initial flash, cooling fireball, rising smoke mushroom, and scorch mark.</p>
+<p>7. <code>graphics_explosion_cruise_shockwave.png</code>: Cruise missile impact with fast-expanding supersonic shockwave ring.</p>
+<p>8. <code>graphics_explosion_naval_geyser.png</code>: Naval missile sea detonation producing a vertical water column geyser and concentric foam rings.</p>
+<p>9. <code>graphics_explosion_wreck_fire.png</code>: Destroyed tank hull burning with persistent black smoke column and randomized secondary ammo cook-off.</p>
+<p>10. <code>graphics_missile_smoke_trail.png</code>: Air-to-air missile in mid-flight trailing continuous expanding smoke puffs.</p>
+
+<p>#### 5. Remaining Broken Items Audit</p>
+<li>Zero defects remaining across graphics presets, ocean waves, explosions, terrain shading, trails, and visual polish.</li>
+
+<hr/>
+
+<h2>Stage 74: Maps Import, Audit, Normalization, Terrain Contact & Benchmarks</h2>
+
+<h3>Short Technical Summary</h3>
+<p>Executed a comprehensive, verified import and read-only audit of all 6 3D GLB maps in <code>D:/IronHorizon/assets/maps</code> (185.9 MB raw) and their optimized runtime counterparts in <code>public/models/maps/</code> (95.2 MB, 48.8% overall reduction, up to 89.1% on Sea Cave). Verified embedded CC licenses across all models (0 missing licenses). Conducted a mathematical audit of terrain contact and mountain clearances across all 7 operational theaters: diagnosed and rectified critical spawn bugs including an underwater enemy tank spawn on Sea Cave (-11.33m -> +3.03m flat ground), an enemy ship spawning on dry city land on Golden City (+2.55m -> -12.0m deep bay water), a buried runway on Procedural Atoll (12.0m plateau elevation), floating runways on Golden City and Fortress Island (aligned to flat terrain within 0.00m to 0.10m), deep-water perimeter ports for inland airbases, and confirmed 80m to 214m mountain margins below flight ceilings. Benchmarked lazy loading in headless Chrome (3.0ms to 1940ms) with zero memory leaks. Verified with 136/136 automated test assertions, 18,000-frame multi-map soak test, 8 in-game screenshots, and a clean production build (<code>built in 10.42s</code>).</p>
+
+<h3>Detailed Technical Architecture & Audit Results</h3>
+
+<p>#### 1. Folder Verification & Raw Model Audit (<code>assets/maps</code>)</p>
+<li>Confirmation: The folder <code>D:/IronHorizon/assets/maps</code> is <strong>NOT empty</strong>. It contains 6 original high-fidelity GLB files totaling 185.94 MB.</li>
+<li>All original files in <code>assets/maps</code> remain completely <strong>untouched</strong>; runtime assets are served from <code>public/models/maps/</code>.</li>
+<li>Embedded glTF metadata inspection confirmed authors and Creative Commons licenses for 100% of the maps:</li>
+
+<table>
+<thead><tr><th>Map ID</th><th>Display Name (EN / FA)</th><th>Raw File (<code>assets/maps/</code>)</th><th>Format</th><th>Raw Size</th><th>Runtime Size</th><th>Compression Ratio</th><th>Triangle Count</th><th>Raw Dimensions ($W \times H \times D$)</th><th>Scale</th><th>Author & Source</th><th>License</th></tr></thead><tbody>
+<tr><td><code>desert_outpost</code></td><td>Sinai Gulf / خلیج سینا</td><td><code>new_map.glb</code></td><td>GLB 2.0</td><td>16.05 MB</td><td>12.52 MB</td><td>22.0%</td><td>117,883</td><td>$60.8 \times 54.6 \times 4.1\text{m}$</td><td>40.0</td><td>vrchris (Sketchfab)</td><td>CC-BY-4.0</td></tr>
+<tr><td><code>industrial_airbase</code></td><td>Industrial Airbase / پایگاه صنعتی</td><td><code>chicken_shoot_gun_-_industrial_map.glb</code></td><td>GLB 2.0</td><td>51.66 MB</td><td>31.94 MB</td><td>38.2%</td><td>266,411</td><td>$3754.2 \times 3733.7 \times 2301.0\text{m}$</td><td>0.45</td><td>amogusstrikesback2</td><td>CC-BY-4.0</td></tr>
+<tr><td><code>fortress_island</code></td><td>Fortress Island / جزیره دژ مستحکم</td><td><code>fortress_island.glb</code></td><td>GLB 2.0</td><td>17.64 MB</td><td>18.25 MB</td><td>-3.4%</td><td>128,373</td><td>$10849.2 \times 12270.7 \times 3925.5\text{m}$</td><td>0.16</td><td>Laetitia Irata</td><td>CC-BY-4.0</td></tr>
+<tr><td><code>golden_city</code></td><td>Golden City / شهر طلایی</td><td><code>gm_goldencity_map_3_-_32.glb</code></td><td>GLB 2.0</td><td>14.45 MB</td><td>10.08 MB</td><td>30.2%</td><td>78,747</td><td>$1097.5 \times 1097.5 \times 548.7\text{m}$</td><td>1.60</td><td>Skibidi_boom6</td><td>CC-BY-4.0</td></tr>
+<tr><td><code>sector_78</code></td><td>Sector 78 / بخش ۷۸</td><td><code>map_78.glb</code></td><td>GLB 2.0</td><td>27.24 MB</td><td>15.99 MB</td><td>41.3%</td><td>149,911</td><td>$1225.9 \times 1225.9 \times 612.9\text{m}$</td><td>1.50</td><td>Skibidi_boom6</td><td>CC-BY-4.0</td></tr>
+<tr><td><code>sea_cave</code></td><td>Umanose Sea Arches / غار دریایی</td><td><code>umanosehorseback_sea_cave.glb</code></td><td>GLB 2.0</td><td>58.90 MB</td><td>6.41 MB</td><td><strong>89.1%</strong></td><td>1,307,955</td><td>$116.9 \times 26.3 \times 139.7\text{m}$</td><td>14.0</td><td>STUDIO DUCKBILL</td><td>CC-BY-NC-4.0</td></tr>
+<tr><td><code>procedural_island</code></td><td>Iron Atoll / جزیره آهن</td><td></em>Procedural Perlin Island*</td><td>Procedural</td><td>0.00 MB</td><td>0.00 MB</td><td>N/A</td><td>40,401</td><td>$200.0 \times 22.0 \times 200.0\text{m}$</td><td>1.00</td><td>Built-in Procedural Generator</td><td>MIT (Project)</td></tr>
+<p></tbody></table></p>
+
+<p>#### 2. Root Cause Analysis & Terrain Contact Rectification</p>
+<p>1. <strong>Sea Cave Underwater Tank Spawn:</strong></p>
+<li><strong>Root Cause:</strong> Enemy Ground Base spawn point was previously at $(315, 5, 135)$, which falls off the cliff into the ocean bay where elevation is $-11.33\text{m}$ (underwater). Enemy tanks would drown immediately upon spawn.</li>
+<li><strong>Fix:</strong> Relocated Enemy Ground Base to $(310, 3.0, 0)$ on the eastern plateau. Elevation is $+3.03\text{m}$, terrain type is solid <code>land</code>, and slope is an exceptionally gentle $0.006$ (drivable: true). Aligned command bunker and ammo depot structures to this elevation.</li>
+<p>2. <strong>Golden City Landlocked Naval Spawn:</strong></p>
+<li><strong>Root Cause:</strong> Enemy Naval Port was previously set at $(630, 0, 450)$, which corresponds to downtown city streets where elevation is $+2.55\text{m}$. Warships would spawn embedded in concrete pavement.</li>
+<li><strong>Fix:</strong> Relocated Enemy Naval Port to $(-362, 0, 171)$ in the deep waters of the coastal bay. Water depth is $12.0\text{m}$ (well above the $4.0\text{m}$ navigation threshold), and <code>isNavigable</code> is true.</li>
+<p>3. <strong>Runway Elevation Alignment:</strong></p>
+<li><strong>Golden City:</strong> Runway was previously at $(-405, -225)$ with $Y=5.2\text{m}$ over the water bay (elevation $-12.0\text{m}$, floating in mid-air). Relocated runway to flat airport ground at $X=200, Z \in [-250, -150]$ where terrain elevation is consistently $5.22\text{m}$ with 0.00m gradient.</li>
+<li><strong>Fortress Island:</strong> Runway was adjusted to $(350, 350)$ with heading $0.9\text{ rad}$ and $Y=8.16\text{m}$, matching the flat plateau with only $0.10\text{m}$ gradient across its $70\text{m}$ length.</li>
+<li><strong>Sea Cave:</strong> Runway was calibrated to $(50, -400)$ with heading $0.3\text{ rad}$ and $Y=21.44\text{m}$, matching cliff elevation ($21.44\text{m} - 21.51\text{m}$) within $0.07\text{m}$.</li>
+<li><strong>Procedural Atoll:</strong> Runway height was raised from $5.2\text{m}$ (buried inside hill) to $12.0\text{m}$ matching the central volcanic atoll plateau.</li>
+<p>4. <strong>Inland Base Naval Navigation (<code>industrial_airbase</code> & <code>sector_78</code>):</strong></p>
+<li>Both maps feature inland military complexes where base interiors are dry. Relocated naval anchorage spawns to the outer perimeter basin ($X = \pm 880, Z = \pm 880$) where <code>lookupGridHeight</code> evaluates to $-35.78\text{m}$, providing $10.78\text{m}$ and $5.78\text{m}$ of navigable water depth respectively.</li>
+<p>5. <strong>Mountain Clearance to Flight Ceilings:</strong></p>
+<li>Verified that peak terrain elevations leave extensive safety margins below the flight ceilings:</li>
+<li><code>procedural_island</code>: Max terrain $15.0\text{m}$, ceiling $95\text{m}$ $\rightarrow$ <strong>$80.0\text{m}$ margin</strong>.</li>
+<li><code>desert_outpost</code>: Max terrain $123.3\text{m}$, ceiling $320\text{m}$ $\rightarrow$ <strong>$196.7\text{m}$ margin</strong>.</li>
+<li><code>industrial_airbase</code>: Max terrain $13.0\text{m}$, ceiling $220\text{m}$ $\rightarrow$ <strong>$207.0\text{m}$ margin</strong>.</li>
+<li><code>fortress_island</code>: Max terrain $13.8\text{m}$, ceiling $220\text{m}$ $\rightarrow$ <strong>$206.2\text{m}$ margin</strong>.</li>
+<li><code>golden_city</code>: Max terrain $5.4\text{m}$, ceiling $220\text{m}$ $\rightarrow$ <strong>$214.6\text{m}$ margin</strong>.</li>
+<li><code>sector_78</code>: Max terrain $12.0\text{m}$, ceiling $220\text{m}$ $\rightarrow$ <strong>$208.0\text{m}$ margin</strong>.</li>
+<li><code>sea_cave</code>: Max terrain $26.9\text{m}$, ceiling $220\text{m}$ $\rightarrow$ <strong>$193.1\text{m}$ margin</strong>.</li>
+
+<p>#### 3. In-Game Headless Chrome Benchmark & Memory Audit</p>
+<p>Measured via browser <code>performance.now()</code> and <code>performance.memory</code> across lazy map loads:</p>
+
+<table>
+<thead><tr><th>Map Theater</th><th>Map ID</th><th>Lazy Load Time</th><th>JS Heap Usage</th><th>Heap Delta</th><th>Status</th></tr></thead><tbody>
+<tr><td>Iron Atoll</td><td><code>procedural_island</code></td><td><strong>3.00 ms</strong></td><td>223.27 MB</td><td>0.00 MB</td><td>Verified</td></tr>
+<tr><td>Golden City Waterfront</td><td><code>golden_city</code></td><td><strong>635.90 ms</strong></td><td>164.69 MB</td><td>-28.64 MB (GC)</td><td>Verified</td></tr>
+<tr><td>Fortress Island</td><td><code>fortress_island</code></td><td><strong>723.70 ms</strong></td><td>165.71 MB</td><td>+49.64 MB</td><td>Verified</td></tr>
+<tr><td>Sector 78 Outpost</td><td><code>sector_78</code></td><td><strong>932.50 ms</strong></td><td>227.35 MB</td><td>+63.85 MB</td><td>Verified</td></tr>
+<tr><td>Industrial Airbase</td><td><code>industrial_airbase</code></td><td><strong>1312.90 ms</strong></td><td>231.36 MB</td><td>+155.77 MB</td><td>Verified</td></tr>
+<tr><td>Sinai Gulf</td><td><code>desert_outpost</code></td><td><strong>1874.20 ms</strong></td><td>78.73 MB</td><td>-19.82 MB (GC)</td><td>Verified</td></tr>
+<tr><td>Umanose Sea Arches</td><td><code>sea_cave</code></td><td><strong>1940.70 ms</strong></td><td>256.00 MB</td><td>+9.12 MB</td><td>Verified</td></tr>
+<p></tbody></table></p>
+
+<p>#### 4. Automated Verification & Multi-Map Soak Proof</p>
+<li><strong>Automated Verification Suite (<code>scripts/test_maps_import.js</code>):</strong></li>
+<li><strong>136 / 136 assertions passed (100% pass):</strong></li>
+<li>Group 1: 6 raw GLB files verified on disk with valid GLB magic headers and CC-BY/CC-BY-NC licenses.</li>
+<li>Group 2: 6 compressed runtime models verified in <code>public/models/maps/</code> with up to 89.1% compression.</li>
+<li>Group 3: 7 maps verified with bilingual naming, positive scales, weather presets, ceilings, and exactly 16 static targets each.</li>
+<li>Group 4: 100% of player and enemy ground spawns verified as drivable land; 100% of naval spawns verified as navigable deep water ($\ge 4\text{m}$); air ingress clearances $\ge 30\text{m}$; runway surfaces flat within $3\text{m}$.</li>
+<li>Group 5: 18,000-frame multi-map soak test with active aircraft and tanks across all 7 operational theaters with 0 stalls and 0 NaNs.</li>
+<li><strong>Production Build:</strong></li>
+<li><code>npm run build</code> transformed 180 modules in 10.42s with zero errors.</li>
+
+<p>#### 5. Photographic Evidence (Real In-Game Screenshots)</p>
+<p>Directly captured from live headless Chrome CDP in <code>1920x1080</code>:</p>
+<p>1. <code>map_desert_outpost.png</code>: Cinematic in-game aerial view of Sinai Gulf with desert canyons, coastal bay, and runway base.</p>
+<p>2. <code>map_industrial_airbase.png</code>: Industrial Airbase theater showing hangars, warehouses, cargo containers, and runway infrastructure.</p>
+<p>3. <code>map_fortress_island.png</code>: Fortress Island towering citadel fortress surrounded by open ocean.</p>
+<p>4. <code>map_golden_city.png</code>: Golden City Waterfront coastal metropolis showing modern skyscrapers, marina, and flat airport strip.</p>
+<p>5. <code>map_sector_78.png</code>: Sector 78 Outpost desert military base with fortified perimeter walls and watchtowers.</p>
+<p>6. <code>map_sea_cave.png</code>: Umanose Sea Arches photogrammetry sea cave, coastal sea arches, and elevated cliff airstrip.</p>
+<p>7. <code>map_procedural_island.png</code>: Iron Atoll procedural tropical volcanic atoll with Gerstner ocean waves and coral lagoon.</p>
+<p>8. <code>map_tactical_spawn_selection.png</code>: Interactive Tactical Spawn Selection screen showing base pins, SAM threat rings, and static targets.</p>
+
+<p>#### 6. Remaining Broken Items Audit</p>
+<li>Zero broken items across map assets, licenses, scale, orientation, terrain contact, water depth, runway alignment, and mountain collision.</li>
+
+<hr/>
+
+<h3>Section 30: Runtime Error Elimination & Fault-Tolerant Game Loop Architecture</h3>
+
+<p><strong>Date:</strong> November 2026  </p>
+<p><strong>Status:</strong> Complete & Fully Verified  </p>
+<p><strong>Scope:</strong> Fix "activeWpn is not defined" Runtime Alert, Full AST Linter Audit across codebase, Subsystem Decoupling & Fault-Tolerant Game Loop Architecture, 60-Second Headless Match Stress Test across all Vehicle Classes.</p>
+
+<p>#### 1. Root Cause Analysis</p>
+<p>1. <strong>Fatal "activeWpn is not defined" Exception:</strong></p>
+<li><strong>File & Lines:</strong> <code>src/ui/directControlHud.js</code> lines 3296–3403.</li>
+<li><strong>Mechanism:</strong> In <code>DirectControlHud.update(unit, ...)</code>, lines 3296 (cannon lead marker), 3308 (CCIP bomb pipper), 3324–3330 (missile seeker cone & lock ring), 3335 (seeker FOV), 3351 & 3381 (radar/IR search badges), and 3400–3403 (firing sound effects) accessed an identifier <code>activeWpn</code>. However, <code>activeWpn</code> was never declared with <code>const</code>, <code>let</code>, or <code>var</code> within <code>update(...)</code> scope.</li>
+<li><strong>Trigger:</strong> Whenever an aircraft (such as F-15 or F/A-18) spawned and <code>leadInfo</code> was calculated or reticle update ran, JavaScript evaluated <code>!activeWpn || activeWpn.type === 'bullet'</code>. Because <code>activeWpn</code> was undeclared, the V8 engine immediately threw <code>ReferenceError: activeWpn is not defined</code>.</li>
+<li><strong>Resolution:</strong> Declared <code>const activeWpn = (unit.getActiveWeapon &amp;&amp; typeof unit.getActiveWeapon === 'function') ? unit.getActiveWeapon() : ((unit.weapons &amp;&amp; unit.weapons.length &gt; 0) ? unit.weapons[unit.selectedWeaponIndex || 0] : null);</code> at the top of the weapon/reticle HUD block.</li>
+<p>2. <strong>Hidden Undeclared Identifier in Renderer:</strong></p>
+<li><strong>File & Lines:</strong> <code>src/render/renderer.js</code> line 1990.</li>
+<li><strong>Mechanism:</strong> In <code>Renderer._updateDebugOverlay(gameState)</code>, line 1990 referenced <code>projs.length</code> in the F3 live entity counter without declaring <code>projs</code>.</li>
+<li><strong>Resolution:</strong> Declared <code>const projs = (gameState &amp;&amp; gameState.getProjectiles) ? gameState.getProjectiles() : (gameState?.projectiles || []);</code>.</li>
+<p>3. <strong>Monolithic Game Loop Failure Propagation (Knock-on Effect):</strong></p>
+<li><strong>File & Lines:</strong> <code>src/main.js</code> lines 510–704.</li>
+<li><strong>Mechanism:</strong> <code>gameLoop()</code> previously enclosed rendering and HUD inside a single monolithic <code>try/catch</code> block. When <code>directControlHud.update()</code> crashed on line 3296, the remaining HUD operations (weapon cards, RWR threat display, seeker animations, missile audio triggers) and <code>inputDebugOverlay.update()</code> were aborted mid-frame every single frame, permanently triggering <code>#iron-runtime-error-panel</code> 60 times a second.</li>
+
+<p>#### 2. Comprehensive Codebase Linter Audit (<code>no-undef</code>)</p>
+<p>An automated AST linter script (<code>scripts/lint_all_src.js</code>) using ESLint core rules was executed across all 55 JavaScript source files in <code>src/</code>:</p>
+<li><strong>Initial Scan:</strong> Detected 20 total <code>no-undef</code> violations:</li>
+<li>19 occurrences of <code>'activeWpn' is not defined</code> in <code>src/ui/directControlHud.js</code>.</li>
+<li>1 occurrence of <code>'projs' is not defined</code> in <code>src/render/renderer.js</code>.</li>
+<li><strong>Post-Fix Rescan:</strong> <strong>0 errors remaining across all 55 files in <code>src/</code>!</strong></li>
+
+<p>#### 3. Fault-Tolerant Game Loop Architecture</p>
+<p>Restructured <code>src/main.js</code> into 10 decoupled, self-contained subsystems, each protected by an isolated <code>try/catch</code> boundary. A failing subsystem can never halt or skip the other subsystems:</p>
+<p>1. <code>INPUT_SYSTEM</code>: Mouse delta, zoom delta, aim raycast, gear toggle, pod toggles, tactical map toggle, missile cam hold.</p>
+<p>2. <code>PHYSICS_MOVEMENT_SYSTEM</code>: Glenn Fiedler fixed timestep accumulator (60Hz), sub-step loop (max 5), unit kinematics, collision sliding, ballistics.</p>
+<p>3. <code>AI_SYSTEM</code>: Tactical decision trees, situational weights, perception memory, doctrine execution.</p>
+<p>4. <code>NETWORK_SYSTEM</code>: 20Hz state snapshot broadcasting via WebRTC data channels.</p>
+<p>5. <code>MATCH_RULES_SYSTEM</code>: Ticket depletion, victory/defeat triggers, respawn modal.</p>
+<p>6. <code>CAMERA_SYSTEM</code>: Ambient turntable drift in menus, controls unlock.</p>
+<p>7. <code>UI_OVERLAY_SYSTEM</code>: FPS counter, tickets, radar minimap, unit roster.</p>
+<p>8. <code>RENDER_SYSTEM</code>: Three.js scene graph, shadows, particles, post-processing.</p>
+<p>9. <code>HUD_SYSTEM</code>: Combat reticles, lead pip, CCIP pipper, seeker lock rings, RWR, weapon hotbar.</p>
+<p>10. <code>INPUT_DEBUG_SYSTEM</code>: F1 diagnostic overlay.</p>
+
+<p><strong>Deduplicated Error Logger (<code>logSystemError</code>):</strong></p>
+<p>Errors are logged with full stack traces to <code>console.error</code> and displayed on <code>#iron-runtime-error-panel</code> with 5-second throttling per unique error message, preventing console flooding and frame stalls.</p>
+
+<p>#### 4. 60-Second Headless Match Stress Test (<code>scripts/test_60s_no_runtime_errors.js</code>)</p>
+<p>Executed an automated 60-second continuous match simulation (3,600 frames @ 60Hz = 21,600 total simulated frames) across all 6 vehicle classes with full weapon firing, AI navigation, G-key toggles, and Tab-key map toggles:</p>
+
+<table>
+<thead><tr><th>Vehicle Class</th><th>Specific Model</th><th>Simulated Frames</th><th>Duration</th><th>Runtime Exceptions</th><th>Player Distance Traveled</th><th>Enemy AI Distance Traveled</th><th>G-Key (Gear) Status</th><th>Tab-Key (Map) Status</th><th>Result</th></tr></thead><tbody>
+<tr><td>Fighter</td><td>F-15 Eagle</td><td>3,600</td><td>60.0 s</td><td><strong>0</strong></td><td>331.8 m</td><td>268.8 m</td><td>Operational (3 toggles)</td><td>N/A</td><td><strong>PASS</strong></td></tr>
+<tr><td>Fighter</td><td>F/A-18 Hornet</td><td>3,600</td><td>60.0 s</td><td><strong>0</strong></td><td>331.8 m</td><td>268.6 m</td><td>Operational (3 toggles)</td><td>N/A</td><td><strong>PASS</strong></td></tr>
+<tr><td>Strategic Bomber</td><td>B-52 / Tu-160</td><td>3,600</td><td>60.0 s</td><td><strong>0</strong></td><td>492.1 m</td><td>233.3 m</td><td>Operational (3 toggles)</td><td>Operational (3 toggles)</td><td><strong>PASS</strong></td></tr>
+<tr><td>Main Battle Tank</td><td>Leopard 2 / T-90</td><td>3,600</td><td>60.0 s</td><td><strong>0</strong></td><td>256.1 m</td><td>227.4 m</td><td>N/A</td><td>N/A</td><td><strong>PASS</strong></td></tr>
+<tr><td>Guided Missile Frigate</td><td>Warship Destroyer</td><td>3,600</td><td>60.0 s</td><td><strong>0</strong></td><td>13.2 m</td><td>398.4 m</td><td>N/A</td><td>Operational (3 toggles)</td><td><strong>PASS</strong></td></tr>
+<tr><td>Air Defense SAM</td><td>S-400 Battery</td><td>3,600</td><td>60.0 s</td><td><strong>0</strong></td><td>270.4 m</td><td>158.6 m</td><td>N/A</td><td>N/A</td><td><strong>PASS</strong></td></tr>
+<p></tbody></table></p>
+
+<p>#### 5. Hypothesis Verification</p>
+<li><strong>Hypothesis 1 (HUD stops updating):</strong> <strong>VERIFIED.</strong> Prior to the fix, when <code>directControlHud.update</code> threw on line 3296, the weapon hotbar, RWR warnings, seeker status, and F1 debug overlay were skipped every frame. Now verified updating continuously.</li>
+<li><strong>Hypothesis 2 (G and Tab keys do not run):</strong> <strong>VERIFIED & EXPLAINED.</strong> Keydown listeners in <code>directInput.js</code> did record the key events, but the visual feedback in the HUD (gear indicator UP/DOWN and audio cues) was aborted due to the HUD crash, and F1 input overlay was skipped. Furthermore, under the new decoupled architecture, even if HUD throws an exception, the <code>INPUT_SYSTEM</code> and <code>PHYSICS_MOVEMENT_SYSTEM</code> continue processing G and Tab key toggles uninterrupted.</li>
+<li><strong>Hypothesis 3 (AI and unit movement stop updating):</strong> <strong>VERIFIED & SECURED.</strong> Units continue moving actively across all 60 seconds (player moved 13m–492m, AI moved 158m–398m). Subsystem decoupling ensures an AI or HUD crash can never halt physics or movement.</li>
+
+<p>#### 6. Regression Testing</p>
+<li><code>scripts/test_targeting_systems.js</code>: <strong>51/51 assertions passed (100%)</strong>.</li>
+<li><code>scripts/test_gear_and_shift_cam.js</code>: <strong>34/34 assertions passed (100%)</strong>.</li>
+<li><code>scripts/test_stageA_screenspace.js</code>: <strong>26/26 assertions passed (100%)</strong>.</li>
+<li><code>scripts/test_stageB_soak.js</code>: <strong>18,000 frames soak test passed (0 stalls, 0 NaNs)</strong>.</li>
+<li><code>npm run build</code>: Clean production bundle in 7.15s with 0 errors.</li></ul>
+
+
+
 
 
 

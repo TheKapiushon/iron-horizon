@@ -462,9 +462,24 @@ const MAX_ACCUMULATION = 0.2; // Prevent spiral of death on long freezes
 let accumulator = 0;
 let lastTime = performance.now();
 let errorPanelTimer = null;
+const loggedSystemErrors = new Map();
+
+function logSystemError(systemName, err) {
+  const errMessage = err?.message || String(err);
+  const errStack = err?.stack || '';
+  const dedupeKey = `${systemName}:${errMessage}`;
+  const now = performance.now();
+  const lastTime = loggedSystemErrors.get(dedupeKey) || 0;
+
+  // Log once every 5 seconds per unique error to avoid console flooding while remaining fully visible
+  if (now - lastTime > 5000) {
+    loggedSystemErrors.set(dedupeKey, now);
+    console.error(`[IronHorizon Exception][${systemName}] ${errMessage}`, errStack ? `\nStack:\n${errStack}` : '');
+    showRuntimeError(`[${systemName}] ${errMessage}`);
+  }
+}
 
 function showRuntimeError(msg) {
-  console.error('[Iron Horizon Loop Exception]', msg);
   let panel = document.getElementById('iron-runtime-error-panel');
   if (!panel) {
     panel = document.createElement('div');
@@ -507,6 +522,7 @@ function gameLoop(currentTime) {
 
   const selectedUnit = gameState.getSelectedUnit();
 
+  // 1. INPUT & DIRECT CONTROL SYSTEM
   try {
     if (!isSimulationPaused) {
       freezeBlackBox.setPhase('INPUT_PROCESS');
@@ -569,109 +585,137 @@ function gameLoop(currentTime) {
       } else {
         renderer.sightModeActive = false;
       }
+    }
+  } catch (inputErr) {
+    logSystemError('INPUT_SYSTEM', inputErr);
+  }
 
-      // Host or Offline Mode: Run Authoritative Simulation Loop
-      if (networkManager.mode === 'host' || networkManager.mode === 'offline') {
-        accumulator += frameTime;
-
-        freezeBlackBox.setPhase('SIM_STEP');
-        // 1. Core Logic Update with Fixed Timestep (Glenn Fiedler pattern)
-        // Hard-cap sub-steps to 5 per frame to eliminate death spirals / runaway iterations
-        let subSteps = 0;
-        while (accumulator >= FIXED_TIMESTEP && subSteps < 5) {
-          gameState.update(FIXED_TIMESTEP);
-          enemyAI.update(FIXED_TIMESTEP, gameState);
-          accumulator -= FIXED_TIMESTEP;
-          subSteps++;
-        }
-        if (accumulator > FIXED_TIMESTEP * 2) {
-          accumulator = 0; // Prune excessive accumulation
-        }
-
-        freezeBlackBox.setPhase('NETWORK_SNAPSHOT');
-        // 2. Broadcast authoritative snapshot at 20Hz (every 50ms)
-        if (networkManager.mode === 'host' && networkManager.isMatchRunning) {
-          if (currentTime - lastSnapshotSendTime >= 50) {
-            lastSnapshotSendTime = currentTime;
-            networkManager.sendStateSnapshot(gameState.getSnapshot());
-          }
-        }
-
-        // Check Victory / Defeat conditions & Tactical Vehicle Destroyed
-        if (menuManager.currentScreen === 'GAME' && !menuManager.endScreenShown) {
-          // 1. Authoritative ticket exhaustion check
-          if (gameState.matchEnded || gameState.teamTickets.player <= 0 || gameState.teamTickets.enemy <= 0) {
-            const isVictory = gameState.teamTickets.enemy <= 0 || gameState.matchResult === 'VICTORY';
-            menuManager.triggerGameOver(isVictory, {
-              duration: gameState.matchDuration,
-              unitsLost: gameState.playerLostCount,
-              enemiesDestroyed: gameState.enemyLostCount,
-              killsAir: (gameState.stats && gameState.stats.killsAir) || 0,
-              killsGround: (gameState.stats && gameState.stats.killsGround) || 0,
-              killsSea: (gameState.stats && gameState.stats.killsSea) || 0,
-              shotsFired: (gameState.stats && gameState.stats.shotsFired) || 0,
-              shotsHit: (gameState.stats && gameState.stats.shotsHit) || 0,
-              damageDealt: (gameState.stats && gameState.stats.damageDealt) || 0,
-              totalScore: (gameState.stats && gameState.stats.totalScore) || 0
-            });
-          } else {
-            // 2. Check if player's vehicle died while team tickets remain
-            const playerUnit = gameState.getSelectedUnit() || gameState.getUnits().find(u => u.team === 'player' && u.health > 0);
-            if (!playerUnit || playerUnit.health <= 0) {
-              if (gameState.teamTickets.player > 0) {
-                menuManager.showVehicleDestroyed(gameState.teamTickets.player, (selectedVehicleType, spawnPointId, spawnMode) => {
-                  menuManager.hideVehicleDestroyed();
-                  const newUnit = gameState.spawnPlayerVehicle({
-                    vehicleType: selectedVehicleType,
-                    spawnPointId,
-                    spawnMode
-                  });
-                  if (newUnit) {
-                    activatePlayerVehicle(newUnit);
-                    container.classList.add('in-battle');
-                    directInput.requestPointerLock();
-                    soundManager.resumeAudio();
-                    lastTime = performance.now();
-                    accumulator = 0;
-                  }
-                });
-              }
-            } else {
-              menuManager.hideVehicleDestroyed();
-            }
-          }
-        }
-      } else if (networkManager.mode === 'client') {
-        // Client mode: Client does NOT simulate core physics or AI.
+  // 2. SIMULATION: PHYSICS, MOVEMENT & TACTICAL AI
+  if (!isSimulationPaused && (networkManager.mode === 'host' || networkManager.mode === 'offline')) {
+    accumulator += frameTime;
+    let subSteps = 0;
+    while (accumulator >= FIXED_TIMESTEP && subSteps < 5) {
+      // 2a. Physics, movement, weapons & projectiles
+      try {
+        freezeBlackBox.setPhase('SIM_STEP_PHYSICS');
+        gameState.update(FIXED_TIMESTEP);
+      } catch (simPhysErr) {
+        logSystemError('PHYSICS_MOVEMENT_SYSTEM', simPhysErr);
       }
-    } else if (menuManager.currentScreen === 'MENU') {
-      // Ambient camera drift in main menu
+
+      // 2b. Tactical AI decision tree & navigation
+      try {
+        freezeBlackBox.setPhase('SIM_STEP_AI');
+        enemyAI.update(FIXED_TIMESTEP, gameState);
+      } catch (aiErr) {
+        logSystemError('AI_SYSTEM', aiErr);
+      }
+
+      accumulator -= FIXED_TIMESTEP;
+      subSteps++;
+    }
+    if (accumulator > FIXED_TIMESTEP * 2) {
+      accumulator = 0; // Prune excessive accumulation
+    }
+
+    // 2c. Network Snapshot Broadcast (20Hz)
+    try {
+      freezeBlackBox.setPhase('NETWORK_SNAPSHOT');
+      if (networkManager.mode === 'host' && networkManager.isMatchRunning) {
+        if (currentTime - lastSnapshotSendTime >= 50) {
+          lastSnapshotSendTime = currentTime;
+          networkManager.sendStateSnapshot(gameState.getSnapshot());
+        }
+      }
+    } catch (netErr) {
+      logSystemError('NETWORK_SYSTEM', netErr);
+    }
+
+    // 2d. Match Rules & Progression (Victory / Defeat / Tactical Respawn)
+    try {
+      freezeBlackBox.setPhase('MATCH_RULES');
+      if (menuManager.currentScreen === 'GAME' && !menuManager.endScreenShown) {
+        if (gameState.matchEnded || gameState.teamTickets.player <= 0 || gameState.teamTickets.enemy <= 0) {
+          const isVictory = gameState.teamTickets.enemy <= 0 || gameState.matchResult === 'VICTORY';
+          menuManager.triggerGameOver(isVictory, {
+            duration: gameState.matchDuration,
+            unitsLost: gameState.playerLostCount,
+            enemiesDestroyed: gameState.enemyLostCount,
+            killsAir: (gameState.stats && gameState.stats.killsAir) || 0,
+            killsGround: (gameState.stats && gameState.stats.killsGround) || 0,
+            killsSea: (gameState.stats && gameState.stats.killsSea) || 0,
+            shotsFired: (gameState.stats && gameState.stats.shotsFired) || 0,
+            shotsHit: (gameState.stats && gameState.stats.shotsHit) || 0,
+            damageDealt: (gameState.stats && gameState.stats.damageDealt) || 0,
+            totalScore: (gameState.stats && gameState.stats.totalScore) || 0
+          });
+        } else {
+          const playerUnit = gameState.getSelectedUnit() || gameState.getUnits().find(u => u.team === 'player' && u.health > 0);
+          if (!playerUnit || playerUnit.health <= 0) {
+            if (gameState.teamTickets.player > 0) {
+              menuManager.showVehicleDestroyed(gameState.teamTickets.player, (selectedVehicleType, spawnPointId, spawnMode) => {
+                menuManager.hideVehicleDestroyed();
+                const newUnit = gameState.spawnPlayerVehicle({
+                  vehicleType: selectedVehicleType,
+                  spawnPointId,
+                  spawnMode
+                });
+                if (newUnit) {
+                  activatePlayerVehicle(newUnit);
+                  container.classList.add('in-battle');
+                  directInput.requestPointerLock();
+                  soundManager.resumeAudio();
+                  lastTime = performance.now();
+                  accumulator = 0;
+                }
+              });
+            }
+          } else {
+            menuManager.hideVehicleDestroyed();
+          }
+        }
+      }
+    } catch (rulesErr) {
+      logSystemError('MATCH_RULES_SYSTEM', rulesErr);
+    }
+  }
+
+  // 3. CAMERA AMBIENT DRIFT / CONTROLS STATE
+  try {
+    freezeBlackBox.setPhase('CAMERA_STATE');
+    if (menuManager.currentScreen === 'MENU') {
       if (renderer && renderer.controls) {
         renderer.controls.autoRotate = true;
         renderer.controls.autoRotateSpeed = 0.4;
       }
-    }
-
-    if (menuManager.currentScreen === 'GAME') {
+    } else if (menuManager.currentScreen === 'GAME') {
       if (renderer && renderer.controls) {
         renderer.controls.autoRotate = false;
       }
     }
-  } catch (simErr) {
-    showRuntimeError(simErr.message || String(simErr));
+  } catch (camErr) {
+    logSystemError('CAMERA_SYSTEM', camErr);
   }
 
+  // 4. UI OVERLAY UPDATE (FPS counter, Tickets, Minimap, My Units)
   try {
     freezeBlackBox.setPhase('UI_OVERLAY_UPDATE');
-    // UI Update (FPS counter, selected unit HUD, Minimap, My Units)
     uiOverlay.update(gameState, renderer, enemyAI);
+  } catch (uiErr) {
+    logSystemError('UI_OVERLAY_SYSTEM', uiErr);
+  }
 
+  // 5. 3D RENDER STEP (Scene graph, shadows, particles, postprocessing)
+  try {
     freezeBlackBox.setPhase('RENDER_STEP');
-    // Render Step (Visualizes current game state with interpolation)
     renderer.render(gameState);
+  } catch (renderErr) {
+    logSystemError('RENDER_SYSTEM', renderErr);
+  }
 
+  // 6. VEHICLE COMBAT HUD UPDATE (Reticle, CCIP, Seeker, RWR, Weapon cards)
+  try {
     freezeBlackBox.setPhase('DIRECT_HUD_UPDATE');
-    // Update Vehicle Combat HUD with fresh camera projections & unit states
     if (!isSimulationPaused && selectedUnit) {
       const aimInfo = renderer.getAimInfo();
       const gunScreenPos = renderer.getGunScreenPosition(selectedUnit);
@@ -694,13 +738,18 @@ function gameLoop(currentTime) {
         podInfo
       );
     }
+  } catch (hudErr) {
+    logSystemError('HUD_SYSTEM', hudErr);
+  }
 
-    // Update F1 Input & Controls Debug Overlay
+  // 7. INPUT DEBUG OVERLAY (F1 diagnostic)
+  try {
+    freezeBlackBox.setPhase('INPUT_DEBUG_UPDATE');
     if (inputDebugOverlay) {
       inputDebugOverlay.update(directInput, selectedUnit, renderer.chaseCamera);
     }
-  } catch (renderErr) {
-    showRuntimeError(renderErr.message || String(renderErr));
+  } catch (inputDebugErr) {
+    logSystemError('INPUT_DEBUG_SYSTEM', inputDebugErr);
   }
 
   // Telemetry & Watchdog

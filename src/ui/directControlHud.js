@@ -2632,11 +2632,13 @@ export class DirectControlHud {
     });
 
     if (this.fxQualityBtn) {
-      this.effectsQuality = localStorage.getItem('iron_horizon_fx_quality') || 'high';
+      this.effectsQuality = (typeof localStorage !== 'undefined' ? localStorage.getItem('iron_horizon_fx_quality') : null) || 'high';
       this.fxQualityBtn.textContent = `FX: ${this.effectsQuality.toUpperCase()}`;
       this.fxQualityBtn.addEventListener('click', () => {
         this.effectsQuality = (this.effectsQuality === 'high') ? 'low' : 'high';
-        localStorage.setItem('iron_horizon_fx_quality', this.effectsQuality);
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('iron_horizon_fx_quality', this.effectsQuality);
+        }
         this.fxQualityBtn.textContent = `FX: ${this.effectsQuality.toUpperCase()}`;
         if (window.__ironHorizon && typeof window.__ironHorizon.setEffectsQuality === 'function') {
           window.__ironHorizon.setEffectsQuality(this.effectsQuality);
@@ -3293,6 +3295,10 @@ export class DirectControlHud {
     }
 
     // 8. Lead Indicator Pip (Cannon)
+    const activeWpn = (unit.getActiveWeapon && typeof unit.getActiveWeapon === 'function')
+      ? unit.getActiveWeapon()
+      : ((unit.weapons && unit.weapons.length > 0) ? unit.weapons[unit.selectedWeaponIndex || 0] : null);
+
     if (leadInfo && leadInfo.visible && (!activeWpn || activeWpn.type === 'bullet')) {
       this.leadMarkerEl.style.display = 'block';
       this.leadMarkerEl.style.left = `${leadInfo.x}px`;
@@ -4018,9 +4024,10 @@ export class DirectControlHud {
         el = document.createElement('div');
         el.className = 'dc-unit-tag';
         const isEnemy = u.team === 'enemy';
+        const uName = (u.name || u.type || 'UNIT').toUpperCase();
         el.innerHTML = `
           <div class="dc-tag-label ${isEnemy ? 'dc-tag-enemy' : 'dc-tag-friendly'}">
-            ${isEnemy ? '🔴 ' : '🔵 '}${u.name.toUpperCase()} (${u.distance}m)
+            ${isEnemy ? '🔴 ' : '🔵 '}${uName} (${u.distance}m)
           </div>
           <div class="dc-tag-hp-bar">
             <div class="dc-tag-hp-fill ${isEnemy ? 'dc-hp-enemy' : 'dc-hp-friendly'}" style="width: ${u.hpPct}%;"></div>
@@ -4035,7 +4042,8 @@ export class DirectControlHud {
       el.style.top = `${u.screenY}px`;
       const label = el.querySelector('.dc-tag-label');
       if (label) {
-        label.textContent = `${isEnemy ? '🔴 ' : '🔵 '}${u.name.toUpperCase()} (${u.distance}m)`;
+        const uName = (u.name || u.type || 'UNIT').toUpperCase();
+        label.textContent = `${isEnemy ? '🔴 ' : '🔵 '}${uName} (${u.distance}m)`;
       }
       const hpFill = el.querySelector('.dc-tag-hp-fill');
       if (hpFill) {
