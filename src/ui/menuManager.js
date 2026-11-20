@@ -1401,7 +1401,7 @@ export class MenuManager {
 
     const domain = unitSpec.domain || 'air';
     const baseClass = unitSpec.baseClass || (domain === 'air' ? (unitSpec.cruiseAltitude >= 90 ? 'bomber' : 'fighter') : domain);
-    const speedKmH = getSpeedKmh(unitSpec.speed || 30, domain, baseClass);
+    const speedKmH = getSpeedKmh(unitSpec.directControlConfig?.maxSpeed || unitSpec.speed || 30, domain, baseClass);
     const mach = getMachNumber(speedKmH);
     const knots = getKnots(speedKmH);
     const hp = unitSpec.hp || 100;

@@ -172,8 +172,8 @@ const TEST_CLASSES = [
     baseClass: 'ship',
     domain: 'sea',
     map: 'fortress_island',
-    // In fortress_island, heading 2.4 rad from (-665, -475) opens into 500m+ of uninterrupted deep water
-    spawn: { x: -665, y: 0, z: -475, heading: 2.4 },
+    // In fortress_island, Deepwater Anchorage is at (-1500, -1200); heading 0.1 rad opens into 400m+ of deep navigable ocean
+    spawn: { x: -1500, y: 0, z: -1200, heading: 0.1 },
     command: {
       telegraphDelta: 3, // FULL AHEAD
       steer: 0

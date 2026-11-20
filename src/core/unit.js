@@ -113,7 +113,8 @@ export class Unit {
     // Stats loaded directly from data/units.json (no hardcoded numbers)
     this.maxHp = spec.hp;
     this.health = spec.hp;
-    this.maxSpeed = (phys.maxSpeed || spec.speed) * this.worldSpeedScale;
+    const cfg = spec.directControlConfig || {};
+    this.maxSpeed = (cfg.maxSpeed || spec.speed || phys.maxSpeed || 48.0) * this.worldSpeedScale;
     this.minSpeed = (spec.minSpeed || 0) * this.worldSpeedScale;
     this.speed = this.minSpeed;
     this.turnRate = phys.turnRate || phys.hullTurnRate || spec.turnRate;
@@ -281,7 +282,7 @@ export class Unit {
       this.airCruisingAltitude = spec.cruiseAltitude || phys.cruiseAltitude || (isBomber ? 120.0 : 55.0);
       this.flightCeiling = spec.flightCeiling || phys.ceiling || (isBomber ? 220.0 : 120.0);
       this.maxG = spec.maxG || phys.maxG || (isBomber ? 3.0 : 9.0);
-      this.speed = (cfg.cruiseSpeed || (isBomber ? 24.0 : 32.0)) * this.worldSpeedScale;
+      this.speed = (cfg.cruiseSpeed || (this.maxSpeed * 0.75) || (isBomber ? 24.0 : 32.0));
       this.flaresAllowed = spec.flaresAllowed !== undefined ? spec.flaresAllowed : (phys.flaresAllowed !== undefined ? phys.flaresAllowed : true);
       this.flares = 16;
       this.maxFlares = 16;
@@ -1978,7 +1979,7 @@ export class Unit {
     const accel = (phys.acceleration || cfg.acceleration || 5.0) * this.worldSpeedScale * engMult;
     const decel = (cfg.deceleration || 4.0) * this.worldSpeedScale;
     const brakeDecel = (phys.braking || cfg.brakeDecel || 14.0) * this.worldSpeedScale;
-    const baseMaxFwdSpeed = (phys.maxSpeed || (this.maxSpeed / this.worldSpeedScale) || 9.5) * this.worldSpeedScale;
+    const baseMaxFwdSpeed = (cfg.maxSpeed || phys.maxSpeed || (this.maxSpeed / this.worldSpeedScale) || 9.5) * this.worldSpeedScale;
     const maxFwdSpeed = baseMaxFwdSpeed * (engMult === 0 ? 0 : (engMult < 1.0 ? 0.5 : 1.0));
     const maxRevSpeed = (cfg.reverseMaxSpeed || -3.2) * this.worldSpeedScale;
     const slopeFactor = cfg.slopeResistanceFactor || 1.2;
@@ -2370,7 +2371,7 @@ export class Unit {
     else if (rudderDamaged) rudderFactor = 0.65;
 
     // Target speed from active telegraph step & physics maxSpeed
-    const baseNavalSpeed = (phys.maxSpeed || 7.5) * this.worldSpeedScale;
+    const baseNavalSpeed = (cfg.maxSpeed || phys.maxSpeed || 7.5) * this.worldSpeedScale;
     const activeStep = (this.telegraphSteps && this.telegraphSteps[this.currentTelegraphIndex]) || { maxSpeed: 0, speedRatio: 0 };
     const stepTarget = activeStep.speedRatio !== undefined ? (activeStep.speedRatio * baseNavalSpeed) : activeStep.maxSpeed;
     this.targetSpeed = stepTarget * engineFactor;
@@ -2814,12 +2815,12 @@ export class Unit {
     }
     this.isWepActive = (this.throttlePercent > 100);
 
-    // Target thrust speed (from data/physics.json)
-    const stallSpeed = (phys.stallSpeed || cfg.stallSpeed || 14.0) * this.worldSpeedScale;
-    const cruiseSpeed = (cfg.cruiseSpeed || 32.0) * this.worldSpeedScale;
-    const maxSpeed = (phys.maxSpeed || cfg.maxSpeed || 48.0) * this.worldSpeedScale;
-    const wepSpeed = (cfg.wepSpeed || (maxSpeed * 1.16)) * this.worldSpeedScale;
-    const minSpd = (cfg.minSpeed || 12.0) * this.worldSpeedScale;
+    // Target thrust speed (unit-specific config from data/units.json, fallback to physics template)
+    const maxSpeed = (cfg.maxSpeed || phys.maxSpeed || 48.0) * this.worldSpeedScale;
+    const cruiseSpeed = (cfg.cruiseSpeed || (maxSpeed * 0.75));
+    const wepSpeed = (cfg.wepSpeed || (maxSpeed * 1.15));
+    const minSpd = (cfg.minSpeed || (maxSpeed * 0.35));
+    const stallSpeed = (cfg.stallSpeed || phys.stallSpeed || (maxSpeed * 0.28));
 
     let targetThrustSpeed = 0;
     if (this.afterburnerBoostActive) {

@@ -1,5 +1,5 @@
 {
-  "worldSpeedScale": 1.4,
+  "worldSpeedScale": 1,
   "simulationConfig": {
     "worldSpeedScale": 1.4,
     "fixedTimestep": 0.0166667
@@ -10,7 +10,7 @@
       "name": "Fighter Aircraft",
       "domain": "air",
       "hp": 199,
-      "speed": 16,
+      "speed": 58.3,
       "minSpeed": 7,
       "turnRate": 2.6,
       "acceleration": 12,
@@ -232,11 +232,10 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 16.3,
+        "minSpeed": 20.4,
+        "cruiseSpeed": 43.7,
+        "wepSpeed": 67,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -581,7 +580,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 200,
-      "speed": 6.5,
+      "speed": 9,
       "minSpeed": 0,
       "turnRate": 1.8,
       "acceleration": 4.5,
@@ -1005,7 +1004,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 198,
-      "speed": 3.5,
+      "speed": 7.3,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -1726,7 +1725,7 @@
       "displayName": "Long-Range SAM",
       "domain": "land",
       "hp": 220,
-      "speed": 6.5,
+      "speed": 8.6,
       "turnRate": 1.1,
       "acceleration": 4.5,
       "deceleration": 5,
@@ -1954,7 +1953,7 @@
       "displayName": "Medium-Range SAM",
       "domain": "land",
       "hp": 260,
-      "speed": 8,
+      "speed": 9.4,
       "turnRate": 1.4,
       "acceleration": 6,
       "deceleration": 6,
@@ -2181,7 +2180,7 @@
       "name": "Strategic Bomber",
       "domain": "air",
       "hp": 480,
-      "speed": 18,
+      "speed": 27.8,
       "minSpeed": 9,
       "turnRate": 0.75,
       "acceleration": 6,
@@ -2423,11 +2422,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 11,
-        "minSpeed": 9,
-        "cruiseSpeed": 24,
-        "maxSpeed": 36,
-        "wepSpeed": 40,
+        "stallSpeed": 7.8,
+        "minSpeed": 9.7,
+        "cruiseSpeed": 20.9,
+        "maxSpeed": 27.8,
+        "wepSpeed": 32,
         "acceleration": 6,
         "deceleration": 4.2,
         "diveAccelFactor": 8,
@@ -2562,7 +2561,7 @@
       "name": "F-22 Raptor",
       "domain": "air",
       "hp": 215,
-      "speed": 32,
+      "speed": 62.5,
       "minSpeed": 7,
       "turnRate": 1.55,
       "acceleration": 12,
@@ -2784,11 +2783,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 17.5,
+        "minSpeed": 21.9,
+        "cruiseSpeed": 46.9,
+        "maxSpeed": 62.5,
+        "wepSpeed": 71.9,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -3143,7 +3142,7 @@
       "name": "F-35 Lightning II",
       "domain": "air",
       "hp": 205,
-      "speed": 28,
+      "speed": 52.8,
       "minSpeed": 7,
       "turnRate": 1.45,
       "acceleration": 12,
@@ -3365,11 +3364,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 14.8,
+        "minSpeed": 18.5,
+        "cruiseSpeed": 39.6,
+        "maxSpeed": 52.8,
+        "wepSpeed": 60.7,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -3724,7 +3723,7 @@
       "name": "F-15 Eagle",
       "domain": "air",
       "hp": 225,
-      "speed": 34,
+      "speed": 68.1,
       "minSpeed": 7,
       "turnRate": 1.48,
       "acceleration": 12,
@@ -3946,11 +3945,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 19.1,
+        "minSpeed": 23.8,
+        "cruiseSpeed": 51.1,
+        "maxSpeed": 68.1,
+        "wepSpeed": 78.3,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -4303,7 +4302,7 @@
       "name": "F-16 Fighting Falcon",
       "domain": "air",
       "hp": 200,
-      "speed": 30,
+      "speed": 58.3,
       "minSpeed": 7,
       "turnRate": 1.62,
       "acceleration": 12,
@@ -4525,11 +4524,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 16.3,
+        "minSpeed": 20.4,
+        "cruiseSpeed": 43.7,
+        "maxSpeed": 58.3,
+        "wepSpeed": 67,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -4882,7 +4881,7 @@
       "name": "F/A-18 Hornet",
       "domain": "air",
       "hp": 215,
-      "speed": 29,
+      "speed": 52.8,
       "minSpeed": 7,
       "turnRate": 1.5,
       "acceleration": 12,
@@ -5104,11 +5103,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 14.8,
+        "minSpeed": 18.5,
+        "cruiseSpeed": 39.6,
+        "maxSpeed": 52.8,
+        "wepSpeed": 60.7,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -5461,7 +5460,7 @@
       "name": "F-4 Phantom II",
       "domain": "air",
       "hp": 230,
-      "speed": 31,
+      "speed": 58.3,
       "minSpeed": 7,
       "turnRate": 1.25,
       "acceleration": 12,
@@ -5683,11 +5682,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 16.3,
+        "minSpeed": 20.4,
+        "cruiseSpeed": 43.7,
+        "maxSpeed": 58.3,
+        "wepSpeed": 67,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -6040,7 +6039,7 @@
       "name": "F-5 Tiger II",
       "domain": "air",
       "hp": 175,
-      "speed": 27,
+      "speed": 48.6,
       "minSpeed": 7,
       "turnRate": 1.55,
       "acceleration": 12,
@@ -6262,11 +6261,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 13.6,
+        "minSpeed": 17,
+        "cruiseSpeed": 36.5,
+        "maxSpeed": 48.6,
+        "wepSpeed": 55.9,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -6618,7 +6617,7 @@
       "name": "B-52H Stratofortress",
       "domain": "air",
       "hp": 520,
-      "speed": 17,
+      "speed": 27.8,
       "minSpeed": 9,
       "turnRate": 0.7,
       "acceleration": 6,
@@ -6860,11 +6859,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 11,
-        "minSpeed": 9,
-        "cruiseSpeed": 24,
-        "maxSpeed": 36,
-        "wepSpeed": 40,
+        "stallSpeed": 7.8,
+        "minSpeed": 9.7,
+        "cruiseSpeed": 20.9,
+        "maxSpeed": 27.8,
+        "wepSpeed": 32,
         "acceleration": 6,
         "deceleration": 4.2,
         "diveAccelFactor": 8,
@@ -7007,7 +7006,7 @@
       "name": "B-1B Lancer",
       "domain": "air",
       "hp": 470,
-      "speed": 22,
+      "speed": 36.1,
       "minSpeed": 9,
       "turnRate": 0.82,
       "acceleration": 6,
@@ -7217,11 +7216,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 11,
-        "minSpeed": 9,
-        "cruiseSpeed": 24,
-        "maxSpeed": 36,
-        "wepSpeed": 40,
+        "stallSpeed": 10.1,
+        "minSpeed": 12.6,
+        "cruiseSpeed": 27.1,
+        "maxSpeed": 36.1,
+        "wepSpeed": 41.5,
         "acceleration": 6,
         "deceleration": 4.2,
         "diveAccelFactor": 8,
@@ -7364,7 +7363,7 @@
       "name": "B-2 Spirit",
       "domain": "air",
       "hp": 440,
-      "speed": 18,
+      "speed": 27.8,
       "minSpeed": 9,
       "turnRate": 0.72,
       "acceleration": 6,
@@ -7574,11 +7573,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 11,
-        "minSpeed": 9,
-        "cruiseSpeed": 24,
-        "maxSpeed": 36,
-        "wepSpeed": 40,
+        "stallSpeed": 7.8,
+        "minSpeed": 9.7,
+        "cruiseSpeed": 20.9,
+        "maxSpeed": 27.8,
+        "wepSpeed": 32,
         "acceleration": 6,
         "deceleration": 4.2,
         "diveAccelFactor": 8,
@@ -7724,7 +7723,7 @@
       "displayName": "Medium-Range SAM",
       "domain": "land",
       "hp": 290,
-      "speed": 8.5,
+      "speed": 9.4,
       "turnRate": 1.4,
       "acceleration": 6,
       "deceleration": 6,
@@ -7861,7 +7860,8 @@
         "turretTraverseRate": 1.1,
         "turretAcceleration": 2.5,
         "sightMaxZoom": 4,
-        "cannonRpm": 20
+        "cannonRpm": 20,
+        "maxSpeed": 9.4
       },
       "maxPayloadWeight": 4000,
       "loadoutSlots": [
@@ -7961,7 +7961,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 390,
-      "speed": 8.5,
+      "speed": 7.6,
       "minSpeed": 0,
       "turnRate": 1.8,
       "acceleration": 4.5,
@@ -8163,7 +8163,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 7.6
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -8392,7 +8393,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 245,
-      "speed": 9.2,
+      "speed": 7.8,
       "minSpeed": 0,
       "turnRate": 1.15,
       "acceleration": 4.5,
@@ -8594,7 +8595,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 7.8
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -8824,7 +8826,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 420,
-      "speed": 9.8,
+      "speed": 8.3,
       "minSpeed": 0,
       "turnRate": 1.8,
       "acceleration": 4.5,
@@ -9026,7 +9028,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 8.3
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -9255,7 +9258,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 820,
-      "speed": 8.5,
+      "speed": 6.9,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -9671,7 +9674,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 6.9
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -9984,7 +9988,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 760,
-      "speed": 9,
+      "speed": 7.3,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -10400,7 +10404,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 7.3
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -10713,7 +10718,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 740,
-      "speed": 9.2,
+      "speed": 7,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -11129,7 +11134,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 7
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -11442,7 +11448,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 1900,
-      "speed": 7.8,
+      "speed": 7,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -11858,7 +11864,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 7
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -12170,7 +12177,7 @@
       "name": "Su-57 Felon",
       "domain": "air",
       "hp": 215,
-      "speed": 33,
+      "speed": 65.3,
       "minSpeed": 7,
       "turnRate": 1.58,
       "acceleration": 12,
@@ -12408,11 +12415,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 18.3,
+        "minSpeed": 22.9,
+        "cruiseSpeed": 49,
+        "maxSpeed": 65.3,
+        "wepSpeed": 75.1,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -12757,7 +12764,7 @@
       "name": "Su-35 Flanker-E",
       "domain": "air",
       "hp": 225,
-      "speed": 32,
+      "speed": 63.9,
       "minSpeed": 7,
       "turnRate": 1.6,
       "acceleration": 12,
@@ -12979,11 +12986,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 17.9,
+        "minSpeed": 22.4,
+        "cruiseSpeed": 47.9,
+        "maxSpeed": 63.9,
+        "wepSpeed": 73.5,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -13326,7 +13333,7 @@
       "name": "Su-27 Flanker",
       "domain": "air",
       "hp": 225,
-      "speed": 34,
+      "speed": 63.9,
       "minSpeed": 7,
       "turnRate": 1.52,
       "acceleration": 12,
@@ -13548,11 +13555,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 17.9,
+        "minSpeed": 22.4,
+        "cruiseSpeed": 47.9,
+        "maxSpeed": 63.9,
+        "wepSpeed": 73.5,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -13895,7 +13902,7 @@
       "name": "MiG-29 Fulcrum",
       "domain": "air",
       "hp": 200,
-      "speed": 30,
+      "speed": 59.7,
       "minSpeed": 7,
       "turnRate": 1.56,
       "acceleration": 12,
@@ -14117,11 +14124,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 16.7,
+        "minSpeed": 20.9,
+        "cruiseSpeed": 44.8,
+        "maxSpeed": 59.7,
+        "wepSpeed": 68.7,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -14464,7 +14471,7 @@
       "name": "MiG-23UB Flogger",
       "domain": "air",
       "hp": 210,
-      "speed": 32,
+      "speed": 55.6,
       "minSpeed": 7,
       "turnRate": 1.28,
       "acceleration": 12,
@@ -14686,11 +14693,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 15.6,
+        "minSpeed": 19.5,
+        "cruiseSpeed": 41.7,
+        "maxSpeed": 55.6,
+        "wepSpeed": 63.9,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -15033,7 +15040,7 @@
       "name": "MiG-21bis Fishbed",
       "domain": "air",
       "hp": 170,
-      "speed": 28,
+      "speed": 50,
       "minSpeed": 7,
       "turnRate": 1.5,
       "acceleration": 12,
@@ -15256,10 +15263,10 @@
       },
       "directControlConfig": {
         "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "minSpeed": 17.5,
+        "cruiseSpeed": 37.5,
+        "maxSpeed": 50,
+        "wepSpeed": 57.5,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -15601,7 +15608,7 @@
       "name": "Tupolev Tu-160 Blackjack",
       "domain": "air",
       "hp": 500,
-      "speed": 23,
+      "speed": 37.5,
       "minSpeed": 9,
       "turnRate": 0.78,
       "acceleration": 6,
@@ -15792,11 +15799,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 11,
-        "minSpeed": 9,
-        "cruiseSpeed": 24,
-        "maxSpeed": 36,
-        "wepSpeed": 40,
+        "stallSpeed": 10.5,
+        "minSpeed": 13.1,
+        "cruiseSpeed": 28.1,
+        "maxSpeed": 37.5,
+        "wepSpeed": 43.1,
         "acceleration": 6,
         "deceleration": 4.2,
         "diveAccelFactor": 8,
@@ -15939,7 +15946,7 @@
       "name": "Tupolev Tu-22M3 Backfire",
       "domain": "air",
       "hp": 450,
-      "speed": 21,
+      "speed": 30.6,
       "minSpeed": 9,
       "turnRate": 0.85,
       "acceleration": 6,
@@ -16146,11 +16153,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 11,
-        "minSpeed": 9,
-        "cruiseSpeed": 24,
-        "maxSpeed": 36,
-        "wepSpeed": 40,
+        "stallSpeed": 8.6,
+        "minSpeed": 10.7,
+        "cruiseSpeed": 23,
+        "maxSpeed": 30.6,
+        "wepSpeed": 35.2,
         "acceleration": 6,
         "deceleration": 4.2,
         "diveAccelFactor": 8,
@@ -16293,7 +16300,7 @@
       "name": "Tupolev Tu-95 Bear",
       "domain": "air",
       "hp": 510,
-      "speed": 17,
+      "speed": 25,
       "minSpeed": 9,
       "turnRate": 0.68,
       "acceleration": 6,
@@ -16500,11 +16507,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 11,
-        "minSpeed": 9,
-        "cruiseSpeed": 24,
-        "maxSpeed": 36,
-        "wepSpeed": 40,
+        "stallSpeed": 7,
+        "minSpeed": 8.8,
+        "cruiseSpeed": 18.8,
+        "maxSpeed": 25,
+        "wepSpeed": 28.7,
         "acceleration": 6,
         "deceleration": 4.2,
         "diveAccelFactor": 8,
@@ -16648,7 +16655,7 @@
       "displayName": "Long-Range SAM",
       "domain": "land",
       "hp": 330,
-      "speed": 7.8,
+      "speed": 8.6,
       "turnRate": 1.1,
       "acceleration": 4.5,
       "deceleration": 5,
@@ -16785,7 +16792,8 @@
         "turretTraverseRate": 0.8,
         "turretAcceleration": 2,
         "sightMaxZoom": 4,
-        "cannonRpm": 15
+        "cannonRpm": 15,
+        "maxSpeed": 8.6
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -17087,7 +17095,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 8.8
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -17316,7 +17325,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 330,
-      "speed": 11.2,
+      "speed": 9,
       "minSpeed": 0,
       "turnRate": 1.8,
       "acceleration": 4.5,
@@ -17518,7 +17527,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 9
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -17949,7 +17959,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 7.6
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -18178,7 +18189,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 1250,
-      "speed": 7.2,
+      "speed": 7.1,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -18594,7 +18605,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 7.1
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -18909,7 +18921,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 880,
-      "speed": 8.4,
+      "speed": 8.1,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -19325,7 +19337,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 8.1
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -19640,7 +19653,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 580,
-      "speed": 10.5,
+      "speed": 8,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -20056,7 +20069,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 8
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -20371,7 +20385,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 1800,
-      "speed": 7.6,
+      "speed": 6.9,
       "minSpeed": 0,
       "turnRate": 0.9,
       "acceleration": 0.65,
@@ -20787,7 +20801,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 6.9
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -21102,7 +21117,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 275,
-      "speed": 9.2,
+      "speed": 9.3,
       "minSpeed": 0,
       "turnRate": 1.15,
       "acceleration": 4.5,
@@ -21292,7 +21307,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 9.3
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -21523,7 +21539,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 190,
-      "speed": 11.5,
+      "speed": 9.7,
       "minSpeed": 0,
       "turnRate": 1.45,
       "acceleration": 4.5,
@@ -21703,7 +21719,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 9.7
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -21934,7 +21951,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 260,
-      "speed": 10,
+      "speed": 9.7,
       "minSpeed": 0,
       "turnRate": 1.25,
       "acceleration": 4.5,
@@ -22119,7 +22136,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 9.7
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -22349,7 +22367,7 @@
       "name": "A-10C Thunderbolt II Warthog",
       "domain": "air",
       "hp": 260,
-      "speed": 28,
+      "speed": 19.4,
       "minSpeed": 7,
       "turnRate": 1.35,
       "acceleration": 12,
@@ -22541,11 +22559,11 @@
         }
       },
       "directControlConfig": {
-        "stallSpeed": 14,
-        "minSpeed": 12,
-        "cruiseSpeed": 32,
-        "maxSpeed": 48,
-        "wepSpeed": 56,
+        "stallSpeed": 5.4,
+        "minSpeed": 6.8,
+        "cruiseSpeed": 14.6,
+        "maxSpeed": 19.4,
+        "wepSpeed": 22.3,
         "acceleration": 9,
         "deceleration": 5.5,
         "diveAccelFactor": 14,
@@ -22900,7 +22918,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 900,
-      "speed": 6.8,
+      "speed": 7.5,
       "minSpeed": 0,
       "turnRate": 0.55,
       "acceleration": 0.65,
@@ -23288,7 +23306,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 7.5
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -23602,7 +23621,7 @@
       "displayName": "Avenger SHORAD",
       "domain": "land",
       "hp": 180,
-      "speed": 12,
+      "speed": 10.8,
       "turnRate": 1.6,
       "acceleration": 6,
       "deceleration": 6,
@@ -23741,7 +23760,8 @@
         "turretTraverseRate": 1.1,
         "turretAcceleration": 2.5,
         "sightMaxZoom": 4,
-        "cannonRpm": 20
+        "cannonRpm": 20,
+        "maxSpeed": 10.8
       },
       "maxPayloadWeight": 4000,
       "loadoutSlots": [
@@ -23841,7 +23861,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 275,
-      "speed": 9.2,
+      "speed": 9,
       "minSpeed": 0,
       "turnRate": 1.15,
       "acceleration": 4.5,
@@ -24031,7 +24051,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 9
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -24262,7 +24283,7 @@
       "domain": "land",
       "groundOffset": 0.45,
       "hp": 285,
-      "speed": 9.5,
+      "speed": 9.4,
       "minSpeed": 0,
       "turnRate": 1.2,
       "acceleration": 4.5,
@@ -24447,7 +24468,8 @@
         ],
         "shellGravity": 9.8,
         "reloadTime": 3.2,
-        "maxAmmo": 36
+        "maxAmmo": 36,
+        "maxSpeed": 9.4
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [
@@ -24678,7 +24700,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 720,
-      "speed": 6.5,
+      "speed": 7.3,
       "minSpeed": 0,
       "turnRate": 0.6,
       "acceleration": 0.65,
@@ -25066,7 +25088,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 7.3
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -25382,7 +25405,7 @@
       "domain": "sea",
       "waterlineOffset": 0,
       "hp": 900,
-      "speed": 6,
+      "speed": 7.1,
       "minSpeed": 0,
       "turnRate": 0.48,
       "acceleration": 0.65,
@@ -25770,7 +25793,8 @@
             "role": "magazine",
             "detonationChance": 0.28
           }
-        ]
+        ],
+        "maxSpeed": 7.1
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -26086,7 +26110,7 @@
       "displayName": "Pantsir-S1 SPAAG/SAM",
       "domain": "land",
       "hp": 230,
-      "speed": 10.5,
+      "speed": 11.1,
       "turnRate": 1.35,
       "acceleration": 4.5,
       "deceleration": 5,
@@ -26225,7 +26249,8 @@
         "turretTraverseRate": 0.8,
         "turretAcceleration": 2,
         "sightMaxZoom": 4,
-        "cannonRpm": 15
+        "cannonRpm": 15,
+        "maxSpeed": 11.1
       },
       "maxPayloadWeight": 8000,
       "loadoutSlots": [

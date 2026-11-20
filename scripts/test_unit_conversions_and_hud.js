@@ -54,64 +54,75 @@ it('Base factor must be exactly 10.0 (1 sim unit = 10 displayed meters)', () => 
 });
 
 it('Fighter speeds derived correctly with Mach numbers (F-22, F-15, F-35)', () => {
-  // F-22 (speed 32)
-  const f22Speed = getSpeedKmh(32, 'air', 'fighter');
-  assert.equal(f22Speed, 1152, 'F-22 should display 1152 km/h');
+  // F-22 (speed 62.5) -> 2250 km/h (Mach 1.84)
+  const f22Speed = getSpeedKmh(62.5, 'air', 'fighter');
+  assert.equal(f22Speed, 2250, 'F-22 should display 2250 km/h');
   const f22Mach = getMachNumber(f22Speed);
-  assert.equal(f22Mach, 0.94, 'F-22 cruise should be Mach 0.94');
+  assert.equal(f22Mach, 1.84, 'F-22 should be Mach 1.84');
 
-  // F-22 on WEP (speed 40)
-  const f22Wep = getSpeedKmh(40, 'air', 'fighter');
-  assert.equal(f22Wep, 1440, 'F-22 WEP should display 1440 km/h');
-  const f22WepMach = getMachNumber(f22Wep);
-  assert.equal(f22WepMach, 1.18, 'F-22 WEP should be Mach 1.18 (supersonic)');
+  // F-15 (speed 68.1) -> 2452 km/h (Mach 2.00)
+  const f15Speed = getSpeedKmh(68.1, 'air', 'fighter');
+  assert.equal(f15Speed, 2452);
+  assert.equal(getMachNumber(f15Speed), 2.00);
 
-  // F-15 (speed 34)
-  const f15Speed = getSpeedKmh(34, 'air', 'fighter');
-  assert.equal(f15Speed, 1224);
-  assert.equal(getMachNumber(f15Speed), 1.00);
+  // F-35 (speed 52.8) -> 1901 km/h (Mach 1.55)
+  const f35Speed = getSpeedKmh(52.8, 'air', 'fighter');
+  assert.equal(f35Speed, 1901);
+  assert.equal(getMachNumber(f35Speed), 1.55);
 });
 
-it('Bomber speeds derived correctly (B-52, B-1B, Tu-160)', () => {
-  // B-52 cruise (speed 12.5)
-  const b52Cruise = getSpeedKmh(12.5, 'air', 'bomber');
-  assert.equal(b52Cruise, 563, 'B-52 cruise should display ~563 km/h');
+it('Bomber speeds derived correctly using unified air factor (B-52, B-1B, Tu-160, Tu-95)', () => {
+  // B-52 max speed (speed 27.8) -> 1001 km/h (~1000 km/h)
+  const b52Max = getSpeedKmh(27.8, 'air', 'bomber');
+  assert.equal(b52Max, 1001, 'B-52 max speed should display ~1001 km/h');
+  assert.equal(getMachNumber(b52Max), 0.82);
 
-  // B-52 max speed (speed 17)
-  const b52Max = getSpeedKmh(17, 'air', 'bomber');
-  assert.equal(b52Max, 765, 'B-52 max speed should display 765 km/h');
-  assert.equal(getMachNumber(b52Max), 0.62);
+  // B-1B supersonic swing-wing (speed 36.1) -> 1300 km/h
+  const b1Speed = getSpeedKmh(36.1, 'air', 'bomber');
+  assert.equal(b1Speed, 1300);
+  assert.equal(getMachNumber(b1Speed), 1.06);
 
-  // B-1B supersonic swing-wing (speed 22)
-  const b1Speed = getSpeedKmh(22, 'air', 'bomber');
-  assert.equal(b1Speed, 990);
-  assert.equal(getMachNumber(b1Speed), 0.81);
+  // Tu-95 turboprop (speed 25.0) -> 900 km/h
+  const tu95Speed = getSpeedKmh(25.0, 'air', 'bomber');
+  assert.equal(tu95Speed, 900);
+
+  // Class ordering: Every bomber must be slower than every air-superiority fighter
+  assert(b52Max < getSpeedKmh(62.5, 'air', 'fighter'), 'B-52 must be slower than F-22');
+  assert(b1Speed < getSpeedKmh(68.1, 'air', 'fighter'), 'B-1B must be slower than F-15');
 });
 
-it('Ground vehicle speeds derived correctly (M1A2, Leopard 2A7V, S-400)', () => {
-  // M1A2 Abrams (speed 9.2) -> 66 km/h (real world: 67 km/h)
-  const m1Speed = getSpeedKmh(9.2, 'land', 'tank');
-  assert.equal(m1Speed, 66);
+it('Ground vehicle speeds derived correctly (M1A2, Leopard 2A7V, S-400, Pantsir)', () => {
+  // M1A2 Abrams (speed 9.3) -> 67 km/h
+  const m1Speed = getSpeedKmh(9.3, 'land', 'tank');
+  assert.equal(m1Speed, 67);
 
-  // Leopard 2A7V (speed 10.0) -> 72 km/h (real world: 70-72 km/h)
-  const leoSpeed = getSpeedKmh(10.0, 'land', 'tank');
-  assert.equal(leoSpeed, 72);
+  // Leopard 2A7V (speed 9.7) -> 70 km/h
+  const leoSpeed = getSpeedKmh(9.7, 'land', 'tank');
+  assert.equal(leoSpeed, 70);
 
-  // S-400 TEL (speed 7.8) -> 56 km/h
-  const s400Speed = getSpeedKmh(7.8, 'land', 'sam_long');
-  assert.equal(s400Speed, 56);
+  // S-400 TEL (speed 8.6) -> 62 km/h
+  const s400Speed = getSpeedKmh(8.6, 'land', 'sam_long');
+  assert.equal(s400Speed, 62);
+
+  // Pantsir-S1 (speed 11.1) -> 80 km/h
+  const pantsirSpeed = getSpeedKmh(11.1, 'land', 'sam_medium');
+  assert.equal(pantsirSpeed, 80);
 });
 
-it('Naval vessel speeds derived correctly (Arleigh Burke, Kirov, Carrier)', () => {
-  // Arleigh Burke Destroyer (speed 6.8) -> 54 km/h (29.4 kts)
-  const ddgSpeed = getSpeedKmh(6.8, 'sea', 'ship');
-  assert.equal(ddgSpeed, 54);
-  assert.equal(getKnots(ddgSpeed), 29.2);
+it('Naval vessel speeds derived correctly (Arleigh Burke, Sovremenny, Nimitz)', () => {
+  // Arleigh Burke Destroyer (speed 7.5) -> 60 km/h (32.4 kts)
+  const ddgSpeed = getSpeedKmh(7.5, 'sea', 'ship');
+  assert.equal(ddgSpeed, 60);
+  assert.equal(getKnots(ddgSpeed), 32.4);
 
-  // Kirov Cruiser (speed 7.2) -> 58 km/h (31.3 kts)
-  const cgSpeed = getSpeedKmh(7.2, 'sea', 'ship');
-  assert.equal(cgSpeed, 58);
-  assert.equal(getKnots(cgSpeed), 31.3);
+  // Sovremenny Destroyer (speed 8.1) -> 65 km/h (35.1 kts)
+  const sovSpeed = getSpeedKmh(8.1, 'sea', 'ship');
+  assert.equal(sovSpeed, 65);
+  assert.equal(getKnots(sovSpeed), 35.1);
+  // Kirov Cruiser (speed 7.1) -> 57 km/h (30.8 kts)
+  const cgSpeed = getSpeedKmh(7.1, 'sea', 'ship');
+  assert.equal(cgSpeed, 57);
+  assert.equal(getKnots(cgSpeed), 30.8);
 });
 
 it('Altitude conversions match 10x spatial factor', () => {
