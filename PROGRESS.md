@@ -80,6 +80,7 @@
 | **Weapon Mounting & Engine Nozzles Calibration** | F-35 Architectural Reference, Real Engine Counts, Internal Bay Doors & Attachment Validator | **Done** | Replicated F-35 golden reference hierarchy across all 46 models; solved off-center pivots and height offsets; calibrated 73 engine nozzles and 46 weapon stations; enforced forward orientation (+Z nose, -Z fins); verified real engine counts (F-35: 1, F-22: 2, F-15: 2, F-18: 2, F-16: 1, F-4: 2, F-5: 2, A-10: 2 no AB, Su-35: 2, Su-57: 2, MiG-29: 2, B-2: 4 slot, B-52: 8, B-1B: 4, Tu-95: 4, Tu-160: 4); implemented interactive Bay Doors toggle and procedural bay doors; passed 856/856 attachment validator test assertions across all 36 models. |
 
 | **Stage 81** | Map Placement, Shoreline Alignment, Ground Contact & Faction Spacing | **Done** | Fixed shoreline floating landmass & white band: resolved shader Y-offset drop, dynamically bound depth map textures for all 6 GLBs, seamlessly integrated seabed skirt starting at innerR = 0.88 bounds; cleaned terrain geometry (stripped needle spikes & degenerate faces, recomputed normals & BVH bounds tree); fixed tank sinking: applied pivot offsets in modelLoader, calibrated ground offset to 0.45m, and 4-corner suspension height clamping; verified ground contact with BVH raycasting across 500 drivable points (|raycast - grid| < 0.5m, mean diff 0.095m); recalibrated all 7 maps to enforce >= 60% faction spawn distance (3.8km - 5.5km); implemented 30-second combat grace period (cold sensors, silent radar, 0 damage in first 30s); built diagnostic Map Lab (?maplab=1) with side shoreline cut & top-down views; verified with 100% automated tests and in-game screenshots. |
+| **Stage 82** | Vehicle Movement Controls, Auto-Reverse Delay & Tab Tactical Map Overhaul | **Done** | Standardized universal movement controls for all 5 vehicle classes (Tank, Ship, Fighter, Bomber, SAM); W forward / S brake & deceleration; holding S when vehicle stops engages reverse after configurable delay (0.45s tank, 0.50s ship; disable via autoReverseOnS: false or reverseEngageDelay: -1); A/D steering (bank/turn, pivot, rudder); mouse free-look view with smooth spring-back for aircraft; mouse wheel weapon cycling only (no zoom); Tab 2D tactical map for warships & bombers with single/multi-target designation (Shift/Ctrl-click), salvo launch on Enter/Fire, target filtering by weapon domain (rejects airborne aircraft for cruise missiles & bombs), salvo validity badges (READY, OUT OF RANGE, RELOADING, NO AMMO), pointer lock release & resume prompt banner; updated start.bat and Controls Help Screen. Verified with 7/7 automated tests (100%) and 6 in-game screenshots. |
 
 
 
@@ -4172,3 +4173,53 @@ The following 10 GLB models are missing from disk and should be placed into `pub
 - `tank_ground_contact_slope.png` (284.6 KB): In-game close-up of M1 Abrams tank on a desert dune slope with tracks resting flush on terrain with zero sinking.
 - `ship_waterline_draft.png` (284.5 KB): Arleigh Burke destroyer resting at realistic waterline draft in Gerstner ocean waves with zero void or flying hull.
 - `faction_spacing_minimap_t0.png` (284.7 KB): Tactical minimap at match start ($t=0$) demonstrating $>4.4\text{km}$ separation between factions and silent sensors.
+
+---
+
+## Stage 82: Vehicle Movement Controls, Auto-Reverse Delay & Tab Tactical Map Overhaul
+
+### 1. Root Cause Analysis & Reproduction
+1. **Movement Controls & S-Key Reverse Gear:**
+   - *Problem:* In earlier versions, pressing and holding `S` on ground vehicles permanently engaged `brake = true`, pinning the vehicle at `speed = 0` without ever reversing unless a separate key was bound. For warships, holding `S` did not smoothly transition down to `REV` from `STOP`.
+   - *Root Cause:* `Unit._updateTankDirectPhysics` lacked a hold-to-reverse state machine. Deceleration stopped the vehicle at 0, but no reverse timer or reverse throttle was applied from the `S` input alone.
+   - *Fix:* Implemented `reverseHoldTimer` (default: 0.45s) for tanks/chassis and `shipReverseHoldTimer` (default: 0.50s) for ships. When moving forward, `S` decelerates smoothly to 0. When stopped at $\le 0.15\text{m/s}$, holding `S` counts down the delay; once elapsed, reverse gear (`inReverseGear = true`) engages, accelerating the vehicle backwards up to `maxRevSpeed`. Pressing `W` immediately cancels reverse gear and resets the hold timer.
+   - *Configurability:* Configurable via `directControlConfig.reverseEngageDelay` or `autoReverseOnS`. To disable: set `autoReverseOnS: false` or `reverseEngageDelay: -1`.
+2. **Aircraft Free-Look Spring-Back:**
+   - *Problem:* Spring-back was previously restricted to `unit.type === 'fighter'`. Bombers (`type: 'bomber'`, `baseClass: 'bomber'`) and generic air domains did not spring back, leaving camera view detached from flight heading.
+   - *Root Cause:* Hardcoded `unit.type === 'fighter'` check in `chaseCamera.js` line 410 and 698.
+   - *Fix:* Expanded check to `isAircraft = (unit.domain === 'air' || unit.baseClass === 'fighter' || unit.baseClass === 'bomber' || unit.type === 'fighter' || unit.type === 'bomber')`. When free-look is released, spherical angles smoothly spring back to aircraft nose heading ($8.0\text{ rad/s}$ spring rate).
+3. **Tab Tactical Strike Map (Warships & Strategic Bombers):**
+   - *Problem:* Tactical map was read-only or required repetitive clicks; lacked clear multi-target designation, weapon-specific domain filtering, and suffered from pointer-lock freezes when closed.
+   - *Root Cause:* Missing target domain validator for active weapons (cruise missiles vs guided bombs), lack of Shift/Ctrl multi-selection support, and browser rejection of programmatic `requestPointerLock()` when closing modals.
+   - *Fix:*
+     - Added `isValidTargetForWeapon(target, wpn)`: warships target coastal structures and enemy warships (rejects airborne aircraft); bombers target ground structures, tanks/SAMs, and warships (rejects airborne aircraft). Non-targetable units are visually dimmed (0.35 opacity) on the CRT radar grid.
+     - Implemented single-click (selects 1 target) and Shift/Ctrl-click (adds multi-target salvo up to available ammo count).
+     - Added dynamic sequence numbering badges (`[1]`, `[2]`, etc.) on map targets and in the tactical target list.
+     - Added `_showResumePrompt()`: displays a small HUD banner (`🖱️ CLICK ANYWHERE TO RESUME CONTROL`) if browser blocks automatic re-lock upon closing with `Tab` or `Esc`, automatically re-locking on the first click.
+     - Salvo launch triggered by UI Launch button or `Enter` key, validating ammo, range, and reload readiness.
+4. **Controls Screen & HUD Hint Bar Documentation:**
+   - *Fix:* Fully synchronized all 5 vehicle classes across `src/ui/directControlHud.js` and `src/ui/menuManager.js` in both English and Persian RTL, documenting W forward, S brake/reverse delay, A/D steering/pivot/rudder, mouse free-look / aim, mouse wheel weapon cycle only (no zoom), Shift weapon follow cam, G gear, Tab tactical map, and Space/Ctrl weapon controls.
+5. **start.bat Pipeline Verification:**
+   - Tested and verified `start.bat`: performs automatic prerequisites check (Node.js, npm), dependency synchronization, data validation, height grid caching, Draco optimization, build stamp generation, dynamic free TCP port allocation, dev server startup, HTTP 200 readiness polling, and default browser launch. Added Stage 82 test suite to `scripts/launcher_prep.js`.
+
+### 2. Automated Test Results
+- `scripts/test_controls_movement_and_tabmap.js`:
+  - `Tank S-Key`: Moving forward brakes to 0, holding S for 0.45s engages reverse gear, pressing W cancels reverse — **PASS**
+  - `Tank Reverse Config Override`: `autoReverseOnS: false` and `reverseEngageDelay: -1` disable auto-reverse — **PASS**
+  - `Ship S-Key`: At STOP, holding S for 0.50s auto-shifts telegraph to REV, W shifts up — **PASS**
+  - `Aircraft Camera Free-Look Spring-Back`: Rotated camera springs back smoothly to nose heading upon release — **PASS**
+  - `Tab Tactical Map Selection`: Single click selects 1 target; Shift-click adds multi-targets up to ammo — **PASS**
+  - `Tab Tactical Map Target Filtering`: Rejects airborne aircraft for cruise missiles and heavy guided bombs — **PASS**
+  - `Tab Tactical Map Salvo Validity`: Checks ammo, range, and reload status correctly — **PASS**
+  - **Result: 7 / 7 PASSED (100% SUCCESS)**
+- Existing regression suites:
+  - `scripts/test_stage4_physics.js`: 38 / 38 passed (100%)
+  - `scripts/test_weapon_mounting_and_nozzles.js`: 466 / 466 passed (100%)
+
+### 3. Captured Photographic Evidence
+- `stage_controls_help_modal.png`: Full tactical keybindings table in the expanded Controls Help Screen.
+- `stage_hud_tank_controls_hint.png`: Tank HUD showing `[W/S: DRIVE (HOLD S: REV) | A/D: PIVOT/STEER | MOUSE: AIM TURRET | WHEEL: CYCLE SHELL...]`.
+- `stage_hud_ship_controls_hint.png`: Warship HUD showing `[W/S: ACCEL / REVERSE (HOLD S) | A/D: RUDDER | MOUSE: FREE-LOOK | WHEEL: SWITCH WPN...]`.
+- `stage_tabmap_ship_targeting.png`: Warship Tab Tactical Map showing Tomahawk missile range circle, multiple designated targets with `[1]` and `[2]` badges, and `STRIKE READY • PRESS FIRE` status.
+- `stage_hud_fighter_controls_hint.png`: Fighter HUD showing `[W/S: THROTTLE (WEP) | A/D: BANK/TURN | MOUSE: AIM / FREE-LOOK | WHEEL: SWITCH WPN...]`.
+- `stage_tabmap_bomber_strike.png`: Strategic Bomber Tab Tactical Map showing precision guided bomb salvo coordination.

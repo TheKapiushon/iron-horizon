@@ -201,6 +201,9 @@ export class Unit {
     this.groundOffset = spec.groundOffset !== undefined ? spec.groundOffset : 0;
     this.pitch = 0;
     this.roll = 0;
+    this.inReverseGear = false;
+    this.reverseHoldTimer = 0;
+    this.shipReverseHoldTimer = 0;
     const initH = (heading || 0) * 0.5;
     this.quaternion = { x: 0, y: Math.sin(initH), z: 0, w: Math.cos(initH) };
     this.contactPoints = null;
@@ -1992,22 +1995,61 @@ export class Unit {
     // Slow start: torque spools up from standstill
     const startTorqueFactor = Math.min(1.0, this.startTorqueFactor + Math.abs(this.speed) * 0.35);
 
-    if (this.isBraking || engMult === 0) {
+    // Configurable reverse engage delay on S (default: 0.45s; disable via autoReverseOnS: false or reverseEngageDelay: -1)
+    const reverseDelay = (cfg.reverseEngageDelay !== undefined) ? cfg.reverseEngageDelay : (phys.reverseEngageDelay !== undefined ? phys.reverseEngageDelay : 0.45);
+    const autoReverseEnabled = (cfg.autoReverseOnS !== false && reverseDelay >= 0);
+
+    const sHeld = Boolean(this.directCommand && (this.directCommand.brake || this.directCommand.throttle < -0.05));
+    const wHeld = Boolean(this.directCommand && this.directCommand.throttle > 0.05);
+
+    if (wHeld) {
+      this.reverseHoldTimer = 0;
+      this.inReverseGear = false;
+      this.isBraking = false;
+      const effectiveAccel = Math.max(0.6, (accel + slopeAccelMod) * startTorqueFactor);
+      let effectiveMaxSpeed = (engMult === 0) ? 0 : Math.max(1.5 * engMult, maxFwdSpeed * (1 - Math.max(0, this.slopeGrade * 0.35)));
+      if (this.relocateModeActive) effectiveMaxSpeed *= 1.5;
+      this.speed = Math.min(effectiveMaxSpeed, this.speed + effectiveAccel * throttle * dt);
+    } else if (sHeld) {
+      if (this.speed > 0.08) {
+        // Forward motion: S acts as brake to decelerate vehicle to complete stop
+        this.isBraking = true;
+        this.inReverseGear = false;
+        this.reverseHoldTimer = 0;
+        const activeDecel = (engMult === 0) ? brakeDecel * 1.5 : brakeDecel;
+        this.speed = Math.max(0, this.speed - activeDecel * dt);
+      } else {
+        // Vehicle stopped (or already reversing)
+        if (autoReverseEnabled) {
+          this.reverseHoldTimer = (this.reverseHoldTimer || 0) + dt;
+          if (this.reverseHoldTimer >= reverseDelay || this.inReverseGear) {
+            // Reverse delay elapsed: engage reverse gear!
+            this.inReverseGear = true;
+            this.isBraking = false;
+            const effectiveAccel = Math.max(0.6, (accel - slopeAccelMod) * startTorqueFactor);
+            this.speed = Math.max(maxRevSpeed, this.speed - effectiveAccel * 1.0 * dt);
+          } else {
+            // Holding at stop during delay threshold
+            this.isBraking = true;
+            this.speed = 0;
+          }
+        } else {
+          this.isBraking = true;
+          this.speed = 0;
+        }
+      }
+    } else if (this.isBraking || engMult === 0) {
+      this.reverseHoldTimer = 0;
+      this.inReverseGear = false;
       const activeDecel = (engMult === 0) ? brakeDecel * 1.5 : brakeDecel;
       if (this.speed > 0) {
         this.speed = Math.max(0, this.speed - activeDecel * dt);
       } else if (this.speed < 0) {
         this.speed = Math.min(0, this.speed + activeDecel * dt);
       }
-    } else if (throttle > 0.05) {
-      const effectiveAccel = Math.max(0.6, (accel + slopeAccelMod) * startTorqueFactor);
-      let effectiveMaxSpeed = (engMult === 0) ? 0 : Math.max(1.5 * engMult, maxFwdSpeed * (1 - Math.max(0, this.slopeGrade * 0.35)));
-      if (this.relocateModeActive) effectiveMaxSpeed *= 1.5;
-      this.speed = Math.min(effectiveMaxSpeed, this.speed + effectiveAccel * throttle * dt);
-    } else if (throttle < -0.05) {
-      const effectiveAccel = Math.max(0.6, (accel - slopeAccelMod) * startTorqueFactor);
-      this.speed = Math.max(maxRevSpeed, this.speed - effectiveAccel * Math.abs(throttle) * dt);
     } else {
+      this.reverseHoldTimer = 0;
+      this.inReverseGear = false;
       const coastDecel = decel * dt;
       if (this.speed > 0) {
         this.speed = Math.max(0, this.speed - coastDecel);
@@ -2281,11 +2323,35 @@ export class Unit {
       this.selectedShellType = this.shellTypes[selectedShellIndex - 1].id;
     }
 
-    // 2. Telegraph Step Adjustment (Tapped W/S)
+    // 2. Telegraph Step Adjustment (Tapped W/S) & S-Hold Auto-Reverse
     if (telegraphDelta !== 0 && this.telegraphSteps) {
       this.currentTelegraphIndex = Math.max(0, Math.min(this.telegraphSteps.length - 1, this.currentTelegraphIndex + telegraphDelta));
       const step = this.telegraphSteps[this.currentTelegraphIndex];
       this.currentTelegraph = step.name;
+      this.shipReverseHoldTimer = 0;
+    }
+
+    // Configurable reverse delay for ship (default: 0.5s; disable via autoReverseOnS: false or reverseEngageDelay: -1)
+    const shipRevDelay = (cfg.reverseEngageDelay !== undefined) ? cfg.reverseEngageDelay : 0.5;
+    const autoRevShipEnabled = (cfg.autoReverseOnS !== false && shipRevDelay >= 0);
+    const sHeld = Boolean(this.directCommand && (this.directCommand.brake || this.directCommand.throttle < -0.05));
+    const wHeld = Boolean(this.directCommand && this.directCommand.throttle > 0.05);
+
+    if (sHeld && !wHeld) {
+      if (this.currentTelegraphIndex === 1 && Math.abs(this.speed) <= 0.20 && this.telegraphSteps) {
+        // Ship has stopped at STOP (Index 1) and S is held: count reverse delay
+        if (autoRevShipEnabled) {
+          this.shipReverseHoldTimer = (this.shipReverseHoldTimer || 0) + dt;
+          if (this.shipReverseHoldTimer >= shipRevDelay) {
+            // Engage REV telegraph (Index 0)
+            this.currentTelegraphIndex = 0;
+            const revStep = this.telegraphSteps[0];
+            this.currentTelegraph = revStep.name;
+          }
+        }
+      }
+    } else {
+      this.shipReverseHoldTimer = 0;
     }
 
     // Compartment condition penalties

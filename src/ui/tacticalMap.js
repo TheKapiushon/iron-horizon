@@ -440,7 +440,8 @@ export class TacticalMap {
 
       this.canvas.addEventListener('click', (e) => {
         if (this.hoveredTarget) {
-          this.toggleTarget(this.hoveredTarget);
+          const isMulti = Boolean(e.shiftKey || e.ctrlKey);
+          this.selectTarget(this.hoveredTarget, isMulti);
         }
       });
     }
@@ -474,6 +475,31 @@ export class TacticalMap {
       this.directInput.exitPointerLock();
     }
 
+    // Dynamic header titles based on vehicle and weapon capability
+    const isShip = Boolean(this.playerUnit?.type === 'ship' || this.playerUnit?.baseClass === 'ship' || this.playerUnit?.domain === 'sea');
+    const isBomber = Boolean(this.playerUnit?.type === 'bomber' || this.playerUnit?.baseClass === 'bomber');
+    const titleEl = this.modalEl ? this.modalEl.querySelector('.tac-title') : null;
+    const subEl = this.modalEl ? this.modalEl.querySelector('.tac-subtitle') : null;
+
+    if (titleEl && subEl) {
+      if (isBomber) {
+        titleEl.textContent = (i18n.lang === 'fa') ? 'هدایت و پرتاب بمب‌های هدایت‌شونده' : 'GUIDED BOMB STRIKE COORDINATION';
+        subEl.textContent = (i18n.lang === 'fa')
+          ? 'اهداف زمینی، زرهی، پدافندها و شناورهای دشمن را برای بمباران انتخاب کنید (Shift/Ctrl+کلیک برای چند هدف)'
+          : 'Designate enemy ground armor, SAM batteries, structures, and naval vessels (Shift/Ctrl+Click for multiple)';
+      } else if (isShip) {
+        titleEl.textContent = (i18n.lang === 'fa') ? 'هدایت و شلیک موشک‌های کروز تاماهاوک' : 'CRUISE MISSILE STRIKE COORDINATION';
+        subEl.textContent = (i18n.lang === 'fa')
+          ? 'اهداف ساحلی، پایگاه‌ها و ناوهای دشمن را برای پرتاب موشک کروز انتخاب کنید (Shift/Ctrl+کلیک برای چند هدف)'
+          : 'Designate hostile naval vessels and coastal structures within range (Shift/Ctrl+Click for multiple)';
+      } else {
+        titleEl.textContent = (i18n.lang === 'fa') ? 'اشراف اطلاعاتی و شناسایی تاکتیکی' : 'THEATER TACTICAL RECONNAISSANCE';
+        subEl.textContent = (i18n.lang === 'fa')
+          ? 'دید کلی تاکتیکی پایگاه‌ها و رادارها (شلیک سالوو برای ناوها و بمب‌افکن‌ها فعال است)'
+          : 'Real-time theater intelligence overview of bases and contacts';
+      }
+    }
+
     this.updateTargetDistances();
     this.renderTargetsList();
     this.updateWeaponStatus();
@@ -493,7 +519,64 @@ export class TacticalMap {
     }
     if (this.directInput && typeof this.directInput.requestPointerLock === 'function') {
       this.directInput.requestPointerLock();
+      // Verify pointer lock was acquired; if browser blocks automatic re-lock, show resume prompt
+      setTimeout(() => {
+        if (typeof document !== 'undefined' && !document.pointerLockElement) {
+          this._showResumePrompt();
+        }
+      }, 120);
     }
+  }
+
+  _showResumePrompt() {
+    if (typeof document === 'undefined') return;
+    let prompt = document.getElementById('tac-resume-prompt');
+    if (!prompt) {
+      prompt = document.createElement('div');
+      prompt.id = 'tac-resume-prompt';
+      prompt.style.cssText = `
+        position: fixed;
+        bottom: 72px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        background: rgba(10, 20, 32, 0.94);
+        border: 1px solid #00ffcc;
+        box-shadow: 0 0 20px rgba(0, 255, 204, 0.45);
+        border-radius: 6px;
+        padding: 9px 20px;
+        color: #ffffff;
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        user-select: none;
+        display: none;
+      `;
+      document.body.appendChild(prompt);
+    }
+    prompt.textContent = (i18n && i18n.lang === 'fa')
+      ? '🖱️ برای بازگشت به نبرد کلیک کنید (RESUME CONTROL)'
+      : '🖱️ CLICK ANYWHERE TO RESUME CONTROL';
+    prompt.style.display = 'block';
+
+    const onUserClick = () => {
+      prompt.style.display = 'none';
+      if (this.directInput && typeof this.directInput.requestPointerLock === 'function') {
+        this.directInput.requestPointerLock();
+      }
+      window.removeEventListener('click', onUserClick);
+    };
+    window.addEventListener('click', onUserClick, { once: true });
+
+    const onLockChange = () => {
+      if (document.pointerLockElement) {
+        prompt.style.display = 'none';
+        document.removeEventListener('pointerlockchange', onLockChange);
+      }
+    };
+    document.addEventListener('pointerlockchange', onLockChange);
   }
 
   toggle(gameState, playerUnit) {
@@ -506,9 +589,38 @@ export class TacticalMap {
 
   getCruiseMissileWeapon() {
     if (!this.playerUnit || !this.playerUnit.weapons) return null;
-    return this.playerUnit.weapons.find(w => w.id === 'ship_cruise_missile' || w.id === 'bomber_guided_heavy_bomb') ||
-           this.playerUnit.weapons.find(w => w.category?.includes('cruise') || w.category?.includes('guided bomb')) ||
+    return this.playerUnit.weapons.find(w => w.id === 'ship_cruise_missile' || w.id === 'bomber_guided_heavy_bomb' || w.id === 'ship_heavy_asm') ||
+           this.playerUnit.weapons.find(w => w.category?.includes('cruise') || w.category?.includes('guided bomb') || w.category?.includes('anti_ship')) ||
            null;
+  }
+
+  isValidTargetForWeapon(target, wpn) {
+    if (!target) return false;
+    const isShipWpn = wpn && (wpn.id === 'ship_cruise_missile' || wpn.id === 'ship_heavy_asm' || wpn.category?.includes('cruise') || wpn.category?.includes('anti_ship') || this.playerUnit?.type === 'ship' || this.playerUnit?.baseClass === 'ship');
+    const isBomberWpn = wpn && (wpn.id === 'bomber_guided_heavy_bomb' || wpn.category?.includes('bomb') || this.playerUnit?.type === 'bomber' || this.playerUnit?.baseClass === 'bomber');
+
+    if (isShipWpn) {
+      // Ship cruise missiles & ASMs target enemy naval vessels and coastal/ground structures
+      if (target.type === 'structure') return true;
+      if (target.type === 'unit') {
+        const d = target.domain || target.baseClass || target.unitType;
+        return (d === 'sea' || d === 'ship');
+      }
+      return false;
+    }
+
+    if (isBomberWpn) {
+      // Guided bombs target ground structures, ground armor/vehicles/SAMs, and naval ships
+      if (target.type === 'structure') return true;
+      if (target.type === 'unit') {
+        const d = target.domain || target.baseClass || target.unitType;
+        // Allowed: ground vehicles and naval ships. Fast airborne aircraft are excluded.
+        return (d === 'land' || d === 'sea' || d === 'tank' || d === 'sam' || d === 'sam_long' || d === 'sam_medium' || d === 'ship');
+      }
+      return false;
+    }
+
+    return true;
   }
 
   updateWeaponStatus() {
@@ -543,18 +655,40 @@ export class TacticalMap {
     }
   }
 
-  toggleTarget(target) {
+  selectTarget(target, isMulti = false) {
+    const wpn = this.getCruiseMissileWeapon();
+    if (!this.isValidTargetForWeapon(target, wpn)) return;
+
     const idx = this.selectedTargets.findIndex(t => t.id === target.id);
-    if (idx >= 0) {
-      this.selectedTargets.splice(idx, 1);
-      soundManager.playClick();
+    if (isMulti) {
+      // Multi-selection with Shift or Ctrl click
+      if (idx >= 0) {
+        this.selectedTargets.splice(idx, 1);
+        soundManager.playClick();
+      } else {
+        const maxSalvo = (wpn && wpn.currentAmmo > 0) ? wpn.currentAmmo : 8;
+        if (this.selectedTargets.length < maxSalvo) {
+          this.selectedTargets.push(target);
+          soundManager.playRadarLock();
+        }
+      }
     } else {
-      this.selectedTargets.push(target);
-      soundManager.playRadarLock();
+      // Single selection: clicking selects this target, clicking again deselects
+      if (idx >= 0 && this.selectedTargets.length === 1) {
+        this.selectedTargets = [];
+        soundManager.playClick();
+      } else {
+        this.selectedTargets = [target];
+        soundManager.playRadarLock();
+      }
     }
     this.updateTargetDistances();
     this.renderTargetsList();
     this.updateValidity();
+  }
+
+  toggleTarget(target, isMulti = false) {
+    this.selectTarget(target, isMulti);
   }
 
   removeTarget(targetId) {
@@ -578,7 +712,9 @@ export class TacticalMap {
     if (!wpn) return { isValid: false, reason: 'NO_WEAPON' };
     if (this.selectedTargets.length === 0) return { isValid: false, reason: 'NO_TARGETS' };
     if (wpn.currentAmmo <= 0) return { isValid: false, reason: 'NO_AMMO' };
-    if (!wpn.isReady && !wpn.isReady()) return { isValid: false, reason: 'RELOADING', reloadTime: wpn.reloadTimer || 0 };
+    if ((typeof wpn.isReady === 'function' && !wpn.isReady()) || wpn.isReady === false) {
+      return { isValid: false, reason: 'RELOADING', reloadTime: wpn.reloadTimer || 0 };
+    }
 
     const hasOutOfRange = this.selectedTargets.some(t => !t.inRange);
     if (hasOutOfRange) return { isValid: false, reason: 'OUT_OF_RANGE' };
@@ -782,20 +918,24 @@ export class TacticalMap {
     let foundTarget = null;
 
     // 1. Check enemy structures
+    const wpn = this.getCruiseMissileWeapon();
     const structures = mapData.structures || [];
     for (const st of structures) {
       if (st.team !== 'player' && !st.isDestroyed) {
         const c = worldToCanvas(st.position.x, st.position.z);
         const d = Math.hypot(this.mouseCanvasPos.x - c.x, this.mouseCanvasPos.y - c.y);
         if (d <= 14) {
-          foundTarget = {
+          const cand = {
             id: st.id,
             type: 'structure',
             name: st.name,
             nameFa: st.nameFa,
             position: { ...st.position }
           };
-          break;
+          if (this.isValidTargetForWeapon(cand, wpn)) {
+            foundTarget = cand;
+            break;
+          }
         }
       }
     }
@@ -808,19 +948,24 @@ export class TacticalMap {
           const c = worldToCanvas(u.position.x, u.position.z);
           const d = Math.hypot(this.mouseCanvasPos.x - c.x, this.mouseCanvasPos.y - c.y);
           if (d <= 14) {
-            foundTarget = {
+            const cand = {
               id: u.id,
               type: 'unit',
+              domain: u.domain,
+              baseClass: u.baseClass,
+              unitType: u.type,
               name: `Enemy ${u.type.toUpperCase()}`,
               nameFa: `واحد متخاصم ${u.type}`,
               position: { x: u.position.x, y: 0, z: u.position.z }
             };
-            break;
+            if (this.isValidTargetForWeapon(cand, wpn)) {
+              foundTarget = cand;
+              break;
+            }
           }
         }
       }
     }
-
     this.hoveredTarget = foundTarget;
     this.canvas.style.cursor = foundTarget ? 'pointer' : 'crosshair';
   }
@@ -897,29 +1042,43 @@ export class TacticalMap {
       ctx.fill();
       ctx.restore();
 
-      // Player Ship Icon
+      // Player Icon
       ctx.save();
       ctx.translate(pCanvas.x, pCanvas.y);
       ctx.rotate(this.playerUnit.heading || 0);
 
+      const isAircraft = (this.playerUnit.domain === 'air' || this.playerUnit.baseClass === 'bomber' || this.playerUnit.baseClass === 'fighter' || this.playerUnit.type === 'bomber' || this.playerUnit.type === 'fighter');
       ctx.fillStyle = '#38bdf8';
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(0, -9);
-      ctx.lineTo(5, 7);
-      ctx.lineTo(0, 4);
-      ctx.lineTo(-5, 7);
+      if (isAircraft) {
+        // Aircraft icon (arrowhead with wings)
+        ctx.moveTo(0, -10);
+        ctx.lineTo(8, 6);
+        ctx.lineTo(2, 4);
+        ctx.lineTo(0, 8);
+        ctx.lineTo(-2, 4);
+        ctx.lineTo(-8, 6);
+      } else {
+        // Ship icon
+        ctx.moveTo(0, -9);
+        ctx.lineTo(5, 7);
+        ctx.lineTo(0, 4);
+        ctx.lineTo(-5, 7);
+      }
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       ctx.restore();
 
-      // Ship Label
+      // Unit Label
+      const pLabel = (this.playerUnit.baseClass === 'bomber' || this.playerUnit.type === 'bomber') ? 'YOU (BOMBER)' :
+                     (this.playerUnit.baseClass === 'ship' || this.playerUnit.type === 'ship' || this.playerUnit.domain === 'sea') ? 'YOU (WARSHIP)' : 'YOU (PLAYER)';
       ctx.font = '700 11px Rajdhani, sans-serif';
       ctx.fillStyle = '#38bdf8';
       ctx.textAlign = 'center';
-      ctx.fillText('YOU (WARSHIP)', pCanvas.x, pCanvas.y + 16);
+      ctx.fillText(pLabel, pCanvas.x, pCanvas.y + 16);
     }
 
     // 5. Enemy Structures
@@ -970,8 +1129,20 @@ export class TacticalMap {
       const uc = worldToCanvas(u.position.x, u.position.z);
       const isPlayer = (u.team === 'player');
       const isSelected = this.selectedTargets.some(t => t.id === u.id);
+      const cand = {
+        id: u.id,
+        type: 'unit',
+        domain: u.domain,
+        baseClass: u.baseClass,
+        unitType: u.type
+      };
+      const isValidTarget = isPlayer || this.isValidTargetForWeapon(cand, wpn);
 
       ctx.save();
+      if (!isValidTarget) {
+        ctx.globalAlpha = 0.3; // Muted display for units that cannot be targeted with this weapon
+      }
+
       if (isSelected) {
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 2;

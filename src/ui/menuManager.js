@@ -1710,24 +1710,26 @@ export class MenuManager {
     const isFa = (i18n && i18n.lang === 'fa');
 
     const allControls = [
-      { key: 'W / S', desc: 'Throttle / Manual Transmission Gears / Naval Telegraph', descFa: 'دریچه گاز / دنده‌های دستی تانک / تلگراف ناوبری ناو جنگی', tags: ['flight', 'armor', 'naval', 'sam'] },
-      { key: 'A / D', desc: 'Roll / Turn / Rudder Steering (Screen-Space)', descFa: 'رول پرواز / گردش شاسی / سکان هدایت شناور (همگام با فضای تصویر)', tags: ['flight', 'armor', 'naval', 'sam'] },
-      { key: 'Q / E', desc: 'Rudder Yaw Trim / Coaxial Traverse', descFa: 'تریم یاو و رادر هواپیما / تراورس مستقل مسلسل هم‌محور تانک', tags: ['flight', 'armor'] },
-      { key: 'G', desc: 'Landing Gear UP / DOWN (with automatic takeoff retraction)', descFa: 'چرخ و ارابه فرود هواگرد (باز / جمع) با جمع‌شدن خودکار پس از برخاست', tags: ['flight'] },
-      { key: 'B / MMB', desc: 'Internal Bomb Bay Doors & Release Guided/Free-Fall Bombs', descFa: 'درب‌های محفظه بمب داخلی و رهاسازی بمب‌های هدایت‌شونده و سقوط آزاد', tags: ['flight'] },
-      { key: 'X', desc: 'Countermeasures: Dispense Flare & Chaff Bundle / Radar Silence', descFa: 'اقدامات متقابل: پرتاب بسته شراره/چف (هوایی) یا سکوت راداری پدافند', tags: ['flight', 'sam'] },
+      { key: 'W', desc: 'Forward / Accelerate (Aircraft: Throttle/WEP; Tank: Drive Ahead; Ship: Telegraph Ahead)', descFa: 'حرکت به جلو / افزایش سرعت (هواگرد: گاز/پس‌سوز؛ تانک: حرکت جلو؛ ناو: افزایش تلگراف)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'S', desc: 'Brake / Decelerate (Holding S after vehicle stops engages Reverse after delay: 0.45s tank, 0.5s ship)', descFa: 'ترمز / کاهش سرعت (نگه‌داشتن S پس از توقف، دنده عقب را فعال می‌کند: ۰٫۴۵ث تانک، ۰٫۵ث شناور)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'A / D', desc: 'Steer Left / Right (Aircraft: Bank & Turn; Tank: Steer or Pivot; Ship: Rudder)', descFa: 'فرمان چپ / راست (هواگرد: رول و گردش؛ تانک: دور زدن یا پیوت درجا؛ ناو: سکان)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'Mouse', desc: 'Free-Look View Rotation (Aircraft: smooth spring-back to nose; Mouse-Aim: follows cursor; Tank: aim turret)', descFa: 'گردش دید آزاد با ماوس (هواگرد: بازگشت فنری خودکار به افق پرواز؛ هدایت نشانه‌گیری: تعقیب ماوس؛ تانک: چرخش برجک)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'Mouse Wheel', desc: 'Cycle Weapons / Shells Only (Fixed camera distance; zoom via Settings slider)', descFa: 'تنها تعویض سلاح و نوع گلوله‌ها (بدون زوم ناخواسته؛ تنظیم فاصله دوربین در منوی تنظیمات)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'Shift / U', desc: 'Weapon Tracking Camera (Hold to follow missile, bomb, or shell in flight until explosion)', descFa: 'دوربین تعقیب سلاح (نگه‌داشتن Shift برای همراهی موشک، بمب یا گلوله تا لحظه اصابت)', tags: ['flight', 'naval', 'sam', 'armor'] },
+      { key: 'G', desc: 'Landing Gear UP / DOWN (Smooth animation; auto-retracts after takeoff)', descFa: 'چرخ و ارابه فرود هواگرد (باز / جمع) با انیمیشن پیوسته و جمع‌شدن خودکار پس از پرواز', tags: ['flight'] },
+      { key: 'Tab', desc: '2D Tactical Salvo Strike Map (Warship & Bomber): Click targets (Shift/Ctrl for multi), Enter/Fire to launch', descFa: 'نقشه تاکتیکی ۲بعدی (شناور و بمب‌افکن): کلیک برای انتخاب هدف (Shift/Ctrl برای چندتایی)، Enter برای شلیک', tags: ['naval', 'flight'] },
       { key: 'LMB', desc: 'Primary Fire: Main Cannon / High-Velocity Gun / Selected Weapon', descFa: 'آتش اصلی: توپ اتوماتیک ۲۰ میلی‌متری / توپ اصلی تانک / برجک‌های ناو', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: 'RMB', desc: 'Gunner Optics Zoom / Sight Mode / SAM Radar Scope', descFa: 'بزرگ‌نمایی اپتیک دیده‌بان / زوم نشانه‌گیری / اسکوپ راداری PPI سامانه پدافند', tags: ['armor', 'naval', 'sam'] },
-      { key: 'Space', desc: 'Secondary Weapon Fire (Coaxial MG / AAM Missile / Cruise Missile)', descFa: 'شلیک سلاح ثانویه (مسلسل هم‌محور تانک / موشک حرارتی / موشک کروز ناو)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'Space', desc: 'Secondary Weapon Fire (Coaxial MG / AAM Missile / VLS Cruise Missile)', descFa: 'شلیک سلاح ثانویه (مسلسل هم‌محور تانک / موشک حرارتی / موشک کروز VLS ناو)', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: 'Left Ctrl', desc: 'Cycle Secondary Munitions / Alternate Shell Types', descFa: 'چرخش میان مهمات ثانویه و تغییر نوع گلوله‌های زره‌پوش', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: 'R', desc: 'Reload Active Cannon / Cycle Air-to-Air Missile Seeker', descFa: 'بارگذاری مجدد خشاب توپ / انتخاب جستجوگر موشک هوا‌به‌هوا', tags: ['flight', 'armor'] },
       { key: 'V', desc: 'Electro-Optical FLIR Targeting Pod Camera (Fighters & Bombers)', descFa: 'دوربین غلاف الکترواپتیکال و دید حرارتی FLIR (جنگنده و بمب‌افکن)', tags: ['flight'] },
       { key: 'N', desc: 'FLIR Thermal Mode Toggle (White-Hot / Black-Hot / Off)', descFa: 'تغییر فیلتر دید حرارتی FLIR (گرم‌سفید / گرم‌سیاه / خاموش)', tags: ['flight'] },
       { key: 'Z', desc: 'Targeting Pod Stepped Zoom (1x, 4x, 12x, 24x)', descFa: 'تغییر مرحله‌ای زوم پاد نشانه‌گیری (۱x، ۴x، ۱۲x، ۲۴x)', tags: ['flight'] },
-      { key: 'T / F', desc: 'Radar Lock / Laser Target Designation on Ground Target', descFa: 'قفل راداری و نشانه‌گذاری لیزری نقطه و اهداف زمینی با غلاف FLIR', tags: ['flight', 'sam'] },
-      { key: 'Tab', desc: 'Tactical Salvo Strike Map & Coordinate Designation (Ship & Bomber)', descFa: 'نقشه تاکتیکی ۲بعدی پرتاب سالوو موشک‌های کروز و بمب‌های هدایت‌شونده', tags: ['naval', 'flight'] },
-      { key: 'Shift / U', desc: 'Weapon Tracking Camera (Hold to follow fired missile or bomb)', descFa: 'دوربین تعقیب پرواز سلاح (نگه‌داشتن برای دنبال‌کردن موشک/بمب تا لحظه انفجار)', tags: ['flight', 'naval', 'sam'] },
-      { key: 'C', desc: 'Free-Look Orbit Camera', descFa: 'دوربین دید آزاد و پیرامونی هواگرد (Free-Look)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'T / F', desc: 'Radar Lock / Laser Target Designation on Ground Target / Tank Smoke', descFa: 'قفل راداری و نشانه‌گذاری لیزری نقطه هدف با غلاف FLIR / پرتاب نارنجک دودزا در تانک', tags: ['flight', 'sam', 'armor'] },
+      { key: 'B / MMB', desc: 'Internal Bomb Bay Doors & Release Guided/Free-Fall Bombs', descFa: 'درب‌های محفظه بمب داخلی و رهاسازی بمب‌های هدایت‌شونده و سقوط آزاد', tags: ['flight'] },
+      { key: 'X', desc: 'Countermeasures: Dispense Flare & Chaff Bundle / Radar Silence', descFa: 'اقدامات متقابل: پرتاب بسته شراره/چف (هوایی) یا سکوت راداری پدافند', tags: ['flight', 'sam'] },
+      { key: 'C', desc: 'Free-Look Orbit Camera', descFa: 'دوربین دید آزاد و پیرامونی (Free-Look)', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: 'Esc', desc: 'Pause Match & In-Game Menu', descFa: 'توقف موقت بازی و منوی حین نبرد', tags: ['flight', 'armor', 'naval', 'sam'] }
     ];
 

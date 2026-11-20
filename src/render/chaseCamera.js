@@ -361,6 +361,7 @@ export class ChaseCamera {
   setUnit(unit) {
     if (!unit) return;
     this.currentUnitType = unit.type;
+    this.currentUnitDomain = unit.domain;
     this.freeLookYaw = 0;
     this.freeLookPitch = 0;
 
@@ -406,8 +407,10 @@ export class ChaseCamera {
     const sens = this.mouseSensitivity * (this.sensitivityScale || 1.0);
     const pitchDelta = (this.invertY ? dy : -dy) * sens;
 
-    if (this.currentUnitType === 'fighter' && this.freeLookActive) {
-      // In fighter free-look: rotate camera free-look angles
+    const isAircraft = (this.currentUnitType === 'fighter' || this.currentUnitType === 'bomber' || this.currentUnitDomain === 'air');
+
+    if (isAircraft && this.freeLookActive) {
+      // In aircraft free-look: rotate camera free-look angles
       this.freeLookYaw = normalizeAngle(this.freeLookYaw - dx * sens);
 
       this.freeLookPitch += pitchDelta;
@@ -438,6 +441,7 @@ export class ChaseCamera {
     }
 
     this.currentUnitType = unit.type;
+    this.currentUnitDomain = unit.domain;
     const cfg = unit.cameraConfig || {};
     const smoothing = cfg.cameraSmoothing || 12.0;
     const fovSpeed = cfg.fovTransitionSpeed || 6.0;
@@ -690,7 +694,8 @@ export class ChaseCamera {
 
     this.isSightMode = Boolean(sightModeActive);
 
-    // Free-look spring-back for fighter when key is released
+    // Free-look spring-back for aircraft (fighter & bomber) when key is released
+    const isAircraft = (unit.domain === 'air' || unit.baseClass === 'fighter' || unit.baseClass === 'bomber' || unit.type === 'fighter' || unit.type === 'bomber');
     if (!this.freeLookActive) {
       const springSpeed = 8.0;
       this.freeLookYaw += (0 - this.freeLookYaw) * (1 - Math.exp(-springSpeed * dt));
@@ -698,13 +703,13 @@ export class ChaseCamera {
 
       // In normal flight, if aircraft heading differs significantly from camera yaw (e.g. keyboard turns),
       // smoothly bring camera yaw to follow aircraft heading
-      if (unit.type === 'fighter') {
+      if (isAircraft) {
         const diff = normalizeAngle((unit.heading || 0) - this.yaw);
         if (Math.abs(diff) > Math.PI * 0.4) {
           this.yaw = normalizeAngle(this.yaw + diff * (1 - Math.exp(-3.5 * dt)));
         }
       }
-    } else if (unit.type === 'fighter') {
+    } else if (isAircraft) {
       // While free-look is actively held, synchronize base yaw with aircraft heading
       // so when free-look is released, it snaps back directly behind the nose!
       this.yaw = unit.heading || 0;
