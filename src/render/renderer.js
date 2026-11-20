@@ -21,6 +21,7 @@ import { getTerrainHeight, getWaterHeight, getActiveTerrainMap, getTerrainAt, se
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import mapsConfig from '../../data/maps.json' assert { type: 'json' };
 import { WEATHER_PRESETS, TIME_OF_DAY_PRESETS } from '../core/environmentConfig.js';
+import { ProceduralEnvMapManager } from './proceduralEnvMap.js';
 
 // Install Three-Mesh-BVH accelerated raycasting extensions globally
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -110,10 +111,14 @@ export class GameRenderer {
     });
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 1.0;
+
+    // Procedural PBR Environment Map Manager
+    this.envMapManager = new ProceduralEnvMapManager(this.renderer);
 
     this.container.appendChild(this.renderer.domElement);
 
@@ -607,6 +612,20 @@ export class GameRenderer {
                     WEATHER_PRESETS[normalizedWeather] ||
                     WEATHER_PRESETS.clear;
 
+    // 0. Update Ambient Base Light
+    if (this.ambientLight) {
+      const ambHex = tod.ambientColor ? parseInt(tod.ambientColor) : 0x809cb8;
+      this.ambientLight.color.setHex(ambHex);
+      const ambIntensity = (tod.ambientIntensity !== undefined ? tod.ambientIntensity : 0.45) *
+                           (weather.hemiIntensityMult || weather.sunIntensityMult || 1.0);
+      this.ambientLight.intensity = ambIntensity;
+    }
+
+    // 0b. Procedural IBL Environment Map (for PBR metallic reflection on B-52, tanks, ships)
+    if (this.envMapManager) {
+      this.scene.environment = this.envMapManager.getEnvMap(normalizedTod, normalizedWeather, tod, weather);
+    }
+
     // 1. Sun light & soft directional shadows
     if (!this.sunOffset) this.sunOffset = new THREE.Vector3();
     this.sunOffset.set(tod.sunOffset.x, tod.sunOffset.y, tod.sunOffset.z);
@@ -711,6 +730,10 @@ export class GameRenderer {
     this.atmosphereMode = mode;
     if (mode === 'dusk') {
       this.setEnvironment('dusk', 'clear');
+    } else if (mode === 'dawn') {
+      this.setEnvironment('dawn', 'clear');
+    } else if (mode === 'night') {
+      this.setEnvironment('night', 'clear');
     } else {
       this.setEnvironment('noon', 'clear');
     }
@@ -1313,8 +1336,8 @@ export class GameRenderer {
 
   _initLighting() {
     // Soft atmospheric fill
-    const ambientLight = new THREE.AmbientLight(0xcde2f5, 0.35);
-    this.scene.add(ambientLight);
+    this.ambientLight = new THREE.AmbientLight(0x809cb8, 0.45);
+    this.scene.add(this.ambientLight);
 
     // Physically-balanced hemisphere fill light (sky blue + earth ground bounce)
     this.hemiLight = new THREE.HemisphereLight(0x7bb4eb, 0x273620, 0.70);
@@ -1331,18 +1354,18 @@ export class GameRenderer {
     this.scene.add(this.sunTarget);
     this.sunLight.target = this.sunTarget;
 
-    // Focused shadow frustum (~76m box directly around active unit for ultra-crisp shadows)
-    const d = 38;
+    // Focused shadow frustum (~190m box directly around active unit, covering B-52 56m wings & naval vessels)
+    const d = 95;
     this.sunLight.shadow.camera.left = -d;
     this.sunLight.shadow.camera.right = d;
     this.sunLight.shadow.camera.top = d;
     this.sunLight.shadow.camera.bottom = -d;
-    this.sunLight.shadow.camera.near = 15;
-    this.sunLight.shadow.camera.far = 240;
+    this.sunLight.shadow.camera.near = 5;
+    this.sunLight.shadow.camera.far = 450;
     this.sunLight.shadow.mapSize.width = 2048;
     this.sunLight.shadow.mapSize.height = 2048;
     this.sunLight.shadow.bias = -0.0003;
-    this.sunLight.shadow.normalBias = 0.025;
+    this.sunLight.shadow.normalBias = 0.02;
 
     this.scene.add(this.sunLight);
   }
@@ -1876,11 +1899,12 @@ export class GameRenderer {
       const activeUnit = (gameState.getSelectedUnit ? gameState.getSelectedUnit() : null) ||
                          (gameState.getUnits ? gameState.getUnits().find(u => u.team === 'player' && u.health > 0) : null);
       const center = activeUnit ? activeUnit.position : this.controls.target;
-      this.sunTarget.position.set(center.x, 0, center.z);
+      const targetY = (center && center.y !== undefined) ? center.y : 0;
+      this.sunTarget.position.set(center.x, targetY, center.z);
       this.sunTarget.updateMatrixWorld();
       this.sunLight.position.set(
         center.x + this.sunOffset.x,
-        this.sunOffset.y,
+        targetY + this.sunOffset.y,
         center.z + this.sunOffset.z
       );
     }

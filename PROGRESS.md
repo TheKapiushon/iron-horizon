@@ -81,6 +81,7 @@
 
 | **Stage 81** | Map Placement, Shoreline Alignment, Ground Contact & Faction Spacing | **Done** | Fixed shoreline floating landmass & white band: resolved shader Y-offset drop, dynamically bound depth map textures for all 6 GLBs, seamlessly integrated seabed skirt starting at innerR = 0.88 bounds; cleaned terrain geometry (stripped needle spikes & degenerate faces, recomputed normals & BVH bounds tree); fixed tank sinking: applied pivot offsets in modelLoader, calibrated ground offset to 0.45m, and 4-corner suspension height clamping; verified ground contact with BVH raycasting across 500 drivable points (|raycast - grid| < 0.5m, mean diff 0.095m); recalibrated all 7 maps to enforce >= 60% faction spawn distance (3.8km - 5.5km); implemented 30-second combat grace period (cold sensors, silent radar, 0 damage in first 30s); built diagnostic Map Lab (?maplab=1) with side shoreline cut & top-down views; verified with 100% automated tests and in-game screenshots. |
 | **Stage 82** | Vehicle Movement Controls, Auto-Reverse Delay & Tab Tactical Map Overhaul | **Done** | Standardized universal movement controls for all 5 vehicle classes (Tank, Ship, Fighter, Bomber, SAM); W forward / S brake & deceleration; holding S when vehicle stops engages reverse after configurable delay (0.45s tank, 0.50s ship; disable via autoReverseOnS: false or reverseEngageDelay: -1); A/D steering (bank/turn, pivot, rudder); mouse free-look view with smooth spring-back for aircraft; mouse wheel weapon cycling only (no zoom); Tab 2D tactical map for warships & bombers with single/multi-target designation (Shift/Ctrl-click), salvo launch on Enter/Fire, target filtering by weapon domain (rejects airborne aircraft for cruise missiles & bombs), salvo validity badges (READY, OUT OF RANGE, RELOADING, NO AMMO), pointer lock release & resume prompt banner; updated start.bat and Controls Help Screen. Verified with 7/7 automated tests (100%) and 6 in-game screenshots. |
+| **Stage 83** | Realistic Lighting, PBR Specular IBL Environment Maps & Natural Dynamic Sky | **Done** | Identified and solved root causes of black B-52 and tank hulls with muddy red-brown tint: (1) Added Procedural PMREM IBL Environment Map Generator (`src/render/proceduralEnvMap.js`) providing physical specular reflection for Three.js PBR materials (B-52 metalness 0.8), (2) Fixed directional sun light altitude bug (`targetY + sunOffset.y`) keeping sun above high-flying bombers (y > 200m), (3) Expanded shadow camera frustum to 190m box ($[-95, 95]$) fully enclosing B-52 wings (56.4m) and destroyers (155m), (4) Fixed uncalibrated hex colors in `maps.json` & `environmentConfig.js` to eliminate muddy red-purple tint, (5) Enforced sRGB color space (`outputColorSpace = THREE.SRGBColorSpace`) and ACESFilmic tone mapping, (6) Upgraded sky shader with natural zenith-to-horizon Rayleigh gradient, bright sun disc with soft corona, night moon disk, and twinkling starfield. Verified with 100% automated test suite, 5-suite launcher pipeline, and 20 before/after in-game screenshots. |
 
 
 
@@ -4223,3 +4224,58 @@ The following 10 GLB models are missing from disk and should be placed into `pub
 - `stage_tabmap_ship_targeting.png`: Warship Tab Tactical Map showing Tomahawk missile range circle, multiple designated targets with `[1]` and `[2]` badges, and `STRIKE READY • PRESS FIRE` status.
 - `stage_hud_fighter_controls_hint.png`: Fighter HUD showing `[W/S: THROTTLE (WEP) | A/D: BANK/TURN | MOUSE: AIM / FREE-LOOK | WHEEL: SWITCH WPN...]`.
 - `stage_tabmap_bomber_strike.png`: Strategic Bomber Tab Tactical Map showing precision guided bomb salvo coordination.
+
+
+## Stage 83: Realistic Lighting, PBR Specular IBL Environment Maps & Natural Dynamic Sky
+
+### 1. Root Cause Analysis & Reproduction
+1. **PBR Metallic Darkening (Pitch Black Hulls):**
+   - *Problem:* In-game, the B-52 and tanks looked almost black, as if lit by nothing, despite rendering with realistic lighting in the vehicle turntable preview.
+   - *Root Cause:* In Three.js PBR (`MeshStandardMaterial`), materials with metallic factor reflect specular ambient light from `scene.environment`. Inspection of `public/models/runtime/USA/USA-Bombers/b-52.glb` revealed all 27 materials have `metallicFactor: 0.8`. In Three.js PBR equations, diffuse reflection is scaled by $(1.0 - \text{metalness}) = 0.20$, assigning 80% of total surface reflectance to the specular environment map. Because `scene.environment` was never initialized in the game renderer (`scene.environment === null`), specular IBL returned $(0, 0, 0)$, leaving metallic surfaces virtually black.
+   - *Fix:* Created `ProceduralEnvMapManager` in `src/render/proceduralEnvMap.js` utilizing `THREE.PMREMGenerator` and an equirectangular canvas. Generates physical IBL cubemaps with smooth zenith-to-horizon gradients, solar corona, and earth ground bounce for dawn, morning, noon, afternoon, dusk, and night. Assigned to `this.scene.environment` on every environment change.
+2. **Directional Sun Altitude Tracking Bug:**
+   - *Problem:* When aircraft climbed to high cruise altitudes ($Y = 150\text{m} - 220\text{m}$), they appeared in shadow or completely unlit.
+   - *Root Cause:* In `src/render/renderer.js:1881`, `sunLight.position.set(...)` set $Y$ to `this.sunOffset.y` (85m) instead of `targetY + this.sunOffset.y`. When the B-52 flew at $Y = 180\text{m}$, the sun was positioned at $Y = 85\text{m}$, shining downwards toward $Y = 0$. The aircraft was positioned *above* the directional light source and completely outside the shadow frustum!
+   - *Fix:* Updated `sunTarget.position.set(center.x, targetY, center.z)` and `sunLight.position.set(center.x + this.sunOffset.x, targetY + this.sunOffset.y, center.z + this.sunOffset.z)` where `targetY = center.y || 0`. The sun now tracks target altitude seamlessly.
+3. **Shadow Frustum Clipping:**
+   - *Problem:* B-52 wings and long naval destroyers had clipped or missing shadows.
+   - *Root Cause:* Shadow camera frustum was clamped to $d = 38$ (76m box), while the B-52 wingspan is 56.4m and Arleigh Burke destroyer length is 155m.
+   - *Fix:* Expanded shadow camera bounds to $d = 95$ (190m box), `near = 5`, `far = 450`, `bias = -0.0003`, `normalBias = 0.02`, completely eliminating clipping for all vehicles.
+4. **Muddy Red-Brown Tint:**
+   - *Problem:* Vehicles exhibited an unnatural reddish-brown tint across twilight and overcast states.
+   - *Root Cause:* Uncalibrated hex values in `data/maps.json` (`sunColor: 0xff4814`, `hemiSkyColor: 0x4c2844`, `hemiGroundColor: 0x181418`). Combined with missing IBL specular light, this muddy red-purple fill dominated unlit metallic materials.
+   - *Fix:* Calibrated hex values across `data/maps.json` and `src/core/environmentConfig.js` to natural, balanced tones: Noon sun `0xfffaee` with sky `0x6098d0`; Dawn sun `0xffaa66` with sky `0x507098`; Dusk sun `0xff8244` with sky `0x4a6890`; Night moonlight `0x6b8eb8` with sky `0x0c1424`.
+5. **Color Space & Ambient Fill:**
+   - *Fix:* Enforced `renderer.outputColorSpace = THREE.SRGBColorSpace` and `renderer.toneMapping = THREE.ACESFilmicToneMapping` with exposure $1.0 - 1.18$. Stored and updated `this.ambientLight` dynamically on every environment change.
+6. **Natural Dynamic Sky Model:**
+   - *Fix:* Upgraded `src/render/sky.js` with natural Rayleigh scattering parameters ($turbidity = 2.8, rayleigh = 1.2$), luminous sun disk with limb-darkening corona, procedural silver moon disk for night skies, and twinkling celestial starfield.
+7. **Team/Hit Tint Verification:**
+   - *Audit:* Verified that neither `modelLoader.js`, `unitMesh.js`, nor `renderer.js` applies permanent color overrides or emissive hit tints (all materials keep `emissive = #000000`).
+
+### 2. Automated Test Results
+- `scripts/test_lighting_and_sky.js` (5 / 5 Assertions Passed):
+  - `Static Configuration Invariants`: All 6 TOD presets have valid physical parameters, positive ambient, and night sunOffset.y > 0 — **PASS**
+  - `PBR Environment Map`: `scene.environment` is present and active (`WebGLRenderTarget` texture) — **PASS**
+  - `Color Space & Tone Mapping`: `outputColorSpace === 'srgb'` and `toneMapping === 4` (ACESFilmic) — **PASS**
+  - `Shadow Frustum`: Camera bounds $\ge 190\text{m}$ ($[-95, 95]$) — **PASS**
+  - `Altitude Tracking`: At $Y = 180\text{m}$, sun light positions at $Y = 206\text{m}$ (above aircraft) and target matches $Y = 180\text{m}$ — **PASS**
+  - `Celestial Bodies`: Sun disk visible daytime; silver moon visible at night — **PASS**
+- Launcher pipeline (`scripts/launcher_prep.js test`):
+  - 1. Stage 4 War Thunder Physics: **PASS** (38/38)
+  - 2. Stage 5E Headless Balance Sim: **PASS** (100 matches/pair)
+  - 3. Stage 75 Weapon Mounting & Nozzle Calibration: **PASS** (466/466)
+  - 4. Stage 82 Movement Controls & Tab Map Suite: **PASS** (7/7)
+  - 5. Stage 83 Lighting & Natural Sky Realism: **PASS**
+  - **OVERALL RESULT: ALL 5 TEST SUITES PASSED (100% SUCCESS)**
+
+### 3. Captured Photographic Evidence
+- **BEFORE Screenshots (Artifacts Directory):**
+  - `before_b52_lighting.png`: B-52 showing pitch black metallic fuselage with red-brown muddy tint.
+  - `before_tank_lighting.png`: Leopard 2A7V tank showing dark unlit hull and muddy shadows.
+  - `before_fighter_lighting.png`: Fighter aircraft before IBL environment map calibration.
+  - `before_ship_lighting.png`: Warship before environment map and lighting fix.
+- **AFTER Screenshots (Artifacts Directory):**
+  - `after_b52_noon.png`, `after_b52_dawn.png`, `after_b52_dusk.png`, `after_b52_night.png`: B-52 metallic PBR reflections, crisp wingspan shadows, and natural ambient light across all 4 times of day.
+  - `after_tank_noon.png`, `after_tank_dawn.png`, `after_tank_dusk.png`, `after_tank_night.png`: Tank hull with natural diffuse, specular highlights, and atmospheric ground bounce.
+  - `after_fighter_noon.png`, `after_fighter_dawn.png`, `after_fighter_dusk.png`, `after_fighter_night.png`: F-35 with realistic specular environment reflections and crystal clear blue sky.
+  - `after_ship_noon.png`, `after_ship_dawn.png`, `after_ship_dusk.png`, `after_ship_night.png`: Arleigh Burke destroyer with unclipped shadow frustum, ocean reflections, and night moon disk.

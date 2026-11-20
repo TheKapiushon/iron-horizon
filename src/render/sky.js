@@ -32,6 +32,43 @@ function createSunGlareTexture() {
 }
 
 /**
+ * Creates procedural luminous moon disk texture with cool silver-blue corona.
+ */
+function createMoonTexture() {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const cx = size / 2;
+  const cy = size / 2;
+
+  // Outer atmospheric silver glow
+  const glowGrad = ctx.createRadialGradient(cx, cy, 32, cx, cy, cx);
+  glowGrad.addColorStop(0.0, 'rgba(215, 235, 255, 0.85)');
+  glowGrad.addColorStop(0.35, 'rgba(165, 205, 250, 0.45)');
+  glowGrad.addColorStop(0.70, 'rgba(110, 165, 235, 0.15)');
+  glowGrad.addColorStop(1.0, 'rgba(60, 110, 200, 0.0)');
+  ctx.fillStyle = glowGrad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Sharp bright lunar core
+  const moonGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 36);
+  moonGrad.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+  moonGrad.addColorStop(0.80, 'rgba(235, 245, 255, 0.92)');
+  moonGrad.addColorStop(1.0, 'rgba(190, 220, 250, 0.0)');
+  ctx.fillStyle = moonGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 36, 0, Math.PI * 2);
+  ctx.fill();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.generateMipmaps = true;
+  return texture;
+}
+
+/**
  * Creates celestial star field sphere for realistic night skies.
  */
 function createStarField(radius = 4200, count = 1800) {
@@ -156,6 +193,21 @@ export function createPhysicalSky(sunPosition) {
   sunGlareMesh.lookAt(0, 0, 0);
   group.add(sunGlareMesh);
 
+  // 2b. Realistic Moon Disk for Night Sky
+  const moonGeo = new THREE.PlaneGeometry(280, 280);
+  const moonTex = createMoonTexture();
+  const moonMat = new THREE.MeshBasicMaterial({
+    map: moonTex,
+    transparent: true,
+    opacity: 0.90,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide
+  });
+  const moonMesh = new THREE.Mesh(moonGeo, moonMat);
+  moonMesh.visible = false;
+  group.add(moonMesh);
+
   // 3. Night Starfield
   const starField = createStarField(4200, 1800);
   group.add(starField.mesh);
@@ -164,17 +216,28 @@ export function createPhysicalSky(sunPosition) {
     mesh: group,
     sky,
     sunGlareMesh,
+    moonMesh,
     starField,
     updateSun: (pos) => {
       const dir = pos.clone().normalize();
       uniforms['sunPosition'].value.copy(dir);
       sunGlareMesh.position.copy(dir).multiplyScalar(3800);
       sunGlareMesh.lookAt(0, 0, 0);
+
       // Glare fades out if sun dips below horizon
       const sunHeight = dir.y;
-      sunGlareMesh.visible = sunHeight > 0.02;
+      const isNight = sunHeight <= 0.05;
+      sunGlareMesh.visible = !isNight;
       if (sunGlareMesh.visible) {
         glareMat.opacity = Math.min(0.92, Math.max(0.0, sunHeight * 1.8));
+      }
+
+      // Moon shines brightly during night / late twilight
+      moonMesh.visible = isNight;
+      if (isNight) {
+        const moonDir = new THREE.Vector3(-dir.x, Math.max(0.35, Math.abs(dir.y)), -dir.z).normalize();
+        moonMesh.position.copy(moonDir).multiplyScalar(3800);
+        moonMesh.lookAt(0, 0, 0);
       }
     },
     applyTimeOfDay: (todConfig) => {
