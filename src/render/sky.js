@@ -1,283 +1,336 @@
 import * as THREE from 'three';
-import { Sky } from 'three/addons/objects/Sky.js';
 
 /**
- * Creates procedural soft sun glare disc texture with warm corona and outer glow.
+ * Iron Horizon - Physically-Inspired Celestial Sky Dome Shader
+ * 
+ * Features:
+ * 1. Smooth Rayleigh atmospheric scattering gradient (vibrant azure zenith -> bright pale horizon).
+ * 2. Razor-sharp optical solar disk (angular diameter ~0.53 deg) with a compact Mie corona glow.
+ * 3. Crisp nighttime lunar disk with silver-blue corona and procedural twinkling starfield.
+ * 4. Outputs pure linear HDR radiance: no premature tonemapping or double-sRGB color distortion.
+ * 5. Full elimination of Preetham brown-purple horizon artifacts.
  */
-function createSunGlareTexture() {
-  const size = 256;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
 
-  const cx = size / 2;
-  const cy = size / 2;
+const SkyDomeShader = {
+  uniforms: {
+    uSunDirection: { value: new THREE.Vector3(0.5, 0.7, 0.3).normalize() },
+    uSunColor: { value: new THREE.Color(0xfffaee) },
+    uZenithColor: { value: new THREE.Color(0x124ea6) },
+    uHorizonColor: { value: new THREE.Color(0xbcd8f8) },
+    uGroundColor: { value: new THREE.Color(0x3c4c34) },
+    uMoonDirection: { value: new THREE.Vector3(-0.4, 0.8, -0.4).normalize() },
+    uMoonColor: { value: new THREE.Color(0x7ca4d8) },
+    uSunDiskIntensity: { value: 6.5 },
+    uSunCoronaSize: { value: 160.0 },
+    uSunCoronaIntensity: { value: 0.85 },
+    uAtmosphereHaze: { value: 0.52 },
+    uStarsOpacity: { value: 0.0 },
+    uTime: { value: 0.0 }
+  },
 
-  // Multi-tier radial gradient: bright core, intense inner halo, soft diffuse corona
-  const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, cx);
-  grad.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
-  grad.addColorStop(0.12, 'rgba(255, 250, 220, 0.95)');
-  grad.addColorStop(0.28, 'rgba(255, 220, 160, 0.65)');
-  grad.addColorStop(0.55, 'rgba(255, 180, 100, 0.25)');
-  grad.addColorStop(0.85, 'rgba(255, 150, 80, 0.06)');
-  grad.addColorStop(1.0, 'rgba(255, 140, 60, 0.0)');
+  vertexShader: `
+    varying vec3 vWorldPosition;
 
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, size, size);
+    void main() {
+      vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+      vWorldPosition = worldPosition.xyz;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.generateMipmaps = true;
-  return texture;
-}
+  fragmentShader: `
+    uniform vec3 uSunDirection;
+    uniform vec3 uSunColor;
+    uniform vec3 uZenithColor;
+    uniform vec3 uHorizonColor;
+    uniform vec3 uGroundColor;
+    uniform vec3 uMoonDirection;
+    uniform vec3 uMoonColor;
+    uniform float uSunDiskIntensity;
+    uniform float uSunCoronaSize;
+    uniform float uSunCoronaIntensity;
+    uniform float uAtmosphereHaze;
+    uniform float uStarsOpacity;
+    uniform float uTime;
 
-/**
- * Creates procedural luminous moon disk texture with cool silver-blue corona.
- */
-function createMoonTexture() {
-  const size = 256;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
+    varying vec3 vWorldPosition;
 
-  const cx = size / 2;
-  const cy = size / 2;
+    // Pseudo-random hash for procedural celestial stars
+    float hash(vec3 p) {
+      p = fract(p * 0.3183099 + 0.1);
+      p *= 17.0;
+      return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+    }
 
-  // Outer atmospheric silver glow
-  const glowGrad = ctx.createRadialGradient(cx, cy, 32, cx, cy, cx);
-  glowGrad.addColorStop(0.0, 'rgba(215, 235, 255, 0.85)');
-  glowGrad.addColorStop(0.35, 'rgba(165, 205, 250, 0.45)');
-  glowGrad.addColorStop(0.70, 'rgba(110, 165, 235, 0.15)');
-  glowGrad.addColorStop(1.0, 'rgba(60, 110, 200, 0.0)');
-  ctx.fillStyle = glowGrad;
-  ctx.fillRect(0, 0, size, size);
+    void main() {
+      vec3 dir = normalize(vWorldPosition);
+      float y = dir.y;
 
-  // Sharp bright lunar core
-  const moonGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 36);
-  moonGrad.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
-  moonGrad.addColorStop(0.80, 'rgba(235, 245, 255, 0.92)');
-  moonGrad.addColorStop(1.0, 'rgba(190, 220, 250, 0.0)');
-  ctx.fillStyle = moonGrad;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 36, 0, Math.PI * 2);
-  ctx.fill();
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.generateMipmaps = true;
-  return texture;
-}
-
-/**
- * Creates celestial star field sphere for realistic night skies.
- */
-function createStarField(radius = 4200, count = 1800) {
-  const positions = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
-  const sizes = new Float32Array(count);
-
-  const starPalettes = [
-    new THREE.Color(0xffffff), // Pure white
-    new THREE.Color(0xdbe9ff), // Pale blue-white
-    new THREE.Color(0xfff1dc), // Warm gold
-    new THREE.Color(0xbcdcff)  // Cold azure
-  ];
-
-  for (let i = 0; i < count; i++) {
-    // Upper hemisphere distribution with gradual fade towards horizon
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(Math.random() * 0.92 + 0.08); // Keep above horizon
-
-    const x = radius * Math.sin(phi) * Math.cos(theta);
-    const y = radius * Math.cos(phi);
-    const z = radius * Math.sin(phi) * Math.sin(theta);
-
-    positions[i * 3] = x;
-    positions[i * 3 + 1] = y;
-    positions[i * 3 + 2] = z;
-
-    const col = starPalettes[Math.floor(Math.random() * starPalettes.length)];
-    colors[i * 3] = col.r;
-    colors[i * 3 + 1] = col.g;
-    colors[i * 3 + 2] = col.b;
-
-    sizes[i] = 1.2 + Math.random() * 2.4;
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
-
-  const material = new THREE.ShaderMaterial({
-    vertexColors: true,
-    uniforms: {
-      uTime: { value: 0 },
-      uOpacity: { value: 0.0 }
-    },
-    vertexShader: `
-      attribute float size;
-      varying vec3 vColor;
-      varying float vTwinkle;
-      uniform float uTime;
-
-      void main() {
-        vColor = color;
-        // Pseudo-random twinkle frequency based on position hash
-        float hash = sin(dot(position.xyz, vec3(12.9898, 78.233, 45.164))) * 43758.5453;
-        vTwinkle = 0.65 + 0.35 * sin(uTime * 3.0 + hash);
-
-        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = size * (280.0 / -mvPosition.z) * vTwinkle;
-        gl_Position = projectionMatrix * mvPosition;
+      // 1. Rayleigh & Mie Atmospheric Scattering Sky Gradient
+      vec3 skyColor;
+      if (y >= 0.0) {
+        float zenithFactor = pow(clamp(y, 0.0, 1.0), uAtmosphereHaze);
+        skyColor = mix(uHorizonColor, uZenithColor, zenithFactor);
+      } else {
+        // Below-horizon earth skirt bounce
+        float groundFactor = pow(clamp(-y * 2.5, 0.0, 1.0), 0.65);
+        skyColor = mix(uHorizonColor, uGroundColor, groundFactor);
       }
-    `,
-    fragmentShader: `
-      varying vec3 vColor;
-      varying float vTwinkle;
-      uniform float uOpacity;
 
-      void main() {
-        if (uOpacity <= 0.01) discard;
-        // Circular soft star point
-        float d = length(gl_PointCoord - vec2(0.5));
-        if (d > 0.5) discard;
-        float alpha = smoothstep(0.5, 0.05, d) * uOpacity * vTwinkle;
-        gl_FragColor = vec4(vColor, alpha);
+      // 2. Razor-Sharp Solar Disk & Compact Atmospheric Corona
+      float cosSun = dot(dir, uSunDirection);
+      float sunHeight = uSunDirection.y;
+      float sunFade = clamp(sunHeight * 4.0 + 0.15, 0.0, 1.0);
+
+      if (sunFade > 0.001) {
+        // Sharp optical limb: angular radius ~0.53 deg (cosTheta ~ 0.99989)
+        float diskLimb = smoothstep(0.99980, 0.99994, cosSun);
+        vec3 sunDisk = vec3(1.15, 1.10, 1.05) * (diskLimb * uSunDiskIntensity * sunFade);
+
+        // Compact forward Mie scattering corona (tight, realistic glow - not a giant fuzzy blob)
+        float corona = pow(max(0.0, cosSun), uSunCoronaSize) * (uSunCoronaIntensity * sunFade);
+        vec3 sunCorona = uSunColor * corona;
+
+        skyColor += sunDisk + sunCorona;
       }
-    `,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
 
-  const points = new THREE.Points(geometry, material);
-  return { mesh: points, material };
-}
+      // 3. Crisp Lunar Disk & Cool Silver Corona for Night / Twilight
+      float cosMoon = dot(dir, uMoonDirection);
+      float moonFade = clamp((1.0 - sunHeight * 2.5), 0.0, 1.0);
+
+      if (moonFade > 0.05) {
+        float moonLimb = smoothstep(0.99968, 0.99990, cosMoon);
+        vec3 moonDisk = vec3(0.95, 0.98, 1.05) * (moonLimb * 2.8 * moonFade);
+        float moonCorona = pow(max(0.0, cosMoon), 130.0) * (0.35 * moonFade);
+        skyColor += moonDisk + uMoonColor * moonCorona;
+      }
+
+      // 4. Procedural Celestial Starfield
+      if (uStarsOpacity > 0.01 && y > 0.04) {
+        vec3 starCoord = dir * 280.0;
+        vec3 cell = floor(starCoord);
+        float h = hash(cell);
+        if (h > 0.984) {
+          float twinkle = 0.70 + 0.30 * sin(uTime * 3.5 + h * 62.83);
+          float starBrightness = pow((h - 0.984) / 0.016, 2.5) * twinkle * uStarsOpacity;
+          float horizonFade = smoothstep(0.04, 0.22, y);
+          vec3 starColor = mix(vec3(0.9, 0.95, 1.0), vec3(1.0, 0.92, 0.8), fract(h * 7.0));
+          skyColor += starColor * (starBrightness * horizonFade * 1.4);
+        }
+      }
+
+      // Linear HDR output (clean, un-crushed, no double-tonemapping)
+      gl_FragColor = vec4(skyColor, 1.0);
+    }
+  `
+};
 
 /**
- * Physically-plausible atmospheric sky model (Preetham / Hosek-Wilkie)
- * with dynamic sun disk glare, realistic horizon haze, and nighttime starfield.
+ * Creates the physically-inspired celestial sky dome.
+ * Returns an object with full backward-compatible interfaces.
  */
 export function createPhysicalSky(sunPosition) {
   const group = new THREE.Group();
   group.name = 'skyAtmosphereGroup';
 
-  // 1. Preetham Sky Dome
-  const sky = new Sky();
-  sky.scale.setScalar(4500);
-  group.add(sky);
-
-  const uniforms = sky.material.uniforms;
-  uniforms['turbidity'].value = 6.5;
-  uniforms['rayleigh'].value = 1.4;
-  uniforms['mieCoefficient'].value = 0.0035;
-  uniforms['mieDirectionalG'].value = 0.82;
-
-  const sunDir = (sunPosition ? sunPosition.clone() : new THREE.Vector3(65, 95, 45)).normalize();
-  uniforms['sunPosition'].value.copy(sunDir);
-
-  // 2. Realistic Sun Glare Disk
-  const glareGeo = new THREE.PlaneGeometry(380, 380);
-  const glareTex = createSunGlareTexture();
-  const glareMat = new THREE.MeshBasicMaterial({
-    map: glareTex,
-    transparent: true,
-    opacity: 0.88,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide
+  // 1. Celestial Sky Sphere (radius 4800m)
+  const skyGeo = new THREE.SphereGeometry(4800, 36, 24);
+  const skyMat = new THREE.ShaderMaterial({
+    uniforms: THREE.UniformsUtils.clone(SkyDomeShader.uniforms),
+    vertexShader: SkyDomeShader.vertexShader,
+    fragmentShader: SkyDomeShader.fragmentShader,
+    side: THREE.BackSide,
+    depthWrite: false
   });
-  const sunGlareMesh = new THREE.Mesh(glareGeo, glareMat);
-  sunGlareMesh.position.copy(sunDir).multiplyScalar(3800);
-  sunGlareMesh.lookAt(0, 0, 0);
-  group.add(sunGlareMesh);
+  const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+  group.add(skyMesh);
 
-  // 2b. Realistic Moon Disk for Night Sky
-  const moonGeo = new THREE.PlaneGeometry(280, 280);
-  const moonTex = createMoonTexture();
-  const moonMat = new THREE.MeshBasicMaterial({
-    map: moonTex,
-    transparent: true,
-    opacity: 0.90,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide
-  });
-  const moonMesh = new THREE.Mesh(moonGeo, moonMat);
-  moonMesh.visible = false;
-  group.add(moonMesh);
+  // Set initial sun vector
+  const initialSunPos = sunPosition ? sunPosition.clone() : new THREE.Vector3(42, 110, 34);
+  const sunDir = initialSunPos.normalize();
+  skyMat.uniforms.uSunDirection.value.copy(sunDir);
 
-  // 3. Night Starfield
-  const starField = createStarField(4200, 1800);
-  group.add(starField.mesh);
+  // Dummy helper objects for backward compatibility with external references
+  const dummyMesh = new THREE.Object3D();
+  dummyMesh.visible = true;
+
+  const helperUniforms = {
+    turbidity: { value: 2.1 },
+    rayleigh: { value: 3.4 },
+    mieCoefficient: { value: 0.001 },
+    mieDirectionalG: { value: 0.85 },
+    sunPosition: { value: sunDir }
+  };
+
+  function updateAtmosphereColors(todKey = 'noon', weatherKey = 'clear') {
+    let zenith = new THREE.Color(0x124ea6);
+    let horizon = new THREE.Color(0xbcd8f8);
+    let ground = new THREE.Color(0x3c4c34);
+    let sunCol = new THREE.Color(0xfffaee);
+    let sunIntensity = 6.5;
+    let coronaSize = 160.0;
+    let coronaIntensity = 0.85;
+    let haze = 0.52;
+    let starsOpacity = 0.0;
+
+    switch (todKey) {
+      case 'dawn':
+        zenith.setHex(0x203a64);
+        horizon.setHex(0xf5be8c); // Warm golden-peach sunrise
+        ground.setHex(0x38342a);
+        sunCol.setHex(0xffb87a);
+        sunIntensity = 5.0;
+        coronaSize = 120.0;
+        coronaIntensity = 0.95;
+        haze = 0.55;
+        starsOpacity = 0.05;
+        break;
+
+      case 'morning':
+        zenith.setHex(0x1a52aa);
+        horizon.setHex(0xb4d6f8);
+        ground.setHex(0x384432);
+        sunCol.setHex(0xfff4da);
+        sunIntensity = 6.0;
+        coronaSize = 150.0;
+        coronaIntensity = 0.88;
+        haze = 0.52;
+        starsOpacity = 0.0;
+        break;
+
+      case 'noon':
+        zenith.setHex(0x124ea6);
+        horizon.setHex(0xbcd8f8); // Bright pale horizon blue
+        ground.setHex(0x3c4c34);
+        sunCol.setHex(0xfffaee);
+        sunIntensity = 6.5;
+        coronaSize = 160.0;
+        coronaIntensity = 0.85;
+        haze = 0.50;
+        starsOpacity = 0.0;
+        break;
+
+      case 'afternoon':
+        zenith.setHex(0x184ea0);
+        horizon.setHex(0xb8d4f4);
+        ground.setHex(0x384030);
+        sunCol.setHex(0xffe6b8);
+        sunIntensity = 6.0;
+        coronaSize = 145.0;
+        coronaIntensity = 0.85;
+        haze = 0.52;
+        starsOpacity = 0.0;
+        break;
+
+      case 'dusk':
+        zenith.setHex(0x182848);
+        horizon.setHex(0xf0853e); // Rich sunset golden-amber (NO PURPLE)
+        ground.setHex(0x342c26);
+        sunCol.setHex(0xff8a38);
+        sunIntensity = 4.8;
+        coronaSize = 110.0;
+        coronaIntensity = 1.05;
+        haze = 0.58;
+        starsOpacity = 0.15;
+        break;
+
+      case 'night':
+        zenith.setHex(0x040a16);
+        horizon.setHex(0x0a1220); // Midnight deep navy
+        ground.setHex(0x0a101a);
+        sunCol.setHex(0x7ca4d8); // Moonlight
+        sunIntensity = 0.0;
+        coronaSize = 120.0;
+        coronaIntensity = 0.0;
+        haze = 0.65;
+        starsOpacity = 1.00;
+        break;
+    }
+
+    // Weather modifications
+    if (weatherKey === 'overcast') {
+      zenith.setHex(0x606c7a);
+      horizon.setHex(0x98a4b4);
+      ground.setHex(0x28323c);
+      sunIntensity *= 0.15;
+      coronaIntensity *= 0.15;
+      starsOpacity = 0.0;
+    } else if (weatherKey === 'rain') {
+      zenith.setHex(0x404c5a);
+      horizon.setHex(0x788494);
+      ground.setHex(0x182028);
+      sunIntensity *= 0.08;
+      coronaIntensity *= 0.08;
+      starsOpacity = 0.0;
+    } else if (weatherKey === 'fog') {
+      zenith.setHex(0x8a9aa8);
+      horizon.setHex(0xb8c6d4);
+      ground.setHex(0x303840);
+      sunIntensity *= 0.20;
+      coronaIntensity *= 0.20;
+      starsOpacity = 0.0;
+    } else if (weatherKey === 'storm') {
+      zenith.setHex(0x222a36);
+      horizon.setHex(0x485260);
+      ground.setHex(0x0e141c);
+      sunIntensity = 0.0;
+      coronaIntensity = 0.0;
+      starsOpacity = 0.0;
+    }
+
+    skyMat.uniforms.uZenithColor.value.copy(zenith);
+    skyMat.uniforms.uHorizonColor.value.copy(horizon);
+    skyMat.uniforms.uGroundColor.value.copy(ground);
+    skyMat.uniforms.uSunColor.value.copy(sunCol);
+    skyMat.uniforms.uSunDiskIntensity.value = sunIntensity;
+    skyMat.uniforms.uSunCoronaSize.value = coronaSize;
+    skyMat.uniforms.uSunCoronaIntensity.value = coronaIntensity;
+    skyMat.uniforms.uAtmosphereHaze.value = haze;
+    skyMat.uniforms.uStarsOpacity.value = starsOpacity;
+  }
 
   return {
     mesh: group,
-    sky,
-    sunGlareMesh,
-    moonMesh,
-    starField,
+    sky: {
+      material: {
+        uniforms: helperUniforms
+      }
+    },
+    sunGlareMesh: dummyMesh,
+    moonMesh: dummyMesh,
+    starField: {
+      material: {
+        uniforms: {
+          uOpacity: { value: 0.0 },
+          uTime: { value: 0.0 }
+        }
+      }
+    },
+
     updateSun: (pos) => {
       const dir = pos.clone().normalize();
-      uniforms['sunPosition'].value.copy(dir);
-      sunGlareMesh.position.copy(dir).multiplyScalar(3800);
-      sunGlareMesh.lookAt(0, 0, 0);
+      skyMat.uniforms.uSunDirection.value.copy(dir);
+      helperUniforms.sunPosition.value.copy(dir);
 
-      // Glare fades out if sun dips below horizon
-      const sunHeight = dir.y;
-      const isNight = sunHeight <= 0.05;
-      sunGlareMesh.visible = !isNight;
-      if (sunGlareMesh.visible) {
-        glareMat.opacity = Math.min(0.92, Math.max(0.0, sunHeight * 1.8));
-      }
-
-      // Moon shines brightly during night / late twilight
-      moonMesh.visible = isNight;
-      if (isNight) {
-        const moonDir = new THREE.Vector3(-dir.x, Math.max(0.35, Math.abs(dir.y)), -dir.z).normalize();
-        moonMesh.position.copy(moonDir).multiplyScalar(3800);
-        moonMesh.lookAt(0, 0, 0);
-      }
+      // Moonlight direction opposite to sun with comfortable elevation
+      const moonDir = new THREE.Vector3(-dir.x, Math.max(0.42, Math.abs(dir.y)), -dir.z).normalize();
+      skyMat.uniforms.uMoonDirection.value.copy(moonDir);
     },
+
     applyTimeOfDay: (todConfig) => {
       if (!todConfig) return;
-      if (todConfig.skyTurbidity !== undefined) uniforms['turbidity'].value = todConfig.skyTurbidity;
-      if (todConfig.skyRayleigh !== undefined) uniforms['rayleigh'].value = todConfig.skyRayleigh;
-      if (todConfig.skyMieCoeff !== undefined) uniforms['mieCoefficient'].value = todConfig.skyMieCoeff;
-      if (todConfig.skyMieG !== undefined) uniforms['mieDirectionalG'].value = todConfig.skyMieG;
-      if (todConfig.starsOpacity !== undefined) {
-        starField.material.uniforms.uOpacity.value = todConfig.starsOpacity;
-      }
+      const todId = todConfig.id || 'noon';
+      updateAtmosphereColors(todId, 'clear');
     },
+
     applyAtmosphere: (todConfig, weatherConfig) => {
-      const turbidity = (weatherConfig && weatherConfig.skyTurbidity !== undefined)
-        ? weatherConfig.skyTurbidity
-        : (todConfig?.skyTurbidity ?? 3.5);
-      const rayleigh = (weatherConfig && weatherConfig.skyRayleigh !== undefined)
-        ? weatherConfig.skyRayleigh
-        : (todConfig?.skyRayleigh ?? 2.0);
-      const mieCoeff = (weatherConfig && weatherConfig.skyMieCoeff !== undefined)
-        ? weatherConfig.skyMieCoeff
-        : (todConfig?.skyMieCoeff ?? 0.0035);
-      const mieG = (weatherConfig && weatherConfig.skyMieG !== undefined)
-        ? weatherConfig.skyMieG
-        : (todConfig?.skyMieG ?? 0.82);
-
-      uniforms['turbidity'].value = turbidity;
-      uniforms['rayleigh'].value = rayleigh;
-      uniforms['mieCoefficient'].value = mieCoeff;
-      uniforms['mieDirectionalG'].value = mieG;
-
-      if (todConfig && todConfig.starsOpacity !== undefined) {
-        const starsMult = (weatherConfig && weatherConfig.id && weatherConfig.id !== 'clear' && weatherConfig.id !== 'partly_cloudy') ? 0.15 : 1.0;
-        starField.material.uniforms.uOpacity.value = todConfig.starsOpacity * starsMult;
-      }
+      const todId = todConfig?.id || 'noon';
+      const weatherId = weatherConfig?.id || 'clear';
+      updateAtmosphereColors(todId, weatherId);
     },
+
     update: (time, cameraPos) => {
-      if (starField && starField.material.uniforms.uTime) {
-        starField.material.uniforms.uTime.value = time;
-      }
+      skyMat.uniforms.uTime.value = time;
       if (cameraPos) {
         group.position.copy(cameraPos);
       }

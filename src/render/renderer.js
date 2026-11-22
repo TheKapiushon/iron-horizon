@@ -592,7 +592,7 @@ export class GameRenderer {
       // MEDIUM: 1024 PCF shadows, subtle bloom pass, visible props and clouds, reduced rain streaks
       this.usePostprocessing = Boolean(this.composer);
       this.speedBlurAllowed = true;
-      if (this.bloomPass) this.bloomPass.strength = 0.28;
+      if (this.bloomPass) this.bloomPass.strength = 0.16;
       this.renderer.setPixelRatio(1.0);
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -608,7 +608,7 @@ export class GameRenderer {
     } else {
       // HIGH: Full 2048 PCFSoftShadowMap, multi-pass bloom, props, multi-layer clouds with terrain shadows, crisp normals, full weather FX
       this.usePostprocessing = Boolean(this.composer);
-      if (this.bloomPass) this.bloomPass.strength = 0.48;
+      if (this.bloomPass) this.bloomPass.strength = 0.24;
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1368,17 +1368,17 @@ export class GameRenderer {
 
   _initLighting() {
     // Soft atmospheric fill
-    this.ambientLight = new THREE.AmbientLight(0x809cb8, 0.45);
+    this.ambientLight = new THREE.AmbientLight(0x88a8d0, 0.55);
     this.scene.add(this.ambientLight);
 
     // Physically-balanced hemisphere fill light (sky blue + earth ground bounce)
-    this.hemiLight = new THREE.HemisphereLight(0x7bb4eb, 0x273620, 0.70);
+    this.hemiLight = new THREE.HemisphereLight(0x4ea0f8, 0x3c4c34, 1.05);
     this.hemiLight.position.set(0, 100, 0);
     this.scene.add(this.hemiLight);
 
     // Single Directional Sun light with focused shadow map following the active unit
-    this.sunLight = new THREE.DirectionalLight(0xfff3e0, 2.3);
-    this.sunOffset = new THREE.Vector3(65, 85, 45);
+    this.sunLight = new THREE.DirectionalLight(0xfffaee, 2.95);
+    this.sunOffset = new THREE.Vector3(42, 110, 34);
     this.sunLight.position.copy(this.sunOffset);
     this.sunLight.castShadow = true;
 
@@ -1386,18 +1386,18 @@ export class GameRenderer {
     this.scene.add(this.sunTarget);
     this.sunLight.target = this.sunTarget;
 
-    // Focused shadow frustum (~190m box directly around active unit, covering B-52 56m wings & naval vessels)
-    const d = 95;
+    // Focused shadow frustum (~220m box directly around active unit, covering B-52 56m wings & naval vessels)
+    const d = 110;
     this.sunLight.shadow.camera.left = -d;
     this.sunLight.shadow.camera.right = d;
     this.sunLight.shadow.camera.top = d;
     this.sunLight.shadow.camera.bottom = -d;
-    this.sunLight.shadow.camera.near = 5;
+    this.sunLight.shadow.camera.near = 2;
     this.sunLight.shadow.camera.far = 450;
     this.sunLight.shadow.mapSize.width = 2048;
     this.sunLight.shadow.mapSize.height = 2048;
-    this.sunLight.shadow.bias = -0.0003;
-    this.sunLight.shadow.normalBias = 0.02;
+    this.sunLight.shadow.bias = -0.0001;
+    this.sunLight.shadow.normalBias = 0.035;
 
     this.scene.add(this.sunLight);
   }
@@ -1411,9 +1411,9 @@ export class GameRenderer {
 
       this.bloomPass = new UnrealBloomPass(
         new THREE.Vector2(window.innerWidth, window.innerHeight),
-        0.45, // strength
-        0.35, // radius
-        0.82  // threshold
+        0.22, // strength
+        0.25, // radius
+        0.94  // threshold
       );
       this.composer.addPass(this.bloomPass);
 

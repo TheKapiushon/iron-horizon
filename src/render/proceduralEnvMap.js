@@ -52,75 +52,75 @@ export class ProceduralEnvMapManager {
 
     switch (todKey) {
       case 'dawn':
-        zenithHex = '#2d3e68';
-        midSkyHex = '#6d6888';
-        horizonHex = '#f6af7a';
-        groundZenithHex = '#181614';
-        groundHorizonHex = '#443830';
-        sunColor = '#fff2dc';
-        sunGlowColor = 'rgba(255, 160, 90, 0.75)';
+        zenithHex = '#203a64';
+        midSkyHex = '#4e749c';
+        horizonHex = '#f5be8c';
+        groundZenithHex = '#1a1816';
+        groundHorizonHex = '#4a4036';
+        sunColor = '#fff6ea';
+        sunGlowColor = 'rgba(255, 180, 110, 0.75)';
         sunCoreRadius = 22;
-        sunGlowRadius = 160;
+        sunGlowRadius = 140;
         break;
 
       case 'morning':
-        zenithHex = '#1e5ebb';
-        midSkyHex = '#5ca2f2';
-        horizonHex = '#bde0fe';
-        groundZenithHex = '#1a2418';
-        groundHorizonHex = '#3c4c34';
+        zenithHex = '#1a52aa';
+        midSkyHex = '#4ea0f4';
+        horizonHex = '#b4d6f8';
+        groundZenithHex = '#1c261a';
+        groundHorizonHex = '#404e38';
         sunColor = '#fffaea';
         sunGlowColor = 'rgba(255, 230, 160, 0.65)';
+        sunCoreRadius = 26;
+        sunGlowRadius = 140;
+        break;
+
+      case 'noon':
+        zenithHex = '#124ea6';
+        midSkyHex = '#4694ea';
+        horizonHex = '#bcd8f8';
+        groundZenithHex = '#1c2c1c';
+        groundHorizonHex = '#3c4c34';
+        sunColor = '#ffffff';
+        sunGlowColor = 'rgba(255, 250, 230, 0.85)';
         sunCoreRadius = 26;
         sunGlowRadius = 150;
         break;
 
-      case 'noon':
-        zenithHex = '#164ea2';
-        midSkyHex = '#4f97ea';
-        horizonHex = '#cde4ff';
-        groundZenithHex = '#1e2c1c';
-        groundHorizonHex = '#405238';
-        sunColor = '#ffffff';
-        sunGlowColor = 'rgba(255, 248, 220, 0.70)';
-        sunCoreRadius = 28;
-        sunGlowRadius = 170;
-        break;
-
       case 'afternoon':
-        zenithHex = '#1e54a4';
-        midSkyHex = '#5895e2';
-        horizonHex = '#c8ddf6';
-        groundZenithHex = '#20281a';
-        groundHorizonHex = '#444c34';
+        zenithHex = '#184ea0';
+        midSkyHex = '#5494e4';
+        horizonHex = '#b8d4f4';
+        groundZenithHex = '#20281c';
+        groundHorizonHex = '#424c36';
         sunColor = '#fff6e0';
         sunGlowColor = 'rgba(255, 220, 150, 0.65)';
         sunCoreRadius = 26;
-        sunGlowRadius = 155;
+        sunGlowRadius = 145;
         break;
 
       case 'dusk':
-        zenithHex = '#1c2848';
-        midSkyHex = '#5c4868';
-        horizonHex = '#e86834';
-        groundZenithHex = '#141418';
-        groundHorizonHex = '#3a2c28';
+        zenithHex = '#182848';
+        midSkyHex = '#3e4e74';
+        horizonHex = '#f0853e';
+        groundZenithHex = '#181616';
+        groundHorizonHex = '#3e3028';
         sunColor = '#ffe2b8';
-        sunGlowColor = 'rgba(255, 100, 40, 0.85)';
+        sunGlowColor = 'rgba(255, 120, 50, 0.80)';
         sunCoreRadius = 24;
-        sunGlowRadius = 190;
+        sunGlowRadius = 150;
         break;
 
       case 'night':
-        zenithHex = '#030814';
-        midSkyHex = '#081224';
-        horizonHex = '#101c34';
+        zenithHex = '#040a16';
+        midSkyHex = '#081428';
+        horizonHex = '#0e1c36';
         groundZenithHex = '#04060a';
-        groundHorizonHex = '#0a1018';
+        groundHorizonHex = '#0c121c';
         sunColor = '#dbeafe';
-        sunGlowColor = 'rgba(160, 200, 255, 0.45)';
+        sunGlowColor = 'rgba(140, 180, 240, 0.40)';
         sunCoreRadius = 16;
-        sunGlowRadius = 90;
+        sunGlowRadius = 80;
         break;
     }
 

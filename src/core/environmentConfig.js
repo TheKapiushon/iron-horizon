@@ -42,8 +42,8 @@ export const WEATHER_PRESETS = Object.freeze({
     nameFa: 'آفتابی و زلال',
     sunIntensityMult: 1.35,
     hemiIntensityMult: 1.20,
-    fogDensityBase: 0.00006,        // Extremely low fog - crisp horizon
-    fogColorHex: 0x8ec2ec,           // Clean sky blue horizon tint
+    fogDensityBase: 0.00004,        // Extremely low fog - crisp horizon
+    fogColorHex: undefined,         // Defer to natural time-of-day horizon color
     skyTurbidity: 2.1,              // Pristine crystal-clear atmosphere
     skyRayleigh: 3.4,               // Vibrant deep azure blue sky
     skyMieCoeff: 0.0010,            // Minimal aerosol haze
@@ -73,8 +73,8 @@ export const WEATHER_PRESETS = Object.freeze({
     nameFa: 'نیمه‌ابری با لکه‌های آفتاب',
     sunIntensityMult: 1.12,
     hemiIntensityMult: 1.05,
-    fogDensityBase: 0.00018,        // Gentle atmospheric depth
-    fogColorHex: 0x9ac0e4,
+    fogDensityBase: 0.00009,        // Gentle atmospheric depth
+    fogColorHex: undefined,
     skyTurbidity: 3.2,              // Light natural sky haze
     skyRayleigh: 2.6,               // Bright natural blue sky
     skyMieCoeff: 0.0024,
@@ -232,20 +232,20 @@ export const TIME_OF_DAY_PRESETS = Object.freeze({
     name: 'Dawn',
     nameFa: 'سپیده‌دم',
     sunOffset: { x: 88, y: 32, z: 52 },
-    sunColor: '0xffaa66',           // Warm morning golden-amber
-    sunIntensity: 2.35,
-    hemiSkyColor: '0x7ba4d8',       // Crisp morning blue
-    hemiGroundColor: '0x343a2c',     // Natural terrain bounce
-    hemiIntensity: 0.80,
-    ambientColor: '0x809cb8',
-    ambientIntensity: 0.65,
-    fogColor: '0x9eb8dc',
+    sunColor: '0xffb87a',           // Warm morning golden-amber
+    sunIntensity: 2.45,
+    hemiSkyColor: '0x6e90cc',       // Crisp morning blue
+    hemiGroundColor: '0x38342a',     // Natural terrain bounce
+    hemiIntensity: 0.90,
+    ambientColor: '0x8898b8',
+    ambientIntensity: 0.55,
+    fogColor: '0xf5b88c',           // Warm sunrise golden-peach horizon
     skyTurbidity: 3.6,
     skyRayleigh: 2.4,
     skyMieCoeff: 0.0032,
     skyMieG: 0.84,
     starsOpacity: 0.0,
-    exposure: 1.10
+    exposure: 1.15
   },
 
   morning: {
@@ -253,20 +253,20 @@ export const TIME_OF_DAY_PRESETS = Object.freeze({
     name: 'Morning',
     nameFa: 'صبح زود',
     sunOffset: { x: 74, y: 68, z: 46 },
-    sunColor: '0xfff2d2',           // Bright golden morning sun
-    sunIntensity: 2.65,
-    hemiSkyColor: '0x6ba8f2',
-    hemiGroundColor: '0x323c2a',
-    hemiIntensity: 0.85,
-    ambientColor: '0x88b0d8',
-    ambientIntensity: 0.70,
-    fogColor: '0xa4c6ea',
+    sunColor: '0xfff4da',           // Bright golden morning sun
+    sunIntensity: 2.70,
+    hemiSkyColor: '0x5ca0f4',
+    hemiGroundColor: '0x384432',
+    hemiIntensity: 1.00,
+    ambientColor: '0x90b8e8',
+    ambientIntensity: 0.65,
+    fogColor: '0xb4d6f8',           // Bright pale morning horizon
     skyTurbidity: 3.0,
     skyRayleigh: 2.8,
     skyMieCoeff: 0.0022,
     skyMieG: 0.83,
     starsOpacity: 0.0,
-    exposure: 1.15
+    exposure: 1.18
   },
 
   noon: {
@@ -275,19 +275,19 @@ export const TIME_OF_DAY_PRESETS = Object.freeze({
     nameFa: 'ظهر روشن',
     sunOffset: { x: 42, y: 110, z: 34 },
     sunColor: '0xfffaee',           // High zenith natural warm white
-    sunIntensity: 2.85,
-    hemiSkyColor: '0x5ca8f8',       // Vibrant deep azure sky
+    sunIntensity: 2.95,
+    hemiSkyColor: '0x4ea0f8',       // Vibrant deep azure sky
     hemiGroundColor: '0x3c4c34',     // Rich ground bounce
-    hemiIntensity: 0.92,
+    hemiIntensity: 1.05,
     ambientColor: '0x94c4f0',
-    ambientIntensity: 0.75,
-    fogColor: '0x9ac4f0',
+    ambientIntensity: 0.70,
+    fogColor: '0xbcd8f8',           // Bright pale sky blue horizon
     skyTurbidity: 2.6,
     skyRayleigh: 3.4,
     skyMieCoeff: 0.0016,
     skyMieG: 0.84,
     starsOpacity: 0.0,
-    exposure: 1.18
+    exposure: 1.20
   },
 
   afternoon: {
@@ -295,20 +295,20 @@ export const TIME_OF_DAY_PRESETS = Object.freeze({
     name: 'Afternoon',
     nameFa: 'عصر طلایی',
     sunOffset: { x: -68, y: 64, z: 42 },
-    sunColor: '0xffe4b0',           // Warm honey amber
-    sunIntensity: 2.60,
-    hemiSkyColor: '0x609ee8',
-    hemiGroundColor: '0x343c2c',
-    hemiIntensity: 0.85,
-    ambientColor: '0x8cb4dc',
-    ambientIntensity: 0.70,
-    fogColor: '0x9cbde2',
+    sunColor: '0xffe6b8',           // Warm honey amber
+    sunIntensity: 2.70,
+    hemiSkyColor: '0x5ca0f0',
+    hemiGroundColor: '0x384030',
+    hemiIntensity: 0.95,
+    ambientColor: '0x8cb4e0',
+    ambientIntensity: 0.65,
+    fogColor: '0xb8d4f4',
     skyTurbidity: 3.2,
     skyRayleigh: 2.6,
     skyMieCoeff: 0.0024,
     skyMieG: 0.82,
     starsOpacity: 0.0,
-    exposure: 1.15
+    exposure: 1.18
   },
 
   dusk: {
@@ -316,20 +316,20 @@ export const TIME_OF_DAY_PRESETS = Object.freeze({
     name: 'Dusk',
     nameFa: 'غروب آفتاب',
     sunOffset: { x: -94, y: 26, z: 28 },
-    sunColor: '0xff8244',           // Vibrant golden sunset amber-orange
-    sunIntensity: 2.20,
-    hemiSkyColor: '0x687898',       // Twilight slate-blue
-    hemiGroundColor: '0x2e3228',     // Neutral dark terrain bounce
-    hemiIntensity: 0.78,
-    ambientColor: '0x747280',
-    ambientIntensity: 0.58,
-    fogColor: '0x8c8290',
+    sunColor: '0xff8a38',           // Vibrant golden sunset amber-orange
+    sunIntensity: 2.35,
+    hemiSkyColor: '0x586e94',       // Twilight slate-blue
+    hemiGroundColor: '0x342c26',     // Neutral warm dark terrain bounce
+    hemiIntensity: 0.88,
+    ambientColor: '0x7a7482',
+    ambientIntensity: 0.50,
+    fogColor: '0xf0853e',           // Rich sunset golden-amber horizon (no purple/brown)
     skyTurbidity: 4.8,
     skyRayleigh: 2.0,
     skyMieCoeff: 0.0042,
     skyMieG: 0.85,
     starsOpacity: 0.15,
-    exposure: 1.10
+    exposure: 1.12
   },
 
   night: {
@@ -337,14 +337,14 @@ export const TIME_OF_DAY_PRESETS = Object.freeze({
     name: 'Night',
     nameFa: 'شب مهتابی',
     sunOffset: { x: 45, y: 80, z: -35 }, // Moonlight shining down from above
-    sunColor: '0x6b8eb8',           // Crisp cool silver-blue moonlight
+    sunColor: '0x7ca4d8',           // Crisp cool silver-blue moonlight
     sunIntensity: 0.65,
-    hemiSkyColor: '0x1e2c48',       // Deep navy starfield
-    hemiGroundColor: '0x101622',
-    hemiIntensity: 0.55,
-    ambientColor: '0x182438',
-    ambientIntensity: 0.45,
-    fogColor: '0x0e1624',
+    hemiSkyColor: '0x142036',       // Deep navy starfield
+    hemiGroundColor: '0x0a101a',
+    hemiIntensity: 0.50,
+    ambientColor: '0x18243c',
+    ambientIntensity: 0.35,
+    fogColor: '0x0a1220',           // Midnight deep navy horizon
     skyTurbidity: 2.0,
     skyRayleigh: 0.15,
     skyMieCoeff: 0.0010,
