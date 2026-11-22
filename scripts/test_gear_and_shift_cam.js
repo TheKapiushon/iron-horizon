@@ -126,14 +126,18 @@ assert(dragRatio >= 1.35 && dragRatio <= 1.45, `Drag penalty is in expected +40%
 // -----------------------------------------------------------------------------
 // TEST 5: Procedural Gear Fallback & Node Animation
 // -----------------------------------------------------------------------------
-console.log('\n--- TEST 5: Model Animation Manager Procedural Fallback ---');
+console.log('\n--- TEST 5: Elimination of Procedural Gear & Clean No-Gear Handling ---');
 const mockModelRoot = new THREE.Group();
 ModelAnimationManager.initAnimations(mockModelRoot, {});
 
-// airFighter model has no physical gear nodes -> should use procedural fallback
+// airFighter model has no physical gear nodes -> no fake meshes created, hasGearModel === false
 ModelAnimationManager.update(mockModelRoot, airFighter, 0.016, null, null);
-assert(airFighter.hasProceduralGearFallback === true, 'Procedural fallback flag set when model lacks gear nodes');
+assert(airFighter.hasGearModel === false, 'hasGearModel correctly false when model lacks gear nodes');
+assert(airFighter.hasProceduralGearFallback === false, 'Procedural gear fallback is completely removed');
 assert(airFighter.gearNodesCount === 0, 'Gear nodes count correctly reported as 0');
+assert(mockModelRoot.getObjectByName('proceduralLandingGear') === undefined, 'No procedural gear group exists in hierarchy');
+assert(airFighter.toggleGear() === false, 'toggleGear returns false when hasGearModel === false');
+assert(airFighter.noGearNoticeTimer > 0, 'noGearNoticeTimer set to show G key note');
 
 // -----------------------------------------------------------------------------
 // TEST 6: Shift Key Weapon Follow Camera

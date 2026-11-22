@@ -249,17 +249,95 @@ validModels.forEach(modelId => {
   });
 });
 
+// ============================================================================
+// TEST SUITE 4: NO PROCEDURAL LANDING GEAR ON B-2, B-52 & CLEAN GEAR INVARIANTS
+// ============================================================================
 console.log('\n================================================================');
-console.log(`RESULTS: ${passedTests} / ${totalTests} TESTS PASSED`);
+console.log('TEST SUITE 4: NO PROCEDURAL LANDING GEAR ON B-2, B-52 & AIRCRAFT');
 console.log('================================================================');
 
-if (failures.length > 0) {
-  console.error(`\n❌ ${failures.length} ASSERTIONS FAILED:`);
-  failures.forEach((f, i) => {
-    console.error(`  ${i + 1}. [${f.testName}]: ${f.details}`);
+import('../src/render/modelAnimationManager.js').then(({ ModelAnimationManager }) => {
+  import('../src/core/unit.js').then(({ Unit }) => {
+    const aircraftList = Object.keys(modelsCatalog.models || {}).filter(id => {
+      const m = modelsCatalog.models[id];
+      return m.category === 'fighter' || m.category === 'bomber' || m.force === 'air';
+    });
+
+    aircraftList.forEach(id => {
+      const m = modelsCatalog.models[id];
+      const root = new THREE.Group();
+      const hasOriginalGearNodes = (m.nodeMap?.landingGear || []).length > 0;
+      if (hasOriginalGearNodes) {
+        m.nodeMap.landingGear.forEach(nodeName => {
+          const mesh = new THREE.Mesh();
+          mesh.name = nodeName;
+          root.add(mesh);
+        });
+      }
+
+      const unit = new Unit({
+        id: `test_${id}`,
+        type: id,
+        baseClass: m.category,
+        domain: 'air'
+      });
+
+      ModelAnimationManager.initAnimations(root, m);
+      ModelAnimationManager.update(root, unit, 0.016);
+
+      const proceduralMesh = root.getObjectByName('proceduralLandingGear');
+
+      assert(
+        proceduralMesh === undefined,
+        `[${id}] Strictly NO procedural landing gear meshes created in hierarchy`,
+        `Found proceduralLandingGear object: ${Boolean(proceduralMesh)}`
+      );
+
+      assert(
+        unit.hasProceduralGearFallback === false,
+        `[${id}] hasProceduralGearFallback is strictly false`,
+        `Got: ${unit.hasProceduralGearFallback}`
+      );
+
+      if (!hasOriginalGearNodes) {
+        assert(
+          unit.hasGearModel === false,
+          `[${id}] Unit hasGearModel correctly reports false (no separable gear in GLB)`,
+          `Got: ${unit.hasGearModel}`
+        );
+        const toggleRes = unit.toggleGear();
+        assert(
+          toggleRes === false,
+          `[${id}] G key toggleGear() returns false when no gear model exists`,
+          `Got: ${toggleRes}`
+        );
+        assert(
+          unit.noGearNoticeTimer > 0,
+          `[${id}] G key triggers 'no gear model' HUD notice timer`,
+          `timer: ${unit.noGearNoticeTimer}`
+        );
+      } else {
+        assert(
+          unit.hasGearModel === true,
+          `[${id}] Unit hasGearModel correctly reports true (real GLB gear nodes preserved)`,
+          `Got: ${unit.hasGearModel}`
+        );
+      }
+    });
+
+    console.log('\n================================================================');
+    console.log(`RESULTS: ${passedTests} / ${totalTests} TESTS PASSED`);
+    console.log('================================================================');
+
+    if (failures.length > 0) {
+      console.error(`\n❌ ${failures.length} ASSERTIONS FAILED:`);
+      failures.forEach((f, i) => {
+        console.error(`  ${i + 1}. [${f.testName}]: ${f.details}`);
+      });
+      process.exit(1);
+    } else {
+      console.log('\n✅ ALL WEAPON MOUNTING, NOZZLE & ATTACHMENT INVARIANTS PASSED (100% SUCCESS)!');
+      process.exit(0);
+    }
   });
-  process.exit(1);
-} else {
-  console.log('\n✅ ALL WEAPON MOUNTING, NOZZLE & ATTACHMENT INVARIANTS PASSED (100% SUCCESS)!');
-  process.exit(0);
-}
+});

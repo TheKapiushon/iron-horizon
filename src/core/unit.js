@@ -308,6 +308,9 @@ export class Unit {
       this.gearState = isSpawnOnGround ? 'DOWN' : 'UP';
       this.gearProgress = isSpawnOnGround ? 0.0 : 1.0; // 0.0 = fully extended (DOWN), 1.0 = fully stowed (UP)
       this.gearOverspeed = false;
+      this.hasGearModel = null;
+      this.gearNodesCount = 0;
+      this.noGearNoticeTimer = 0;
       this.gearDragFactor = spec.gearDragFactor || phys.gearDragFactor || (isBomber ? 0.45 : 0.40);
       this.gearMaxSpeed = (spec.gearMaxSpeed || phys.gearMaxSpeed || (isBomber ? 22.0 : 28.0)) * this.worldSpeedScale;
 
@@ -589,6 +592,10 @@ export class Unit {
    */
   toggleGear() {
     if (this.domain !== 'air' && this.type !== 'fighter' && this.type !== 'bomber') return false;
+    if (this.hasGearModel === false) {
+      this.noGearNoticeTimer = 2.5;
+      return false;
+    }
     this.isTakeoffPhase = false;
     if (this.gearState === 'DOWN' || this.gearState === 'EXTENDING') {
       this.gearState = 'RETRACTING';
@@ -2844,6 +2851,9 @@ export class Unit {
     }
 
     // Landing Gear input processed in applyDirectCommand / toggleGear()
+    if (this.noGearNoticeTimer > 0) {
+      this.noGearNoticeTimer = Math.max(0, this.noGearNoticeTimer - dt);
+    }
     if (this.directCommand.toggleGear) {
       this.directCommand.toggleGear = false;
     }

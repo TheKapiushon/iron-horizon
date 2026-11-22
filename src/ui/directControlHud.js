@@ -2242,6 +2242,9 @@ export class DirectControlHud {
       <!-- 13b. Gear Overspeed Warning Banner -->
       <div class="dc-gear-overspeed-banner" id="dc-gear-overspeed-banner">⚠️ GEAR OVERSPEED - RETRACT GEAR [G]</div>
 
+      <!-- 13d. No Gear Model Notice Banner -->
+      <div class="dc-gear-overspeed-banner" id="dc-no-gear-banner" style="display: none; background: rgba(30, 41, 59, 0.85); border-color: #64748b; color: #cbd5e1; font-size: 13px;">ℹ️ NO GEAR MODEL (Original 3D mesh has no separable landing gear)</div>
+
       <!-- 13c. Low Altitude Terrain Warning Banner -->
       <div class="dc-terrain-warning-banner" id="dc-terrain-warning">⚠️ LOW ALTITUDE - PULL UP</div>
 
@@ -2515,6 +2518,7 @@ export class DirectControlHud {
     this.horizonDiskEl = this.wrapper.querySelector('#dc-horizon-disk');
     this.stallBannerEl = this.wrapper.querySelector('#dc-stall-banner');
     this.gearOverspeedBannerEl = this.wrapper.querySelector('#dc-gear-overspeed-banner');
+    this.noGearBannerEl = this.wrapper.querySelector('#dc-no-gear-banner');
     this.terrainWarningEl = this.wrapper.querySelector('#dc-terrain-warning');
     this.leadMarkerEl = this.wrapper.querySelector('#dc-lead-marker');
     this.leadTextEl = this.wrapper.querySelector('#dc-lead-text');
@@ -2817,6 +2821,7 @@ export class DirectControlHud {
       if (this.navalAmmoHotbar) this.navalAmmoHotbar.style.display = 'none';
       if (this.stallBannerEl) this.stallBannerEl.style.display = 'none';
       if (this.gearOverspeedBannerEl) this.gearOverspeedBannerEl.style.display = 'none';
+      if (this.noGearBannerEl) this.noGearBannerEl.style.display = 'none';
       if (this.leadMarkerEl) this.leadMarkerEl.style.display = 'none';
       return;
     }
@@ -2866,6 +2871,7 @@ export class DirectControlHud {
       if (this.rwrGaugeEl) this.rwrGaugeEl.style.display = 'none';
       if (this.stallBannerEl) this.stallBannerEl.style.display = 'none';
       if (this.gearOverspeedBannerEl) this.gearOverspeedBannerEl.style.display = 'none';
+      if (this.noGearBannerEl) this.noGearBannerEl.style.display = 'none';
       if (this.leadMarkerEl) this.leadMarkerEl.style.display = 'none';
       if (this.threatsContainer) this.threatsContainer.innerHTML = '';
       this.dialWidget.style.display = 'none';
@@ -2880,6 +2886,7 @@ export class DirectControlHud {
       if (this.rwrGaugeEl) this.rwrGaugeEl.style.display = 'none';
       if (this.stallBannerEl) this.stallBannerEl.style.display = 'none';
       if (this.gearOverspeedBannerEl) this.gearOverspeedBannerEl.style.display = 'none';
+      if (this.noGearBannerEl) this.noGearBannerEl.style.display = 'none';
       if (this.leadMarkerEl) this.leadMarkerEl.style.display = 'none';
       if (this.threatsContainer) this.threatsContainer.innerHTML = '';
       this.dialWidget.style.display = 'none';
@@ -2896,6 +2903,7 @@ export class DirectControlHud {
       if (this.rwrGaugeEl) this.rwrGaugeEl.style.display = 'none';
       if (this.stallBannerEl) this.stallBannerEl.style.display = 'none';
       if (this.gearOverspeedBannerEl) this.gearOverspeedBannerEl.style.display = 'none';
+      if (this.noGearBannerEl) this.noGearBannerEl.style.display = 'none';
       if (this.leadMarkerEl) this.leadMarkerEl.style.display = 'none';
       if (this.threatsContainer) this.threatsContainer.innerHTML = '';
       this.dialWidget.style.display = 'flex';
@@ -3274,20 +3282,33 @@ export class DirectControlHud {
 
     // 4c. Landing Gear State
     if (this.airGearEl) {
-      const gState = unit.gearState || 'UP';
-      this.airGearEl.textContent = gState;
-      if (gState === 'DOWN') {
-        this.airGearEl.style.color = '#22c55e';
-      } else if (gState === 'RETRACTING' || gState === 'EXTENDING') {
-        this.airGearEl.style.color = '#f59e0b';
+      if (unit.hasGearModel === false || unit.gearNodesCount === 0) {
+        if (unit.noGearNoticeTimer > 0) {
+          this.airGearEl.textContent = 'NO GEAR MODEL';
+          this.airGearEl.style.color = '#f59e0b';
+        } else {
+          this.airGearEl.textContent = 'N/A';
+          this.airGearEl.style.color = '#94a3b8';
+        }
       } else {
-        this.airGearEl.style.color = '#00ffcc';
+        const gState = unit.gearState || 'UP';
+        this.airGearEl.textContent = gState;
+        if (gState === 'DOWN') {
+          this.airGearEl.style.color = '#22c55e';
+        } else if (gState === 'RETRACTING' || gState === 'EXTENDING') {
+          this.airGearEl.style.color = '#f59e0b';
+        } else {
+          this.airGearEl.style.color = '#00ffcc';
+        }
       }
     }
 
-    // 4d. Gear Overspeed Warning Banner
+    // 4d. Gear Overspeed / No Gear Model Warning Banners
     if (this.gearOverspeedBannerEl) {
-      this.gearOverspeedBannerEl.style.display = unit.gearOverspeed ? 'block' : 'none';
+      this.gearOverspeedBannerEl.style.display = (unit.gearOverspeed && unit.hasGearModel !== false) ? 'block' : 'none';
+    }
+    if (this.noGearBannerEl) {
+      this.noGearBannerEl.style.display = (unit.noGearNoticeTimer > 0) ? 'block' : 'none';
     }
 
     // 4e. Low Altitude / Terrain Warning Banner

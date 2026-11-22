@@ -4396,3 +4396,67 @@ The following 10 GLB models are missing from disk and should be placed into `pub
 - [hud_bomber_speed.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/641bbc20-aec2-4725-89fc-c88f03cda914/hud_bomber_speed.png): B-52 Stratofortress HUD displaying realistic high-subsonic cruise speed of $1001\text{ km/h (Mach 0.82)}$ (strictly slower than fighters).
 - [hud_tank_speed.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/641bbc20-aec2-4725-89fc-c88f03cda914/hud_tank_speed.png): M1A2 Abrams MBT HUD cruising at $67\text{ km/h}$ over rugged terrain.
 - [hud_ship_speed.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/641bbc20-aec2-4725-89fc-c88f03cda914/hud_ship_speed.png): Arleigh Burke Guided Missile Destroyer HUD displaying calibrated flank naval speed of $60\text{ km/h (32.4 kts)}$ in open ocean.
+
+---
+
+## Stage 85 â€” Reference-Anchored Aircraft Calibration & Complete Procedural Gear Elimination
+
+### 1. Executive Summary & Architectural Invariants
+Following user requirements, the five reference aircraft (`F-35`, `F-22`, `F/A-18`, `F-15`, `B-1`) were strictly protected and left completely unchanged. All other aircraft (`B-2`, `B-52`, `F-16`, `F-4`, `F-5`, `A-10`, `Su-35`, `Su-57`, `MiG-29`, `Tu-95`, `Tu-160`, etc.) were calibrated to strictly match the reference scene graph hierarchy, orientation, scale, and engine behaviors.
+
+Crucially, **ALL procedural landing gear generation was eliminated from the engine codebase**. Aircraft lacking authentic separable GLB landing gear nodes (such as the B-2 Spirit and B-52 Stratofortress) now remain 100% true to their original 3D mesh geometry without synthetic cylinders or placeholder wheels. When the player presses key `G` on an aircraft lacking dedicated gear nodes, no fake geometry is created; instead, the flight telemetry HUD shows an informative amber notice `GEAR [G]: NO GEAR MODEL` with an onscreen banner for 2.5 seconds.
+
+### 2. Reference vs. Non-Reference Aircraft Status
+| Aircraft ID | Classification | Role in Stage 85 | Engine Count | Afterburner | Landing Gear Mode | Hardpoints & Bay Configuration |
+| :--- | :--- | :--- | :---: | :---: | :--- | :--- |
+| **`f-35`** | Stealth Multirole | **Reference** (Unchanged) | 1 | Yes | Raw GLB Mesh Nodes | Internal bays + wing pylons |
+| **`f-22`** | Stealth Superiority | **Reference** (Unchanged) | 2 | Yes | Raw GLB Mesh Nodes | Internal bays + wing pylons |
+| **`f-18`** | Multirole Fighter | **Reference** (Unchanged) | 2 | Yes | Clean (No Fake Wheels) | Wingtips, wing pylons, centerline |
+| **`f-15`** | Air Superiority | **Reference** (Unchanged) | 2 | Yes | Clean (No Fake Wheels) | Underwing pylons + fuselage stations |
+| **`b1`** | Supersonic Bomber | **Reference** (Unchanged) | 4 | Yes | Clean (No Fake Wheels) | Triple internal rotary bays |
+| `b2` | Stealth Flying Wing | **Calibrated** | 4 | **No (Exhaust Only)** | **Clean (No Fake Wheels)** | Dual internal stealth bays, concealed ordnance |
+| `b-52` | Strategic Heavy Bomber | **Calibrated** | 8 (4 twin pods)| **No (Subsonic High-Bypass)**| **Clean (No Fake Wheels)** | Internal cavernous bay + heavy wing pylons |
+| `f-16` | Multirole Fighter | **Calibrated** | 1 | Yes | Clean (No Fake Wheels) | Wingtips (AIM-9/120) + underwing pylons |
+| `f-4` | Heavy Fighter | **Calibrated** | 2 | Yes | Clean (No Fake Wheels) | Recessed belly stations + underwing pylons |
+| `f-5` | Light Fighter | **Calibrated** | 2 | Yes | Clean (No Fake Wheels) | Wingtip rails + underwing stations |
+| `a-10` | Close Air Support | **Calibrated** | 2 | **No (High-Bypass TF34)** | Clean (No Fake Wheels) | 11 underwing/fuselage external pylons |
+| `su-35` | Air Superiority | **Calibrated** | 2 | Yes | Clean (No Fake Wheels) | Wingtips, underwing & centerline stations |
+| `su-57` | Stealth Superiority | **Calibrated** | 2 | Yes | Clean (No Fake Wheels) | Tandem internal main bays + cheek bays |
+| `mig-29` | Tactical Fighter | **Calibrated** | 2 | Yes | Clean (No Fake Wheels) | 6 underwing stations |
+| `tu-95` | Strategic Turboprop | **Calibrated** | 4 (Turboprops) | **No (Contra-Rotating)** | Clean (No Fake Wheels) | Centerline internal bomb bay |
+| `tu-160` | Variable-Geometry Bomber| **Calibrated** | 4 | Yes | Clean (No Fake Wheels) | Dual internal rotary bays |
+
+### 3. Procedural Gear Elimination Details
+- **Root Cause Identified:** Lines 37â€“69 of `src/render/modelAnimationManager.js` procedurally generated a `THREE.Group` consisting of cylinder struts and toroid/cylinder wheels whenever `nodeMap.landingGear` was empty or missing.
+- **Permanent Solution:**
+  1. `src/render/modelAnimationManager.js`: Completely eliminated `proceduralGear` creation and fallback branches. If a GLB does not have separable gear nodes, `gear.hasNodes` is `false`, `unit.hasGearModel = false`, and `unit.hasProceduralGearFallback = false`.
+  2. `src/core/unit.js`: Initialized `hasGearModel`, `gearNodesCount`, and `noGearNoticeTimer`. In `toggleGear()`, if `hasGearModel === false`, the toggle is disarmed, `noGearNoticeTimer` is set to 2.5 seconds, and `false` is returned.
+  3. `src/ui/directControlHud.js`: Added an amber indicator in telemetry (`NO GEAR MODEL` / `N/A`) and a non-intrusive alert banner (`ℹ️ NO GEAR MODEL (Original 3D mesh has no separable landing gear)`).
+
+### 4. Verification & Automated Test Results
+- **`scripts/test_attachment_validator.js`:** 950 / 950 assertions passed (100% SUCCESS)
+  - Verified 0 procedural gear groups across all models.
+  - Verified weapon children parented directly to hardpoint nodes with local `(0, 0, 0)`.
+  - Verified flame children attached directly to engine nozzle nodes with local `(0, 0, 0)`.
+  - Verified engine counts and afterburner permissions (A-10, B-2, B-52, Tu-95 strictly no AB).
+  - Verified internal bay doors and bomb release mechanics for bombers.
+- **`scripts/test_weapon_mounting_and_nozzles.js`:** 466 / 466 assertions passed (100% SUCCESS).
+- **Full Launcher Verification (`start.bat test`):**
+  - Suite 1: Stage 4 War Thunder Physics â€” **PASS** (38/38)
+  - Suite 2: Stage 5E Headless Balance Sim â€” **PASS** (100 matches/pair)
+  - Suite 3: Stage 75 Weapon Mounting & Nozzle Calibration â€” **PASS** (466/466)
+  - Suite 4: Stage 82 Movement Controls & Tab Map Suite â€” **PASS** (7/7)
+  - Suite 5: Stage 84 Speed & Unit Believability Suite â€” **PASS** (30/30)
+  - Suite 6: Stage 85 Aircraft Attachment & Clean Gear Suite â€” **PASS** (950/950)
+  - **OVERALL RESULT: ALL 6 TEST SUITES PASSED (100% SUCCESS)**
+
+### 5. Photographic Evidence Captured
+- [preview_b2_bay_doors_open_bombs.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/preview_b2_bay_doors_open_bombs.png): B-2 Spirit with bay doors open releasing bombs, showing complete absence of procedural wheels.
+- [preview_f22_twin_afterburner_ignited.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/preview_f22_twin_afterburner_ignited.png): F-22 Raptor twin afterburner flames precisely anchored to engine nozzle nodes.
+- [preview_f15_twin_afterburner_ignited.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/preview_f15_twin_afterburner_ignited.png): F-15 Eagle twin afterburner flames aligned at rear exhaust nozzles.
+- [wpn_b-52_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_b-52_side.png), [wpn_b-52_top.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_b-52_top.png), [wpn_b-52_rear.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_b-52_rear.png): B-52 Stratofortress clean side, top, and rear views confirming 8 engines across 4 twin pods, pylons, and zero procedural gear meshes.
+- [wpn_b2_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_b2_side.png), [wpn_b2_top.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_b2_top.png), [wpn_b2_rear.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_b2_rear.png): B-2 Spirit clean side, top, and rear views showing stealth flying wing contours with no procedural landing gear artifacts.
+- [wpn_f-16_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_f-16_side.png), [wpn_f-16_top.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_f-16_top.png), [wpn_f-16_rear.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_f-16_rear.png): F-16 Fighting Falcon single nozzle and wingtip missile mounts.
+- [wpn_a-10_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_a-10_side.png), [wpn_a-10_top.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_a-10_top.png), [wpn_a-10_rear.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_a-10_rear.png): A-10 Thunderbolt II twin TF34 turbofans (no afterburner) and underwing pylons.
+- [wpn_su-35_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_su-35_side.png), [wpn_su-57_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_su-57_side.png), [wpn_mig-29_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_mig-29_side.png), [wpn_tu-95_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_tu-95_side.png), [wpn_tu-160_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_tu-160_side.png): Russian aircraft suite with properly positioned mounts, exhaust nozzles, and clean chassis.
+

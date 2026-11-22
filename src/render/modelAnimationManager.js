@@ -34,39 +34,10 @@ export class ModelAnimationManager {
       if (n) bayDoorNodes.push(n);
     });
 
-    // Procedural landing gear fallback for aircraft lacking separate gear nodes
+    // Only real separable gear nodes from the original 3D model are animated.
+    // If the original model has no separable gear nodes, no fake procedural wheels are created.
     let proceduralGear = null;
     const isAirCategory = (modelConfig.category === 'fighter' || modelConfig.category === 'bomber' || modelConfig.force === 'air');
-    if (isAirCategory && gearNodes.length === 0) {
-      proceduralGear = new THREE.Group();
-      proceduralGear.name = 'proceduralLandingGear';
-      const strutMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.8, roughness: 0.3 });
-      const wheelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 });
-
-      const scaleRef = (modelConfig.category === 'bomber' ? 2.5 : 1.0);
-
-      // Nose Gear (forward +Z)
-      const noseStrut = new THREE.Mesh(new THREE.CylinderGeometry(0.04 * scaleRef, 0.04 * scaleRef, 0.65 * scaleRef, 8), strutMat);
-      noseStrut.position.set(0, -0.35 * scaleRef, 1.4 * scaleRef);
-      proceduralGear.add(noseStrut);
-      const noseWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * scaleRef, 0.12 * scaleRef, 0.08 * scaleRef, 12), wheelMat);
-      noseWheel.geometry.rotateZ(Math.PI * 0.5);
-      noseWheel.position.set(0, -0.65 * scaleRef, 1.4 * scaleRef);
-      proceduralGear.add(noseWheel);
-
-      // Main Gear (Left & Right -Z)
-      [-0.65 * scaleRef, 0.65 * scaleRef].forEach(xOff => {
-        const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.05 * scaleRef, 0.05 * scaleRef, 0.75 * scaleRef, 8), strutMat);
-        strut.position.set(xOff, -0.4 * scaleRef, -0.4 * scaleRef);
-        proceduralGear.add(strut);
-        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * scaleRef, 0.16 * scaleRef, 0.1 * scaleRef, 12), wheelMat);
-        wheel.geometry.rotateZ(Math.PI * 0.5);
-        wheel.position.set(xOff, -0.75 * scaleRef, -0.4 * scaleRef);
-        proceduralGear.add(wheel);
-      });
-
-      innerModel.add(proceduralGear);
-    }
 
     // Procedural bomb bay doors fallback for bombers and internal bays lacking separate door nodes
     let proceduralBay = null;
@@ -302,8 +273,9 @@ export class ModelAnimationManager {
         unit.gearProgress = gear.progress;
       }
 
-      // Flag whether model has physical separable nodes or uses procedural fallback
-      unit.hasProceduralGearFallback = !gear.hasNodes;
+      // Flag whether model has physical separable nodes from original GLB
+      unit.hasGearModel = gear.hasNodes;
+      unit.hasProceduralGearFallback = false;
       unit.gearNodesCount = gear.nodes ? gear.nodes.length : 0;
 
       // Apply to physical 3D scene-graph nodes if present
@@ -323,12 +295,6 @@ export class ModelAnimationManager {
           const init = gear.doorInitialRot[idx] || { x: 0, y: 0, z: 0 };
           door.rotation.z = init.z + doorOpenAmount * 0.85;
         });
-      } else if (gear.proceduralGear) {
-        // Procedural gear animation: retract upwards into fuselage and scale down
-        const progress = (unit.gearProgress !== undefined) ? unit.gearProgress : gear.progress;
-        gear.proceduralGear.position.y = progress * 0.65;
-        gear.proceduralGear.scale.setScalar(Math.max(0.001, 1.0 - progress * 0.9));
-        gear.proceduralGear.visible = (progress < 0.95);
       }
     }
 

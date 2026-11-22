@@ -199,7 +199,8 @@ async function runHeadlessTestSuites() {
     { name: '2. Stage 5E Headless Balance Sim', script: 'scripts/balanceSimulator.js' },
     { name: '3. Stage 75 Weapon Mounting & Nozzle Calibration', script: 'scripts/test_weapon_mounting_and_nozzles.js' },
     { name: '4. Stage 82 Movement Controls & Tab Map Suite', script: 'scripts/test_controls_movement_and_tabmap.js' },
-    { name: '5. Stage 84 Speed & Unit Believability Suite', script: 'scripts/test_speed_headless_60s.js' }
+    { name: '5. Stage 84 Speed & Unit Believability Suite', script: 'scripts/test_speed_headless_60s.js' },
+    { name: '6. Stage 85 Aircraft Attachment & Clean Gear Suite', script: 'scripts/test_attachment_validator.js' }
   ];
 
   const results = [];

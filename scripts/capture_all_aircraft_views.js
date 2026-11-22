@@ -3,7 +3,7 @@ import path from 'path';
 import { spawn } from 'child_process';
 
 const PORT = 5173;
-const DEBUG_PORT = 9295;
+const DEBUG_PORT = 9322;
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const ARTIFACTS_DIR = 'C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce';
 
@@ -19,28 +19,26 @@ class CDPClient {
     this.pending = new Map();
   }
   async connect() {
-    return new Promise((resolve, reject) => {
-      this.ws = new WebSocket(this.wsUrl);
-      this.ws.onopen = async () => {
-        try {
-          await this.send('Runtime.enable');
-          await this.send('Page.enable');
-          resolve();
-        } catch (e) { resolve(); }
-      };
-      this.ws.onerror = (err) => reject(err);
-      this.ws.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-          if (data.id && this.pending.has(data.id)) {
-            const { resolve, reject } = this.pending.get(data.id);
-            this.pending.delete(data.id);
-            if (data.error) reject(data.error);
-            else resolve(data.result);
-          }
-        } catch (e) {}
-      };
-    });
+    this.ws = new WebSocket(this.wsUrl);
+    this.ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.id && this.pending.has(data.id)) {
+          const { resolve, reject } = this.pending.get(data.id);
+          this.pending.delete(data.id);
+          if (data.error) reject(data.error);
+          else resolve(data.result);
+        }
+      } catch (e) {}
+    };
+    if (this.ws.readyState !== 1) {
+      await new Promise((resolve, reject) => {
+        this.ws.onopen = resolve;
+        this.ws.onerror = reject;
+      });
+    }
+    await this.send('Page.enable');
+    await this.send('Runtime.enable');
   }
   async send(method, params = {}) {
     const id = this.msgId++;
@@ -69,31 +67,28 @@ class CDPClient {
 }
 
 async function run() {
-  if (!fs.existsSync('D:\\temp')) fs.mkdirSync('D:\\temp', { recursive: true });
-  const userDataDir = path.join('D:\\temp', 'chrome_aircraft_shots_' + Date.now());
   const chromeProcess = spawn(CHROME_PATH, [
-    `--remote-debugging-port=${DEBUG_PORT}`,
     '--headless=new',
-    '--disable-gpu-sandbox',
-    '--enable-webgl',
+    `--remote-debugging-port=${DEBUG_PORT}`,
+    '--enable-gpu',
     '--use-gl=angle',
-    '--window-size=1920,1080',
-    '--no-first-run',
-    '--no-default-browser-check',
-    `--user-data-dir=${userDataDir}`,
+    '--use-angle=d3d11',
+    '--no-sandbox',
+    '--window-size=1280,720',
     `http://127.0.0.1:${PORT}/`
   ], { stdio: 'ignore' });
 
   let client = null;
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 40; i++) {
     await sleep(400);
     try {
-      const resp = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json`);
+      const resp = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`);
       const tabs = await resp.json();
-      const tab = tabs.find(t => t.type === 'page' && t.webSocketDebuggerUrl);
+      const tab = tabs.find(t => t.webSocketDebuggerUrl && (t.title?.includes('Iron Horizon') || t.url?.includes('5173')));
       if (tab) {
-        client = new CDPClient(tab.webSocketDebuggerUrl);
-        await client.connect();
+        const c = new CDPClient(tab.webSocketDebuggerUrl);
+        await c.connect();
+        client = c;
         break;
       }
     } catch (_) {}
@@ -122,11 +117,15 @@ async function run() {
     { id: 'f-15', faction: 'usa' },
     { id: 'f-16', faction: 'usa' },
     { id: 'f-18', faction: 'usa' },
+    { id: 'f-4', faction: 'usa' },
+    { id: 'f-5', faction: 'usa' },
+    { id: 'a-10', faction: 'usa' },
     { id: 'b2', faction: 'usa' },
     { id: 'b-52', faction: 'usa' },
     { id: 'su-35', faction: 'russia' },
     { id: 'su-57', faction: 'russia' },
     { id: 'mig-29', faction: 'russia' },
+    { id: 'tu-95', faction: 'russia' },
     { id: 'tu-160', faction: 'russia' }
   ];
 

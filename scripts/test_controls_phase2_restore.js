@@ -110,15 +110,22 @@ takeoffUnit.update(0.1, { getLivingUnits: () => [] }, () => 0);
 assert.strictEqual(takeoffUnit.gearState, 'RETRACTING', 'Gear must auto-retract when climbing after takeoff');
 assert.strictEqual(takeoffUnit.isTakeoffPhase, false, 'Takeoff phase must disarm after auto-retraction');
 
-// Test ModelAnimationManager node driving and procedural fallback
+// Test ModelAnimationManager node driving and elimination of procedural gear
 const modelGroup = new THREE.Group();
-// Test unit with no physical gear nodes -> triggers procedural gear fallback
+// Test unit with no physical gear nodes -> no procedural fake gear created, G key shows note
 ModelAnimationManager.initAnimations(modelGroup, { category: 'fighter', nodeMap: { landingGear: [] } });
 ModelAnimationManager.update(modelGroup, airUnit, 0.016);
-assert.strictEqual(airUnit.hasProceduralGearFallback, true, 'Model lacking separate gear nodes must flag hasProceduralGearFallback');
+assert.strictEqual(airUnit.hasGearModel, false, 'Model lacking separate gear nodes must flag hasGearModel === false');
+assert.strictEqual(airUnit.hasProceduralGearFallback, false, 'Procedural gear fallback must be completely eliminated');
 assert.strictEqual(airUnit.gearNodesCount, 0, 'gearNodesCount must report 0 physical nodes');
+assert.strictEqual(modelGroup.getObjectByName('proceduralLandingGear'), undefined, 'No fake procedural gear meshes created');
 
-console.log('  -> PASS: Landing gear state machine, takeoff auto-retract, drag penalty, and procedural fallback verified.');
+// G key on unit lacking gear model must show notice without changing physical gear
+const toggleNoGear = airUnit.toggleGear();
+assert.strictEqual(toggleNoGear, false, 'toggleGear must return false when model has no gear nodes');
+assert.strictEqual(airUnit.noGearNoticeTimer > 0, true, 'noGearNoticeTimer must be active to display HUD note');
+
+console.log('  -> PASS: Landing gear state machine, takeoff auto-retract, drag penalty, and clean no-gear model handling verified.');
 
 // ---------------------------------------------------------------------------
 // TEST 3: Tab Key (Tactical Map) - PreventDefault, Pointer Lock, and Salvo/Observation Mode

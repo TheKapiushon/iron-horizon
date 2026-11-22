@@ -30,7 +30,12 @@
  */
 
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import * as THREE from 'three';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 import {
   createAim9Mesh,
   createAim120Mesh,
@@ -43,10 +48,11 @@ import {
 } from '../src/render/weaponVisuals.js';
 import { createEngineNozzleVisual } from '../src/render/engineVisuals.js';
 
-const hardpointsCatalog = JSON.parse(fs.readFileSync('data/hardpoints.json', 'utf8'));
-const enginesCatalog = JSON.parse(fs.readFileSync('data/engines.json', 'utf8'));
-const modelsCatalog = JSON.parse(fs.readFileSync('data/models.json', 'utf8'));
-const realDimensions = JSON.parse(fs.readFileSync('data/real_dimensions.json', 'utf8'));
+const ROOT = path.resolve(__dirname, '..');
+const hardpointsCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hardpoints.json'), 'utf8'));
+const enginesCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/engines.json'), 'utf8'));
+const modelsCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/models.json'), 'utf8'));
+const realDimensions = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/real_dimensions.json'), 'utf8'));
 
 let totalTests = 0;
 let passedTests = 0;
