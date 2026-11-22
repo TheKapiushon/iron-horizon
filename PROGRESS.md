@@ -4754,3 +4754,50 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [stage89_tank_on_slope.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage89_tank_on_slope.png): M1A2 Abrams tank climbing on a desert slope with tracks sitting perfectly flush on the visual terrain without floating or sinking.
 - [stage89_aircraft_mountain_flyover.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage89_aircraft_mountain_flyover.png): F-15 Eagle fighter flying over the rugged mountain ridges of Sinai Gulf showing real-world scale and seamless terrain shading.
 - [stage89_warship_waterline_gulf.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage89_warship_waterline_gulf.png): Oliver Hazard Perry frigate sitting cleanly at its design waterline in Sinai Gulf with desert mountains in the background.
+
+## [2026-11-22] - STAGE 89 (FULL ROLLOUT): ALL REMAINING MAPS CONVERTED TO CHUNKED HEIGHTFIELDS
+
+### 1. Scope & Execution Overview
+- Following the successful delivery and verification of the single master map (`desert_outpost`), all 5 remaining maps in `data/maps.json` and `public/data/maps.json` were systematically converted to the clean chunked heightfield pipeline (`type: "chunked"`).
+- Procedurally generated maps remain isolated to the `debugOnly: true` fallback map.
+- Strictly maintained SCOPE GUARD compliance: modified only map system, chunked terrain, preview generation, heightfield datasets, and test verification scripts. Zero alterations to vehicles, weapon parameters, controls, or combat rules.
+
+### 2. Map-by-Map Configuration & Water Policy
+1. **`desert_outpost` (Sinai Gulf):** $6400 \times 6400\text{m}$, `hasWater: true`, `seaLevel: 0.0`, deep water gulf (18.0m depth), 1264m runway at $Y=20\text{m}$, desert palette.
+2. **`fortress_island` (Ocean Fortress Island):** $4800 \times 4800\text{m}$, `hasWater: true`, `seaLevel: 0.0`, deep sound anchorage (41.5m depth), 1400m plateau runway at $Y=26\text{m}$, island turf & granite cliffs palette.
+3. **`sea_cave` (Umanose Sea Arches):** $5600 \times 5600\text{m}$, `hasWater: true`, `seaLevel: 0.0`, coastal deep waters (32.0m depth), 1500m plateau runway at $Y=24\text{m}$, coastal green & sea cliff basalt palette.
+4. **`industrial_airbase` (Highland Industrial Airbase):** $5500 \times 5500\text{m}$, `hasWater: false`, `seaLevel: null`, zero ocean, water depth 0.0m, 1800m tarmac runway at $Y=18\text{m}$, industrial asphalt & tarmac concrete palette.
+5. **`golden_city` (Golden City Waterfront Valley):** $5500 \times 5500\text{m}$, `hasWater: false`, `seaLevel: null`, zero ocean, water depth 0.0m, urban valley floor at $Y=14\text{m}$, rolling hills & city turf palette.
+6. **`sector_78` (Sector 78 Canyon Outpost):** $4800 \times 4800\text{m}$, `hasWater: false`, `seaLevel: null`, zero ocean, water depth 0.0m, 1400m canyon runway at $Y=15\text{m}$, red canyon sandstone & terracotta palette.
+
+### 3. Automated Verification Results (101 / 101 PASSED)
+- **Comprehensive Pipeline Suite (`scripts/test_clean_map_pipeline.js`):**
+  - Test 1: All 6 playable maps converted to `type: "chunked"` with valid height grids — PASS (18/18)
+  - Test 2: Chunked terrain generation & visual-to-physics invariant ($|\Delta Y| < 0.000015\text{m}$) — PASS (12/12)
+  - Test 3: Analytical seam normals continuous across chunk borders ($|\vec{n}| = 1.0000$) — PASS (5/5)
+  - Test 4: Tank ground placement (0 sunk, 0 hovering across all maps) — PASS (24/24)
+  - Test 5: Water-only-where-water-exists policy (dry maps 100% dry, water maps navigable) — PASS (27/27)
+  - Test 6: Real zero-gap shoreline alignment on water maps ($0.000000\text{m}$ air gap) — PASS (3/3)
+  - Test 7: Operational scale $\ge 4.8\text{km}$ and combat zone radius verified — PASS (12/12)
+  - **Total: 101 / 101 tests passed (100% SUCCESS)**
+- **Unified Launcher Prep Suite (`scripts/launcher_prep.js test`):**
+  - All 9 global test suites passed with 100% success.
+
+### 4. High-Resolution Photographic Proof Captured (CDP Headless WebGL)
+- [stage89_menu_clean_preview.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_menu_clean_preview.png): Menu preview for Sinai Gulf.
+- [stage89_maplab_shoreline_crosssection.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_maplab_shoreline_crosssection.png): Map Lab cross-section demonstrating zero-gap shoreline.
+- [stage89_tank_on_slope.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_tank_on_slope.png): Sinai Gulf tank on slope.
+- [stage89_aircraft_mountain_flyover.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_aircraft_mountain_flyover.png): Sinai Gulf aircraft mountain flyover.
+- [stage89_warship_waterline_gulf.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_warship_waterline_gulf.png): Sinai Gulf frigate waterline.
+- [stage89_fortress_menu.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_fortress_menu.png): Fortress Island menu with clean 512x512 preview and tactical zones.
+- [stage89_fortress_tank_slope.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_fortress_tank_slope.png): Fortress Island tank climbing fortress slope.
+- [stage89_fortress_flyover.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_fortress_flyover.png): Fortress Island aircraft flyover showing fortress plateau and surrounding ocean.
+- [stage89_fortress_ship_waterline.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_fortress_ship_waterline.png): Fortress Island warship sitting at design waterline.
+- [stage89_industrial_tank.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_industrial_tank.png): Industrial Airbase tank patrolling tarmac (100% dry, zero ocean).
+- [stage89_industrial_flyover.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_industrial_flyover.png): Industrial Airbase aircraft flyover over industrial tarmac plateau.
+- [stage89_sector78_tank.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_sector78_tank.png): Sector 78 tank on flat canyon floor with red mesa cliffs.
+- [stage89_sector78_flyover.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_sector78_flyover.png): Sector 78 aircraft flying through red canyon gorge.
+- [stage89_seacave_tank_slope.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_seacave_tank_slope.png): Sea Cave tank traversing coastal grassy bluff.
+- [stage89_seacave_ship_waterline.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_seacave_ship_waterline.png): Sea Cave warship floating in deep coastal sound.
+- [stage89_goldencity_tank.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_goldencity_tank.png): Golden City tank patrolling urban valley floor (100% dry, zero ocean).
+- [stage89_goldencity_flyover.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/stage89_goldencity_flyover.png): Golden City aircraft flying over green rolling hills and city plateau.

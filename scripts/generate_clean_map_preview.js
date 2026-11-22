@@ -1,16 +1,18 @@
 /**
  * scripts/generate_clean_map_preview.js
- * Generates an authoritative, 512x512 top-down orthographic hillshaded preview
- * for Sinai Gulf (desert_outpost) directly from clean heightfield data.
+ * Generates authoritative, 512x512 top-down orthographic hillshaded previews
+ * for ALL Iron Horizon maps directly from clean heightfield data.
  */
 
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
-import desertHeightsData from '../data/desert_map_heights.json' assert { type: 'json' };
+import { fileURLToPath } from 'url';
 
-const ARTIFACTS_DIR = 'C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b';
-const PUBLIC_PREVIEW_PATH = 'D:/IronHorizon/public/images/map_previews/desert_outpost.png';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+const ARTIFACTS_DIR = 'C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794';
 
 // CRC32 table for pure Node PNG generation
 function crc32(buf) {
@@ -42,7 +44,6 @@ function encodeRGBAtoPNG(width, height, rgba) {
   ihdr[9] = 6; // color type 6: RGBA
   const ihdrChunk = makeChunk('IHDR', ihdr);
 
-  // Raw scanlines with filter byte 0 (None)
   const lineStride = width * 4;
   const raw = Buffer.alloc(height * (lineStride + 1));
   for (let y = 0; y < height; y++) {
@@ -56,17 +57,58 @@ function encodeRGBAtoPNG(width, height, rgba) {
   return Buffer.concat([sig, ihdrChunk, idatChunk, iendChunk]);
 }
 
-function generateCleanPreview() {
-  console.log('Generating 512x512 clean top-down orthographic preview for Sinai Gulf...');
+const MAP_PREVIEW_DEFS = [
+  {
+    id: 'desert_outpost',
+    heightsFile: 'desert_map_heights.json',
+    hasWater: true,
+    palette: 'desert'
+  },
+  {
+    id: 'fortress_island',
+    heightsFile: 'fortress_island_heights.json',
+    hasWater: true,
+    palette: 'island'
+  },
+  {
+    id: 'sea_cave',
+    heightsFile: 'sea_cave_heights.json',
+    hasWater: true,
+    palette: 'island'
+  },
+  {
+    id: 'industrial_airbase',
+    heightsFile: 'industrial_airbase_heights.json',
+    hasWater: false,
+    palette: 'industrial'
+  },
+  {
+    id: 'golden_city',
+    heightsFile: 'golden_city_heights.json',
+    hasWater: false,
+    palette: 'urban'
+  },
+  {
+    id: 'sector_78',
+    heightsFile: 'sector_78_heights.json',
+    hasWater: false,
+    palette: 'canyon'
+  }
+];
+
+function generatePreviewForMap(def) {
+  console.log(`Generating 512x512 preview for ${def.id}...`);
+  const heightsPath = path.join(ROOT, 'data', def.heightsFile);
+  const heightsData = JSON.parse(fs.readFileSync(heightsPath, 'utf8'));
+
   const size = 512;
   const rgba = Buffer.alloc(size * size * 4);
-
-  const gridRes = desertHeightsData.gridRes || 512;
-  const heights = desertHeightsData.heights;
-  const minX = desertHeightsData.minX || -3200;
-  const maxX = desertHeightsData.maxX || 3200;
-  const minZ = desertHeightsData.minZ || -3200;
-  const maxZ = desertHeightsData.maxZ || 3200;
+  const gridRes = heightsData.gridRes || 256;
+  const heights = heightsData.heights;
+  const minX = heightsData.minX || -3000;
+  const maxX = heightsData.maxX || 3000;
+  const minZ = heightsData.minZ || -3000;
+  const maxZ = heightsData.maxZ || 3000;
 
   function getHeight(gx, gz) {
     const x0 = Math.max(0, Math.min(gridRes - 1, gx));
@@ -74,7 +116,7 @@ function generateCleanPreview() {
     return heights[z0 * gridRes + x0];
   }
 
-  // Sun direction for directional hillshading (from top-left: NW)
+  // Directional NW sun hillshade
   const sunDir = { x: -0.577, y: 0.577, z: -0.577 };
 
   for (let py = 0; py < size; py++) {
@@ -88,46 +130,78 @@ function generateCleanPreview() {
       const hS = getHeight(gx, gz + 1);
       const hN = getHeight(gx, gz - 1);
 
-      // Normal from finite differences
-      const dx = (hE - hW) * 0.12;
-      const dz = (hS - hN) * 0.12;
+      const dx = (hE - hW) * 0.15;
+      const dz = (hS - hN) * 0.15;
       const len = Math.hypot(-dx, 1.0, -dz);
       const nx = -dx / len;
       const ny = 1.0 / len;
       const nz = -dz / len;
 
-      // Hillshade diffuse factor
       const dot = nx * sunDir.x + ny * sunDir.y + nz * sunDir.z;
-      const shade = Math.max(0.42, Math.min(1.22, 0.78 + dot * 0.44));
-
+      const shade = Math.max(0.40, Math.min(1.24, 0.78 + dot * 0.45));
       const slope = 1.0 - ny;
 
-      let r, g, b;
-      if (h < -8.0) {
-        // Deep Gulf water
-        r = 14; g = 38; b = 58;
-      } else if (h < 0.0) {
-        // Shallow coastal water
-        const t = (h + 8.0) / 8.0;
-        r = 18 + t * 14; g = 52 + t * 30; b = 76 + t * 30;
-      } else if (h < 3.5) {
-        // Sandy beach / shoreline
-        r = 216; g = 182; b = 126;
-      } else if (slope > 0.40) {
-        // Steep mountain cliffs
-        r = 82; g = 67; b = 55;
-      } else if (slope > 0.22) {
-        // Rocky slopes
-        r = 133; g = 95; b = 65;
-      } else if (h > 180.0) {
-        // Granite peaks
-        r = 62; g = 54; b = 48;
+      let r = 120, g = 120, b = 120;
+
+      if (def.palette === 'island') {
+        if (h < -8.0) {
+          r = 10; g = 30; b = 45; // Deep ocean
+        } else if (h < 0.0) {
+          const t = (h + 8.0) / 8.0;
+          r = 15 + t * 20; g = 50 + t * 40; b = 65 + t * 30; // Shallow turquoise
+        } else if (h < 3.0) {
+          r = 223; g = 202; b = 158; // Sand beach
+        } else if (slope > 0.40) {
+          r = 50; g = 46; b = 42; // Cliffs
+        } else if (slope > 0.20) {
+          r = 70; g = 66; b = 60; // Basalt slope
+        } else {
+          r = 74; g = 107; b = 54; // Lush green island grass
+        }
+      } else if (def.palette === 'industrial') {
+        if (slope > 0.35) {
+          r = 54; g = 56; b = 58; // Dark rock
+        } else if (slope > 0.18) {
+          r = 68; g = 70; b = 72;
+        } else if (Math.abs(h - 18.0) < 1.0) {
+          r = 45; g = 48; b = 50; // Paved dark runway / tarmac
+        } else {
+          r = 90; g = 93; b = 96; // Concrete gray apron / gravel
+        }
+      } else if (def.palette === 'urban') {
+        if (slope > 0.35) {
+          r = 62; g = 58; b = 52;
+        } else if (slope > 0.18) {
+          r = 84; g = 80; b = 72;
+        } else {
+          r = 86; g = 104; b = 72; // Urban green turf & road flats
+        }
+      } else if (def.palette === 'canyon') {
+        if (slope > 0.35) {
+          r = 97; g = 40; b = 18; // Red canyon rock
+        } else if (slope > 0.18) {
+          r = 140; g = 70; b = 38;
+        } else {
+          r = 184; g = 108; b = 58; // Terracotta sand floor
+        }
       } else {
-        // Desert sand & plains
-        r = 194; g = 153; b = 97;
+        // Desert (Sinai Gulf)
+        if (h < -8.0) {
+          r = 14; g = 38; b = 58;
+        } else if (h < 0.0) {
+          const t = (h + 8.0) / 8.0;
+          r = 18 + t * 14; g = 52 + t * 30; b = 76 + t * 30;
+        } else if (h < 3.5) {
+          r = 216; g = 182; b = 126;
+        } else if (slope > 0.40) {
+          r = 82; g = 67; b = 55;
+        } else if (slope > 0.22) {
+          r = 133; g = 95; b = 65;
+        } else {
+          r = 194; g = 153; b = 97;
+        }
       }
 
-      // Apply 3D relief hillshade
       r = Math.min(255, Math.max(0, Math.round(r * shade)));
       g = Math.min(255, Math.max(0, Math.round(g * shade)));
       b = Math.min(255, Math.max(0, Math.round(b * shade)));
@@ -140,101 +214,19 @@ function generateCleanPreview() {
     }
   }
 
-  // Draw Coordinate Helper: world to pixel
-  function worldToPixel(wx, wz) {
-    const px = Math.round(((wx - minX) / (maxX - minX)) * (size - 1));
-    const py = Math.round(((wz - minZ) / (maxZ - minZ)) * (size - 1));
-    return { px, py };
+  const pngBuf = encodeRGBAtoPNG(size, size, rgba);
+  const outPath = path.join(ROOT, `public/images/map_previews/${def.id}.png`);
+  fs.writeFileSync(outPath, pngBuf);
+  console.log(`  -> Saved: ${outPath} (${(pngBuf.length / 1024).toFixed(1)} KB)`);
+
+  if (fs.existsSync(ARTIFACTS_DIR)) {
+    const artPath = path.join(ARTIFACTS_DIR, `preview_${def.id}.png`);
+    fs.writeFileSync(artPath, pngBuf);
   }
-
-  function drawDisk(cx, cy, radius, r, g, b, a = 255) {
-    for (let y = cy - radius; y <= cy + radius; y++) {
-      for (let x = cx - radius; x <= cx + radius; x++) {
-        if (x >= 0 && x < size && y >= 0 && y < size) {
-          if (Math.hypot(x - cx, y - cy) <= radius) {
-            const idx = (y * size + x) * 4;
-            rgba[idx] = r;
-            rgba[idx + 1] = g;
-            rgba[idx + 2] = b;
-            rgba[idx + 3] = a;
-          }
-        }
-      }
-    }
-  }
-
-  function drawRing(cx, cy, radius, thickness, r, g, b, a = 255) {
-    for (let y = cy - radius - thickness; y <= cy + radius + thickness; y++) {
-      for (let x = cx - radius - thickness; x <= cx + radius + thickness; x++) {
-        if (x >= 0 && x < size && y >= 0 && y < size) {
-          const d = Math.hypot(x - cx, y - cy);
-          if (d >= radius - thickness && d <= radius + thickness) {
-            const idx = (y * size + x) * 4;
-            rgba[idx] = r;
-            rgba[idx + 1] = g;
-            rgba[idx + 2] = b;
-            rgba[idx + 3] = a;
-          }
-        }
-      }
-    }
-  }
-
-  function drawLine(x0, y0, x1, y1, thickness, r, g, b, a = 255) {
-    const dx = x1 - x0;
-    const dy = y1 - y0;
-    const steps = Math.max(Math.abs(dx), Math.abs(dy)) * 2;
-    for (let s = 0; s <= steps; s++) {
-      const cx = Math.round(x0 + (dx * s) / steps);
-      const cy = Math.round(y0 + (dy * s) / steps);
-      drawDisk(cx, cy, thickness, r, g, b, a);
-    }
-  }
-
-  // 1. Draw Player Airfield Runway: (-1800, -800) to (-600, -400)
-  const rwyStart = worldToPixel(-1800, -800);
-  const rwyEnd = worldToPixel(-600, -400);
-  // Dark runway asphalt
-  drawLine(rwyStart.px, rwyStart.py, rwyEnd.px, rwyEnd.py, 3, 30, 36, 42);
-  // White runway centerline
-  drawLine(rwyStart.px, rwyStart.py, rwyEnd.px, rwyEnd.py, 1, 240, 240, 240);
-
-  // 2. Draw Player Bases & Spawns (Cyan/Blue Theme)
-  const pAirfield = worldToPixel(-1200, -600);
-  drawRing(pAirfield.px, pAirfield.py, 9, 2, 56, 189, 248);
-  drawDisk(pAirfield.px, pAirfield.py, 4, 14, 165, 233);
-
-  const pGround = worldToPixel(-1700, 1400);
-  drawRing(pGround.px, pGround.py, 10, 2, 34, 197, 94);
-  drawDisk(pGround.px, pGround.py, 4, 34, 197, 94);
-
-  const pSea = worldToPixel(-2200, -1600);
-  drawRing(pSea.px, pSea.py, 11, 2, 99, 102, 241);
-  drawDisk(pSea.px, pSea.py, 4, 99, 102, 241);
-
-  // 3. Draw Hostile Bases & Spawns (Red/Orange Theme)
-  const eGround = worldToPixel(1700, -1400);
-  drawRing(eGround.px, eGround.py, 10, 2, 239, 68, 68);
-  drawDisk(eGround.px, eGround.py, 4, 239, 68, 68);
-
-  const eSea = worldToPixel(2200, 1600);
-  drawRing(eSea.px, eSea.py, 11, 2, 249, 115, 22);
-  drawDisk(eSea.px, eSea.py, 4, 249, 115, 22);
-
-  // 4. Playable Boundary Ring (radius: 3200m -> radius: ~255px)
-  drawRing(256, 256, 252, 1, 100, 116, 139, 180);
-
-  // Encode PNG
-  const pngBuffer = encodeRGBAtoPNG(size, size, rgba);
-
-  // Save to public images
-  fs.writeFileSync(PUBLIC_PREVIEW_PATH, pngBuffer);
-  console.log(`Saved clean map preview to ${PUBLIC_PREVIEW_PATH} (${(pngBuffer.length / 1024).toFixed(1)} KB)`);
-
-  // Save copy to artifacts directory
-  const artifactPath = path.join(ARTIFACTS_DIR, 'stage89_clean_preview_sinai.png');
-  fs.writeFileSync(artifactPath, pngBuffer);
-  console.log(`Saved artifact copy to ${artifactPath}`);
 }
 
-generateCleanPreview();
+for (const def of MAP_PREVIEW_DEFS) {
+  generatePreviewForMap(def);
+}
+
+console.log('\nAll 6 map previews successfully generated and saved!');

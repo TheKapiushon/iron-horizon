@@ -34,14 +34,56 @@ export class ChunkedTerrainManager {
   }
 
   _buildTerrain() {
-    // Biome Color Palette (Natural Desert, Coastline, Sandstone & Granite)
-    const cDeepSea = new THREE.Color(0x0e2636);
-    const cShallowSea = new THREE.Color(0x1a4a60);
-    const cBeach = new THREE.Color(0xd6b47c);
-    const cDesertPlains = new THREE.Color(0xc29961);
-    const cRockSlope = new THREE.Color(0x855f41);
-    const cCliff = new THREE.Color(0x524337);
-    const cMountainPeak = new THREE.Color(0x3e3630);
+    const mapId = this.mapConfig.id || 'desert_outpost';
+    const isIsland = mapId === 'fortress_island' || mapId === 'sea_cave';
+    const isIndustrial = mapId === 'industrial_airbase';
+    const isUrban = mapId === 'golden_city';
+    const isCanyon = mapId === 'sector_78';
+
+    let cDeepSea, cShallowSea, cBeach, cPlains, cRockSlope, cCliff, cMountainPeak;
+
+    if (isIsland) {
+      cDeepSea = new THREE.Color(0x0a1e2d);
+      cShallowSea = new THREE.Color(0x154252);
+      cBeach = new THREE.Color(0xdfca9e);
+      cPlains = new THREE.Color(0x4a6b36); // Lush green island grass
+      cRockSlope = new THREE.Color(0x46423c);
+      cCliff = new THREE.Color(0x322e2a);
+      cMountainPeak = new THREE.Color(0x262422);
+    } else if (isIndustrial) {
+      cDeepSea = new THREE.Color(0x181818);
+      cShallowSea = new THREE.Color(0x282828);
+      cBeach = new THREE.Color(0x757778);
+      cPlains = new THREE.Color(0x5a5d60); // Paved concrete / gravel
+      cRockSlope = new THREE.Color(0x444648);
+      cCliff = new THREE.Color(0x323436);
+      cMountainPeak = new THREE.Color(0x242628);
+    } else if (isUrban) {
+      cDeepSea = new THREE.Color(0x1a2630);
+      cShallowSea = new THREE.Color(0x2a3a46);
+      cBeach = new THREE.Color(0x8a847a);
+      cPlains = new THREE.Color(0x566848); // Green city turf & paved flats
+      cRockSlope = new THREE.Color(0x545048);
+      cCliff = new THREE.Color(0x3e3a34);
+      cMountainPeak = new THREE.Color(0x2d2b26);
+    } else if (isCanyon) {
+      cDeepSea = new THREE.Color(0x26160e);
+      cShallowSea = new THREE.Color(0x3d2516);
+      cBeach = new THREE.Color(0xd29864);
+      cPlains = new THREE.Color(0xb86c3a); // Terracotta red canyon floor
+      cRockSlope = new THREE.Color(0x8c4626);
+      cCliff = new THREE.Color(0x612812);
+      cMountainPeak = new THREE.Color(0x421808);
+    } else {
+      // Default: desert_outpost (Sinai Gulf)
+      cDeepSea = new THREE.Color(0x0e2636);
+      cShallowSea = new THREE.Color(0x1a4a60);
+      cBeach = new THREE.Color(0xd6b47c);
+      cPlains = new THREE.Color(0xc29961);
+      cRockSlope = new THREE.Color(0x855f41);
+      cCliff = new THREE.Color(0x524337);
+      cMountainPeak = new THREE.Color(0x3e3630);
+    }
 
     const hasWater = this.mapConfig.hasWater !== false && this.mapConfig.seaLevel !== null && this.mapConfig.seaLevel !== undefined;
     const seaLevel = hasWater ? this.mapConfig.seaLevel : -999.0;
@@ -147,8 +189,9 @@ export class ChunkedTerrainManager {
             const t = Math.min(1.0, (h - 180.0) / 100.0);
             col.lerpColors(cRockSlope, cMountainPeak, t);
           } else {
-            const t = Math.min(1.0, Math.max(0.0, (h - 3.0) / 80.0));
-            col.lerpColors(cBeach, cDesertPlains, Math.min(1.0, t * 1.5));
+            const baseH = hasWater ? 3.0 : 10.0;
+            const t = Math.min(1.0, Math.max(0.0, (h - baseH) / 60.0));
+            col.lerpColors(cBeach, cPlains, Math.min(1.0, t * 1.5));
           }
 
           colors[i * 3] = col.r;

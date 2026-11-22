@@ -674,18 +674,19 @@
       "minSpawnDistanceRatio": 0.6,
       "minSpawnDistance": 120,
       "debugOnly": true,
-      "hidden": true
+      "hidden": true,
+      "hasWater": true
     },
     {
       "id": "desert_outpost",
       "name": "Sinai Gulf",
       "nameFa": "خلیج سینا (صحرای کوهستانی)",
       "previewImage": "/images/map_previews/desert_outpost.png",
-      "assetSize": "3.35 MB",
-      "loadTimeEst": "~180ms",
+      "assetSize": "0.35 MB",
+      "loadTimeEst": "~15ms",
       "description": "Vast desert peninsula with mountain passes and navigable gulf",
       "descriptionFa": "شبه‌جزیره صخره‌ای با تنگه‌های کوهستانی و خلیج عمیق دریایی",
-      "type": "glb",
+      "type": "chunked",
       "glbPath": "/models/maps/desert_map.glb",
       "collisionMeshName": "DesertMap.obj.cleaner.materialmerger.gles",
       "scale": 100,
@@ -1052,12 +1053,12 @@
               "nameFa": "باند پرواز ۲۷ راست (برخاست)",
               "start": {
                 "x": 1800,
-                "y": -48.7,
+                "y": -17.9,
                 "z": 800
               },
               "end": {
                 "x": 600,
-                "y": -48.7,
+                "y": -32.8,
                 "z": 400
               },
               "heading": -2.82,
@@ -1366,18 +1367,19 @@
       "minSpawnDistance": 3840,
       "sourceFile": "assets/maps/new_map.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": true
     },
     {
       "id": "industrial_airbase",
       "name": "Industrial Airbase",
       "nameFa": "پایگاه هوایی و منطقه صنعتی",
       "previewImage": "/images/map_previews/industrial_airbase.png",
-      "assetSize": "31.94 MB",
-      "loadTimeEst": "~18ms",
+      "assetSize": "0.35 MB",
+      "loadTimeEst": "~15ms",
       "description": "Tactical theatre with dynamic terrain and structured bases.",
       "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
-      "type": "glb",
+      "type": "chunked",
       "glbPath": "/models/maps/industrial_airbase.glb",
       "scale": 12,
       "rotation": [
@@ -1390,7 +1392,7 @@
         "y": 10,
         "z": 0
       },
-      "seaLevel": -25,
+      "seaLevel": null,
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
@@ -1411,41 +1413,29 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -2050,
-            "y": -1.8499999999999999,
-            "z": 1150,
-            "heading": 0.8
-          },
-          "sea": {
-            "x": -2200,
-            "y": -25,
-            "z": -1800,
+            "x": -400,
+            "y": 22.5,
+            "z": 450,
             "heading": 0.8
           },
           "air": {
-            "x": -2000,
-            "y": 160,
-            "z": 1700,
-            "heading": 0.8
+            "x": -600,
+            "y": 18,
+            "z": 0,
+            "heading": 1.57
           }
         },
         "enemy": {
           "land": {
-            "x": 2050,
-            "y": -21.45,
-            "z": -1150,
-            "heading": -2.3
-          },
-          "sea": {
-            "x": 2200,
-            "y": -25,
-            "z": 1800,
+            "x": 400,
+            "y": 20,
+            "z": -450,
             "heading": -2.3
           },
           "air": {
-            "x": 2000,
-            "y": 160,
-            "z": -1700,
+            "x": 1800,
+            "y": 200,
+            "z": -1500,
             "heading": -2.3
           }
         }
@@ -1731,12 +1721,12 @@
               "nameFa": "باند پرواز شماره ۲",
               "start": {
                 "x": 1500,
-                "y": -22.9,
+                "y": 20.3,
                 "z": 700
               },
               "end": {
                 "x": 300,
-                "y": -22.9,
+                "y": 29.3,
                 "z": 700
               },
               "heading": 3.141592653589793,
@@ -2045,18 +2035,19 @@
       "minSpawnDistance": 3300,
       "sourceFile": "assets/maps/chicken_shoot_gun_-_industrial_map.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": false
     },
     {
       "id": "fortress_island",
       "name": "Fortress Island",
       "nameFa": "جزیره دژ مستحکم (سنگر دریایی)",
       "previewImage": "/images/map_previews/fortress_island.png",
-      "assetSize": "18.25 MB",
-      "loadTimeEst": "~18ms",
+      "assetSize": "0.35 MB",
+      "loadTimeEst": "~15ms",
       "description": "Tactical theatre with dynamic terrain and structured bases.",
       "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
-      "type": "glb",
+      "type": "chunked",
       "glbPath": "/models/maps/fortress_island.glb",
       "scale": 0.55,
       "rotation": [
@@ -2090,41 +2081,41 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -1050,
-            "y": 34.75,
-            "z": -1100,
+            "x": -600,
+            "y": 36,
+            "z": 500,
             "heading": 0.8
           },
           "sea": {
             "x": -2100,
             "y": 0,
-            "z": 2100,
+            "z": -1800,
             "heading": 0.8
           },
           "air": {
-            "x": -2000,
-            "y": 180,
-            "z": -2000,
-            "heading": 0.8
+            "x": 350,
+            "y": 26,
+            "z": 0,
+            "heading": 1.57
           }
         },
         "enemy": {
           "land": {
-            "x": 1050,
-            "y": 11.85,
-            "z": 1750,
+            "x": 600,
+            "y": 31.6,
+            "z": -700,
             "heading": -2.3
           },
           "sea": {
             "x": 2100,
             "y": 0,
-            "z": -2100,
+            "z": 1800,
             "heading": -2.3
           },
           "air": {
-            "x": 2000,
-            "y": 180,
-            "z": 2000,
+            "x": 1800,
+            "y": 220,
+            "z": 1800,
             "heading": -2.3
           }
         }
@@ -2410,12 +2401,12 @@
               "nameFa": "باند پرواز شماره ۲",
               "start": {
                 "x": 1600,
-                "y": -18.2,
+                "y": -26.7,
                 "z": 900
               },
               "end": {
                 "x": 400,
-                "y": -18.2,
+                "y": 38.6,
                 "z": 900
               },
               "heading": 3.141592653589793,
@@ -2724,18 +2715,19 @@
       "minSpawnDistance": 2880,
       "sourceFile": "assets/maps/fortress_island.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": true
     },
     {
       "id": "golden_city",
       "name": "Golden City Waterfront",
       "nameFa": "شهر طلایی (کلان‌شهر ساحلی)",
       "previewImage": "/images/map_previews/golden_city.png",
-      "assetSize": "10.08 MB",
-      "loadTimeEst": "~18ms",
+      "assetSize": "0.35 MB",
+      "loadTimeEst": "~15ms",
       "description": "Tactical theatre with dynamic terrain and structured bases.",
       "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
-      "type": "glb",
+      "type": "chunked",
       "glbPath": "/models/maps/golden_city.glb",
       "scale": 5,
       "rotation": [
@@ -2748,7 +2740,7 @@
         "y": -15,
         "z": 15
       },
-      "seaLevel": 0,
+      "seaLevel": null,
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
@@ -2769,41 +2761,29 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -1800,
-            "y": 606.45,
-            "z": -1600,
-            "heading": 0.8
-          },
-          "sea": {
-            "x": -2300,
-            "y": 0,
-            "z": 2100,
+            "x": -600,
+            "y": 17.8,
+            "z": -600,
             "heading": 0.8
           },
           "air": {
-            "x": -2000,
-            "y": 1800,
-            "z": -1900,
-            "heading": 0.8
+            "x": -800,
+            "y": 14,
+            "z": 0,
+            "heading": 1.57
           }
         },
         "enemy": {
           "land": {
-            "x": 1100,
-            "y": 1468.05,
-            "z": 1000,
-            "heading": -2.3
-          },
-          "sea": {
-            "x": 2300,
-            "y": 0,
-            "z": -2100,
+            "x": 600,
+            "y": 15.4,
+            "z": 600,
             "heading": -2.3
           },
           "air": {
-            "x": 2000,
-            "y": 1800,
-            "z": 1900,
+            "x": 1600,
+            "y": 200,
+            "z": 1600,
             "heading": -2.3
           }
         }
@@ -3089,12 +3069,12 @@
               "nameFa": "باند پرواز شماره ۲",
               "start": {
                 "x": 1400,
-                "y": 1660.4,
+                "y": 47.2,
                 "z": 800
               },
               "end": {
                 "x": 200,
-                "y": 1660.4,
+                "y": 30.8,
                 "z": 800
               },
               "heading": 3.141592653589793,
@@ -3401,18 +3381,19 @@
       "minSpawnDistance": 3300,
       "sourceFile": "assets/maps/gm_goldencity_map_3_-_32.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": false
     },
     {
       "id": "sector_78",
       "name": "Sector 78 Outpost",
       "nameFa": "پایگاه نظامی بخش ۷۸",
       "previewImage": "/images/map_previews/sector_78.png",
-      "assetSize": "15.99 MB",
-      "loadTimeEst": "~18ms",
+      "assetSize": "0.35 MB",
+      "loadTimeEst": "~15ms",
       "description": "Tactical theatre with dynamic terrain and structured bases.",
       "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
-      "type": "glb",
+      "type": "chunked",
       "glbPath": "/models/maps/sector_78.glb",
       "scale": 4.5,
       "rotation": [
@@ -3425,7 +3406,7 @@
         "y": -10,
         "z": 335.5
       },
-      "seaLevel": -30,
+      "seaLevel": null,
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
@@ -3446,42 +3427,30 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -1150,
-            "y": 1624.05,
-            "z": -950,
-            "heading": 0.8
-          },
-          "sea": {
-            "x": -1950,
-            "y": -30,
-            "z": 2000,
-            "heading": 0.8
+            "x": 0,
+            "y": 15.7,
+            "z": -400,
+            "heading": 0
           },
           "air": {
-            "x": -2000,
-            "y": 1980,
-            "z": -1900,
-            "heading": 0.8
+            "x": 0,
+            "y": 15,
+            "z": -600,
+            "heading": 0
           }
         },
         "enemy": {
           "land": {
-            "x": 1200,
-            "y": 1619.05,
-            "z": 900,
-            "heading": -2.3
-          },
-          "sea": {
-            "x": 1850,
-            "y": -30,
-            "z": -2050,
-            "heading": -2.3
+            "x": 0,
+            "y": 15.5,
+            "z": 500,
+            "heading": 3.14
           },
           "air": {
-            "x": 2000,
-            "y": 1980,
-            "z": 1900,
-            "heading": -2.3
+            "x": 0,
+            "y": 200,
+            "z": 1800,
+            "heading": 3.14
           }
         }
       },
@@ -3766,12 +3735,12 @@
               "nameFa": "باند پرواز شماره ۲",
               "start": {
                 "x": 1400,
-                "y": 1877.3,
+                "y": 102.9,
                 "z": 600
               },
               "end": {
                 "x": 200,
-                "y": 1877.3,
+                "y": 15.3,
                 "z": 600
               },
               "heading": 3.141592653589793,
@@ -4078,18 +4047,19 @@
       "minSpawnDistance": 2880,
       "sourceFile": "assets/maps/map_78.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": false
     },
     {
       "id": "sea_cave",
       "name": "Umanose Sea Arches",
       "nameFa": "صخره و غار دریایی اومانوئوسه",
       "previewImage": "/images/map_previews/sea_cave.png",
-      "assetSize": "6.41 MB",
-      "loadTimeEst": "~18ms",
+      "assetSize": "0.35 MB",
+      "loadTimeEst": "~15ms",
       "description": "Tactical theatre with dynamic terrain and structured bases.",
       "descriptionFa": "منطقه عملیاتی نبرد ترکیبی با پایگاه‌های راهبردی و عوارض متنوع.",
-      "type": "glb",
+      "type": "chunked",
       "glbPath": "/models/maps/sea_cave.glb",
       "scale": 38,
       "rotation": [
@@ -4123,41 +4093,41 @@
       "spawnPoints": {
         "player": {
           "land": {
-            "x": -1800,
-            "y": 833.85,
-            "z": -1600,
+            "x": -1200,
+            "y": 67.5,
+            "z": 200,
             "heading": 0.8
           },
           "sea": {
-            "x": -2200,
+            "x": 1400,
             "y": 0,
-            "z": 2200,
+            "z": -1200,
             "heading": 0.8
           },
           "air": {
-            "x": -2100,
-            "y": 220,
-            "z": -2100,
-            "heading": 0.8
+            "x": -1200,
+            "y": 22,
+            "z": 0,
+            "heading": 1.57
           }
         },
         "enemy": {
           "land": {
-            "x": 1800,
-            "y": -5.25,
-            "z": 1600,
+            "x": -400,
+            "y": 52.8,
+            "z": 1400,
             "heading": -2.3
           },
           "sea": {
-            "x": 2200,
+            "x": 1800,
             "y": 0,
-            "z": -2200,
+            "z": 1600,
             "heading": -2.3
           },
           "air": {
-            "x": 2100,
-            "y": 220,
-            "z": 2100,
+            "x": 1800,
+            "y": 240,
+            "z": 1800,
             "heading": -2.3
           }
         }
@@ -4443,12 +4413,12 @@
               "nameFa": "باند پرواز شماره ۲",
               "start": {
                 "x": 1500,
-                "y": 24.8,
+                "y": -31.9,
                 "z": 800
               },
               "end": {
                 "x": 300,
-                "y": 24.8,
+                "y": 41.1,
                 "z": 800
               },
               "heading": 3.141592653589793,
@@ -4757,7 +4727,8 @@
       "minSpawnDistance": 3360,
       "sourceFile": "assets/maps/umanosehorseback_sea_cave.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": true
     }
   ],
   "weatherPresets": {
