@@ -8,6 +8,7 @@ import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js'
 import { createPhysicalSky } from './sky.js';
 import { setupAtmosphericHeightFog } from './atmosphericFog.js';
 import { createTerrainMesh } from './terrainMesh.js';
+import { createChunkedTerrain } from './chunkedTerrain.js';
 import { createInstancedProps } from './propsMesh.js';
 import { Sea } from './seaMesh.js';
 import { AltitudeCues } from './altitudeCues.js';
@@ -280,9 +281,37 @@ export class GameRenderer {
       if (this.mapGroups[gid]) this.mapGroups[gid].visible = false;
     }
 
-    const isGlb = activeMap.type === 'glb' || mapId === 'desert_outpost';
+    const isChunked = activeMap.type === 'chunked' || mapId === 'desert_outpost';
+    const isGlb = !isChunked && activeMap.type === 'glb';
 
-    if (isGlb) {
+    if (isChunked) {
+      if (this.terrainMesh) this.terrainMesh.visible = false;
+      if (this.propsGroup) this.propsGroup.visible = false;
+
+      if (!this.mapGroups[mapId]) {
+        try {
+          const chunkedGroup = createChunkedTerrain(activeMap);
+          this.scene.add(chunkedGroup);
+          this.mapGroups[mapId] = chunkedGroup;
+        } catch (e) {
+          console.error(`[GameRenderer] Failed to build chunked terrain (${mapId}):`, e);
+        }
+      }
+
+      if (this.mapGroups[mapId]) {
+        this.mapGroups[mapId].visible = true;
+        this.activeTerrainObject = this.mapGroups[mapId];
+      }
+
+      this.camera.far = 16000;
+      this.camera.updateProjectionMatrix();
+      if (this.scene.fog) {
+        this.scene.fog.density = 0.00012;
+      }
+      if (this.sea && this.sea.setMap) {
+        this.sea.setMap(activeMap);
+      }
+    } else if (isGlb) {
       if (this.terrainMesh) this.terrainMesh.visible = false;
       if (this.propsGroup) this.propsGroup.visible = false;
 

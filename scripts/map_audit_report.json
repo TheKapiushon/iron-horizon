@@ -1,0 +1,209 @@
+{
+  "chicken_shoot_gun_-_industrial_map.glb": {
+    "exactPath": "assets/maps/chicken_shoot_gun_-_industrial_map.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "fileSizeMb": 51.66,
+    "meshCount": 1861,
+    "materialCount": 61,
+    "triangleCount": 266411,
+    "rawBounds": {
+      "min": [
+        -1775.6,
+        -2491.9,
+        -1130.8
+      ],
+      "max": [
+        1978.6,
+        1241.8,
+        1170.2
+      ],
+      "size": [
+        3754.2,
+        3733.7,
+        2301
+      ]
+    },
+    "isRealTerrain": false,
+    "strayGeometry": [
+      "High mesh fragmentation (1861 separate mesh chunks)",
+      "Extreme vertical aspect ratio (potential vertical needle spikes or un-oriented axes)",
+      "Contains skybox/skydome or enclosing boundary mesh that creates floating sheets"
+    ]
+  },
+  "fortress_island.glb": {
+    "exactPath": "assets/maps/fortress_island.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "fileSizeMb": 17.64,
+    "meshCount": 635,
+    "materialCount": 29,
+    "triangleCount": 128516,
+    "rawBounds": {
+      "min": [
+        -726.1,
+        -1120.3,
+        -2219.1
+      ],
+      "max": [
+        10123.1,
+        11150.5,
+        1706.4
+      ],
+      "size": [
+        10849.2,
+        12270.7,
+        3925.5
+      ]
+    },
+    "isRealTerrain": false,
+    "strayGeometry": [
+      "High mesh fragmentation (635 separate mesh chunks)",
+      "Extreme vertical aspect ratio (potential vertical needle spikes or un-oriented axes)"
+    ]
+  },
+  "gm_goldencity_map_3_-_32.glb": {
+    "exactPath": "assets/maps/gm_goldencity_map_3_-_32.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "fileSizeMb": 14.45,
+    "meshCount": 690,
+    "materialCount": 46,
+    "triangleCount": 78747,
+    "rawBounds": {
+      "min": [
+        -548.7,
+        -551.8,
+        -385.8
+      ],
+      "max": [
+        548.7,
+        545.7,
+        162.9
+      ],
+      "size": [
+        1097.5,
+        1097.5,
+        548.7
+      ]
+    },
+    "isRealTerrain": false,
+    "strayGeometry": [
+      "High mesh fragmentation (690 separate mesh chunks)",
+      "Extreme vertical aspect ratio (potential vertical needle spikes or un-oriented axes)"
+    ]
+  },
+  "map_78.glb": {
+    "exactPath": "assets/maps/map_78.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "fileSizeMb": 27.24,
+    "meshCount": 55,
+    "materialCount": 54,
+    "triangleCount": 149911,
+    "rawBounds": {
+      "min": [
+        -614.3,
+        -687.5,
+        -462.9
+      ],
+      "max": [
+        611.5,
+        538.4,
+        150
+      ],
+      "size": [
+        1225.9,
+        1225.9,
+        612.9
+      ]
+    },
+    "isRealTerrain": false,
+    "strayGeometry": [
+      "Extreme vertical aspect ratio (potential vertical needle spikes or un-oriented axes)"
+    ]
+  },
+  "new_map.glb": {
+    "exactPath": "assets/maps/new_map.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "fileSizeMb": 16.05,
+    "meshCount": 2,
+    "materialCount": 1,
+    "triangleCount": 117883,
+    "rawBounds": {
+      "min": [
+        -33.1,
+        -29.1,
+        -1
+      ],
+      "max": [
+        27.7,
+        25.5,
+        3.1
+      ],
+      "size": [
+        60.8,
+        54.6,
+        4.1
+      ]
+    },
+    "isRealTerrain": false,
+    "strayGeometry": [
+      "Extreme vertical aspect ratio (potential vertical needle spikes or un-oriented axes)"
+    ]
+  },
+  "umanosehorseback_sea_cave.glb": {
+    "exactPath": "assets/maps/umanosehorseback_sea_cave.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "fileSizeMb": 58.9,
+    "meshCount": 22,
+    "materialCount": 2,
+    "triangleCount": 1307955,
+    "rawBounds": {
+      "min": [
+        -78.6,
+        -1.2,
+        -43.3
+      ],
+      "max": [
+        38.2,
+        25.1,
+        96.5
+      ],
+      "size": [
+        116.9,
+        26.3,
+        139.7
+      ]
+    },
+    "isRealTerrain": true,
+    "strayGeometry": [
+      "Clean surface mesh (minor seam stitching needed)"
+    ]
+  },
+  "desert_map.glb": {
+    "exactPath": "assets/runtime_maps/desert_map.glb",
+    "format": "GLB (binary glTF 2.0)",
+    "fileSizeMb": 12.52,
+    "meshCount": 2,
+    "materialCount": 1,
+    "triangleCount": 117883,
+    "rawBounds": {
+      "min": [
+        -33.1,
+        -29.1,
+        -1
+      ],
+      "max": [
+        27.8,
+        25.5,
+        3.1
+      ],
+      "size": [
+        60.9,
+        54.6,
+        4.2
+      ]
+    },
+    "isRealTerrain": false,
+    "strayGeometry": [
+      "Extreme vertical aspect ratio (potential vertical needle spikes or un-oriented axes)"
+    ]
+  }
+}

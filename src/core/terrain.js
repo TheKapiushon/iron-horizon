@@ -186,8 +186,9 @@ export function getTerrainHeight(x, z) {
  */
 export function getTerrainAt(x, z) {
   const rawHeight = getTerrainHeight(x, z);
-  const seaLevel = activeMapConfig.seaLevel !== undefined ? activeMapConfig.seaLevel : SEA_LEVEL;
-  const isLand = rawHeight > seaLevel;
+  const hasWater = activeMapConfig.hasWater !== false && activeMapConfig.seaLevel !== null && activeMapConfig.seaLevel !== undefined;
+  const seaLevel = hasWater ? activeMapConfig.seaLevel : -9999.0;
+  const isLand = !hasWater || rawHeight > seaLevel;
   const waterDepth = isLand ? 0.0 : (seaLevel - rawHeight);
 
   // Compute local slope via finite differences
@@ -201,7 +202,7 @@ export function getTerrainAt(x, z) {
   const minNavDepth = activeMapConfig.navigableWaterMinDepth || 4.0;
   const maxSlope = activeMapConfig.maxTankSlope || 0.55;
 
-  const isNavigable = !isLand && waterDepth >= minNavDepth;
+  const isNavigable = hasWater && !isLand && waterDepth >= minNavDepth;
   const isDrivable = isLand && slope <= maxSlope;
 
   return {
@@ -251,6 +252,8 @@ export function getTerrainWeather() {
  * Accurately scales with weather waveHeightMult so ships match the storm or calm swells.
  */
 export function getWaterHeight(x, z, time = 0) {
+  const hasWater = activeMapConfig.hasWater !== false && activeMapConfig.seaLevel !== null && activeMapConfig.seaLevel !== undefined;
+  if (!hasWater) return -9999.0;
   const m = currentWeather.waveHeightMult;
   const p1 = (x * 0.707 + z * 0.707) * 0.285 - time * 1.4;
   const p2 = (x * 0.382 + z * 0.924) * 0.571 - time * 1.9;

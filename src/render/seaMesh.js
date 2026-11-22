@@ -427,22 +427,8 @@ export class Sea {
   /**
    * Set active map depth context
    */
-  setMap(mapConfig) {
-    if (!mapConfig) return;
-    const isGlb = mapConfig.id === 'desert_outpost';
-    this.uniforms.uUseDepthMap.value = isGlb ? 1.0 : 0.0;
-    this.uniforms.uSeaLevel.value = mapConfig.seaLevel !== undefined ? mapConfig.seaLevel : SEA_LEVEL;
-    this.mesh.position.y = this.uniforms.uSeaLevel.value;
-
-    // Horizon fog distance scales with map size
-    if (isGlb) {
-      this.uniforms.uFogHorizonDist.value = 4200.0;
-    } else {
-      this.uniforms.uFogHorizonDist.value = 550.0;
-    }
-  }
-
   update(time, camera, gameState) {
+    if (!this.mesh.visible) return;
     this.uniforms.uTime.value = time;
     if (camera) {
       this.uniforms.uCameraPos.value.copy(camera.position);
@@ -473,9 +459,16 @@ export class Sea {
 
   setMap(activeMap) {
     if (!activeMap) return;
+    const hasWater = activeMap.hasWater !== false && activeMap.seaLevel !== null && activeMap.seaLevel !== undefined;
+    this.mesh.visible = hasWater;
+    if (!hasWater) return;
+
     const seaLvl = activeMap.seaLevel !== undefined ? activeMap.seaLevel : SEA_LEVEL;
     this.uniforms.uSeaLevel.value = seaLvl;
     this.mesh.position.y = seaLvl;
+
+    const isLarge = activeMap.id === 'desert_outpost' || activeMap.type === 'chunked';
+    this.uniforms.uFogHorizonDist.value = isLarge ? 4200.0 : 550.0;
 
     const grid = MAP_HEIGHT_GRIDS ? MAP_HEIGHT_GRIDS[activeMap.id] : null;
     if (grid && grid.heights) {

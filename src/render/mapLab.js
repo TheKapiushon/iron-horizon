@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import mapsConfig from '../../data/maps.json';
 import { getTerrainHeight, setActiveTerrainMap, MAP_HEIGHT_GRIDS } from '../core/terrain.js';
+import { createChunkedTerrain } from './chunkedTerrain.js';
 
 /**
  * Map Lab for Iron Horizon (?maplab=1)
@@ -160,59 +161,69 @@ export class MapLab {
     while (this.gridCrossSectionGroup.children.length) this.gridCrossSectionGroup.remove(this.gridCrossSectionGroup.children[0]);
     while (this.markersGroup.children.length) this.markersGroup.remove(this.markersGroup.children[0]);
 
-    const waterLevel = this.activeMap.waterLevel !== undefined ? this.activeMap.waterLevel : (this.activeMap.seaLevel || 0.0);
+    const hasWater = this.activeMap.hasWater !== false && this.activeMap.seaLevel !== null && this.activeMap.seaLevel !== undefined;
+    const waterLevel = hasWater ? (this.activeMap.waterLevel !== undefined ? this.activeMap.waterLevel : (this.activeMap.seaLevel || 0.0)) : -999.0;
     const boundsR = (this.activeMap.size && this.activeMap.size.width) ? (this.activeMap.size.width / 2) : 3200;
 
-    // 1. Water Plane
-    const waterGeo = new THREE.PlaneGeometry(boundsR * 2.6, boundsR * 2.6, 64, 64);
-    waterGeo.rotateX(-Math.PI / 2);
-    const waterMat = new THREE.MeshStandardMaterial({
-      color: 0x0c3b5e,
-      roughness: 0.15,
-      metalness: 0.8,
-      transparent: true,
-      opacity: 0.72,
-      depthWrite: false
-    });
-    const waterMesh = new THREE.Mesh(waterGeo, waterMat);
-    waterMesh.position.y = waterLevel;
-    this.waterGroup.add(waterMesh);
+    // 1. Water Plane (Only when map has water)
+    if (hasWater) {
+      const waterGeo = new THREE.PlaneGeometry(boundsR * 2.6, boundsR * 2.6, 64, 64);
+      waterGeo.rotateX(-Math.PI / 2);
+      const waterMat = new THREE.MeshStandardMaterial({
+        color: 0x0c3b5e,
+        roughness: 0.15,
+        metalness: 0.8,
+        transparent: true,
+        opacity: 0.72,
+        depthWrite: false
+      });
+      const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+      waterMesh.position.y = waterLevel;
+      this.waterGroup.add(waterMesh);
 
-    // 2. Seamless Seabed Skirt
-    const skirtInnerR = boundsR * 0.88;
-    const skirtOuterR = boundsR * 1.5;
-    const skirtSegments = 96;
-    const skirtGeo = new THREE.BufferGeometry();
-    const skirtPositions = [];
-    const skirtIndices = [];
+      // 2. Seamless Seabed Skirt
+      const skirtInnerR = boundsR * 0.88;
+      const skirtOuterR = boundsR * 1.5;
+      const skirtSegments = 96;
+      const skirtGeo = new THREE.BufferGeometry();
+      const skirtPositions = [];
+      const skirtIndices = [];
 
-    for (let i = 0; i <= skirtSegments; i++) {
-      const angle = (i / skirtSegments) * Math.PI * 2;
-      const cosA = Math.cos(angle);
-      const sinA = Math.sin(angle);
-      skirtPositions.push(cosA * skirtInnerR, waterLevel - 15.0, sinA * skirtInnerR);
-      skirtPositions.push(cosA * skirtOuterR, waterLevel - 80.0, sinA * skirtOuterR);
+      for (let i = 0; i <= skirtSegments; i++) {
+        const angle = (i / skirtSegments) * Math.PI * 2;
+        const cosA = Math.cos(angle);
+        const sinA = Math.sin(angle);
+        skirtPositions.push(cosA * skirtInnerR, waterLevel - 15.0, sinA * skirtInnerR);
+        skirtPositions.push(cosA * skirtOuterR, waterLevel - 80.0, sinA * skirtOuterR);
+      }
+      for (let i = 0; i < skirtSegments; i++) {
+        const p1 = i * 2, p2 = i * 2 + 1, p3 = (i + 1) * 2, p4 = (i + 1) * 2 + 1;
+        skirtIndices.push(p1, p2, p3);
+        skirtIndices.push(p2, p4, p3);
+      }
+      skirtGeo.setAttribute('position', new THREE.Float32BufferAttribute(skirtPositions, 3));
+      skirtGeo.setIndex(skirtIndices);
+      skirtGeo.computeVertexNormals();
+
+      const skirtMat = new THREE.MeshStandardMaterial({
+        color: 0x0f2438,
+        roughness: 0.85,
+        metalness: 0.15,
+        side: THREE.DoubleSide
+      });
+      const skirtMesh = new THREE.Mesh(skirtGeo, skirtMat);
+      this.terrainGroup.add(skirtMesh);
     }
-    for (let i = 0; i < skirtSegments; i++) {
-      const p1 = i * 2, p2 = i * 2 + 1, p3 = (i + 1) * 2, p4 = (i + 1) * 2 + 1;
-      skirtIndices.push(p1, p2, p3);
-      skirtIndices.push(p2, p4, p3);
-    }
-    skirtGeo.setAttribute('position', new THREE.Float32BufferAttribute(skirtPositions, 3));
-    skirtGeo.setIndex(skirtIndices);
-    skirtGeo.computeVertexNormals();
 
-    const skirtMat = new THREE.MeshStandardMaterial({
-      color: 0x0f2438,
-      roughness: 0.85,
-      metalness: 0.15,
-      side: THREE.DoubleSide
-    });
-    const skirtMesh = new THREE.Mesh(skirtGeo, skirtMat);
-    this.terrainGroup.add(skirtMesh);
-
-    // 3. Load GLB terrain mesh with exact map transform
-    if (this.activeMap.file) {
+    // 3. Clean Chunked Terrain Mesh
+    if (this.activeMap.type === 'chunked' || this.activeMap.id === 'desert_outpost') {
+      try {
+        const chunked = createChunkedTerrain(this.activeMap);
+        this.terrainGroup.add(chunked);
+      } catch (err) {
+        console.error('Failed to create chunked terrain in MapLab:', err);
+      }
+    } else if (this.activeMap.file) {
       const loader = new GLTFLoader();
       try {
         const gltf = await loader.loadAsync(this.activeMap.file);
@@ -239,21 +250,52 @@ export class MapLab {
     const crossSectionLine = new THREE.Line(lineGeo, lineMat);
     this.gridCrossSectionGroup.add(crossSectionLine);
 
-    // 5. Shoreline intersection markers
-    // Locate where getTerrainHeight crosses waterLevel
+    // 5. Shoreline intersection markers and Unit Scale References
     let shoreX = 0;
-    for (let x = -boundsR * 0.5; x <= boundsR * 0.5; x += 2) {
-      const y = getTerrainHeight(x, this.crossSectionZ);
-      if (Math.abs(y - waterLevel) < 0.6) {
-        shoreX = x;
-        break;
+    if (hasWater) {
+      for (let x = -boundsR * 0.5; x <= boundsR * 0.5; x += 2) {
+        const y = getTerrainHeight(x, this.crossSectionZ);
+        if (Math.abs(y - waterLevel) < 0.6) {
+          shoreX = x;
+          break;
+        }
       }
+      const markerGeo = new THREE.SphereGeometry(12, 16, 16);
+      const markerMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      const shoreMarker = new THREE.Mesh(markerGeo, markerMat);
+      shoreMarker.position.set(shoreX, waterLevel, this.crossSectionZ);
+      this.markersGroup.add(shoreMarker);
     }
-    const markerGeo = new THREE.SphereGeometry(12, 16, 16);
-    const markerMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
-    const shoreMarker = new THREE.Mesh(markerGeo, markerMat);
-    shoreMarker.position.set(shoreX, waterLevel, this.crossSectionZ);
-    this.markersGroup.add(shoreMarker);
+
+    // 6. Unit Scale References (Scale Models on Map)
+    // Tank reference (M1A2: 9.8m x 3.7m x 2.4m)
+    const tankX = shoreX + 80;
+    const tankY = getTerrainHeight(tankX, this.crossSectionZ);
+    const tankGeo = new THREE.BoxGeometry(3.7, 2.4, 9.8);
+    const tankMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 });
+    const tankRef = new THREE.Mesh(tankGeo, tankMat);
+    tankRef.position.set(tankX, tankY + 1.2, this.crossSectionZ);
+    this.markersGroup.add(tankRef);
+
+    // Fighter reference (F-15: 13m wingspan x 4.5m x 19.5m length)
+    const ftrX = shoreX + 130;
+    const ftrY = getTerrainHeight(ftrX, this.crossSectionZ);
+    const ftrGeo = new THREE.ConeGeometry(6.5, 19.5, 4);
+    ftrGeo.rotateX(Math.PI * 0.5);
+    const ftrMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.4 });
+    const ftrRef = new THREE.Mesh(ftrGeo, ftrMat);
+    ftrRef.position.set(ftrX, ftrY + 2.5, this.crossSectionZ);
+    this.markersGroup.add(ftrRef);
+
+    // Warship reference in water (Frigate: 135m x 16m x 30m)
+    if (hasWater) {
+      const shipX = shoreX - 250;
+      const shipGeo = new THREE.BoxGeometry(16, 18, 135);
+      const shipMat = new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.4 });
+      const shipRef = new THREE.Mesh(shipGeo, shipMat);
+      shipRef.position.set(shipX, waterLevel + 5, this.crossSectionZ);
+      this.markersGroup.add(shipRef);
+    }
 
     // Update Telemetry display
     this.updateTelemetry(waterLevel, shoreX);

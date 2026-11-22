@@ -202,7 +202,8 @@ async function runHeadlessTestSuites() {
     { name: '5. Stage 84 Speed & Unit Believability Suite', script: 'scripts/test_speed_headless_60s.js' },
     { name: '6. Stage 85 Aircraft Attachment & Clean Gear Suite', script: 'scripts/test_attachment_validator.js' },
     { name: '7. Stage 87 Mach 2 Flight Feel & Physics Suite', script: 'scripts/test_flight_feel_and_physics.js' },
-    { name: '8. Stage 88 Ship Waterline & Carrier Optimization Suite', script: 'scripts/test_carrier_deck_and_waterline.js' }
+    { name: '8. Stage 88 Ship Waterline & Carrier Optimization Suite', script: 'scripts/test_carrier_deck_and_waterline.js' },
+    { name: '9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery', script: 'scripts/test_clean_map_pipeline.js' }
   ];
 
   const results = [];

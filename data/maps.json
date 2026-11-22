@@ -674,7 +674,8 @@
       "minSpawnDistanceRatio": 0.6,
       "minSpawnDistance": 120,
       "debugOnly": true,
-      "hidden": true
+      "hidden": true,
+      "hasWater": true
     },
     {
       "id": "desert_outpost",
@@ -685,7 +686,7 @@
       "loadTimeEst": "~180ms",
       "description": "Vast desert peninsula with mountain passes and navigable gulf",
       "descriptionFa": "شبه‌جزیره صخره‌ای با تنگه‌های کوهستانی و خلیج عمیق دریایی",
-      "type": "glb",
+      "type": "chunked",
       "glbPath": "/models/maps/desert_map.glb",
       "collisionMeshName": "DesertMap.obj.cleaner.materialmerger.gles",
       "scale": 100,
@@ -1366,7 +1367,8 @@
       "minSpawnDistance": 3840,
       "sourceFile": "assets/maps/new_map.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": true
     },
     {
       "id": "industrial_airbase",
@@ -1390,7 +1392,7 @@
         "y": 10,
         "z": 0
       },
-      "seaLevel": -25,
+      "seaLevel": null,
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
@@ -2045,7 +2047,8 @@
       "minSpawnDistance": 3300,
       "sourceFile": "assets/maps/chicken_shoot_gun_-_industrial_map.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": false
     },
     {
       "id": "fortress_island",
@@ -2724,7 +2727,8 @@
       "minSpawnDistance": 2880,
       "sourceFile": "assets/maps/fortress_island.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": true
     },
     {
       "id": "golden_city",
@@ -2748,7 +2752,7 @@
         "y": -15,
         "z": 15
       },
-      "seaLevel": 0,
+      "seaLevel": null,
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
@@ -3401,7 +3405,8 @@
       "minSpawnDistance": 3300,
       "sourceFile": "assets/maps/gm_goldencity_map_3_-_32.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": false
     },
     {
       "id": "sector_78",
@@ -3425,7 +3430,7 @@
         "y": -10,
         "z": 335.5
       },
-      "seaLevel": -30,
+      "seaLevel": null,
       "navigableWaterMinDepth": 4,
       "maxTankSlope": 0.55,
       "size": {
@@ -4078,7 +4083,8 @@
       "minSpawnDistance": 2880,
       "sourceFile": "assets/maps/map_78.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": false
     },
     {
       "id": "sea_cave",
@@ -4757,7 +4763,8 @@
       "minSpawnDistance": 3360,
       "sourceFile": "assets/maps/umanosehorseback_sea_cave.glb",
       "debugOnly": false,
-      "hidden": false
+      "hidden": false,
+      "hasWater": true
     }
   ],
   "weatherPresets": {
