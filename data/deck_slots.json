@@ -1,0 +1,31 @@
+{
+  "carrierId": "uss_nimitz_cvn-68_aircraft_carrier",
+  "name": "USS Nimitz CVN-68 Flight Deck Parking Layout",
+  "flightDeckY": -5.2,
+  "slots": [
+    { "slotId": "cat_1_launch", "position": [-5.5, -4.0, 115.0], "heading": 0.0, "aircraftType": "f-18" },
+    { "slotId": "cat_2_launch", "position": [10.5, -4.0, 110.0], "heading": 0.0, "aircraftType": "f-18" },
+    { "slotId": "cat_1_hookup", "position": [-5.5, -4.0, 85.0], "heading": 0.0, "aircraftType": "f-18" },
+    { "slotId": "cat_2_hookup", "position": [10.5, -4.0, 80.0], "heading": 0.0, "aircraftType": "f-18" },
+    { "slotId": "stbd_fwd_1", "position": [26.0, -4.0, 105.0], "heading": 0.20, "aircraftType": "f-35" },
+    { "slotId": "stbd_fwd_2", "position": [28.5, -4.0, 92.0], "heading": 0.20, "aircraftType": "f-35" },
+    { "slotId": "stbd_fwd_3", "position": [27.0, -4.0, 78.0], "heading": 0.05, "aircraftType": "f-18" },
+    { "slotId": "stbd_fwd_4", "position": [31.0, -4.0, 65.0], "heading": -0.20, "aircraftType": "f-18" },
+    { "slotId": "stbd_aft_1", "position": [28.0, -4.0, 20.0], "heading": 0.0, "aircraftType": "f-18" },
+    { "slotId": "stbd_aft_2", "position": [29.5, -4.0, 5.0], "heading": -0.10, "aircraftType": "f-35" },
+    { "slotId": "stbd_aft_3", "position": [27.5, -4.0, -15.0], "heading": -0.10, "aircraftType": "f-18" },
+    { "slotId": "sixpack_1", "position": [-36.0, -4.0, 35.0], "heading": 0.45, "aircraftType": "f-18" },
+    { "slotId": "sixpack_2", "position": [-37.5, -4.0, 20.0], "heading": 0.45, "aircraftType": "f-18" },
+    { "slotId": "sixpack_3", "position": [-38.5, -4.0, 5.0], "heading": 0.45, "aircraftType": "f-35" },
+    { "slotId": "sixpack_4", "position": [-39.0, -4.0, -10.0], "heading": 0.45, "aircraftType": "f-18" },
+    { "slotId": "sixpack_5", "position": [-39.5, -4.0, -25.0], "heading": 0.45, "aircraftType": "f-35" },
+    { "slotId": "sixpack_6", "position": [-38.0, -4.0, -40.0], "heading": 0.45, "aircraftType": "f-18" },
+    { "slotId": "port_el4_1", "position": [-36.0, -4.0, -65.0], "heading": 0.35, "aircraftType": "f-18" },
+    { "slotId": "port_el4_2", "position": [-34.0, -4.0, -80.0], "heading": 0.35, "aircraftType": "f-35" },
+    { "slotId": "port_waist_1", "position": [-30.0, -4.0, -95.0], "heading": 0.35, "aircraftType": "f-18" },
+    { "slotId": "port_waist_2", "position": [-24.0, -4.0, -110.0], "heading": 0.25, "aircraftType": "f-18" },
+    { "slotId": "fantail_1", "position": [-10.0, -4.0, -135.0], "heading": 0.05, "aircraftType": "f-18" },
+    { "slotId": "fantail_2", "position": [0.0, -4.0, -140.0], "heading": 0.0, "aircraftType": "f-35" },
+    { "slotId": "fantail_3", "position": [10.0, -4.0, -135.0], "heading": -0.05, "aircraftType": "f-18" }
+  ]
+}

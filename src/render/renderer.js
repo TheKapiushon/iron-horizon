@@ -1583,8 +1583,32 @@ export class GameRenderer {
         }
 
         // Dynamic bow wave and stern wake scaling for naval units
-        if (unit.type === 'ship') {
+        if (unit.type === 'ship' || unit.domain === 'sea') {
           this._updateShipWake(unit, mesh);
+
+          // Carrier Distance LOD & Parked Deck Aircraft Destruction Sync
+          if (unit.type === 'uss_nimitz_cvn-68_aircraft_carrier' || unit.modelId === 'uss_nimitz_cvn-68_aircraft_carrier') {
+            const deckAircraft = mesh.userData.deckAircraft || mesh.getObjectByName('carrier_deck_aircraft_instanced');
+            const lodMesh = mesh.getObjectByName('carrier_distance_lod');
+            const modelMesh = mesh.getObjectByName('unitModelMesh');
+            const distSq = mesh.position.distanceToSquared(this.camera.position);
+
+            if (unit.health <= 0) {
+              if (deckAircraft) deckAircraft.visible = false;
+            } else {
+              if (distSq > 900 * 900) {
+                // Far away (> 900m): switch to ultra-low-poly LOD mesh
+                if (modelMesh) modelMesh.visible = false;
+                if (deckAircraft) deckAircraft.visible = false;
+                if (lodMesh) lodMesh.visible = true;
+              } else {
+                // Near (<= 900m): show optimized detailed carrier + parked deck aircraft
+                if (modelMesh) modelMesh.visible = true;
+                if (deckAircraft) deckAircraft.visible = true;
+                if (lodMesh) lodMesh.visible = false;
+              }
+            }
+          }
         } else if (unit.type === 'tank' && Math.abs(unit.speed || 0) > 0.5 && unit.domain === 'land') {
           this._spawnTankTrackDust(unit);
         }

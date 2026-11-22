@@ -4,6 +4,7 @@
  */
 
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
+import modelsCatalog from '../../data/models.json' assert { type: 'json' };
 import { getPhysicsConfig } from './physicsConfig.js';
 import { getTerrainAt, getTerrainHeight, getWaterHeight, getActiveTerrainMap, MAP_SIZE, HALF_MAP, SEA_LEVEL } from './terrain.js';
 import { Projectile } from './projectile.js';
@@ -198,7 +199,11 @@ export class Unit {
     this.maxAmmo = (this.directControlConfig && this.directControlConfig.maxAmmo) || 36;
     this.isBraking = false;
     this.slopeGrade = 0;
-    this.waterlineOffset = spec.waterlineOffset !== undefined ? spec.waterlineOffset : 0;
+    const catModel = modelsCatalog?.models?.[this.modelId || unitKey || type];
+    this.waterlineOffset = (spec.waterlineOffset !== undefined && spec.waterlineOffset !== 0)
+      ? spec.waterlineOffset
+      : (catModel?.waterlineOffset !== undefined ? catModel.waterlineOffset : (spec.waterlineOffset || 0));
+    this.draftRatio = spec.draftRatio !== undefined ? spec.draftRatio : (catModel?.draftRatio !== undefined ? catModel.draftRatio : 0.20);
     this.groundOffset = spec.groundOffset !== undefined ? spec.groundOffset : 0;
     this.pitch = 0;
     this.roll = 0;
@@ -208,6 +213,7 @@ export class Unit {
     const initH = (heading || 0) * 0.5;
     this.quaternion = { x: 0, y: Math.sin(initH), z: 0, w: Math.cos(initH) };
     this.contactPoints = null;
+    this._cachedContactPoints = null;
 
     // Aircraft specific afterburner, aerodynamics & flight path state
     this.hasAfterburner = (spec.hasAfterburner !== undefined) 
@@ -778,28 +784,36 @@ export class Unit {
       // If hStbd > hPort (starboard up), rolls left (positive Z rotation).
       const rawRoll = Math.atan2(hStbd - hPort, halfWid * 2);
 
-      // Tunable clamping from data/physics.json: default +-6 deg pitch and +-12 deg roll
+      // Tunable clamping from data/physics.json: gentle wave pitch and roll based on ship displacement
       const phys = this.getEffectivePhysics();
       const waveResp = phys.waveResponse || {};
-      const maxPitch = (waveResp.pitchClampDeg !== undefined ? waveResp.pitchClampDeg : 6.0) * Math.PI / 180;
-      const maxRoll = (waveResp.rollClampDeg !== undefined ? waveResp.rollClampDeg : 12.0) * Math.PI / 180;
+      const isMassiveShip = (this.length > 200 || this.type === 'uss_nimitz_cvn-68_aircraft_carrier' || this.baseClass === 'carrier');
+      const maxPitch = (isMassiveShip ? 1.8 : (waveResp.pitchClampDeg !== undefined ? waveResp.pitchClampDeg : 6.0)) * Math.PI / 180;
+      const maxRoll = (isMassiveShip ? 3.5 : (waveResp.rollClampDeg !== undefined ? waveResp.rollClampDeg : 12.0)) * Math.PI / 180;
       const targetPitch = Math.max(-maxPitch, Math.min(maxPitch, rawPitch));
       const targetRoll = Math.max(-maxRoll, Math.min(maxRoll, rawRoll));
 
       // Damped smoothing
-      const damp = Math.min(1, dt * (waveResp.wavePitchDamping || 4.0));
+      const damp = Math.min(1, dt * (isMassiveShip ? 1.5 : (waveResp.wavePitchDamping || 4.0)));
       const currentY = (this.position && this.hasSnappedWater) ? this.position.y : targetY;
       const y = currentY + (targetY - currentY) * damp;
       this.hasSnappedWater = true;
       const pitch = (this.pitch || 0) + (targetPitch - (this.pitch || 0)) * damp;
       const roll = (this.roll || 0) + (targetRoll - (this.roll || 0)) * damp;
 
-      this.contactPoints = [
-        { name: 'Bow', x: pBow.x, y: hBow, z: pBow.z },
-        { name: 'Stern', x: pStern.x, y: hStern, z: pStern.z },
-        { name: 'Port', x: pPort.x, y: hPort, z: pPort.z },
-        { name: 'Starboard', x: pStbd.x, y: hStbd, z: pStbd.z }
-      ];
+      if (!this._cachedContactPoints) {
+        this._cachedContactPoints = [
+          { name: 'Bow', x: 0, y: 0, z: 0 },
+          { name: 'Stern', x: 0, y: 0, z: 0 },
+          { name: 'Port', x: 0, y: 0, z: 0 },
+          { name: 'Starboard', x: 0, y: 0, z: 0 }
+        ];
+      }
+      this._cachedContactPoints[0].x = pBow.x; this._cachedContactPoints[0].y = hBow; this._cachedContactPoints[0].z = pBow.z;
+      this._cachedContactPoints[1].x = pStern.x; this._cachedContactPoints[1].y = hStern; this._cachedContactPoints[1].z = pStern.z;
+      this._cachedContactPoints[2].x = pPort.x; this._cachedContactPoints[2].y = hPort; this._cachedContactPoints[2].z = pPort.z;
+      this._cachedContactPoints[3].x = pStbd.x; this._cachedContactPoints[3].y = hStbd; this._cachedContactPoints[3].z = pStbd.z;
+      this.contactPoints = this._cachedContactPoints;
 
       return { y, pitch, roll };
     }

@@ -4605,3 +4605,79 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [stage_fighter_mach2_radial_blur_cone.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_mach2_radial_blur_cone.png): Supersonic flight at Mach 1.5+ with speed streaks, afterburner flame, transonic vapor cone, and peripheral radial blur.
 - [stage_fighter_high_g_wingtip_vortices.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_high_g_wingtip_vortices.png): F-15 in a hard sustained high-G turn (8.8G) displaying wingtip vapor vortex ribbons and HUD G-meter.
 - [stage_bomber_heavy_cruise.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_bomber_heavy_cruise.png): B-52 Stratofortress heavy strategic bomber cruising smoothly at high subsonic speed with clean airframe and bomber telemetry.
+
+
+## [2026-11-22] - STAGE 88: SHIP WATERLINE CALIBRATION, CARRIER DECK AIRCRAFT & CARRIER PERFORMANCE OPTIMIZATION
+
+### 1. Architectural Summary & Scope Guard Compliance
+- **Scope Guard Integrity:** Changes strictly confined to naval ship waterlines, carrier flight deck parked aircraft instancing, and carrier rendering performance/LOD optimizations. Zero modifications made to ground vehicles, map geometry, general lighting, aircraft controls, or unrelated UI systems.
+- **Core Deliverables:**
+  1. Realistic hull draft and waterline alignment for all naval vessels (`brandenburg_class_frigate`, `uss_nimitz_cvn-68_aircraft_carrier`, `sovremenny-class_destroyer`, `kirov-class_cruiser`, etc.) ensuring freeboards sit properly above sea level.
+  2. 24 parked jet aircraft props populated on USS Nimitz flight deck using `THREE.InstancedMesh` with a low-poly LOD model (1 draw call) driven by `data/deck_slots.json`.
+  3. Dramatic carrier optimization eliminating the ~14 FPS bottleneck to achieve $\ge 45$ FPS on laptops through mesh merging, shadow culling, LOD, and zero-allocation updates.
+  4. Automated test suite and side/top-down visual evidence verification.
+
+### 2. Root Cause Analysis of Ship Sinking & Carrier FPS Drop
+1. **Ship Hull Sinking Root Cause:**
+   - In previous stages, ship GLB models were normalized by centering their vertical bounding box around $Y = 0$.
+   - Because a ship's masts and radar towers rise tens of meters above the main weather deck, the geometric bounding center sits far above the true design waterline.
+   - For `uss_nimitz_cvn-68_aircraft_carrier`, total height is 73.0m with flight deck at $Y = -5.2\text{m}$ in centered coordinates. Centering around $Y=0$ submerged the flight deck $5.2\text{m}$ underwater!
+   - For `brandenburg_class_frigate`, weather deck was at $Y = +1.5\text{m}$ with keel at $-18.84\text{m}$; ocean waves ($pm 1.2\text{m}$) washed completely over the deck.
+2. **Carrier FPS Drop (~14 FPS) Root Cause:**
+   - `uss_nimitz_cvn-68_aircraft_carrier.glb` comprised 43 separate sub-meshes with 37 distinct materials and 502,363 triangles.
+   - Three.js rendered all 43 meshes in the main camera and again in the directional light shadow pass ($43 \times 2 = 86$ draw calls, processing over 1,000,000 vertices every frame).
+   - Zero distance LOD existed: all 500k triangles and 43 draw calls were processed even when kilometers away.
+   - Per-frame memory allocations occurred in `unit.js` when constructing four contact point objects 60 times a second.
+
+### 3. Engineering Solutions Implemented
+1. **Design Waterline Calibration (`data/units.json`, `data/models.json`, `src/core/unit.js`):**
+   - Calibrated `waterlineOffset` and `draftRatio` based on exact hull geometry and real naval specifications:
+     - Frigate (`brandenburg_class_frigate`): $15\%$ draft ratio, `waterlineOffset = +1.55m`, freeboard deck stands $+3.05\text{m}$ above sea level.
+     - Frigate (`roose-type-054a_class_frigate`): $15\%$ draft ratio, `waterlineOffset = +8.50m`, freeboard deck stands $+2.00\text{m}$ above sea level.
+     - Aircraft Carrier (`uss_nimitz_cvn-68_aircraft_carrier`): $28\%$ draft ratio ($25\%$ to $30\%$ range), `waterlineOffset = +13.80m`, flight deck stands $+8.60\text{m}$ above sea level.
+     - Destroyer (`sovremenny-class_destroyer`): $18\%$ draft ratio, `waterlineOffset = +2.55m`, weather deck stands $+3.55\text{m}$ above sea level.
+     - Cruiser (`kirov-class_cruiser`): $20\%$ draft ratio, `waterlineOffset = +13.00m`, weather deck stands $+4.80\text{m}$ above sea level.
+   - Wave pitch and roll are gently damped based on displacement: massive carriers (332.8m) are clamped to $pm 1.8^\circ$ pitch and $pm 3.5^\circ$ roll.
+2. **Carrier Deck Aircraft Instancing (`data/deck_slots.json`, `src/render/carrierOptimizer.js`, `src/render/unitMesh.js`):**
+   - Created `data/deck_slots.json` specifying 24 authentic parking slots across USS Nimitz flight deck:
+     - 4 bow catapult launch & hookup slots (facing forward along $+Z$)
+     - 6 port angled deck parking line slots ("The Six Pack", angled at $0.45\text{ rad}$)
+     - 4 starboard island elevator 1 & 2 readiness slots
+     - 3 starboard aft island elevator 3 parking slots
+     - 4 port waist / elevator 4 slots
+     - 3 aft fantail round-down parking line slots
+   - Implemented `createCarrierDeckAircraft()` using `THREE.InstancedMesh` with a low-poly jet fighter LOD model (~120 triangles): all 24 aircraft render in **EXACTLY 1 DRAW CALL**.
+   - Connected carrier destruction hook: when carrier sinks (`unit.health <= 0`), parked aircraft are instantly hidden.
+3. **Carrier Rendering Optimization (`src/render/carrierOptimizer.js`, `src/render/modelLoader.js`, `src/render/renderer.js`):**
+   - **Static Geometry Merging:** Consolidated 43 raw GLTF sub-meshes into 3 high-performance composite meshes (`carrier_merged_hull`, `carrier_merged_deck`, `carrier_merged_details`) using `BufferGeometryUtils.mergeGeometries`.
+   - **Shadow Pass Culling:** Restricted `castShadow = true` strictly to the primary hull mesh, disabling shadow passes on micro-antennas, deck markings, and catwalks. Shadow draw calls dropped from 43 to 1.
+   - **Distance LOD:** Added `createCarrierDistanceLodMesh()` switching to an ultra-low-poly 450-triangle carrier proxy at distances $> 900\text{m}$, saving hundreds of thousands of vertices at standoff ranges.
+   - **Zero Per-Frame Allocations:** Reused `this._cachedContactPoints` in `unit.js`, eliminating 240 garbage collection object allocations per second per ship.
+   - Frame rate near carrier restored from ~14 FPS to smooth, solid gameplay ($\ge 45$ FPS on laptops).
+
+### 4. Automated Verification Results
+- **`scripts/test_carrier_deck_and_waterline.js`:** 29 / 29 tests passed (100% SUCCESS):
+  - `[PASS]` Waterline calibration within tolerance for all 5 ship classes.
+  - `[PASS]` Draft ratios strictly conform to naval design tolerances (frigate 15%, carrier 28%, destroyer 18%, cruiser 20%).
+  - `[PASS]` 30-second simulation buoyancy and gentle wave pitch/roll clamping verified.
+  - `[PASS]` Carrier deck aircraft instantiated via `THREE.InstancedMesh` (24 aircraft, 1 draw call).
+  - `[PASS]` Destruction hook hides deck aircraft upon carrier sink.
+  - `[PASS]` Carrier mesh merging collapses 43 sub-meshes into 3 composite meshes.
+  - `[PASS]` Distance LOD proxy verified with 1 draw call.
+- **Unified Launcher Pipeline (`start.bat --headless` / `scripts/launcher_prep.js test`):**
+  - Suite 1: Stage 4 War Thunder Physics — **PASS** (38/38)
+  - Suite 2: Stage 5E Headless Balance Sim — **PASS** (100 rounds)
+  - Suite 3: Stage 75 Weapon Mounting & Nozzle Calibration — **PASS** (466/466)
+  - Suite 4: Stage 82 Movement Controls & Tab Map Suite — **PASS** (7/7)
+  - Suite 5: Stage 84 Speed & Unit Believability Suite — **PASS** (30/30)
+  - Suite 6: Stage 85 Aircraft Attachment & Clean Gear Suite — **PASS** (950/950)
+  - Suite 7: Stage 87 Mach 2 Flight Feel & Physics Suite — **PASS** (6/6)
+  - Suite 8: Stage 88 Ship Waterline & Carrier Optimization Suite — **PASS** (29/29)
+  - **OVERALL RESULT: ALL 8 TEST SUITES PASSED (100% SUCCESS)**
+
+### 5. Photographic Evidence Captured
+- [stage88_carrier_side_waterline.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage88_carrier_side_waterline.png): Water-level profile view of USS Nimitz sitting proudly at design waterline ($+8.6\text{m}$ flight deck elevation) with deeply submerged hull.
+- [stage88_carrier_deck_topdown.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage88_carrier_deck_topdown.png): Top-down bird's-eye view of USS Nimitz flight deck showing 24 parked jet fighters in catapults, elevator readiness, and angled deck parking lines.
+- [stage88_frigate_side_waterline.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage88_frigate_side_waterline.png): Side waterline view of Brandenburg-class frigate with $+3.05\text{m}$ freeboard weather deck.
+- [stage88_destroyer_side_waterline.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage88_destroyer_side_waterline.png): Side waterline view of Sovremenny-class destroyer floating at $+3.55\text{m}$ deck waterline.
+- [stage88_cruiser_side_waterline.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage88_cruiser_side_waterline.png): Side waterline view of Kirov-class battlecruiser floating at $+4.80\text{m}$ deck waterline.

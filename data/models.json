@@ -1728,7 +1728,7 @@
         679.942
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 14.5,
       "targetLength": 261.5,
       "realDimensions": {
         "length": 261.5,
@@ -1886,7 +1886,8 @@
         1,
         1,
         1
-      ]
+      ],
+      "draftRatio": 0.28
     },
     "kirov-class_cruiser": {
       "id": "kirov-class_cruiser",
@@ -1911,7 +1912,7 @@
         0.152
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 13,
       "targetLength": 252,
       "realDimensions": {
         "length": 252,
@@ -2069,7 +2070,8 @@
         1,
         1,
         1
-      ]
+      ],
+      "draftRatio": 0.2
     },
     "sovremenny-class_destroyer": {
       "id": "sovremenny-class_destroyer",
@@ -2094,7 +2096,7 @@
         0.152
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 2.55,
       "targetLength": 156,
       "realDimensions": {
         "length": 156,
@@ -2252,7 +2254,8 @@
         1,
         1,
         1
-      ]
+      ],
+      "draftRatio": 0.18
     },
     "steregushchiy_class_corvette": {
       "id": "steregushchiy_class_corvette",
@@ -2277,7 +2280,7 @@
         -0.035
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 6.5,
       "targetLength": 104.5,
       "realDimensions": {
         "length": 104.5,
@@ -2435,7 +2438,8 @@
         1,
         1,
         1
-      ]
+      ],
+      "draftRatio": 0.18
     },
     "russian_tank_kv-122_prototype": {
       "id": "russian_tank_kv-122_prototype",
@@ -4806,7 +4810,7 @@
         469.103
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 13.8,
       "targetLength": 332.8,
       "realDimensions": {
         "length": 332.8,
@@ -4964,7 +4968,8 @@
         1,
         1,
         1
-      ]
+      ],
+      "draftRatio": 0.28
     },
     "brandenburg_class_frigate": {
       "id": "brandenburg_class_frigate",
@@ -4989,7 +4994,7 @@
         0.022
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 1.55,
       "targetLength": 139,
       "realDimensions": {
         "length": 139,
@@ -5147,7 +5152,8 @@
         1,
         1,
         1
-      ]
+      ],
+      "draftRatio": 0.15
     },
     "makin-island": {
       "id": "makin-island",
@@ -5172,7 +5178,7 @@
         0
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 18,
       "targetLength": 257,
       "realDimensions": {
         "length": 257,
@@ -5335,7 +5341,8 @@
         1,
         1,
         1
-      ]
+      ],
+      "draftRatio": 0.25
     },
     "roose-type-054a_class_frigate": {
       "id": "roose-type-054a_class_frigate",
@@ -5360,7 +5367,7 @@
         5.323
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 8.5,
       "targetLength": 134,
       "realDimensions": {
         "length": 134,
@@ -5518,7 +5525,8 @@
         1,
         1,
         1
-      ]
+      ],
+      "draftRatio": 0.15
     },
     "chieftain_mk-5": {
       "id": "chieftain_mk-5",
@@ -6428,7 +6436,7 @@
         0
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 2.55,
       "targetLength": 155,
       "realDimensions": {
         "length": 155,
@@ -6579,7 +6587,8 @@
       "nozzleCount": 2,
       "hasAfterburner": false,
       "status": "BROKEN",
-      "error": "404 NOT FOUND: File missing from disk"
+      "error": "404 NOT FOUND: File missing from disk",
+      "draftRatio": 0.18
     },
     "avenger_shorad": {
       "id": "avenger_shorad",
@@ -6956,7 +6965,7 @@
         0
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 1.55,
       "targetLength": 135,
       "realDimensions": {
         "length": 135,
@@ -7107,7 +7116,8 @@
       "nozzleCount": 2,
       "hasAfterburner": false,
       "status": "BROKEN",
-      "error": "404 NOT FOUND: File missing from disk"
+      "error": "404 NOT FOUND: File missing from disk",
+      "draftRatio": 0.15
     },
     "slava_class_cruiser": {
       "id": "slava_class_cruiser",
@@ -7129,7 +7139,7 @@
         0
       ],
       "groundOffset": 0,
-      "waterlineOffset": 0,
+      "waterlineOffset": 13,
       "targetLength": 186,
       "realDimensions": {
         "length": 186,
@@ -7280,7 +7290,8 @@
       "nozzleCount": 2,
       "hasAfterburner": false,
       "status": "BROKEN",
-      "error": "404 NOT FOUND: File missing from disk"
+      "error": "404 NOT FOUND: File missing from disk",
+      "draftRatio": 0.2
     },
     "pantsir_s1": {
       "id": "pantsir_s1",

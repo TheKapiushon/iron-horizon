@@ -489,6 +489,7 @@ window.__ironHorizon = {
   showSpawnSelection: (options) => menuManager.showSpawnSelection(options),
   tacticalMap
 };
+window.game = window.__ironHorizon;
 
 // Fixed Timestep Simulation Settings
 const FIXED_TIMESTEP = 1 / 60; // 60 Hz deterministic simulation rate

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { modelLoader } from './modelLoader.js';
 import { MODEL_CONFIG } from './modelConfig.js';
 import { createFighterHardpointsVisual } from './weaponVisuals.js';
+import { createCarrierDeckAircraft, createCarrierDistanceLodMesh } from './carrierOptimizer.js';
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 
 export { createFighterHardpointsVisual };
@@ -644,6 +645,13 @@ export function createUnitMesh(unit) {
     group.add(launchPointsGroup);
   }
 
+  const isCarrier = (modelKey === 'uss_nimitz_cvn-68_aircraft_carrier' || unit.type === 'uss_nimitz_cvn-68_aircraft_carrier');
+  if (isCarrier) {
+    const lod = createCarrierDistanceLodMesh();
+    lod.visible = false;
+    group.add(lod);
+  }
+
   // 5. Asynchronously load the 3D model with fallback guarantee
   modelLoader.loadModel(modelKey).then((modelTemplate) => {
     // If unit was removed while loading, do nothing
@@ -656,6 +664,13 @@ export function createUnitMesh(unit) {
         placeholder.visible = false;
         group.remove(placeholder);
         group.add(modelInstance);
+
+        if (isCarrier) {
+          const deckAircraft = createCarrierDeckAircraft();
+          modelInstance.add(deckAircraft);
+          group.userData.deckAircraft = deckAircraft;
+        }
+
         return;
       }
     }
