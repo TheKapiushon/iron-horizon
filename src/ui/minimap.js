@@ -35,6 +35,12 @@ export class Minimap {
 
   update(gameState, renderer) {
     if (!this.ctx || !gameState) return;
+
+    // Throttle minimap updates to 20Hz (50ms) to conserve CPU/GPU without perceptible lag
+    const now = performance.now();
+    if (this.lastDrawTime && (now - this.lastDrawTime) < 50) return;
+    this.lastDrawTime = now;
+
     const ctx = this.ctx;
     const w = this.size;
     const h = this.size;

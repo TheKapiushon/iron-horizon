@@ -175,7 +175,7 @@ export function optimizeCarrierModel(root) {
   if (!deckMaterial) deckMaterial = new THREE.MeshStandardMaterial({ color: 0x222426, roughness: 0.7, metalness: 0.15 });
   if (!detailMaterial) detailMaterial = new THREE.MeshStandardMaterial({ color: 0x8a929a, roughness: 0.45, metalness: 0.35 });
 
-  // 1. Merged Hull Mesh (Casts Shadow)
+  // 1. Merged Hull Mesh (Detailed PBR visual mesh + shadow caster)
   if (hullGeos.length > 0) {
     try {
       const mergedHullGeo = BufferGeometryUtils.mergeGeometries(hullGeos, false);

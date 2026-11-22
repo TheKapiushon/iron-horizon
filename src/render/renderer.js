@@ -110,8 +110,18 @@ export class GameRenderer {
       antialias: true,
       powerPreference: 'high-performance'
     });
+    // Performance & Power Management: Cap maximum pixel ratio at 1.5 to prevent laptop overheating
+    this.targetFps = 60;
+    this.basePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    this.drsScale = 1.0;
+    this.isAutoQuality = false;
+    this.recentFrameTimes = [];
+    this.lastDrsAdjustTime = performance.now();
+    this.lastAutoQualityTime = performance.now();
+    this.lastRenderInfo = { calls: 0, triangles: 0, geometries: 0, textures: 0 };
+
     this.renderer.setSize(window.innerWidth, window.innerHeight);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(this.basePixelRatio);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -424,6 +434,7 @@ export class GameRenderer {
         if (this.mapGroups[mapId]) {
           this.mapGroups[mapId].visible = true;
           this.activeTerrainObject = this.mapGroups[mapId];
+          if (this.terrainMesh) this.terrainMesh.visible = false;
         }
       }
 
@@ -568,20 +579,46 @@ export class GameRenderer {
   }
 
   setQuality(level) {
-    this.quality = level;
+    if (level === 'auto') {
+      this.isAutoQuality = true;
+      this.targetFps = 60;
+      this.quality = 'auto';
+      level = 'high'; // Default auto starting point
+    } else {
+      this.isAutoQuality = false;
+      this.quality = level;
+    }
+
     this.effectsQuality = level;
-    localStorage.setItem('iron_horizon_gfx', level);
+    try {
+      localStorage.setItem('iron_horizon_gfx', this.quality);
+    } catch (e) {}
 
     if (this.explosionSystem) this.explosionSystem.setQuality(level);
     if (this.sea) this.sea.setQuality(level);
     if (this.altitudeCues) this.altitudeCues.setQuality(level);
     if (this.weatherSystem) this.weatherSystem.setQuality(level);
 
-    if (level === 'low') {
-      // LOW: Disable expensive shadow maps, postprocessing bloom, instanced props, clouds, rain particles, and normal relief
+    if (level === 'battery') {
+      // BATTERY-SAVER: Strictly caps loop at 30 FPS, disables shadows and postprocessing, reduces DPR to 0.85
+      this.targetFps = 30;
       this.usePostprocessing = false;
       this.speedBlurAllowed = false;
-      this.renderer.setPixelRatio(0.85);
+      this.basePixelRatio = 0.85;
+      this.renderer.setPixelRatio(0.85 * this.drsScale);
+      this.renderer.shadowMap.enabled = false;
+      if (this.sunLight) this.sunLight.castShadow = false;
+      if (this.propsGroup) this.propsGroup.visible = false;
+      if (this.terrainMesh && this.terrainMesh.material && this.terrainMesh.material.normalScale) {
+        this.terrainMesh.material.normalScale.set(0, 0);
+      }
+    } else if (level === 'low') {
+      // LOW: Disable expensive shadow maps, postprocessing bloom, instanced props, clouds, rain particles, and normal relief
+      this.targetFps = 60;
+      this.usePostprocessing = false;
+      this.speedBlurAllowed = false;
+      this.basePixelRatio = 0.85;
+      this.renderer.setPixelRatio(0.85 * this.drsScale);
       this.renderer.shadowMap.enabled = false;
       if (this.sunLight) this.sunLight.castShadow = false;
       if (this.propsGroup) this.propsGroup.visible = false;
@@ -590,10 +627,12 @@ export class GameRenderer {
       }
     } else if (level === 'medium') {
       // MEDIUM: 1024 PCF shadows, subtle bloom pass, visible props and clouds, reduced rain streaks
+      this.targetFps = 60;
       this.usePostprocessing = Boolean(this.composer);
       this.speedBlurAllowed = true;
       if (this.bloomPass) this.bloomPass.strength = 0.16;
-      this.renderer.setPixelRatio(1.0);
+      this.basePixelRatio = 1.0;
+      this.renderer.setPixelRatio(1.0 * this.drsScale);
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFShadowMap;
       if (this.sunLight) {
@@ -606,21 +645,27 @@ export class GameRenderer {
         this.terrainMesh.material.normalScale.set(0.5, 0.5);
       }
     } else {
-      // HIGH: Full 2048 PCFSoftShadowMap, multi-pass bloom, props, multi-layer clouds with terrain shadows, crisp normals, full weather FX
+      // HIGH: Full PCFSoftShadowMap (1536 max), multi-pass bloom, props, capped 1.5 DPR max
+      this.targetFps = 60;
       this.usePostprocessing = Boolean(this.composer);
-      if (this.bloomPass) this.bloomPass.strength = 0.24;
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      if (this.bloomPass) this.bloomPass.strength = 0.22;
+      this.basePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      this.renderer.setPixelRatio(this.basePixelRatio * this.drsScale);
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       if (this.sunLight) {
         this.sunLight.castShadow = true;
-        this.sunLight.shadow.mapSize.width = 2048;
-        this.sunLight.shadow.mapSize.height = 2048;
+        this.sunLight.shadow.mapSize.width = 1536;
+        this.sunLight.shadow.mapSize.height = 1536;
       }
       if (this.propsGroup) this.propsGroup.visible = true;
       if (this.terrainMesh && this.terrainMesh.material && this.terrainMesh.material.normalScale) {
         this.terrainMesh.material.normalScale.set(0.85, 0.85);
       }
+    }
+
+    if (this.composer) {
+      this.composer.setSize(window.innerWidth, window.innerHeight);
     }
   }
 
@@ -1620,21 +1665,26 @@ export class GameRenderer {
             const deckAircraft = mesh.userData.deckAircraft || mesh.getObjectByName('carrier_deck_aircraft_instanced');
             const lodMesh = mesh.getObjectByName('carrier_distance_lod');
             const modelMesh = mesh.getObjectByName('unitModelMesh');
+            const detailsMesh = mesh.getObjectByName('carrier_merged_details');
             const distSq = mesh.position.distanceToSquared(this.camera.position);
 
             if (unit.health <= 0) {
               if (deckAircraft) deckAircraft.visible = false;
             } else {
-              if (distSq > 900 * 900) {
-                // Far away (> 900m): switch to ultra-low-poly LOD mesh
+              if (distSq > 240 * 240) {
+                // Medium/Long range (> 240m): switch to streamlined LOD mesh (450 triangles)
                 if (modelMesh) modelMesh.visible = false;
                 if (deckAircraft) deckAircraft.visible = false;
                 if (lodMesh) lodMesh.visible = true;
               } else {
-                // Near (<= 900m): show optimized detailed carrier + parked deck aircraft
+                // Close range (<= 240m): show optimized carrier hull + deck
                 if (modelMesh) modelMesh.visible = true;
                 if (deckAircraft) deckAircraft.visible = true;
                 if (lodMesh) lodMesh.visible = false;
+                // Micro-details (railings, ladders, antennas: 98k tris) only drawn up-close (<= 80m)
+                if (detailsMesh) {
+                  detailsMesh.visible = (distSq <= 80 * 80);
+                }
               }
             }
           }
@@ -2046,7 +2096,14 @@ export class GameRenderer {
 
       if (selected && selected.health > 0) {
         this.controls.enabled = false;
-        const targets = [this.activeTerrainObject || this.terrainMesh, this.sea.mesh, this.unitGroup];
+        // Crosshair aim raycast targets: terrain, ocean, and enemy/other units (strictly excluding own unit mesh)
+        const otherUnits = [];
+        for (const [id, uMesh] of this.unitMeshes.entries()) {
+          if (id !== selected.id && uMesh.visible) {
+            otherUnits.push(uMesh);
+          }
+        }
+        const targets = [this.activeTerrainObject || this.terrainMesh, this.sea.mesh, ...otherUnits];
         this.latestAimInfo = this.chaseCamera.update(dt, selected, this.sightModeActive, targets, gameState);
       } else if (gameState.playerWreckState) {
         this.controls.enabled = false;
@@ -2145,6 +2202,62 @@ export class GameRenderer {
       this.composer.render();
     } else {
       this.renderer.render(this.scene, this.camera);
+    }
+
+    // Capture render statistics for profiler & telemetry
+    this.lastRenderInfo = {
+      calls: this.renderer.info.render.calls,
+      triangles: this.renderer.info.render.triangles,
+      geometries: this.renderer.info.memory.geometries,
+      textures: this.renderer.info.memory.textures
+    };
+
+    // 10. Dynamic Resolution Scaling (DRS) & Auto Quality Management
+    this._updateDynamicPerformance(now);
+  }
+
+  _updateDynamicPerformance(now) {
+    const frameMs = now - (this._lastPerfTime || now);
+    this._lastPerfTime = now;
+    if (frameMs > 0 && frameMs < 500) {
+      this.recentFrameTimes.push(frameMs);
+      if (this.recentFrameTimes.length > 30) this.recentFrameTimes.shift();
+    }
+
+    // Run DRS adjustment every 500ms
+    if (now - this.lastDrsAdjustTime > 500 && this.recentFrameTimes.length >= 15) {
+      this.lastDrsAdjustTime = now;
+      const sorted = [...this.recentFrameTimes].sort((a, b) => a - b);
+      const medianMs = sorted[Math.floor(sorted.length / 2)];
+
+      // If median frame time > 18.0ms (under 55 FPS), throttle DRS down
+      if (medianMs > 18.0 && this.drsScale > 0.70) {
+        this.drsScale = Math.max(0.70, Number((this.drsScale - 0.05).toFixed(2)));
+        this.renderer.setPixelRatio(this.basePixelRatio * this.drsScale);
+        if (this.composer) this.composer.setSize(window.innerWidth, window.innerHeight);
+      } else if (medianMs < 15.0 && this.drsScale < 1.0) {
+        // If smooth (> 65 FPS), smoothly restore resolution
+        this.drsScale = Math.min(1.0, Number((this.drsScale + 0.05).toFixed(2)));
+        this.renderer.setPixelRatio(this.basePixelRatio * this.drsScale);
+        if (this.composer) this.composer.setSize(window.innerWidth, window.innerHeight);
+      }
+
+      // If Auto Quality is enabled, adjust quality preset dynamically
+      if (this.isAutoQuality && now - this.lastAutoQualityTime > 3000) {
+        this.lastAutoQualityTime = now;
+        const currentEffQuality = this.effectsQuality;
+        if (medianMs > 22.0) { // < 45 FPS
+          if (currentEffQuality === 'high') this.setQuality('medium');
+          else if (currentEffQuality === 'medium') this.setQuality('low');
+          this.isAutoQuality = true; // Retain auto mode flag
+          this.quality = 'auto';
+        } else if (medianMs < 15.5) { // > 64 FPS sustained
+          if (currentEffQuality === 'low') this.setQuality('medium');
+          else if (currentEffQuality === 'medium') this.setQuality('high');
+          this.isAutoQuality = true; // Retain auto mode flag
+          this.quality = 'auto';
+        }
+      }
     }
   }
 

@@ -211,7 +211,7 @@ export class ChunkedTerrainManager {
         chunkMesh.name = `terrain_chunk_${cx}_${cz}`;
         chunkMesh.position.set(chunkMinX + this.chunkWidth * 0.5, 0, chunkMinZ + this.chunkDepth * 0.5);
         chunkMesh.receiveShadow = true;
-        chunkMesh.castShadow = (chunkMaxY > 60.0);
+        chunkMesh.castShadow = false; // Terrain only receives shadows; eliminates 130k vertex rasterization in shadow passes
         chunkMesh.frustumCulled = true;
 
         chunkMesh.userData = {

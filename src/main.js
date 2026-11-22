@@ -432,6 +432,7 @@ window.__ironHorizon = {
   i18n,
   soundManager,
   getFps: () => uiOverlay.getFps(),
+  getRenderInfo: () => renderer.lastRenderInfo || renderer.renderer.info.render,
   getUnits: () => gameState.getUnits(),
   spawnUnit: (type, team = 'player', x = 0, z = 0, heading = 0) => gameState.spawnUnit(type, team, x, z, heading),
   getProjectiles: () => gameState.getProjectiles(),
@@ -496,8 +497,22 @@ const FIXED_TIMESTEP = 1 / 60; // 60 Hz deterministic simulation rate
 const MAX_ACCUMULATION = 0.2; // Prevent spiral of death on long freezes
 let accumulator = 0;
 let lastTime = performance.now();
+let lastRenderTime = performance.now();
 let errorPanelTimer = null;
 const loggedSystemErrors = new Map();
+
+// Pause simulation & rendering when browser tab is inactive to eliminate laptop heat and battery drain
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (soundManager && soundManager.stopFlightAudio) {
+      soundManager.stopFlightAudio();
+    }
+  } else {
+    lastTime = performance.now();
+    lastRenderTime = performance.now();
+    accumulator = 0;
+  }
+});
 
 function logSystemError(systemName, err) {
   const errMessage = err?.message || String(err);
@@ -549,6 +564,22 @@ function showRuntimeError(msg) {
 function gameLoop(currentTime) {
   // ARCHITECTURAL FIX 1: Schedule next frame at the TOP so errors never stop the animation loop
   requestAnimationFrame(gameLoop);
+
+  // Tab Visibility Check: Pause rendering and simulation completely when hidden
+  if (document.hidden) {
+    lastTime = performance.now();
+    lastRenderTime = performance.now();
+    accumulator = 0;
+    return;
+  }
+
+  // Target FPS Cap: 60 FPS (or 30 FPS in Battery-Saver mode)
+  const targetFps = (renderer && renderer.targetFps) || 60;
+  const minInterval = (1000 / targetFps) - 1.5; // Epsilon prevents stutter on matching display refresh
+  if (currentTime - lastRenderTime < minInterval) {
+    return;
+  }
+  lastRenderTime = currentTime;
 
   freezeBlackBox.setPhase('FRAME_START');
   const frameStartTime = performance.now();

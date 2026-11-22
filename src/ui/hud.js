@@ -223,70 +223,75 @@ export class UIOverlay {
       this.lastTime = now;
     }
 
-    // 2. Update AI Match Panel
-    if (enemyAI && this.aiSeed) {
-      const info = enemyAI.getMatchInfo();
-      this.aiSeed.textContent = `SEED: #${info.seed}`;
-      if (this.aiPlan) this.aiPlan.textContent = info.planName || 'Plan';
-      this.aiName.textContent = info.personality;
-      this.aiTag.textContent = info.personalityTag;
+    // Throttle DOM updates (AI match panel, seed, OOB warning) to 10Hz (100ms)
+    if (!this.lastHudDomUpdate || (now - this.lastHudDomUpdate) >= 100) {
+      this.lastHudDomUpdate = now;
 
-      if (gameState && this.aiStatus) {
-        const enemies = gameState.getUnits().filter(u => u.team === 'enemy' && u.health > 0);
-        if (enemies.length === 0) {
-          this.aiStatus.textContent = 'Status: Defeated';
-          this.aiStatus.style.color = '#34d399';
-        } else {
-          const retreatingCount = enemies.filter(u => u.aiState === 'retreating').length;
-          const flankingCount = enemies.filter(u => u.aiState === 'flanking').length;
-          const ambushingCount = enemies.filter(u => u.aiState === 'ambushing').length;
-          const baitingCount = enemies.filter(u => u.aiState === 'baiting').length;
+      // 2. Update AI Match Panel
+      if (enemyAI && this.aiSeed) {
+        const info = enemyAI.getMatchInfo();
+        this.aiSeed.textContent = `SEED: #${info.seed}`;
+        if (this.aiPlan) this.aiPlan.textContent = info.planName || 'Plan';
+        this.aiName.textContent = info.personality;
+        this.aiTag.textContent = info.personalityTag;
 
-          if (retreatingCount > 0) {
-            this.aiStatus.textContent = `Status: Retreating (${retreatingCount})`;
-            this.aiStatus.style.color = '#f59e0b';
-          } else if (baitingCount > 0) {
-            this.aiStatus.textContent = `Status: Baiting (${baitingCount})`;
-            this.aiStatus.style.color = '#38bdf8';
-          } else if (flankingCount > 0) {
-            this.aiStatus.textContent = `Status: Pincer Flank (${flankingCount})`;
-            this.aiStatus.style.color = '#a855f7';
-          } else if (ambushingCount > 0) {
-            this.aiStatus.textContent = `Status: In Ambush`;
-            this.aiStatus.style.color = '#38bdf8';
-          } else if (info.matchTime < info.attackTimingDelay) {
-            this.aiStatus.textContent = `Status: Holding (${(info.attackTimingDelay - info.matchTime).toFixed(1)}s)`;
-            this.aiStatus.style.color = '#94a3b8';
+        if (gameState && this.aiStatus) {
+          const enemies = gameState.getUnits().filter(u => u.team === 'enemy' && u.health > 0);
+          if (enemies.length === 0) {
+            this.aiStatus.textContent = 'Status: Defeated';
+            this.aiStatus.style.color = '#34d399';
           } else {
-            this.aiStatus.textContent = `Status: Active (${enemies.length} units)`;
-            this.aiStatus.style.color = '#ef4444';
+            const retreatingCount = enemies.filter(u => u.aiState === 'retreating').length;
+            const flankingCount = enemies.filter(u => u.aiState === 'flanking').length;
+            const ambushingCount = enemies.filter(u => u.aiState === 'ambushing').length;
+            const baitingCount = enemies.filter(u => u.aiState === 'baiting').length;
+
+            if (retreatingCount > 0) {
+              this.aiStatus.textContent = `Status: Retreating (${retreatingCount})`;
+              this.aiStatus.style.color = '#f59e0b';
+            } else if (baitingCount > 0) {
+              this.aiStatus.textContent = `Status: Baiting (${baitingCount})`;
+              this.aiStatus.style.color = '#38bdf8';
+            } else if (flankingCount > 0) {
+              this.aiStatus.textContent = `Status: Pincer Flank (${flankingCount})`;
+              this.aiStatus.style.color = '#a855f7';
+            } else if (ambushingCount > 0) {
+              this.aiStatus.textContent = `Status: In Ambush`;
+              this.aiStatus.style.color = '#38bdf8';
+            } else if (info.matchTime < info.attackTimingDelay) {
+              this.aiStatus.textContent = `Status: Holding (${(info.attackTimingDelay - info.matchTime).toFixed(1)}s)`;
+              this.aiStatus.style.color = '#94a3b8';
+            } else {
+              this.aiStatus.textContent = `Status: Active (${enemies.length} units)`;
+              this.aiStatus.style.color = '#ef4444';
+            }
           }
         }
-      }
 
-      // Update AI Debug Overlay if visible
-      if (this.debugOverlayVisible) {
-        this._updateAiDebugOverlay(enemyAI, gameState);
-      }
-    }
-
-    // Update Out of Bounds warning banner (Stage 7C)
-    if (gameState && gameState.outOfBoundsState && gameState.outOfBoundsState.warning) {
-      if (this.oobBanner) {
-        this.oobBanner.classList.remove('hidden');
-        const s = gameState.outOfBoundsState;
-        const t = Math.max(0, s.timeLeft !== undefined ? s.timeLeft : 10.0).toFixed(1);
-        if (this.oobTimerEl) {
-          this.oobTimerEl.textContent = `[ ${t}s ]`;
-        }
-        if (s.out) {
-          this.oobBanner.classList.add('critical');
-        } else {
-          this.oobBanner.classList.remove('critical');
+        // Update AI Debug Overlay if visible
+        if (this.debugOverlayVisible) {
+          this._updateAiDebugOverlay(enemyAI, gameState);
         }
       }
-    } else if (this.oobBanner) {
-      this.oobBanner.classList.add('hidden');
+
+      // Update Out of Bounds warning banner (Stage 7C)
+      if (gameState && gameState.outOfBoundsState && gameState.outOfBoundsState.warning) {
+        if (this.oobBanner) {
+          this.oobBanner.classList.remove('hidden');
+          const s = gameState.outOfBoundsState;
+          const t = Math.max(0, s.timeLeft !== undefined ? s.timeLeft : 10.0).toFixed(1);
+          if (this.oobTimerEl) {
+            this.oobTimerEl.textContent = `[ ${t}s ]`;
+          }
+          if (s.out) {
+            this.oobBanner.classList.add('critical');
+          } else {
+            this.oobBanner.classList.remove('critical');
+          }
+        }
+      } else if (this.oobBanner) {
+        this.oobBanner.classList.add('hidden');
+      }
     }
 
     // Update Read-Only Minimap

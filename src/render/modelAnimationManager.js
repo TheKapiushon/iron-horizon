@@ -231,7 +231,10 @@ export class ModelAnimationManager {
         if (innerGroup.userData.currentCastShadow !== shouldCast) {
           innerGroup.userData.currentCastShadow = shouldCast;
           innerGroup.traverse(child => {
-            if (child.isMesh) child.castShadow = shouldCast;
+            // Respect objects with explicitly disabled shadows (e.g. carrier merged hull/details with 238k tris)
+            if (child.isMesh && !child.userData.noShadow && child.name !== 'carrier_merged_hull' && child.name !== 'carrier_merged_details' && child.name !== 'carrier_merged_deck') {
+              child.castShadow = shouldCast;
+            }
           });
         }
       }

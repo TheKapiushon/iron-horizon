@@ -837,12 +837,16 @@ export class ChaseCamera {
       );
       this.camera.position.lerp(this.targetPosition, 1 - Math.exp(-smoothing * dt));
 
-      // Terrain anti-clipping clamp: guarantee camera clearance above terrain
+      // Terrain and sea surface anti-clipping clamp: guarantee camera clearance above ground and ocean
       if (typeof getTerrainHeight === 'function') {
         const groundH = getTerrainHeight(this.camera.position.x, this.camera.position.z);
         if (Number.isFinite(groundH) && this.camera.position.y < groundH + 0.8) {
           this.camera.position.y = groundH + 0.8;
         }
+      }
+      const minWaterY = (unit.type === 'ship' || unit.domain === 'sea') ? 2.5 : 1.2;
+      if (this.camera.position.y < minWaterY) {
+        this.camera.position.y = minWaterY;
       }
 
       this.camera.up.copy(camUp);
@@ -923,7 +927,15 @@ export class ChaseCamera {
     } else {
       const maxDistance = unit.directControlConfig?.aimPointMaxDistance || 250;
       if (raycastTargets && raycastTargets.length > 0) {
-        const intersects = this.raycaster.intersectObjects(raycastTargets, true);
+        // Exclude the player's own unit mesh to prevent expensive per-triangle raycasting against own hull
+        const filteredTargets = [];
+        for (const t of raycastTargets) {
+          if (!t) continue;
+          if (t.userData && t.userData.unitId === unit.id) continue;
+          if (t.name === unit.id) continue;
+          filteredTargets.push(t);
+        }
+        const intersects = this.raycaster.intersectObjects(filteredTargets, true);
         // Find closest intersect that is not the unit itself
         for (const hit of intersects) {
           let parent = hit.object;

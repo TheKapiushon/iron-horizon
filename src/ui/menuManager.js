@@ -364,9 +364,11 @@ export class MenuManager {
           <div class="config-row">
             <label class="config-label" data-i18n="graphicsQuality">Graphics Quality</label>
             <div class="selector-btn-group" id="gfx-quality-group">
+              <button class="select-chip ${this.graphicsQuality === 'auto' ? 'active' : ''}" data-val="auto" data-i18n="gfxAuto">Auto</button>
               <button class="select-chip ${this.graphicsQuality === 'low' ? 'active' : ''}" data-val="low" data-i18n="gfxLow">Low</button>
               <button class="select-chip ${this.graphicsQuality === 'medium' ? 'active' : ''}" data-val="medium" data-i18n="gfxMedium">Medium</button>
               <button class="select-chip ${this.graphicsQuality === 'high' ? 'active' : ''}" data-val="high" data-i18n="gfxHigh">High</button>
+              <button class="select-chip ${this.graphicsQuality === 'battery' ? 'active' : ''}" data-val="battery" data-i18n="gfxBattery">Battery</button>
             </div>
           </div>
 
