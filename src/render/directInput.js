@@ -38,7 +38,8 @@ export class DirectInputManager {
     this.callbacks = {
       onEscape: callbacks.onEscape || (() => {}),
       onPointerLockExit: callbacks.onPointerLockExit || (() => {}),
-      onSightToggle: callbacks.onSightToggle || (() => {})
+      onSightToggle: callbacks.onSightToggle || (() => {}),
+      onCameraDistanceDelta: callbacks.onCameraDistanceDelta || (() => {})
     };
 
     this.keys = new Set();
@@ -220,17 +221,27 @@ export class DirectInputManager {
       const isBoundKey = e.code === 'Space' || e.code === 'Tab' ||
         e.code.startsWith('Arrow') || e.code.startsWith('Control') ||
         e.code.startsWith('Key') || e.code.startsWith('Digit') ||
-        e.code.startsWith('Shift');
+        e.code.startsWith('Shift') || e.code === 'Equal' || e.code === 'Minus' ||
+        e.code === 'NumpadAdd' || e.code === 'NumpadSubtract';
       if (isBoundKey) {
         e.preventDefault();
       }
+    }
+
+    if (e.code === 'Equal' || e.code === 'NumpadAdd') {
+      if (this.callbacks.onCameraDistanceDelta) this.callbacks.onCameraDistanceDelta(+1);
+    } else if (e.code === 'Minus' || e.code === 'NumpadSubtract') {
+      if (this.callbacks.onCameraDistanceDelta) this.callbacks.onCameraDistanceDelta(-1);
     }
 
     if (this.onKeyEvent) {
       let handler = 'DirectInput.pass';
       if (e.code === 'KeyG') handler = 'Unit.toggleGear';
       else if (e.code.startsWith('Shift') || e.code === 'KeyU') handler = 'ChaseCamera.missileCam';
-      else if (e.code === 'KeyW' || e.code === 'KeyS' || e.code.startsWith('Arrow')) handler = 'DirectInput.throttle';
+      else if (e.code === 'Equal' || e.code === 'Minus' || e.code === 'NumpadAdd' || e.code === 'NumpadSubtract') handler = 'ChaseCamera.distance';
+      else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') handler = 'Aircraft.attitudeRoll';
+      else if (e.code === 'ArrowUp' || e.code === 'ArrowDown') handler = 'Aircraft.attitudePitch';
+      else if (e.code === 'KeyW' || e.code === 'KeyS') handler = 'DirectInput.throttle';
       else if (e.code === 'KeyA' || e.code === 'KeyD') handler = 'DirectInput.steer';
       else if (e.code === 'Space') handler = 'Weapons.secondaryFire';
       else if (e.code === 'KeyV' || e.code === 'KeyN' || e.code === 'KeyZ') handler = 'TargetingPod';
@@ -380,19 +391,40 @@ export class DirectInputManager {
     return d;
   }
 
-  getCommand(aimInfo = null, isPodView = false) {
+  getCommand(aimInfo = null, isPodView = false, vehicleDomain = null) {
+    const isAir = (vehicleDomain === 'air' || vehicleDomain === 'fighter' || vehicleDomain === 'bomber');
+
     let throttle = 0;
-    if (this._isActionHeld('throttleUp') || this.keys.has('KeyW') || this.keys.has('ArrowUp')) throttle += 1;
-    if (this._isActionHeld('throttleDown') || this.keys.has('KeyS') || this.keys.has('ArrowDown')) throttle -= 1;
+    if (isAir) {
+      if (this.keys.has('KeyW')) throttle += 1;
+      if (this.keys.has('KeyS')) throttle -= 1;
+    } else {
+      if (this._isActionHeld('throttleUp') || this.keys.has('KeyW') || this.keys.has('ArrowUp')) throttle += 1;
+      if (this._isActionHeld('throttleDown') || this.keys.has('KeyS') || this.keys.has('ArrowDown')) throttle -= 1;
+    }
 
     let steer = 0;
-    if (this._isActionHeld('steerRight') || this.keys.has('KeyD') || this.keys.has('ArrowRight')) steer += 1;
-    if (this._isActionHeld('steerLeft') || this.keys.has('KeyA') || this.keys.has('ArrowLeft')) steer -= 1;
+    if (isAir) {
+      if (this.keys.has('KeyD')) steer += 1;
+      if (this.keys.has('KeyA')) steer -= 1;
+    } else {
+      if (this._isActionHeld('steerRight') || this.keys.has('KeyD') || this.keys.has('ArrowRight')) steer += 1;
+      if (this._isActionHeld('steerLeft') || this.keys.has('KeyA') || this.keys.has('ArrowLeft')) steer -= 1;
+    }
+
+    // Aircraft attitude control via arrow keys (roll around longitudinal axis, pitch nose up/down)
+    let arrowRoll = 0;
+    if (this.keys.has('ArrowRight')) arrowRoll += 1;
+    if (this.keys.has('ArrowLeft')) arrowRoll -= 1;
+
+    let arrowPitch = 0;
+    if (this.keys.has('ArrowUp')) arrowPitch += 1;
+    if (this.keys.has('ArrowDown')) arrowPitch -= 1;
 
     // Telegraph step changes for ships (tapped W/S)
     let telegraphDelta = 0;
-    if (this._isActionTapped('throttleUp') || this.tappedKeys.has('KeyW') || this.tappedKeys.has('ArrowUp')) telegraphDelta += 1;
-    if (this._isActionTapped('throttleDown') || this.tappedKeys.has('KeyS') || this.tappedKeys.has('ArrowDown')) telegraphDelta -= 1;
+    if (this._isActionTapped('throttleUp') || this.tappedKeys.has('KeyW') || (!isAir && this.tappedKeys.has('ArrowUp'))) telegraphDelta += 1;
+    if (this._isActionTapped('throttleDown') || this.tappedKeys.has('KeyS') || (!isAir && this.tappedKeys.has('ArrowDown'))) telegraphDelta -= 1;
 
     // Weapon slot selection keys (1 to 9)
     let selectedWeaponSlot = null;
@@ -438,6 +470,8 @@ export class DirectInputManager {
       throttle,
       steer,
       brake,
+      arrowRoll,
+      arrowPitch,
       fire,
       primaryFire,
       secondaryFire,

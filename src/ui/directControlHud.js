@@ -2743,13 +2743,13 @@ export class DirectControlHud {
 
     if (isBomber) {
       return isFa
-        ? '[W/S: گاز و تراتل | A/D: بنک و گردش | ماوس: جهت‌یابی/دید آزاد | چرخ ماوس: سلاح | کلیک/Space/B: بمب | Tab: نقشه راهبردی | V: پاد هدف‌گیری | G: چرخ فرود | Shift: دوربین سلاح]'
-        : '[W/S: THROTTLE | A/D: BANK/TURN | MOUSE: AIM / FREE-LOOK | WHEEL: SWITCH WPN | LMB/SPACE/B: BOMBS | TAB: TAC MAP | V: TARGETING POD | G: GEAR | SHIFT: WPN CAM]';
+        ? '[W/S: تراتل و شتاب | A/D: گردش و بنک | فلش‌ها: هدایت زاویه (Roll/Pitch) | ماوس: نشانه‌گیری موشکی (C: دید آزاد) | +/-: فاصله دوربین | چرخ ماوس: سلاح | کلیک/Space/B: بمب | Tab: نقشه راهبردی | V: پاد هدف‌گیری | G: چرخ فرود | Shift: دوربین سلاح]'
+        : '[W/S: THROTTLE | A/D: BANK/TURN | ARROWS: ATTITUDE (ROLL/PITCH) | MOUSE: MOUSE-AIM (C: FREE-LOOK) | +/-: CAM DIST | WHEEL: WEAPON | LMB/SPACE/B: BOMBS | TAB: TAC MAP | V: TARGETING POD | G: GEAR | SHIFT: WPN CAM]';
     }
     if (isFighter) {
       return isFa
-        ? '[W/S: تراتل (پس‌سوز) | A/D: بنک و گردش | ماوس: جهت‌یابی/دید آزاد | چرخ ماوس: سلاح | کلیک چپ: توپ | Space: موشک | G: چرخ فرود | B: بمب | Shift: دوربین سلاح]'
-        : '[W/S: THROTTLE (WEP) | A/D: BANK/TURN | MOUSE: AIM / FREE-LOOK | WHEEL: SWITCH WPN | LMB: CANNON | SPACE: AAM | B: BOMBS | G: GEAR | SHIFT: WPN CAM]';
+        ? '[W/S: تراتل (پس‌سوز خودکار) | A/D: گردش و بنک | فلش‌ها: هدایت زاویه (Roll/Pitch) | ماوس: نشانه‌گیری موشکی (C: دید آزاد) | +/-: فاصله دوربین | چرخ ماوس: سلاح | کلیک چپ: توپ | Space: موشک | G: چرخ فرود | B: بمب | Shift: دوربین سلاح]'
+        : '[W/S: THROTTLE (AUTO-AB) | A/D: BANK/TURN | ARROWS: ATTITUDE (ROLL/PITCH) | MOUSE: MOUSE-AIM (C: FREE-LOOK) | +/-: CAM DIST | WHEEL: WEAPON | LMB: CANNON | SPACE: AAM | B: BOMBS | G: GEAR | SHIFT: WPN CAM]';
     }
     if (isShip) {
       return isFa

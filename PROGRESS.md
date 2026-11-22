@@ -4460,3 +4460,56 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [wpn_a-10_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_a-10_side.png), [wpn_a-10_top.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_a-10_top.png), [wpn_a-10_rear.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_a-10_rear.png): A-10 Thunderbolt II twin TF34 turbofans (no afterburner) and underwing pylons.
 - [wpn_su-35_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_su-35_side.png), [wpn_su-57_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_su-57_side.png), [wpn_mig-29_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_mig-29_side.png), [wpn_tu-95_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_tu-95_side.png), [wpn_tu-160_side.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/wpn_tu-160_side.png): Russian aircraft suite with properly positioned mounts, exhaust nozzles, and clean chassis.
 
+---
+
+## [2026-11-22] - STAGE 86: WAR THUNDER AIRCRAFT CONTROLS & CAMERA DISTANCE OVERHAUL
+
+### 1. Architectural Summary & Scope Guard Compliance
+- **Scope Guard Integrity:** Strict enforcement — changes restricted strictly to aircraft controls, aerodynamic flight path lag, afterburner/transonic effects, camera distance keys (`+`/`-`), and corresponding HUD hints/controls help screens. Ground (Tank) and naval (Ship) controls remained 100% untouched.
+- **Reference Style:** War Thunder Mouse-Aim flight model and camera interaction paradigm.
+
+### 2. Implemented Features & Technical Details
+1. **Mouse-Aim Flight Model (Aircraft Only):**
+   - The mouse cursor acts as an aim point reticle tied to aircraft nose direction. Moving the mouse guides the aim point, and the aircraft turns its nose smoothly toward it with rate limits and bank compensation to prevent sudden snapping or spinning.
+   - Dual-reticle HUD visualization: center crosshair (`#dc-crosshair`) displays the camera/aim vector, while the gun marker (`#dc-gun-marker`) dynamically projects the true 3D nose vector (`quat.fwd * 80m`).
+   - Free-look isolation: Holding `C` or `RMB` activates free-look orbit without steering the aircraft toward the free-look camera angle.
+2. **W / S / A / D Flight Navigation:**
+   - `W`: Increases throttle percent up to 110% (WEP military boost).
+   - `S`: Decelerates airspeed and reduces throttle down to idle.
+   - `A` / `D`: Coordinated bank-and-turn steering. `A` banks left and turns heading left; `D` banks right and turns heading right.
+3. **Automatic Afterburner & Transonic Effects:**
+   - **Threshold Activation:** Lights automatically when exceeding the speed threshold (~Mach 0.88-0.95 or when throttle > 100% while accelerating) and extinguishes below it.
+   - **Sonic Boom Audio:** Procedural supersonic N-wave double shock wave (`playSonicBoom`) with positive/negative shock cracks and 28Hz sub-bass rumble.
+   - **Transonic Vapor Cone:** Procedural Prandtl-Glauert condensation collar mesh around the aircraft body (`THREE.CylinderGeometry`) that pulses and expands during threshold crossing.
+   - **Non-Afterburning Aircraft Safety:** Aircraft configured with `hasAfterburner: false` (A-10, B-2, B-52, Tu-95) permanently inhibit afterburners at any throttle or speed.
+4. **Dedicated Arrow Keys Attitude Control:**
+   - `ArrowLeft` / `ArrowRight`: Pure roll around the aircraft's longitudinal body axis without altering heading (`dYaw = 0`).
+   - `ArrowUp` / `ArrowDown`: Pitch attitude control (moves nose up/down immediately; flight path velocity follows gradually at 3.5 s⁻¹ through aerodynamic lift integration).
+5. **Camera Distance Keys (`+` / `-`):**
+   - Main keyboard (`Equal`, `Minus`) and numpad (`NumpadAdd`, `NumpadSubtract`) increase and decrease camera chase distance across all vehicles (aircraft, tanks, ships, SAMs), clamping safely between 0.5× and 2.5× and saving to `localStorage`.
+   - Mouse wheel remains strictly dedicated to weapon switching.
+6. **Documentation & Hints:**
+   - Updated HUD hint bar (`_getControlsHintText`) for both English and Persian (`fa`).
+   - Updated Controls Help table in `menuManager.js` with all new keybindings.
+
+### 3. Automated Verification Results
+- **`scripts/test_aircraft_wt_controls.js`:** 5 / 5 tests passed (100% SUCCESS):
+  - `[PASS]` Mouse-Aim: Aircraft turns nose towards aim reticle; Free-Look preserves flight attitude.
+  - `[PASS]` W/S Throttle and A/D Coordinated Bank-and-Turn.
+  - `[PASS]` Arrow Keys: Left/Right rolls around long axis without turning heading; Up/Down pitches nose first.
+  - `[PASS]` Afterburner: Auto-activates past threshold on afterburning planes; Non-AB planes NEVER light AB.
+  - `[PASS]` ChaseCamera: Distance keys (+/-) adjust distance scale for every vehicle (Fighter, Tank, Ship).
+- **Regression Suites:**
+  - `test_stage4_physics.js`: 38 / 38 passed.
+  - `test_controls_movement_and_tabmap.js`: 7 / 7 passed.
+  - `test_speed_headless_60s.js`: 30 / 30 passed.
+  - `test_60s_no_runtime_errors.js`: 0 runtime exceptions across all vehicle classes.
+
+### 4. Photographic Evidence Captured
+- [stage_controls_help_modal.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_controls_help_modal.png): Updated Controls Help modal displaying War Thunder aircraft controls, arrow keys attitude, and camera distance `+`/`-`.
+- [stage_aircraft_hud_hint_bar.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_aircraft_hud_hint_bar.png): In-game HUD hint bar with complete keybindings.
+- [stage_mouse_aim_hud.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_mouse_aim_hud.png): Mouse-aim HUD showing dual reticles (aim point reticle and aircraft physical nose bore marker tracking smoothly).
+- [stage_arrow_attitude_roll.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_arrow_attitude_roll.png): Dedicated Arrow keys attitude roll without heading alteration.
+- [stage_afterburner_transonic_cone.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_afterburner_transonic_cone.png): Automatic afterburner ignition and Prandtl-Glauert transonic vapor cone effect.
+
+

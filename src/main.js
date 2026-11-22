@@ -121,6 +121,21 @@ const directInput = new DirectInputManager(renderer.renderer.domElement, {
     if (menuManager.currentScreen === 'GAME' && !menuManager.endScreenShown) {
       menuManager.togglePause(true);
     }
+  },
+  onCameraDistanceDelta: (delta) => {
+    if (renderer && renderer.chaseCamera) {
+      const newScale = renderer.chaseCamera.adjustDistanceScale(delta * 0.08);
+      if (menuManager) {
+        menuManager.camDistance = newScale;
+        const slider = document.querySelector('#cam-distance-slider');
+        if (slider) slider.value = Math.round(newScale * 100);
+        const valDisplay = document.querySelector('#cam-distance-val');
+        if (valDisplay) valDisplay.textContent = `${Math.round(newScale * 100)}%`;
+      }
+      try {
+        localStorage.setItem('iron_horizon_cam_distance', newScale.toFixed(2));
+      } catch (e) {}
+    }
   }
 });
 
@@ -548,13 +563,16 @@ function gameLoop(currentTime) {
       // Process Vehicle Control Input before simulation step
       if (selectedUnit && selectedUnit.health > 0) {
         // 1. Mouse delta for camera orbit (ignored while following missile/weapon)
+        const isFreeLookNow = directInput.keys.has('KeyC') || directInput.mouseButtons.has(1);
+        renderer.chaseCamera.setFreeLook(isFreeLookNow);
         const { dx, dy } = directInput.consumeMouseDelta();
         renderer.chaseCamera.handleMouseDelta(dx, dy);
 
         // 2. Aim raycasting information from camera
         const aimInfo = renderer.getAimInfo();
         const isPod = Boolean(renderer.chaseCamera && renderer.chaseCamera.isPodView);
-        activeCommand = directInput.getCommand(aimInfo, isPod);
+        const vDomain = selectedUnit ? (selectedUnit.domain || selectedUnit.type || selectedUnit.baseClass) : null;
+        activeCommand = directInput.getCommand(aimInfo, isPod, vDomain);
         renderer.sightModeActive = activeCommand.sightMode;
         renderer.chaseCamera.setFreeLook(activeCommand.freeLook);
 

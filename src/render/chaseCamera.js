@@ -302,9 +302,15 @@ export class ChaseCamera {
   }
 
   setCameraSettings({ distanceScale = 1.0, sensitivityScale = 1.0, invertY = false } = {}) {
-    if (distanceScale !== undefined) this.distanceScale = Math.max(0.6, Math.min(2.0, distanceScale));
+    if (distanceScale !== undefined) this.distanceScale = Math.max(0.5, Math.min(2.5, distanceScale));
     if (sensitivityScale !== undefined) this.sensitivityScale = Math.max(0.3, Math.min(4.0, sensitivityScale));
     if (invertY !== undefined) this.invertY = Boolean(invertY);
+  }
+
+  adjustDistanceScale(delta) {
+    const cur = (this.distanceScale !== undefined) ? this.distanceScale : 1.0;
+    this.distanceScale = Math.max(0.5, Math.min(2.5, cur + delta));
+    return this.distanceScale;
   }
 
   setFreeLook(active) {
@@ -745,7 +751,7 @@ export class ChaseCamera {
     this.camera.updateProjectionMatrix();
 
     // 2. Smoothly interpolate distance with distance scale and speed lag
-    const effectiveTargetDist = (unit.type === 'fighter') ? this.targetDistance : ((this.targetDistance * (this.distanceScale || 1.0)) + speedLag);
+    const effectiveTargetDist = (this.targetDistance * (this.distanceScale || 1.0)) + ((unit.type === 'fighter') ? 0 : speedLag);
     this.distance += (effectiveTargetDist - this.distance) * (1 - Math.exp(-smoothing * dt));
 
     // 3. Smooth focus point following unit center

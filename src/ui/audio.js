@@ -442,6 +442,96 @@ class SoundManager {
   }
 
   /**
+   * Sonic boom: sharp double supersonic shockwave crack + deep sub-bass resonant boom
+   */
+  playSonicBoom(vol = 1.0) {
+    this._init();
+    if (!this.ctx || this.volume <= 0) return;
+    try {
+      const now = this.ctx.currentTime;
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.85 * vol, now);
+      gain.connect(this.masterGain);
+
+      // 1. Sharp initial supersonic crack (N-wave positive shock)
+      const crackOsc = this.ctx.createOscillator();
+      const crackGain = this.ctx.createGain();
+      const crackFilter = this.ctx.createBiquadFilter();
+      crackFilter.type = 'highpass';
+      crackFilter.frequency.setValueAtTime(800, now);
+
+      crackOsc.type = 'sawtooth';
+      crackOsc.frequency.setValueAtTime(240, now);
+      crackOsc.frequency.exponentialRampToValueAtTime(45, now + 0.05);
+
+      crackGain.gain.setValueAtTime(0.9, now);
+      crackGain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+
+      crackOsc.connect(crackFilter);
+      crackFilter.connect(crackGain);
+      crackGain.connect(gain);
+      crackOsc.start(now);
+      crackOsc.stop(now + 0.07);
+
+      // 2. Second shockwave crack (N-wave negative shock ~35ms later)
+      const crack2Osc = this.ctx.createOscillator();
+      const crack2Gain = this.ctx.createGain();
+      crack2Osc.type = 'sawtooth';
+      crack2Osc.frequency.setValueAtTime(190, now + 0.035);
+      crack2Osc.frequency.exponentialRampToValueAtTime(35, now + 0.085);
+      crack2Gain.gain.setValueAtTime(0.0, now);
+      crack2Gain.gain.setValueAtTime(0.75, now + 0.035);
+      crack2Gain.gain.exponentialRampToValueAtTime(0.01, now + 0.095);
+
+      crack2Osc.connect(crack2Gain);
+      crack2Gain.connect(gain);
+      crack2Osc.start(now + 0.035);
+      crack2Osc.stop(now + 0.10);
+
+      // 3. Deep resonant sub-bass boom body (75Hz down to 28Hz)
+      const subOsc = this.ctx.createOscillator();
+      const subGain = this.ctx.createGain();
+      subOsc.type = 'sine';
+      subOsc.frequency.setValueAtTime(75, now);
+      subOsc.frequency.exponentialRampToValueAtTime(28, now + 0.6);
+
+      subGain.gain.setValueAtTime(1.0, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+      subOsc.connect(subGain);
+      subGain.connect(gain);
+      subOsc.start(now);
+      subOsc.stop(now + 0.75);
+
+      // 4. Low-pass air rumble (filtered noise tail)
+      const bufferSize = Math.floor(this.ctx.sampleRate * 0.75);
+      const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+      const whiteNoise = this.ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const noiseFilter = this.ctx.createBiquadFilter();
+      noiseFilter.type = 'lowpass';
+      noiseFilter.frequency.setValueAtTime(120, now);
+      noiseFilter.frequency.exponentialRampToValueAtTime(35, now + 0.7);
+
+      const noiseGain = this.ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.65, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+
+      whiteNoise.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(gain);
+
+      whiteNoise.start(now);
+      whiteNoise.stop(now + 0.78);
+    } catch (e) {}
+  }
+
+  /**
    * Missile ignition and thrust whoosh
    */
   playMissileLaunch() {

@@ -1551,10 +1551,50 @@ export class GameRenderer {
           this._spawnTankTrackDust(unit);
         }
 
-        // Flight attitude / idle banking animation for fighter & landing gear + afterburner
-        if (unit.type === 'fighter') {
+        // Flight attitude / idle banking animation for aircraft & landing gear + afterburner + transonic cone
+        const isAirUnit = (unit.type === 'fighter' || unit.type === 'bomber' || unit.domain === 'air');
+        if (isAirUnit) {
           if (!unit.isDirectControlled && unit.pitch === undefined && unit.roll === undefined) {
             mesh.rotation.z = Math.sin(gameState.time * 3 + unit.position.x * 0.1) * 0.08;
+          }
+
+          // Transonic Prandtl-Glauert vapor cone effect
+          let vaporCone = mesh.getObjectByName('transonicVaporCone');
+          if (unit.transonicVaporTimer > 0) {
+            if (!vaporCone) {
+              const coneGeo = new THREE.CylinderGeometry(0.6, 3.8, 2.6, 20, 1, true);
+              coneGeo.rotateX(Math.PI / 2);
+              const coneMat = new THREE.MeshBasicMaterial({
+                color: 0xecf8ff,
+                transparent: true,
+                opacity: 0,
+                side: THREE.DoubleSide,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+              });
+              vaporCone = new THREE.Mesh(coneGeo, coneMat);
+              vaporCone.name = 'transonicVaporCone';
+              vaporCone.position.set(0, 0.2, -0.8);
+              mesh.add(vaporCone);
+            }
+            const coneProgress = Math.max(0, Math.min(1, unit.transonicVaporTimer / 0.8));
+            vaporCone.visible = true;
+            vaporCone.material.opacity = Math.sin(coneProgress * Math.PI) * 0.72;
+            const coneScale = 0.95 + (1.0 - coneProgress) * 0.35;
+            vaporCone.scale.set(coneScale, coneScale * 0.75, coneScale);
+          } else if (vaporCone) {
+            vaporCone.visible = false;
+          }
+
+          // Sonic boom sound & camera shake trigger
+          if (unit.sonicBoomTriggered) {
+            unit.sonicBoomTriggered = false;
+            if (this.soundManager && this.soundManager.playSonicBoom) {
+              this.soundManager.playSonicBoom(1.0);
+            }
+            if (this.chaseCamera && this.chaseCamera.shake) {
+              this.chaseCamera.shake(0.35, 0.4);
+            }
           }
 
           const modelGroup = mesh.getObjectByName('unitModelMesh');
@@ -1569,7 +1609,14 @@ export class GameRenderer {
             if (abs.length > 0) {
               let throttle = 0.8;
               let isWep = false;
-              if (unit.directCommand && unit.directCommand.throttle !== undefined) {
+              if (unit.hasAfterburner === false) {
+                // Non-afterburning aircraft never light afterburners
+                isWep = false;
+                throttle = Math.min(0.7, (unit.speed || 16) / 30);
+              } else if (unit.afterburnerActive !== undefined) {
+                isWep = Boolean(unit.afterburnerActive);
+                throttle = unit.afterburnerActive ? 1.25 : ((unit.speed || 16) / 32);
+              } else if (unit.directCommand && unit.directCommand.throttle !== undefined) {
                 throttle = unit.directCommand.throttle;
                 isWep = Boolean(unit.isWep || unit.directCommand.isWep || throttle > 1.0);
               } else if (unit.throttle !== undefined) {
@@ -2295,19 +2342,29 @@ export class GameRenderer {
 
   getGunScreenPosition(unit) {
     if (!unit) return null;
-    const barrelYaw = (unit.type === 'fighter') ? (unit.heading || 0) : ((unit.turretYaw !== undefined) ? unit.turretYaw : unit.heading);
-    const barrelPitch = (unit.type === 'fighter') ? (unit.pitch || 0) : (unit.turretPitch || 0);
-    const cosP = Math.cos(barrelPitch);
-    const sinP = Math.sin(barrelPitch);
+    const isAir = (unit.type === 'fighter' || unit.type === 'bomber' || unit.domain === 'air');
+    let dirX, dirY, dirZ;
 
-    const dirX = Math.sin(barrelYaw) * cosP;
-    const dirY = sinP;
-    const dirZ = Math.cos(barrelYaw) * cosP;
+    if (isAir && unit.quaternion) {
+      const q = new THREE.Quaternion(unit.quaternion.x, unit.quaternion.y, unit.quaternion.z, unit.quaternion.w);
+      const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+      dirX = fwd.x;
+      dirY = fwd.y;
+      dirZ = fwd.z;
+    } else {
+      const barrelYaw = ((unit.turretYaw !== undefined) ? unit.turretYaw : unit.heading) || 0;
+      const barrelPitch = (unit.turretPitch !== undefined) ? unit.turretPitch : (unit.pitch || 0);
+      const cosP = Math.cos(barrelPitch);
+      const sinP = Math.sin(barrelPitch);
+      dirX = Math.sin(barrelYaw) * cosP;
+      dirY = sinP;
+      dirZ = Math.cos(barrelYaw) * cosP;
+    }
 
     const targetPos = new THREE.Vector3(
-      unit.position.x + dirX * 60,
-      unit.position.y + (unit.type === 'fighter' ? 0.3 : 1.2) + dirY * 60,
-      unit.position.z + dirZ * 60
+      unit.position.x + dirX * 80,
+      unit.position.y + (isAir ? 0.3 : 1.2) + dirY * 80,
+      unit.position.z + dirZ * 80
     );
 
     targetPos.project(this.camera);

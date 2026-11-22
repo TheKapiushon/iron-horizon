@@ -209,6 +209,16 @@ export class Unit {
     this.quaternion = { x: 0, y: Math.sin(initH), z: 0, w: Math.cos(initH) };
     this.contactPoints = null;
 
+    // Aircraft specific afterburner, aerodynamics & flight path state
+    this.hasAfterburner = (spec.hasAfterburner !== undefined) 
+      ? Boolean(spec.hasAfterburner) 
+      : (this.type === 'fighter' || this.baseClass === 'fighter');
+    this.afterburnerActive = false;
+    this.transonicVaporTimer = 0;
+    this.sonicBoomTriggered = false;
+    this.velocity = null;
+    this.prevSpeed = undefined;
+
     // Air altitude vs surface height
     this.airCruisingAltitude = 18.0;
 
@@ -2794,7 +2804,7 @@ export class Unit {
     if (!this.directCommand) return;
     const phys = this.getEffectivePhysics();
     const cfg = this.directControlConfig || {};
-    const { throttle = 0, steer = 0, aimDirection } = this.directCommand;
+    const { throttle = 0, steer = 0, arrowRoll = 0, arrowPitch = 0, aimDirection, freeLook = false } = this.directCommand;
 
     // 0. Ensure quaternion is initialized and normalized
     if (!this.quaternion || isNaN(this.quaternion.w)) {
@@ -2828,6 +2838,35 @@ export class Unit {
     const wepSpeed = (cfg.wepSpeed || (maxSpeed * 1.15));
     const minSpd = (cfg.minSpeed || (maxSpeed * 0.35));
     const stallSpeed = (cfg.stallSpeed || phys.stallSpeed || (maxSpeed * 0.28));
+
+    const afterburnerSpeedThreshold = cfg.afterburnerSpeedThreshold || (maxSpeed * 0.88);
+    const transonicSpeedThreshold = cfg.transonicSpeedThreshold || (maxSpeed * 0.85);
+
+    // Automatic Afterburner activation
+    // Lights only after passing speed threshold (~Mach 0.95 or WEP > 100% while accelerating)
+    // Non-afterburning aircraft (A-10, B-2, B-52, bombers without AB) NEVER light one (hasAfterburner: false)
+    if (this.hasAfterburner) {
+      const isAccelerating = (this.prevSpeed !== undefined && this.speed >= this.prevSpeed - 0.05);
+      const isAboveSpeed = (this.speed >= afterburnerSpeedThreshold);
+      const isWepAccelerating = (this.throttlePercent > 100 && this.speed >= cruiseSpeed && isAccelerating);
+      this.afterburnerActive = Boolean(isAboveSpeed || isWepAccelerating || this.afterburnerBoostActive);
+    } else {
+      this.afterburnerActive = false;
+      this.afterburnerBoostActive = false;
+    }
+
+    // Transonic crossing detection for sonic-boom sound and vapor cone effect
+    if (this.prevSpeed !== undefined) {
+      if (this.prevSpeed < transonicSpeedThreshold && this.speed >= transonicSpeedThreshold) {
+        this.transonicVaporTimer = 0.8;
+        this.sonicBoomTriggered = true;
+      }
+    }
+    this.prevSpeed = this.speed;
+
+    if (this.transonicVaporTimer > 0) {
+      this.transonicVaporTimer = Math.max(0, this.transonicVaporTimer - dt);
+    }
 
     let targetThrustSpeed = 0;
     if (this.afterburnerBoostActive) {
@@ -2917,7 +2956,7 @@ export class Unit {
     }
     this.agilityWeightPenalty = weightPenalty;
 
-    const boostMult = this.afterburnerBoostActive ? 1.4 : 1.0;
+    const boostMult = this.afterburnerActive ? 1.45 : 1.0;
     const accel = (phys.acceleration || cfg.acceleration || 9.0) * this.worldSpeedScale * weightPenalty * boostMult / (1.0 + gearDownRatio * 0.25);
     const decel = (phys.drag || cfg.deceleration || 5.5) * this.worldSpeedScale * gearDragPenalty;
     if (this.speed < targetThrustSpeed) {
@@ -2960,34 +2999,59 @@ export class Unit {
 
     const flightMode = this.directCommand.flightControlMode || 'mouse_aim';
     const isPodView = Boolean(this.directCommand.isPodView);
+    const isFreeLook = Boolean(freeLook || this.directCommand.freeLook);
 
+    // 1. Dedicated keyboard attitude control (Arrow Keys)
+    // ArrowLeft / ArrowRight: roll left / right around long body axis without changing heading or flight path direction
+    // ArrowUp / ArrowDown: pitch nose up / down (attitude moves first; flight path follows through aerodynamics)
+    const hasArrowRoll = (arrowRoll !== 0);
+    const hasArrowPitch = (arrowPitch !== 0);
+
+    if (hasArrowRoll) {
+      // ArrowRight (arrowRoll > 0) rolls right (negative Z rotation in body frame)
+      // ArrowLeft (arrowRoll < 0) rolls left (positive Z rotation in body frame)
+      dRoll = (arrowRoll > 0 ? -1 : 1) * maxRollRate * dt;
+    }
+
+    if (hasArrowPitch) {
+      // ArrowUp (arrowPitch > 0) pitches nose up (negative X rotation)
+      // ArrowDown (arrowPitch < 0) pitches nose down (positive X rotation)
+      dPitch = (arrowPitch > 0 ? -1 : 1) * maxPitchRate * dt;
+    }
+
+    // 2. Coordinated bank-and-turn via A / D keys
+    // KeyA (steer < 0): bank left, turn heading left
+    // KeyD (steer > 0): bank right, turn heading right
+    if (steer !== 0) {
+      dYaw = (steer > 0 ? 1 : -1) * maxYawRate * 0.85 * dt;
+      if (!hasArrowRoll) {
+        const desiredBank = (steer > 0 ? -1.15 : 1.15);
+        const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
+        const bankError = desiredBank - currentBank;
+        dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
+      }
+    }
+
+    // 3. Mouse-Aim & Free-Look
     if (isPodView) {
-      // In FLIR / Targeting Pod view, do NOT steer aircraft towards the gimbal aimDirection!
-      // Flight controls remain 100% active via keyboard:
-      // A/D steers/banks, W/S throttle/pitch, hands-off holds wings level.
-      let desiredBank = 0;
-      if (steer !== 0) {
-        desiredBank = steer * 1.35;
-        dYaw = -steer * maxYawRate * 0.85 * dt;
+      // In FLIR / Targeting Pod view, aircraft holds level flight, keyboard remains fully active
+      if (!hasArrowRoll && steer === 0) {
+        const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
+        dRoll = -Math.sign(currentBank) * Math.min(Math.abs(currentBank), maxRollRate * dt * 0.5);
       }
-      const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
-      const bankError = desiredBank - currentBank;
-      dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
+    } else if (isFreeLook) {
+      // Free-Look: camera rotates freely, do NOT steer aircraft towards the camera aimDirection
+      // Hands-off holds current attitude; keyboard (A/D, Arrows) remains responsive
     } else if (flightMode === 'direct') {
-      if (steer !== 0) {
-        dRoll = steer * maxRollRate * dt;
-        dYaw = -steer * maxYawRate * 0.35 * dt;
-      }
-      if (aimDirection) {
+      if (!hasArrowPitch && aimDirection) {
         const localY = aimDirection.x * up.x + aimDirection.y * up.y + aimDirection.z * up.z;
         const localZ = aimDirection.x * fwd.x + aimDirection.y * fwd.y + aimDirection.z * fwd.z;
         const pitchErr = Math.atan2(localY, Math.max(0.01, localZ));
         dPitch = -Math.sign(pitchErr) * Math.min(Math.abs(pitchErr), maxPitchRate * dt);
       }
     } else {
-      // War Thunder style mouse-aim: project target direction into aircraft local frame
-      let desiredBank = 0;
-      if (aimDirection) {
+      // War Thunder style mouse-aim: project aim target into aircraft local frame
+      if (aimDirection && !hasArrowRoll && !hasArrowPitch && steer === 0) {
         const tLen = Math.hypot(aimDirection.x, aimDirection.y, aimDirection.z) || 1;
         const tX = aimDirection.x / tLen;
         const tY = aimDirection.y / tLen;
@@ -2997,26 +3061,22 @@ export class Unit {
         const localY = tX * up.x + tY * up.y + tZ * up.z;          // Up / Down error
         const localZ = tX * fwd.x + tY * fwd.y + tZ * fwd.z;       // Ahead / Behind
 
-        desiredBank = Math.max(-1.25, Math.min(1.25, -localX * 2.2));
+        // Desired bank proportional to heading error
+        const desiredBank = Math.max(-1.25, Math.min(1.25, -localX * 2.2));
 
-        // Pitch towards target (negative rotation around local X tilts nose UP in Three.js)
+        // Pitch towards target
         const pitchAngle = Math.atan2(localY, Math.max(0.05, localZ));
         dPitch = -Math.sign(pitchAngle) * Math.min(Math.abs(pitchAngle), maxPitchRate * dt);
 
         // Yaw towards target (rudder assist)
         const yawAngle = Math.atan2(localX, Math.max(0.05, localZ));
         dYaw = Math.sign(yawAngle) * Math.min(Math.abs(yawAngle), maxYawRate * 0.45 * dt);
-      }
 
-      if (steer !== 0) {
-        desiredBank = steer * 1.35;
-        dYaw = -steer * maxYawRate * 0.85 * dt;
+        // Bank correction to align lift vector with turn
+        const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
+        const bankError = desiredBank - currentBank;
+        dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
       }
-
-      // Current roll angle relative to horizon
-      const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
-      const bankError = desiredBank - currentBank;
-      dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
     }
 
     // Stall nose-drop
@@ -3036,15 +3096,24 @@ export class Unit {
     const updatedAxes = getQuatAxes(this.quaternion);
     const updatedFwd = updatedAxes.fwd;
 
-    // 6. 3D Position Integration (Thrust strictly along aircraft forward axis)
-    // NEVER derive pitch from velocity vector!
-    const vx = updatedFwd.x * this.speed;
-    const vy = updatedFwd.y * this.speed;
-    const vz = updatedFwd.z * this.speed;
+    // 6. 3D Position Integration with aerodynamic flight path lag
+    // Nose rotates first (attitude control); flight path (velocity) follows gradually through aerodynamics
+    if (!this.velocity) {
+      this.velocity = { x: updatedFwd.x * this.speed, y: updatedFwd.y * this.speed, z: updatedFwd.z * this.speed };
+    }
+    const targetVx = updatedFwd.x * this.speed;
+    const targetVy = updatedFwd.y * this.speed;
+    const targetVz = updatedFwd.z * this.speed;
 
-    this.position.x += vx * dt;
-    this.position.y += vy * dt;
-    this.position.z += vz * dt;
+    const followRate = hasArrowPitch ? 3.5 : 8.5;
+    const followFactor = 1.0 - Math.exp(-followRate * dt);
+    this.velocity.x += (targetVx - this.velocity.x) * followFactor;
+    this.velocity.y += (targetVy - this.velocity.y) * followFactor;
+    this.velocity.z += (targetVz - this.velocity.z) * followFactor;
+
+    this.position.x += this.velocity.x * dt;
+    this.position.y += this.velocity.y * dt;
+    this.position.z += this.velocity.z * dt;
 
     // 7. Flight ceiling enforcement (from data/physics.json)
     const activeMap = getActiveTerrainMap() || {};
