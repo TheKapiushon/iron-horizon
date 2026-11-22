@@ -731,7 +731,11 @@ export class ChaseCamera {
     const speedRatio = Math.max(0, Math.min(1.5, (unit.speed - minSpd) / (maxSpd - minSpd)));
 
     const speedLag = (this.isSightMode || unit.type === 'fighter') ? 0 : speedRatio * (cfg.speedLagFactor || 2.0);
-    const speedFovBoost = this.isSightMode ? 0 : speedRatio * (cfg.speedFovBoost || 10.0);
+    const isAirUnit = (unit.domain === 'air' || unit.type === 'fighter' || unit.type === 'bomber');
+    const airPhys = isAirUnit ? (getPhysicsConfig(unit.type === 'bomber' ? 'bomber' : 'aircraft') || {}) : {};
+    const maxFovBoost = airPhys.speedFovBoost ?? cfg.speedFovBoost ?? (unit.type === 'fighter' ? 24.0 : (unit.type === 'bomber' ? 14.0 : 10.0));
+    // War Thunder dynamic FOV widening curve: expands aggressively at high speed (spdRatio^1.35)
+    const speedFovBoost = this.isSightMode ? 0 : Math.pow(Math.max(0, speedRatio), 1.35) * maxFovBoost;
 
     // Fighter framing: Follow distance dynamically computed from wingspan and FOV to fill target screen width
     if (unit.type === 'fighter') {
@@ -849,6 +853,42 @@ export class ChaseCamera {
         this.focusPoint.z + fwdVec.z * lookAheadDist + camUp.z * anchorElevation
       );
       this.camera.lookAt(lookTarget);
+    }
+
+    // Dynamic camera buffet: combat damage trauma shake + supersonic wind buffet & dynamic pressure
+    let totalShakeX = 0, totalShakeY = 0, totalShakeZ = 0;
+    if (this.shakeTimer > 0) {
+      this.shakeTimer = Math.max(0, this.shakeTimer - (dt || 0.016));
+      const prog = this.shakeTimer / this.shakeDuration;
+      const curIntensity = this.shakeIntensity * prog * prog;
+      const t = performance.now() * 0.04;
+      totalShakeX += Math.sin(t * 1.3) * curIntensity * 0.35;
+      totalShakeY += Math.cos(t * 1.7) * curIntensity * 0.35;
+      totalShakeZ += Math.sin(t * 2.1) * curIntensity * 0.25;
+    } else {
+      this.shakeIntensity = 0;
+    }
+
+    // Aerodynamic wind buffet & dynamic pressure micro-vibrations for aircraft
+    if (unit && (unit.domain === 'air' || unit.type === 'fighter' || unit.type === 'bomber')) {
+      const mach = unit.machNumber || (unit.speed / 340.3);
+      if (mach > 0.65) {
+        const t = performance.now() * 0.06;
+        // Transonic peak buffet around Mach 0.95 - 1.05
+        const transonicPeak = (mach >= 0.92 && mach <= 1.08) ? 0.045 : 0.0;
+        const machBuffet = Math.min(0.075, (mach - 0.65) * 0.040) + transonicPeak;
+        const gBuffet = Math.max(0, (unit.currentG || 1.0) - 4.5) * 0.006;
+        const totalAeroBuffet = machBuffet + gBuffet;
+        totalShakeX += Math.sin(t * 2.8) * totalAeroBuffet * 0.45;
+        totalShakeY += Math.cos(t * 3.4) * totalAeroBuffet * 0.55;
+        totalShakeZ += Math.sin(t * 2.1) * totalAeroBuffet * 0.35;
+      }
+    }
+
+    if (totalShakeX !== 0 || totalShakeY !== 0 || totalShakeZ !== 0) {
+      this.camera.position.x += totalShakeX;
+      this.camera.position.y += totalShakeY;
+      this.camera.position.z += totalShakeZ;
     }
 
     // Smooth return transition from weapon tracking camera (no sudden snaps)

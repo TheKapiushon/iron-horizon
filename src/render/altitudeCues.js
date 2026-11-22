@@ -317,8 +317,9 @@ export class AltitudeCues {
       this.mistMat.opacity = this.inCloudFactor * 0.78;
     }
 
-    // 3. Update speed streaks based on active unit's velocity (Fighter only, high speed smoothstep)
-    if (!activeUnit || activeUnit.type !== 'fighter' || this.streakMeshes.length === 0) {
+    // 3. Update speed streaks based on active unit's velocity (Aircraft high speed smoothstep)
+    const isAirUnit = activeUnit && (activeUnit.type === 'fighter' || activeUnit.type === 'bomber' || activeUnit.domain === 'air');
+    if (!isAirUnit || this.streakMeshes.length === 0) {
       if (this.currentStreakIntensity > 0) {
         this.currentStreakIntensity = Math.max(0, this.currentStreakIntensity - dt * 8.0);
         for (const mesh of this.streakMeshes) {

@@ -240,6 +240,7 @@ export class GameRenderer {
     this.composer = null;
     this.bloomPass = null;
     this._initPostprocessing();
+    this._initHighSpeedBlur();
 
     this._initResizeHandler();
 
@@ -550,6 +551,7 @@ export class GameRenderer {
     if (level === 'low') {
       // LOW: Disable expensive shadow maps, postprocessing bloom, instanced props, clouds, rain particles, and normal relief
       this.usePostprocessing = false;
+      this.speedBlurAllowed = false;
       this.renderer.setPixelRatio(0.85);
       this.renderer.shadowMap.enabled = false;
       if (this.sunLight) this.sunLight.castShadow = false;
@@ -560,6 +562,7 @@ export class GameRenderer {
     } else if (level === 'medium') {
       // MEDIUM: 1024 PCF shadows, subtle bloom pass, visible props and clouds, reduced rain streaks
       this.usePostprocessing = Boolean(this.composer);
+      this.speedBlurAllowed = true;
       if (this.bloomPass) this.bloomPass.strength = 0.28;
       this.renderer.setPixelRatio(1.0);
       this.renderer.shadowMap.enabled = true;
@@ -1394,6 +1397,41 @@ export class GameRenderer {
     }
   }
 
+  _initHighSpeedBlur() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    try {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createRadialGradient(size / 2, size / 2, size * 0.28, size / 2, size / 2, size * 0.5);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.0)');
+      grad.addColorStop(0.65, 'rgba(210, 230, 255, 0.16)');
+      grad.addColorStop(1.0, 'rgba(180, 210, 255, 0.72)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      const geo = new THREE.PlaneGeometry(2, 2);
+      this.speedBlurMat = new THREE.MeshBasicMaterial({
+        map: tex,
+        transparent: true,
+        opacity: 0,
+        depthTest: false,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      this.speedBlurQuad = new THREE.Mesh(geo, this.speedBlurMat);
+      this.speedBlurQuad.position.set(0, 0, -0.48);
+      this.speedBlurQuad.renderOrder = 998;
+      this.speedBlurQuad.visible = false;
+      this.camera.add(this.speedBlurQuad);
+    } catch (e) {
+      console.warn('[GameRenderer] High-speed blur init error:', e);
+    }
+  }
+
   _initResizeHandler() {
     window.addEventListener('resize', () => {
       this.camera.aspect = window.innerWidth / window.innerHeight;
@@ -1584,6 +1622,48 @@ export class GameRenderer {
             vaporCone.scale.set(coneScale, coneScale * 0.75, coneScale);
           } else if (vaporCone) {
             vaporCone.visible = false;
+          }
+
+          // Wingtip vapor vortex ribbons at high G or high AoA
+          let wingtipVortices = mesh.getObjectByName('wingtipVortices');
+          if (!wingtipVortices) {
+            wingtipVortices = new THREE.Group();
+            wingtipVortices.name = 'wingtipVortices';
+            const wingspan = unit.directControlConfig?.wingspan || (unit.type === 'bomber' ? 7.2 : 2.98);
+            const halfSpan = wingspan * 0.48;
+            const ribbonGeo = new THREE.PlaneGeometry(0.14, 5.0);
+            ribbonGeo.rotateX(-Math.PI / 2);
+            const vortexMat = new THREE.MeshBasicMaterial({
+              color: 0xf4faff,
+              transparent: true,
+              opacity: 0,
+              depthWrite: false,
+              side: THREE.DoubleSide,
+              blending: THREE.AdditiveBlending
+            });
+            const leftVortex = new THREE.Mesh(ribbonGeo, vortexMat.clone());
+            leftVortex.name = 'leftVortex';
+            leftVortex.position.set(-halfSpan, 0.04, -2.5);
+            const rightVortex = new THREE.Mesh(ribbonGeo, vortexMat.clone());
+            rightVortex.name = 'rightVortex';
+            rightVortex.position.set(halfSpan, 0.04, -2.5);
+            wingtipVortices.add(leftVortex);
+            wingtipVortices.add(rightVortex);
+            mesh.add(wingtipVortices);
+          }
+
+          const isVortexActive = Boolean(unit.wingtipVortexActive || (unit.currentG > 4.2) || (Math.abs(unit.aoaDeg || 0) > 13.0));
+          if (isVortexActive && (unit.speed || 0) > 14.0) {
+            const gExcess = Math.max(0, (unit.currentG || 1.0) - 3.8);
+            const aoaExcess = Math.max(0, Math.abs(unit.aoaDeg || 0) - 12.0) / 10.0;
+            const vortexAlpha = Math.min(0.85, Math.max(gExcess / 4.5, aoaExcess) * 0.9);
+            wingtipVortices.visible = true;
+            const l = wingtipVortices.getObjectByName('leftVortex');
+            const r = wingtipVortices.getObjectByName('rightVortex');
+            if (l) l.material.opacity = vortexAlpha;
+            if (r) r.material.opacity = vortexAlpha;
+          } else if (wingtipVortices) {
+            wingtipVortices.visible = false;
           }
 
           // Sonic boom sound & camera shake trigger
@@ -1988,6 +2068,23 @@ export class GameRenderer {
     if (this.currentMapId && (!this._lastLodTime || performance.now() - this._lastLodTime > 120)) {
       this._lastLodTime = performance.now();
       this._updateMapLOD();
+    }
+
+    // 8e. High-speed supersonic peripheral motion blur update
+    const activeAir = (this.directUnit && (this.directUnit.type === 'fighter' || this.directUnit.type === 'bomber' || this.directUnit.domain === 'air'));
+    if (this.speedBlurQuad && this.speedBlurMat) {
+      if (activeAir && this.speedBlurAllowed !== false && !this.chaseCamera?.isPodView) {
+        const mach = this.directUnit.machNumber || ((this.directUnit.speed || 0) / 340.3);
+        if (mach > 1.15) {
+          const blurAlpha = Math.min(0.35, (mach - 1.15) * 0.42);
+          this.speedBlurQuad.visible = true;
+          this.speedBlurMat.opacity = blurAlpha;
+        } else {
+          this.speedBlurQuad.visible = false;
+        }
+      } else {
+        this.speedBlurQuad.visible = false;
+      }
     }
 
     // 9. WebGL Render Pass (Subtle Bloom & Tone Mapping on Medium/High; direct pass on Low or Pod view)

@@ -1132,6 +1132,111 @@ class SoundManager {
       console.warn('Explosion sound synthesis error:', e);
     }
   }
+
+  /**
+   * Continuous high-speed flight audio synthesizer (Wind slipstream, Jet turbine, Afterburner)
+   */
+  updateFlightAudio(unit, dt = 0.016) {
+    if (typeof window === 'undefined') return;
+    this._init();
+    if (!this.ctx || this.volume <= 0) return;
+
+    const isAir = unit && (unit.domain === 'air' || unit.type === 'fighter' || unit.type === 'bomber') && unit.health > 0;
+    if (!isAir) {
+      this.stopFlightAudio();
+      return;
+    }
+
+    const now = this.ctx.currentTime;
+    if (!this.flightMasterGain) {
+      this.flightMasterGain = this.ctx.createGain();
+      this.flightMasterGain.gain.setValueAtTime(0, now);
+      this.flightMasterGain.connect(this.masterGain);
+
+      // 1. Wind Slipstream Noise
+      const windNoise = this._createNoiseNode(4.0, true);
+      this.flightWindFilter = this.ctx.createBiquadFilter();
+      this.flightWindFilter.type = 'lowpass';
+      this.flightWindFilter.frequency.setValueAtTime(300, now);
+      this.flightWindFilter.Q.setValueAtTime(1.5, now);
+
+      this.flightWindGain = this.ctx.createGain();
+      this.flightWindGain.gain.setValueAtTime(0, now);
+
+      if (windNoise) {
+        windNoise.connect(this.flightWindFilter);
+        this.flightWindFilter.connect(this.flightWindGain);
+        this.flightWindGain.connect(this.flightMasterGain);
+        windNoise.start(now);
+        this.flightWindSource = windNoise;
+      }
+
+      // 2. High-Pitched Jet Turbine Whine
+      this.flightTurbineOsc = this.ctx.createOscillator();
+      this.flightTurbineOsc.type = 'sine';
+      this.flightTurbineOsc.frequency.setValueAtTime(2200, now);
+
+      this.flightTurbineFilter = this.ctx.createBiquadFilter();
+      this.flightTurbineFilter.type = 'bandpass';
+      this.flightTurbineFilter.frequency.setValueAtTime(2400, now);
+      this.flightTurbineFilter.Q.setValueAtTime(3.0, now);
+
+      this.flightTurbineGain = this.ctx.createGain();
+      this.flightTurbineGain.gain.setValueAtTime(0, now);
+
+      this.flightTurbineOsc.connect(this.flightTurbineFilter);
+      this.flightTurbineFilter.connect(this.flightTurbineGain);
+      this.flightTurbineGain.connect(this.flightMasterGain);
+      this.flightTurbineOsc.start(now);
+
+      // 3. Low-Frequency Afterburner Resonance
+      this.flightAbOsc = this.ctx.createOscillator();
+      this.flightAbOsc.type = 'sawtooth';
+      this.flightAbOsc.frequency.setValueAtTime(68, now);
+
+      this.flightAbFilter = this.ctx.createBiquadFilter();
+      this.flightAbFilter.type = 'lowpass';
+      this.flightAbFilter.frequency.setValueAtTime(180, now);
+
+      this.flightAbGain = this.ctx.createGain();
+      this.flightAbGain.gain.setValueAtTime(0, now);
+
+      this.flightAbOsc.connect(this.flightAbFilter);
+      this.flightAbFilter.connect(this.flightAbGain);
+      this.flightAbGain.connect(this.flightMasterGain);
+      this.flightAbOsc.start(now);
+    }
+
+    const maxSpd = unit.maxSpeed || 48.0;
+    const curSpd = Math.abs(unit.speed || 0);
+    const spdRatio = Math.max(0, Math.min(1.5, curSpd / maxSpd));
+    const isWep = Boolean(unit.isWepActive || (unit.throttlePercent > 100) || unit.afterburnerActive);
+
+    // Dynamic wind frequency: 220 Hz (subsonic) -> 1650 Hz (Mach 2 roar)
+    const targetWindFreq = 220 + Math.pow(spdRatio, 1.4) * 1450;
+    const targetWindVol = Math.min(0.42, 0.05 + Math.pow(spdRatio, 1.3) * 0.35);
+
+    // Dynamic turbine pitch: 2000 Hz -> 3600 Hz
+    const targetTurbineFreq = 2000 + (unit.throttlePercent || 100) * 14;
+    const targetTurbineVol = Math.min(0.22, 0.04 + spdRatio * 0.16);
+
+    // Afterburner flame rumble
+    const targetAbVol = (isWep && unit.hasAfterburner !== false) ? 0.38 : 0.0;
+
+    // Smooth ramp
+    this.flightMasterGain.gain.setTargetAtTime(0.75, now, 0.1);
+    this.flightWindFilter.frequency.setTargetAtTime(targetWindFreq, now, 0.1);
+    this.flightWindGain.gain.setTargetAtTime(targetWindVol, now, 0.1);
+    this.flightTurbineOsc.frequency.setTargetAtTime(targetTurbineFreq, now, 0.1);
+    this.flightTurbineGain.gain.setTargetAtTime(targetTurbineVol, now, 0.1);
+    this.flightAbGain.gain.setTargetAtTime(targetAbVol, now, 0.15);
+  }
+
+  stopFlightAudio() {
+    if (this.flightMasterGain && this.ctx) {
+      this.flightMasterGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.15);
+    }
+  }
 }
 
 export const soundManager = new SoundManager();

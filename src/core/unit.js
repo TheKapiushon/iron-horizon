@@ -2980,17 +2980,42 @@ export class Unit {
       this.speed = Math.max(minSpd * 0.4, this.speed - fwd.y * climbFactor * dt);
     }
 
-    // 4. Stall detection & authority
-    this.isStalled = (this.speed < stallSpeed);
-    const controlAuthority = (this.isStalled ? 0.35 : 1.0) * weightPenalty;
+    // 4. Aerodynamic Corner-Speed & Control Authority
+    // Dynamic pressure q = 0.5 * rho * v^2; control surface authority scales with sqrt(v / v_corner)
+    const isBomberUnit = (this.baseClass === 'bomber' || this.type === 'bomber');
+    const cornerSpd = (phys.cornerSpeed || (isBomberUnit ? 160.0 : 210.0)) * this.worldSpeedScale;
+    const qRatio = Math.sqrt(Math.max(0.12, Math.min(1.0, this.speed / Math.max(1.0, cornerSpd))));
+    const compressFactor = (this.speed > 400.0) ? Math.max(0.70, 1.0 - (this.speed - 400.0) * 0.0005) : 1.0;
+
+    // Angle of Attack (AoA) estimation from previous velocity vector
+    let currentAoA = 0;
+    if (this.velocity) {
+      const vMag = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z);
+      if (vMag > 1.0) {
+        const normVx = this.velocity.x / vMag;
+        const normVy = this.velocity.y / vMag;
+        const normVz = this.velocity.z / vMag;
+        const dotFwd = Math.max(-1.0, Math.min(1.0, fwd.x * normVx + fwd.y * normVy + fwd.z * normVz));
+        const dotUp = Math.max(-1.0, Math.min(1.0, up.x * normVx + up.y * normVy + up.z * normVz));
+        currentAoA = Math.atan2(-dotUp, dotFwd);
+      }
+    }
+    this.aoa = currentAoA;
+    this.aoaDeg = (currentAoA * 180) / Math.PI;
+
+    // Stall condition: below stall speed OR exceeding critical AoA
+    const criticalAoADeg = phys.aoaStallDeg || (isBomberUnit ? 14.0 : 22.0);
+    this.isStalled = (this.speed < stallSpeed) || (Math.abs(this.aoaDeg) > criticalAoADeg);
+    const stallPenalty = this.isStalled ? 0.35 : 1.0;
+    const controlAuthority = qRatio * compressFactor * stallPenalty * weightPenalty;
 
     // 5. Angular rate limits (from data/physics.json) with structural G-limiting
-    const maxG = (this.maxG || phys.maxG || (this.type === 'bomber' ? 3.0 : 9.0));
+    const maxG = (this.maxG || phys.maxG || (isBomberUnit ? 3.0 : 9.0));
     const gLimitedRate = (maxG * 9.81) / Math.max(8.0, this.speed);
 
-    const maxRollRate = (phys.rollRate || cfg.maxRollRate || 3.4) * controlAuthority;
-    const maxPitchRate = Math.min((phys.pitchRate || cfg.maxPitchRate || 1.9) * controlAuthority, gLimitedRate);
-    const maxYawRate = Math.min((phys.turnRate || cfg.maxYawRate || 1.4) * controlAuthority, gLimitedRate * 0.7);
+    const maxRollRate = (phys.rollRate || cfg.maxRollRate || (isBomberUnit ? 1.15 : 3.4)) * controlAuthority;
+    const maxPitchRate = Math.min((phys.pitchRate || cfg.maxPitchRate || (isBomberUnit ? 0.85 : 1.9)) * controlAuthority, gLimitedRate);
+    const maxYawRate = Math.min((phys.turnRate || cfg.maxYawRate || (isBomberUnit ? 0.75 : 1.4)) * controlAuthority, gLimitedRate * 0.7);
 
     // Rate increments for this frame
     let dPitch = 0;
@@ -3079,11 +3104,37 @@ export class Unit {
       }
     }
 
-    // Stall nose-drop
+    // 6. Stall nose-drop & aerodynamic airframe buffeting
     if (this.isStalled) {
-      const stallDeficit = Math.max(0, (stallSpeed - this.speed) / stallSpeed);
-      dPitch += 0.65 * dt * stallDeficit; // positive rotation around X pitches nose down
+      const stallDeficit = Math.max(0, (stallSpeed - this.speed) / Math.max(1.0, stallSpeed));
+      dPitch += (0.65 + stallDeficit * 0.45) * dt; // Positive X-rotation pitches nose down into relative wind
+      // Recoverable buffet oscillation on airframe
+      const buffetFreq = performance.now() * 0.038;
+      dPitch += Math.sin(buffetFreq) * (0.025 + stallDeficit * 0.035) * dt;
+      dRoll += Math.cos(buffetFreq * 1.25) * 0.035 * dt;
     }
+
+    // 7. G-load calculation & Energy-based speed bleeding in hard turns
+    const turnRateMag = Math.hypot(dPitch, dYaw) / Math.max(0.0001, dt);
+    const normalAccel = turnRateMag * this.speed;
+    const computedG = Math.max(0.2, (up.y || 1.0) + (normalAccel / 9.81));
+    this.currentG = Math.min(maxG, computedG);
+
+    // Energy bleed: induced drag grows with (G - 1)^1.45 + sin^2(AoA)
+    const excessG = Math.max(0.0, this.currentG - 1.0);
+    const inducedFactor = phys.inducedDragFactor || (isBomberUnit ? 0.52 : 0.38);
+    const sinAoA = Math.sin(this.aoa || 0);
+    const energyBleedRate = (Math.pow(excessG, 1.45) * inducedFactor * 14.5) + (sinAoA * sinAoA * 42.0);
+    if (this.speed > minSpd && excessG > 0.15) {
+      this.speed = Math.max(minSpd, this.speed - energyBleedRate * dt);
+    }
+
+    // Aerodynamic Telemetry for Camera, Audio & HUD
+    this.dynamicPressure = 0.5 * 1.225 * this.speed * this.speed;
+    this.machNumber = this.speed / 340.3;
+    const vortexThresh = phys.vortexGThreshold || (isBomberUnit ? 2.5 : 4.5);
+    this.wingtipVortexActive = (this.currentG >= vortexThresh || Math.abs(this.aoaDeg) >= 15.0);
+    this.transonicVaporActive = (this.machNumber >= 0.94 && this.machNumber <= 1.06);
 
     // Apply incremental rotations to quaternion using instantaneous angular velocity vector
     const rotMagnitude = Math.hypot(dPitch, dYaw, dRoll);

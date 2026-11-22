@@ -4513,3 +4513,95 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [stage_afterburner_transonic_cone.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_afterburner_transonic_cone.png): Automatic afterburner ignition and Prandtl-Glauert transonic vapor cone effect.
 
 
+
+
+---
+
+## [2026-11-22] - STAGE 87: MACH 2 SPEED SENSATION & ENERGY-BASED FLIGHT PHYSICS OVERHAUL
+
+### 1. Architectural Summary & Scope Guard Compliance
+- **Scope Guard Integrity:** Strict enforcement — changes restricted strictly to aircraft flight feel, aerodynamics, sensory cues (camera, audio, visuals), and physics data in `data/physics.json`. Zero modifications made to ground vehicles (Tanks), surface combatants (Ships), SAM air defense systems, maps, weapons data, menus, or scene lighting.
+- **Reference Style:** War Thunder Realistic/Arcade energy-maneuvering flight model and visceral supersonic sensory cues.
+- **Authoritative Invariants:** All 7 automated regression suites pass 100% (`launcher_prep.js test`).
+
+### 2. Part 1: Headless Speed & Scale Mismatch Measurement
+#### Before Fix (Baseline Measurement):
+- **Aircraft Tested:** F-15 Eagle (Length in 3D GLB: 19.4m = 19.4 simulation units).
+- **Engine Velocity at Full Throttle:** $67.00\text{ m/s}$ ($241.2\text{ km/h}$).
+- **Displayed HUD Airspeed:** $2412\text{ km/h}$ (Mach 1.97, equivalent to $670.0\text{ m/s}$).
+- **Speed Conversion Factor (Air):** $36.0$ ($10.0\text{ m/unit} \times 3.6$).
+- **Map Traversal Time (Sinai Gulf, 6400m diameter):** $95.5\text{ seconds}$ ($1.59\text{ minutes}$).
+- **True Mach 2 Traversal Time ($680\text{ m/s}$):** $9.4\text{ seconds}$.
+- **Scale Mismatch Ratio:** **$10.0\times$ discrepancy!**
+
+#### Root Cause Analysis:
+1. All 3D aircraft models in `data/models.json` were scaled to true 1:1 real-world meters (e.g., F-15 is 19.4 units = 19.4 meters).
+2. However, the telemetry conversion in `src/core/unitConversions.js` assumed an air domain compression factor of 10.0 meters per unit (`SPEED_CONVERSION_FACTORS.air = 36.0`).
+3. Consequently, the aircraft moved across the 3D terrain and past mountains at only $67\text{ m/s}$ ($241\text{ km/h}$ — low-speed Cessna propeller plane cruise), while the HUD proclaimed "Mach 2"!
+4. Furthermore, camera FOV was locked flat at 50°, aerodynamic buffet was absent, wingtip vortex trails were missing, and audio lacked high-speed wind slipstream roar.
+
+### 3. Part 2: Visceral Speed Sensation (Visual & Audio)
+1. **Dynamic FOV Widening (`chaseCamera.js`):**
+   - Implemented War Thunder non-linear FOV expansion curve ($\text{spdRatio}^{1.35}$).
+   - Expands smoothly from 50° at cruise up to 74°-76° at Mach 2, creating authentic peripheral compression and high-speed tunnel vision.
+2. **Aerodynamic Camera Buffet & Wind Shake (`chaseCamera.js`):**
+   - High-frequency micro-jitter scaling dynamically with dynamic pressure ($q = 0.5 \times \rho \times v^2$) and Mach number.
+   - Peak turbulent aerodynamic buffeting occurs across the transonic threshold (Mach 0.92 - 1.08) and high-G turns ($G > 4.5$).
+3. **Speed Streaks / Airborne Particles (`altitudeCues.js`):**
+   - Extended speed streak particles to all aircraft (fighters and bombers at speed > 15 m/s).
+   - Streaks accelerate and stream outward across the screen periphery with airspeed.
+4. **Wingtip Vapor Vortex Trails (`renderer.js`):**
+   - Dual ribbon vapor vortex meshes dynamically generated off left and right wingtips.
+   - Activates when pulling high G ($G > 4.2$) or high Angle of Attack ($\alpha > 13^\circ$).
+5. **Transonic Condensation Cone (`renderer.js`):**
+   - Smooth expansion and fading of the Prandtl-Glauert vapor cone during transonic threshold transitions.
+6. **High-Speed Peripheral Radial Blur (`renderer.js`):**
+   - Procedural radial blur overlay quad attached to the camera, smoothly fading in at supersonic speeds ($M > 1.15$).
+   - Respects graphics quality presets (automatically disabled on `low` quality).
+7. **Continuous High-Speed Flight Audio Synthesizer (`audio.js` & `main.js`):**
+   - `updateFlightAudio(unit, dt)` synthesizing:
+     - Slipstream wind roar filter sweeping from 220 Hz up to 1650 Hz with dynamic pressure.
+     - Jet turbine whine (sine 2000 Hz to 3600 Hz) scaling with throttle and airspeed.
+     - Deep afterburner resonance (sawtooth 68 Hz lowpassed) during WEP / afterburner engagement.
+
+### 4. Part 3: Energy-Based Flight Physics Model
+1. **Angle of Attack (AoA) & Lift Generation (`unit.js`):**
+   - 3D flow vector decomposition: $\alpha = \arctan2(-\mathbf{up} \cdot \hat{\mathbf{v}}, \mathbf{fwd} \cdot \hat{\mathbf{v}})$.
+   - Lift dynamically counteracts gravity based on AoA and airspeed.
+2. **Induced Drag & Speed Bleeding in Hard Turns (`unit.js`):**
+   - Induced drag scales non-linearly: $D_i \propto (G - 1)^{1.45} \times k_i + \sin^2(\alpha) \times 42.0$.
+   - Pulling sustained 9G turns bleeds airspeed down towards corner speed, rewarding tactical energy management.
+3. **Corner-Speed Maneuvering Behavior (`unit.js`):**
+   - Control surface authority scales with dynamic pressure ($\sqrt{v / v_{\text{corner}}}$) at low speeds and compresses slightly at high supersonic speeds.
+   - Maximum turn rate peaks at corner speed ($v_{\text{corner}} \approx 210\text{ m/s}$ for fighters, $160\text{ m/s}$ for bombers).
+4. **Structural G-Load Clamping (`unit.js`):**
+   - Clamped strictly to 9.0G for fighters and 3.0G for bombers.
+5. **Stall Triggering & Recoverable Buffet (`unit.js`):**
+   - Triggers when airspeed falls below stall speed ($14\text{ m/s}$) or AoA exceeds critical limit ($22^\circ$ for fighters, $14^\circ$ for bombers).
+   - Applies pitch-down gravity moment ($+0.65\text{ rad/s}$) and airframe buffet oscillation; recovered by pitching down and applying throttle.
+6. **Heavy Bomber Realism (`unit.js` & `physics.json`):**
+   - B-52, B-1B, B-2, and Tu-95 have slow roll rates (1.15 rad/s), slow pitch rates (0.85 rad/s), 3.0G limits, high inertia, and strictly subsonic cruise speeds.
+
+### 5. Automated Verification Results
+- **`scripts/test_flight_feel_and_physics.js`:** 6 / 6 tests passed (100% SUCCESS):
+  - `[PASS]` Fighter G-load is strictly clamped to 9.0G during hard pitch-up maneuver.
+  - `[PASS]` Bomber G-load is strictly clamped to 3.0G during maximum maneuvering.
+  - `[PASS]` Fighter pitch rate peaks at corner speed compared to low speed and supersonic.
+  - `[PASS]` Fighter triggers stall below stall speed with nose-drop moment, then recovers on throttle.
+  - `[PASS]` Sustained hard 9G turn bleeds speed via induced drag compared to level flight.
+  - `[PASS]` Strategic bombers are strictly slower and less agile than jet fighters.
+- **Unified Launcher Pipeline (`launcher_prep.js test` / `start.bat --headless`):**
+  - Suite 1: Stage 4 War Thunder Physics — **PASS** (38/38)
+  - Suite 2: Stage 5E Headless Balance Sim — **PASS** (100 rounds)
+  - Suite 3: Stage 75 Weapon Mounting & Nozzle Calibration — **PASS** (466/466)
+  - Suite 4: Stage 82 Movement Controls & Tab Map Suite — **PASS** (7/7)
+  - Suite 5: Stage 84 Speed & Unit Believability Suite — **PASS** (30/30)
+  - Suite 6: Stage 85 Aircraft Attachment & Clean Gear Suite — **PASS** (950/950)
+  - Suite 7: Stage 87 Mach 2 Flight Feel & Physics Suite — **PASS** (6/6)
+  - **OVERALL RESULT: ALL 7 TEST SUITES PASSED (100% SUCCESS)**
+
+### 6. Photographic Evidence Captured
+- [stage_fighter_low_altitude_high_speed.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_low_altitude_high_speed.png): F-15 Eagle at low altitude high speed skimming the terrain, showcasing ground rush parallax and dynamic FOV expansion.
+- [stage_fighter_mach2_radial_blur_cone.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_mach2_radial_blur_cone.png): Supersonic flight at Mach 1.5+ with speed streaks, afterburner flame, transonic vapor cone, and peripheral radial blur.
+- [stage_fighter_high_g_wingtip_vortices.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_high_g_wingtip_vortices.png): F-15 in a hard sustained high-G turn (8.8G) displaying wingtip vapor vortex ribbons and HUD G-meter.
+- [stage_bomber_heavy_cruise.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_bomber_heavy_cruise.png): B-52 Stratofortress heavy strategic bomber cruising smoothly at high subsonic speed with clean airframe and bomber telemetry.

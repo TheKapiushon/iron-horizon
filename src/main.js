@@ -774,6 +774,17 @@ function gameLoop(currentTime) {
     logSystemError('HUD_SYSTEM', hudErr);
   }
 
+  // 6.5. DYNAMIC FLIGHT AUDIO UPDATE (Jet turbine, wind slipstream roar & afterburner)
+  try {
+    if (!isSimulationPaused && selectedUnit) {
+      soundManager.updateFlightAudio(selectedUnit, 0.016);
+    } else {
+      soundManager.stopFlightAudio();
+    }
+  } catch (audioErr) {
+    logSystemError('AUDIO_SYSTEM', audioErr);
+  }
+
   // 7. INPUT DEBUG OVERLAY (F1 diagnostic)
   try {
     freezeBlackBox.setPhase('INPUT_DEBUG_UPDATE');
