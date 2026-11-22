@@ -1,5 +1,10 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
 
 function auditGlb(filePath, targetConfig = {}) {
   const buf = fs.readFileSync(filePath);
@@ -72,13 +77,13 @@ function auditGlb(filePath, targetConfig = {}) {
 }
 
 const mapFiles = [
-  'assets/maps/chicken_shoot_gun_-_industrial_map.glb',
-  'assets/maps/fortress_island.glb',
-  'assets/maps/gm_goldencity_map_3_-_32.glb',
-  'assets/maps/map_78.glb',
-  'assets/maps/new_map.glb',
-  'assets/maps/umanosehorseback_sea_cave.glb',
-  'assets/runtime_maps/desert_map.glb'
+  path.join(ROOT, 'assets/maps/chicken_shoot_gun_-_industrial_map.glb'),
+  path.join(ROOT, 'assets/maps/fortress_island.glb'),
+  path.join(ROOT, 'assets/maps/gm_goldencity_map_3_-_32.glb'),
+  path.join(ROOT, 'assets/maps/map_78.glb'),
+  path.join(ROOT, 'assets/maps/new_map.glb'),
+  path.join(ROOT, 'assets/maps/umanosehorseback_sea_cave.glb'),
+  path.join(ROOT, 'assets/runtime_maps/desert_map.glb')
 ];
 
 const results = {};
@@ -89,4 +94,4 @@ mapFiles.forEach(f => {
 });
 
 console.log(JSON.stringify(results, null, 2));
-fs.writeFileSync('scripts/map_audit_report.json', JSON.stringify(results, null, 2), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'scripts/map_audit_report.json'), JSON.stringify(results, null, 2), 'utf8');

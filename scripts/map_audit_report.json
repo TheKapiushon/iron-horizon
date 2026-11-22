@@ -1,6 +1,6 @@
 {
   "chicken_shoot_gun_-_industrial_map.glb": {
-    "exactPath": "assets/maps/chicken_shoot_gun_-_industrial_map.glb",
+    "exactPath": "D:/IronHorizon/assets/maps/chicken_shoot_gun_-_industrial_map.glb",
     "format": "GLB (binary glTF 2.0)",
     "fileSizeMb": 51.66,
     "meshCount": 1861,
@@ -31,7 +31,7 @@
     ]
   },
   "fortress_island.glb": {
-    "exactPath": "assets/maps/fortress_island.glb",
+    "exactPath": "D:/IronHorizon/assets/maps/fortress_island.glb",
     "format": "GLB (binary glTF 2.0)",
     "fileSizeMb": 17.64,
     "meshCount": 635,
@@ -61,7 +61,7 @@
     ]
   },
   "gm_goldencity_map_3_-_32.glb": {
-    "exactPath": "assets/maps/gm_goldencity_map_3_-_32.glb",
+    "exactPath": "D:/IronHorizon/assets/maps/gm_goldencity_map_3_-_32.glb",
     "format": "GLB (binary glTF 2.0)",
     "fileSizeMb": 14.45,
     "meshCount": 690,
@@ -91,7 +91,7 @@
     ]
   },
   "map_78.glb": {
-    "exactPath": "assets/maps/map_78.glb",
+    "exactPath": "D:/IronHorizon/assets/maps/map_78.glb",
     "format": "GLB (binary glTF 2.0)",
     "fileSizeMb": 27.24,
     "meshCount": 55,
@@ -120,7 +120,7 @@
     ]
   },
   "new_map.glb": {
-    "exactPath": "assets/maps/new_map.glb",
+    "exactPath": "D:/IronHorizon/assets/maps/new_map.glb",
     "format": "GLB (binary glTF 2.0)",
     "fileSizeMb": 16.05,
     "meshCount": 2,
@@ -149,7 +149,7 @@
     ]
   },
   "umanosehorseback_sea_cave.glb": {
-    "exactPath": "assets/maps/umanosehorseback_sea_cave.glb",
+    "exactPath": "D:/IronHorizon/assets/maps/umanosehorseback_sea_cave.glb",
     "format": "GLB (binary glTF 2.0)",
     "fileSizeMb": 58.9,
     "meshCount": 22,
@@ -178,7 +178,7 @@
     ]
   },
   "desert_map.glb": {
-    "exactPath": "assets/runtime_maps/desert_map.glb",
+    "exactPath": "D:/IronHorizon/assets/runtime_maps/desert_map.glb",
     "format": "GLB (binary glTF 2.0)",
     "fileSizeMb": 12.52,
     "meshCount": 2,

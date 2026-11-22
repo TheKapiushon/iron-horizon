@@ -15,7 +15,7 @@ import { spawn } from 'child_process';
 const PORT = 5175;
 const DEBUG_PORT = 9249;
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const ARTIFACTS_DIR = 'C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b';
+const ARTIFACTS_DIR = 'C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794';
 
 class CDPClient {
   constructor(wsUrl) {
@@ -74,11 +74,16 @@ class CDPClient {
 
 async function captureAllStage89Screenshots() {
   console.log('Launching headless Chrome for Stage 89 Screenshots...');
+  const tempProfileDir = path.join(ARTIFACTS_DIR, 'chrome_clean_profile_stage89');
+  if (fs.existsSync(tempProfileDir)) {
+    try { fs.rmSync(tempProfileDir, { recursive: true, force: true }); } catch (e) {}
+  }
+
   const chromeProc = spawn(CHROME_PATH, [
     `--remote-debugging-port=${DEBUG_PORT}`,
     '--headless=new',
-    '--disable-gpu',
     '--no-sandbox',
+    `--user-data-dir=${tempProfileDir}`,
     '--disable-web-security',
     '--window-size=1920,1080',
     `http://localhost:${PORT}/`
@@ -145,7 +150,7 @@ async function captureAllStage89Screenshots() {
     console.log('\n3. Capturing Tank Driving on Slope...');
     await cdp.evaluate(`
       (async () => {
-        const game = window.game;
+        const game = window.__ironHorizon || window.game;
         const renderer = game.renderer;
         const { createUnitMesh } = await import('/src/render/unitMesh.js');
         const { getTerrainHeight } = await import('/src/core/terrain.js');
@@ -188,7 +193,7 @@ async function captureAllStage89Screenshots() {
     console.log('\n4. Capturing Aircraft Mountain Flyover...');
     await cdp.evaluate(`
       (async () => {
-        const game = window.game;
+        const game = window.__ironHorizon || window.game;
         const renderer = game.renderer;
         const { createUnitMesh } = await import('/src/render/unitMesh.js');
         const { getTerrainHeight } = await import('/src/core/terrain.js');
@@ -230,7 +235,7 @@ async function captureAllStage89Screenshots() {
     console.log('\n5. Capturing Warship at Waterline in Sinai Gulf...');
     await cdp.evaluate(`
       (async () => {
-        const game = window.game;
+        const game = window.__ironHorizon || window.game;
         const renderer = game.renderer;
         const { createUnitMesh } = await import('/src/render/unitMesh.js');
 
