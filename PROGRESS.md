@@ -83,6 +83,8 @@
 | **Stage 82** | Vehicle Movement Controls, Auto-Reverse Delay & Tab Tactical Map Overhaul | **Done** | Standardized universal movement controls for all 5 vehicle classes (Tank, Ship, Fighter, Bomber, SAM); W forward / S brake & deceleration; holding S when vehicle stops engages reverse after configurable delay (0.45s tank, 0.50s ship; disable via autoReverseOnS: false or reverseEngageDelay: -1); A/D steering (bank/turn, pivot, rudder); mouse free-look view with smooth spring-back for aircraft; mouse wheel weapon cycling only (no zoom); Tab 2D tactical map for warships & bombers with single/multi-target designation (Shift/Ctrl-click), salvo launch on Enter/Fire, target filtering by weapon domain (rejects airborne aircraft for cruise missiles & bombs), salvo validity badges (READY, OUT OF RANGE, RELOADING, NO AMMO), pointer lock release & resume prompt banner; updated start.bat and Controls Help Screen. Verified with 7/7 automated tests (100%) and 6 in-game screenshots. |
 | **Stage 83** | Realistic Lighting, PBR Specular IBL Environment Maps & Natural Dynamic Sky | **Done** | Identified and solved root causes of black B-52 and tank hulls with muddy red-brown tint: (1) Added Procedural PMREM IBL Environment Map Generator (`src/render/proceduralEnvMap.js`) providing physical specular reflection for Three.js PBR materials (B-52 metalness 0.8), (2) Fixed directional sun light altitude bug (`targetY + sunOffset.y`) keeping sun above high-flying bombers (y > 200m), (3) Expanded shadow camera frustum to 190m box ($[-95, 95]$) fully enclosing B-52 wings (56.4m) and destroyers (155m), (4) Fixed uncalibrated hex colors in `maps.json` & `environmentConfig.js` to eliminate muddy red-purple tint, (5) Enforced sRGB color space (`outputColorSpace = THREE.SRGBColorSpace`) and ACESFilmic tone mapping, (6) Upgraded sky shader with natural zenith-to-horizon Rayleigh gradient, bright sun disc with soft corona, night moon disk, and twinkling starfield. Verified with 100% automated test suite, 5-suite launcher pipeline, and 20 before/after in-game screenshots. |
 | **Stage 91** | Performance, Dynamic Resolution Scaling (DRS) & Laptop Power Management | **Done** | Achieved smooth 59.9 - 61.3 FPS across all 3 key scenarios (Open Sea, Carrier Fleet, Ground Combat). Fixed critical bottlenecks: 60 FPS target cap with deterministic 60Hz physics accumulator, Page Visibility API rendering pause when tab hidden, DPR capped at 1.5 with Dynamic Resolution Scaling (DRS 0.70-1.0), new Auto & Battery-Saver (30 FPS) quality presets, HUD DOM update throttled to 10Hz, radar minimap throttled to 20Hz, eliminated recursive raycaster bottleneck over 400,000 carrier triangles, and prevented camera submersion below ocean surface. Verified with 10/10 automated test suites (100% pass), 9,000-frame preset soak test, 18,000-frame multi-map soak test, and 3 in-game 60 FPS verification screenshots. |
+| **Stage 96** | Fighter Radar Lock & FLIR Targeting System | **Done** | Fighter radar lock (1000m-500m window), Tab B&W FLIR targeting pod (white-hot/black-hot), autopilot level flight hold, mouse ground target picking, and guided bomb salvo release. |
+| **Stage 97** | Ship Tab Map & SAM Radar Lock with RWR | **Done** | Ship Tab 2D tactical map with multi-target selection, +/- missile counter, 180m cruise range, salvo launch; Ship SAM radar lock on aircraft with proximity fuse; Ship RWR radar threat detection with bearing and distance. CIWS preserved. |
 
 
 
@@ -5404,3 +5406,86 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [stage_fighter_radar_lock.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_radar_lock.png): F-15 fighter locking enemy T-90M tank at 480m showing solid red radar lock indicator and range readout on HUD (`RADAR LOCKED • 480m [T-90M MAIN BATTLE TANK]`).
 - [stage_fighter_flir_white_hot.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_flir_white_hot.png): Cockpit B&W FLIR targeting pod in default White-Hot mode with visible mouse cursor, designated target at 480m, and guided bomb status `IN RANGE [FIRE GUIDED BOMB]`.
 - [stage_fighter_flir_black_hot.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_flir_black_hot.png): Cockpit B&W FLIR targeting pod in Black-Hot inverted thermal mode showing designated target and telemetry.
+
+
+---
+
+## Stage 97: Ship Tab Map Salvo Targeting with Missile Counters & Ship SAM Radar Lock with RWR
+
+### 1. Root Cause Analysis & Reproduction
+1. **Ship Tab 2D Tactical Map Per-Target Missile Counter & State Feedback:**
+   - In `src/ui/tacticalMap.js`, `selectTarget` lacked default allocation of 2 missiles per selected target.
+   - There was no mechanism (`+` / `-` keys or card buttons `[-] count [+]`) to adjust missile allocation per target, and `launchSalvo` fired a flat 1 missile per target regardless of user designation.
+   - Salvo validity checks did not explicitly distinguish and report `OUT_OF_RANGE`, `NO_AMMO`, `RELOADING`, and `READY` with exact required vs available ammunition counts.
+   - Canvas map rendering did not display allocated missile badges (`sIdx (sCount x)`) on selected target icons.
+2. **Naval SAM Radar Lock & Interceptor Firing at Aircraft:**
+   - In `src/core/sensorSystem.js`, `updateLockStateMachine` did not prioritize airborne hostile tracks when locking targets from naval warships (`domain === 'sea'`), causing SAM locking to fail or lock irrelevant land targets.
+   - In `src/core/unit.js`, direct control weapon firing for warships only cycled main guns or cruise missiles, lacking logic to detect air targets locked by naval radar and fire surface-to-air interceptors (`sm_2`, `ship_sam`) with proximity fusing and radar proportional guidance.
+3. **Warship Radar Warning Receiver (RWR) Omission:**
+   - In `src/core/gameState.js` and `src/core/sensorSystem.js`, passive RWR tracking was restricted to aircraft (`domain === 'air'`), leaving naval warships completely deaf to hostile radar locks from enemy fighters and bombers. Warships had no threat warning, bearing arrow, or distance readout to counter airborne threats.
+4. **Autonomous CIWS Preservation Invariant:**
+   - Autonomous Phalanx CIWS point defense (`ship_ciws_auto`) had to remain 100% active and unregressed, automatically intercepting incoming anti-ship missiles and hostile ordnance within its $40\text{m}$ envelope.
+
+### 2. Technical Implementation
+1. **Ship Tab 2D Tactical Map with Missile Counters & Salvo Launch:**
+   - In `src/ui/tacticalMap.js`:
+     - Added CSS styling for `.tac-missile-counter`, `.tac-count-btn`, and `.tac-missile-count`.
+     - Updated `selectTarget(target, isMulti)`: Designating a target automatically initializes `missileCount: 2`. Multi-selection via Shift/Ctrl-click allows designating multiple targets.
+     - Implemented `adjustMissileCount(delta, targetId)`: Supports clicking `[-]` and `[+]` on cards, as well as keyboard `+` (`Equal`, `NumpadAdd`) and `-` (`Minus`, `NumpadSubtract`). Missile counts are clamped between 1 and available missile ammunition.
+     - Implemented comprehensive `_isSalvoValid()`: Checks target range against $180\text{m}$ (`OUT_OF_RANGE`), active magazine cycling (`RELOADING`), ammo exhaustion (`NO_AMMO`), and valid strike readiness (`READY`).
+     - Dynamic HUD status box renders: `STRIKE READY • PRESS ENTER / FIRE (X MISSILES)` in glowing green, and enables the `LAUNCH SALVO` button.
+     - On canvas: Renders green sequence badges and missile count strings: `1 (2x)`, `2 (2x)` over target reticles.
+     - Updated `launchSalvo()`: Loops through all selected targets and discharges the allocated missile count per target, creating guided cruise/anti-ship missile projectiles with vertical booster climb and terrain following.
+     - Pointer Lock Lifecycle: Tab/Esc releases pointer lock, and closing the map prompts `🖱️ CLICK ANYWHERE TO RESUME CONTROL` if browser blocks automatic re-lock.
+2. **Warship SAM Radar Lock on Enemy Aircraft:**
+   - In `src/core/sensorSystem.js`:
+     - `updateLockStateMachine` enables ships to acquire and lock air targets (`domain === 'air'`).
+     - Progresses from search tone to solid lock over sensor `lockTime` with audio tone cues.
+   - In `src/core/unit.js`:
+     - When an enemy aircraft is radar-locked (`lockState === 'locked' && isTargetAir`), pressing Fire discharges the ship's SAM battery (`sm_2`, `ship_sam`).
+     - Spawns a high-speed SAM projectile with vertical booster boost, radar guidance homing, and proximity fuse ($12\text{m}$).
+     - Autonomous CIWS (`ship_ciws_auto`) is fully preserved and operates independently.
+3. **Warship Radar Warning Receiver (RWR):**
+   - In `src/core/gameState.js`: Extended radar lock warnings and incoming missile tracking to include warships (`u.domain === 'sea' || u.baseClass === 'ship' || u.type === 'ship'`).
+   - In `src/core/sensorSystem.js`: Included sea units in passive RWR intercept calculations. Warships detect active radar emissions from hostiles, calculating relative bearing and range.
+   - In `src/ui/directControlHud.js`: Renders naval SAM radar lock seeker reticle (`SAM RADAR LOCKED • XXm [SU-35]`), audio lock tones, and the RWR Threat Alert banner (`⚠ RADAR LOCK DETECTED [HOSTILE AIRCRAFT] • DIST XXm • EVADE / COUNTERMEASURES!`) with 360 threat scope.
+4. **Unified Pipeline & start.bat Execution:**
+   - Updated `scripts/launcher_prep.js` to register Suite 16 (`scripts/test_ship_tabmap_sam.js`).
+   - Verified `start.bat`: Double-clicking launches the full pipeline cleanly, `start.bat test` runs all 16 headless suites, and `start.bat clean` purges caches/dist before startup.
+
+### 3. Automated Verification Results
+1. **Dedicated Ship Tab Map & SAM Suite (`scripts/test_ship_tabmap_sam.js`):**
+   - **All 14 Assertions Across 8 Test Suites Passed (100% SUCCESS)**:
+     - 1. Tab Map Open/Close & Pointer Lock Lifecycle: [ PASS ]
+     - 2. Target Selection & Missile Allocation (+/-): [ PASS ]
+     - 3. Range & Invalid States Validation (180m, RELOADING, NO_AMMO, READY): [ PASS ]
+     - 4. Salvo Execution & Projectile Generation: [ PASS ]
+     - 5. Ship SAM Radar Lock on Enemy Aircraft across 360°: [ PASS ]
+     - 6. Firing SAM at Locked Air Target with Radar Guidance & Proximity Fuse: [ PASS ]
+     - 7. Warship RWR Passive Detection & Threat Warning: [ PASS ]
+     - 8. Autonomous CIWS Point Defense Preservation Invariant: [ PASS ]
+2. **Unified Launcher Pipeline (`scripts/launcher_prep.js test` & `start.bat test`):**
+   - **ALL 16 TEST SUITES PASSED (100% SUCCESS)**:
+     - 1. Stage 4 War Thunder Physics: [ PASS ]
+     - 2. Stage 5E Headless Balance Sim: [ PASS ]
+     - 3. Stage 75 Weapon Mounting & Nozzle Calibration: [ PASS ]
+     - 4. Stage 82 Movement Controls & Tab Map Suite: [ PASS ]
+     - 5. Stage 84 Speed & Unit Believability Suite: [ PASS ]
+     - 6. Stage 85 Aircraft Attachment & Clean Gear Suite: [ PASS ]
+     - 7. Stage 87 Mach 2 Flight Feel & Physics Suite: [ PASS ]
+     - 8. Stage 88 Ship Waterline & Carrier Optimization Suite: [ PASS ]
+     - 9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery: [ PASS ]
+     - 10. Stage 90 Natural Lighting & Physical Sky Pipeline: [ PASS ]
+     - 11. Stage 90 Carrier Real Model, Waterline & Tank Contact: [ PASS ]
+     - 12. Stage 93 SAM Launchers & Vehicle Movement Suite: [ PASS ]
+     - 13. Stage 94 Camera-Relative WASD & War Thunder Orbit Scheme: [ PASS ]
+     - 14. Stage 95 Bombers 3000m Altitude, CCIP & Continuous Salvo Release: [ PASS ]
+     - 15. Stage 96 Fighter Radar Lock & FLIR Targeting Suite: [ PASS ]
+     - 16. Stage 97 Ship Tab Map & SAM Radar Lock Suite: [ PASS ]
+
+### 4. Photographic Evidence Captured
+- [stage_ship_tabmap_target_salvo.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_ship_tabmap_target_salvo.png): Ship Tab 2D tactical map showing 180m cruise missile range ring, 2 designated targets (`[1]` and `[2]`), allocated missile counters (`2` and `2`), green target badges on canvas, and active strike button `STRIKE READY • PRESS ENTER / FIRE (4 MISSILES)`.
+- [stage_ship_sam_radar_lock_rwr.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_ship_sam_radar_lock_rwr.png): Ship 3D view with SAM radar lock on hostile aircraft at 136m, RWR Threat Alert warning banner (`⚠ RADAR LOCK DETECTED [HOSTILE AIRCRAFT] • DIST 112m • EVADE / COUNTERMEASURES!`), 360 threat scope on HUD, and pointer lock resume prompt.
+
+### 5. Remaining Broken or Open Items
+- None. All requested features in Stage 97 are verified with zero regressions across all 16 test suites.

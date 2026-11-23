@@ -3006,12 +3006,8 @@ export class DirectControlHud {
     if (isAir) {
       this._updateAviationHud(unit, leadInfo, offScreenThreats, bombImpact);
     } else if (isShip) {
-      soundManager.stopRwrTone();
-      soundManager.stopSeekerGrowl();
-      soundManager.stopLockTone();
-      if (this.seekerCircleEl) this.seekerCircleEl.style.display = 'none';
       if (this.ccipMarkerEl) this.ccipMarkerEl.style.display = 'none';
-      this._updateNavalHud(unit);
+      this._updateNavalHud(unit, gameState, offScreenThreats);
     } else if (isSam) {
       soundManager.stopRwrTone();
       soundManager.stopSeekerGrowl();
@@ -3583,8 +3579,8 @@ export class DirectControlHud {
 
     // 1. Radar Locks (tracking prior to missile launch)
     for (const lk of locks) {
-      const angle = lk.relBearingRad || 0;
-      const distRatio = Math.max(0.25, Math.min(1.0, lk.distance / 160));
+      const angle = (lk.relBearingRad !== undefined) ? lk.relBearingRad : ((lk.bearingDeg || 0) * Math.PI) / 180;
+      const distRatio = Math.max(0.25, Math.min(1.0, (lk.distance || 100) / 160));
       const tr = r * distRatio;
       const lx = cx + Math.sin(angle) * tr;
       const ly = cy - Math.cos(angle) * tr;
@@ -3978,7 +3974,7 @@ export class DirectControlHud {
     this.compassTextEl.textContent = `${b1}   ${b2}   ${b3}   [ ${b4} ]   ${b5}   ${b6}   ${b7}`;
   }
 
-  _updateNavalHud(unit) {
+  _updateNavalHud(unit, gameState = null, offScreenThreats = []) {
     // A. Naval Navigation & Telegraph
     const steps = ['REV', 'STOP', 'SLOW', 'HALF', 'FULL'];
     const activeStep = unit.currentTelegraph || 'STOP';
@@ -4090,6 +4086,103 @@ export class DirectControlHud {
         this.navStatusTextEl.textContent = 'NOMINAL';
         this.navStatusTextEl.style.color = '#00ffcc';
       }
+    }
+
+    // E. Naval SAM Radar Lock & Target Acquisition
+    const lockInfo = unit.lockState;
+    const isLocked = (lockInfo === 'locked');
+    const isLocking = (lockInfo === 'locking');
+    const samWpn = (unit.weapons && unit.weapons.find(w => w.id === 'sm_2' || w.id === 'ship_sam' || w.category === 'SAM' || w.category?.includes('SAM') || w.category === 'surface-to-air missile')) || null;
+
+    if (isLocked && unit.lockedTargetId) {
+      const lockedTarget = (gameState && gameState.getUnitById) ? gameState.getUnitById(unit.lockedTargetId) : null;
+      const dist = lockedTarget ? Math.round(Math.hypot(lockedTarget.position.x - unit.position.x, lockedTarget.position.y - unit.position.y, lockedTarget.position.z - unit.position.z)) : 0;
+      const targetName = (lockedTarget?.name || 'AIRCRAFT').toUpperCase();
+
+      if (this.seekerCircleEl) {
+        this.seekerCircleEl.style.display = 'block';
+        this.seekerCircleEl.classList.add('dc-seeker-locked');
+      }
+      if (this.seekerStatusEl) {
+        this.seekerStatusEl.textContent = `SAM RADAR LOCKED • ${dist}m [${targetName}]`;
+        this.seekerStatusEl.style.color = '#ff1744';
+      }
+      soundManager.startLockTone();
+      soundManager.stopSeekerGrowl();
+    } else if (isLocking && unit.potentialTargetId) {
+      const lockedTarget = (gameState && gameState.getUnitById) ? gameState.getUnitById(unit.potentialTargetId) : null;
+      const dist = lockedTarget ? Math.round(Math.hypot(lockedTarget.position.x - unit.position.x, lockedTarget.position.y - unit.position.y, lockedTarget.position.z - unit.position.z)) : 0;
+      const pct = Math.round((unit.lockProgress || 0) * 100);
+
+      if (this.seekerCircleEl) {
+        this.seekerCircleEl.style.display = 'block';
+        this.seekerCircleEl.classList.remove('dc-seeker-locked');
+      }
+      if (this.seekerStatusEl) {
+        this.seekerStatusEl.textContent = `SAM ACQUIRING: ${pct}% • ${dist}m [KEY T: LOCK]`;
+        this.seekerStatusEl.style.color = '#ffb300';
+      }
+      soundManager.startSeekerGrowl();
+      soundManager.stopLockTone();
+    } else {
+      soundManager.stopSeekerGrowl();
+      soundManager.stopLockTone();
+      const tracks = unit.radarTracks || [];
+      const airTracks = tracks.filter(t => t.domain === 'air');
+      if (airTracks.length > 0 && samWpn) {
+        if (this.seekerCircleEl) {
+          this.seekerCircleEl.style.display = 'block';
+          this.seekerCircleEl.classList.remove('dc-seeker-locked');
+        }
+        if (this.seekerStatusEl) {
+          this.seekerStatusEl.textContent = `SAM RADAR: ${airTracks.length} AIR CONTACTS [KEY T: LOCK]`;
+          this.seekerStatusEl.style.color = '#38bdf8';
+        }
+      } else {
+        if (this.seekerCircleEl) {
+          this.seekerCircleEl.style.display = 'none';
+        }
+      }
+    }
+
+    // F. Naval RWR (Radar Warning Receiver)
+    const incoming = unit.incomingMissiles || [];
+    const locks = unit.radarLocks || [];
+    const rwrContacts = unit.rwrContacts || [];
+    const isFa = (i18n.lang === 'fa');
+
+    if (incoming.length > 0) {
+      const closest = incoming[0];
+      if (this.rwrBannerEl) {
+        this.rwrBannerEl.style.display = 'block';
+        this.rwrBannerEl.textContent = isFa
+          ? `⚠️ هشدار موشک شلیک‌شده! • قفل راداری فعال • رسیدن ${closest.eta.toFixed(1)} ثانیه • [X] پرتاب چاف/فلر!`
+          : `⚠️ INCOMING MISSILE • RADAR LOCK • ETA ${closest.eta.toFixed(1)}s • [X] CHAFF/DECOYS!`;
+      }
+      if (this.rwrGaugeEl) {
+        this.rwrGaugeEl.style.display = 'flex';
+        this._renderRwrScope(unit, incoming, locks);
+      }
+      soundManager.startRwrTone();
+    } else if (locks.length > 0 || unit.rwrLockWarning || (rwrContacts.length > 0 && rwrContacts.some(c => c.isLocking))) {
+      const primaryLock = locks.length > 0 ? locks[0] : (rwrContacts.find(c => c.isLocking) || rwrContacts[0]);
+      if (this.rwrBannerEl) {
+        this.rwrBannerEl.style.display = 'block';
+        const hostTag = primaryLock?.isSam ? (isFa ? 'سامانه پدافندی SAM' : 'SAM BATTERY') : (isFa ? 'جنگنده/بمب‌افکن دشمن' : 'HOSTILE AIRCRAFT');
+        const lockDist = primaryLock?.distance || 0;
+        this.rwrBannerEl.textContent = isFa
+          ? `⚠️ قفل راداری دشمن [${hostTag}] • فاصله ${lockDist} متر • آماده‌سازی پدافند!`
+          : `⚠️ RADAR LOCK DETECTED [${hostTag}] • DIST ${lockDist}m • EVADE / COUNTERMEASURES!`;
+      }
+      if (this.rwrGaugeEl) {
+        this.rwrGaugeEl.style.display = 'flex';
+        this._renderRwrScope(unit, [], locks.length > 0 ? locks : rwrContacts);
+      }
+      soundManager.startRwrTone();
+    } else {
+      if (this.rwrBannerEl) this.rwrBannerEl.style.display = 'none';
+      if (this.rwrGaugeEl) this.rwrGaugeEl.style.display = 'none';
+      soundManager.stopRwrTone();
     }
   }
 

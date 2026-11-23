@@ -337,20 +337,20 @@ export class GameState {
     }
     this.flares = this.flares.filter(f => f.lifetime > 0);
 
-    // 2c. Update Radar Lock & Incoming Missile Warnings for Aircraft (RWR)
-    const airUnits = this.getUnits().filter(u => u.domain === 'air' && u.health > 0);
-    for (const air of airUnits) {
-      air.incomingMissiles = [];
-      air.radarLocks = [];
+    // 2c. Update Radar Lock & Incoming Missile Warnings for Aircraft & Ships (RWR)
+    const rwrUnits = this.getUnits().filter(u => (u.domain === 'air' || u.domain === 'sea' || u.baseClass === 'ship' || u.type === 'ship') && u.health > 0);
+    for (const rUnit of rwrUnits) {
+      rUnit.incomingMissiles = [];
+      rUnit.radarLocks = [];
     }
 
-    // Check active tracking/locks from hostiles (SAMs, interceptors)
+    // Check active tracking/locks from hostiles (SAMs, interceptors, fighters)
     for (const u of this.getUnits()) {
       if (u.health > 0 && (u.lockState === 'locking' || u.lockState === 'locked')) {
         const lockedId = u.targetEnemyId || u.radarTargetId || u.lockedTargetId;
         if (lockedId) {
           const lockedTarget = this.getUnitById(lockedId);
-          if (lockedTarget && lockedTarget.domain === 'air' && lockedTarget.team !== u.team && lockedTarget.health > 0) {
+          if (lockedTarget && (lockedTarget.domain === 'air' || lockedTarget.domain === 'sea' || lockedTarget.baseClass === 'ship' || lockedTarget.type === 'ship') && lockedTarget.team !== u.team && lockedTarget.health > 0) {
             const dx = u.position.x - lockedTarget.position.x;
             const dy = u.position.y - lockedTarget.position.y;
             const dz = u.position.z - lockedTarget.position.z;
@@ -376,7 +376,7 @@ export class GameState {
     for (const p of this.projectiles) {
       if (p.alive && (p.projectileType === 'missile' || p.guidance === 'radar' || p.guidance === 'heat') && p.targetUnitId) {
         const target = this.getUnitById(p.targetUnitId);
-        if (target && target.domain === 'air' && target.health > 0) {
+        if (target && (target.domain === 'air' || target.domain === 'sea' || target.baseClass === 'ship' || target.type === 'ship') && target.health > 0) {
           const dx = p.position.x - target.position.x;
           const dy = p.position.y - target.position.y;
           const dz = p.position.z - target.position.z;

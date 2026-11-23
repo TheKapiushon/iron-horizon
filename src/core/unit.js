@@ -2875,13 +2875,25 @@ export class Unit {
       ? (this.selectedWeaponIndex < 3 ? this.weapons[this.selectedWeaponIndex] : this.weapons[0])
       : null;
 
-    // 3. Active Deck Missile (Cruise Missile or Heavy Anti-Ship Missile)
-    const activeMissile = (this.getActiveWeapon && this.getActiveWeapon()) && (this.getActiveWeapon().category?.includes('missile') || this.getActiveWeapon().type === 'missile') ? this.getActiveWeapon() : null;
-    const cruiseMissileWpn = (this.weapons && this.weapons.find(w => w.id === 'ship_cruise_missile')) || (this.weapons && this.weapons[4]);
-    const heavyAsmWpn = (this.weapons && this.weapons.find(w => w.id === 'ship_heavy_asm' || w.id === 'ship_asm_missile')) || (this.weapons && this.weapons[5]);
-    const activeMissileWpn = activeMissile || ((this.selectedWeaponIndex === 5 || this.selectedMissileIndex === 5)
-      ? heavyAsmWpn
-      : (cruiseMissileWpn || (this.weapons && this.weapons[4])));
+    // 3. Active Deck Missile (Cruise Missile, Heavy Anti-Ship Missile, or Surface-to-Air Missile)
+    const activeMissile = (this.getActiveWeapon && this.getActiveWeapon()) && (this.getActiveWeapon().category?.includes('missile') || this.getActiveWeapon().type === 'missile' || this.getActiveWeapon().category === 'SAM') ? this.getActiveWeapon() : null;
+    const cruiseMissileWpn = (this.weapons && this.weapons.find(w => w.id === 'ship_cruise_missile' || w.id === 'tomahawk' || w.id === 'ship_land_attack')) || (this.weapons && this.weapons[4]);
+    const heavyAsmWpn = (this.weapons && this.weapons.find(w => w.id === 'ship_heavy_asm' || w.id === 'ship_asm_missile' || w.id === 'harpoon' || w.id === 'ship_anti_ship')) || (this.weapons && this.weapons[5]);
+    const samWpn = (this.weapons && this.weapons.find(w => w.id === 'sm_2' || w.id === 'ship_sam' || w.category === 'SAM' || w.category?.includes('SAM') || w.category === 'surface-to-air missile')) || null;
+
+    const lockedAirTarget = (this.lockState === 'locked' && this.lockedTargetId && gameState && gameState.getUnitById) ? gameState.getUnitById(this.lockedTargetId) : null;
+    const isTargetAir = Boolean(lockedAirTarget && (lockedAirTarget.domain === 'air' || lockedAirTarget.baseClass === 'fighter' || lockedAirTarget.baseClass === 'bomber' || lockedAirTarget.type === 'fighter' || lockedAirTarget.type === 'bomber'));
+
+    let activeMissileWpn = activeMissile;
+    if (!activeMissileWpn) {
+      if (isTargetAir && samWpn) {
+        activeMissileWpn = samWpn;
+      } else if (this.selectedWeaponIndex === 5 || this.selectedMissileIndex === 5) {
+        activeMissileWpn = heavyAsmWpn;
+      } else {
+        activeMissileWpn = cruiseMissileWpn || (this.weapons && this.weapons[4]);
+      }
+    }
 
     // A. Main Battery Fire (LMB when 128mm shells 0-2 selected)
     const isMainTriggered = (primaryFire || fire) && this.selectedWeaponIndex < 3;
@@ -3014,9 +3026,52 @@ export class Unit {
     const isMissileTriggered = secondaryFire || (activeMissileWpn && this.getActiveWeapon() === activeMissileWpn && (primaryFire || fire));
     const isMissileReady = activeMissileWpn ? activeMissileWpn.isReady() : ((this.missileCooldownTimer || 0) <= 0);
     if (isMissileTriggered && activeMissileWpn && isMissileReady) {
-      activeMissileWpn.discharge();
-      this.missileCooldownTimer = activeMissileWpn.cycleTimer || (1.0 / (activeMissileWpn.fireRate || 0.5));
-      if (this.selectedWeaponIndex >= 4) this.ammo = activeMissileWpn.currentAmmo;
+      const isSamLaunch = Boolean((isTargetAir && samWpn) || activeMissileWpn.category === 'SAM' || activeMissileWpn.id === 'sm_2' || activeMissileWpn.id === 'ship_sam');
+      const firingWpn = (isSamLaunch && samWpn) ? samWpn : activeMissileWpn;
+      firingWpn.discharge();
+      this.missileCooldownTimer = firingWpn.cycleTimer || (1.0 / (firingWpn.fireRate || 0.5));
+      if (this.selectedWeaponIndex >= 3) this.ammo = firingWpn.currentAmmo;
+
+      if (isSamLaunch && lockedAirTarget) {
+        // Authentic Naval VLS SAM launch toward locked air target
+        const lPoints = (this.launchPoints && this.launchPoints.length > 0) ? this.launchPoints : (unitsConfig.units?.ship?.launchPoints || []);
+        const matchingLps = lPoints.filter(lp => lp.id.includes('sam') || lp.id.includes('vls') || lp.id.includes('cruise'));
+        const activeLpList = matchingLps.length > 0 ? matchingLps : lPoints;
+        this._shipCanisterCycle = (this._shipCanisterCycle || 0) + 1;
+        const activeLp = activeLpList.length > 0 ? activeLpList[(this._shipCanisterCycle - 1) % activeLpList.length] : null;
+        const lpOffset = activeLp ? (activeLp.localPosition || activeLp.offset) : { x: 0, y: 1.8, z: 3.5 };
+        const startPos = this.transformLocalOffsetToWorld(lpOffset);
+
+        if (gameState && gameState.addProjectile) {
+          const proj = new Projectile({
+            sourceUnitId: this.id,
+            sourceType: this.type,
+            targetUnitId: lockedAirTarget.id,
+            team: this.team,
+            startPosition: startPos,
+            targetPosition: { ...lockedAirTarget.position },
+            speed: firingWpn.speed || 145,
+            damage: firingWpn.damage || 160,
+            projectileType: 'missile',
+            category: 'SAM',
+            fuseType: 'proximity',
+            proximityRadius: 6.5,
+            seekerCone: 75,
+            isCruiseMissile: false,
+            gravity: 0,
+            velocity: { x: 0, y: 35.0, z: 0 },
+            blastRadius: firingWpn.blastRadius || 6.5,
+            guidance: 'radar',
+            turnRate: firingWpn.turnRate || 3.2,
+            vfxKey: 'vfx_sam_launch',
+            sfxKey: 'sfx_sam_launch'
+          });
+          proj.climbTimer = 0.45;
+          gameState.addProjectile(proj);
+          this.breakSpawnProtection();
+        }
+        return;
+      }
 
       // Select launch points matching the active missile weapon type
       const isCruise = (activeMissileWpn.id === 'ship_cruise_missile');

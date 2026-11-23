@@ -276,6 +276,45 @@ export class TacticalMap {
           color: #ef4444;
         }
 
+        .tac-missile-counter {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          margin: 0 6px;
+          background: rgba(0, 255, 204, 0.08);
+          border: 1px solid rgba(0, 255, 204, 0.25);
+          border-radius: 4px;
+          padding: 2px 5px;
+        }
+        .tac-count-btn {
+          background: rgba(0, 255, 204, 0.2);
+          border: 1px solid #00ffcc;
+          color: #00ffcc;
+          width: 18px;
+          height: 18px;
+          font-weight: 800;
+          font-size: 12px;
+          line-height: 14px;
+          border-radius: 3px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0;
+          user-select: none;
+        }
+        .tac-count-btn:hover {
+          background: #00ffcc;
+          color: #05141e;
+        }
+        .tac-missile-count {
+          font-weight: 800;
+          font-size: 11px;
+          color: #ffffff;
+          min-width: 20px;
+          text-align: center;
+        }
+
         /* Validity Badge */
         .tac-validity-box {
           padding: 10px;
@@ -455,6 +494,12 @@ export class TacticalMap {
           e.preventDefault();
           this.launchSalvo();
         }
+      } else if (this.visible && (e.code === 'Equal' || e.code === 'NumpadAdd')) {
+        e.preventDefault();
+        this.adjustMissileCount(1);
+      } else if (this.visible && (e.code === 'Minus' || e.code === 'NumpadSubtract')) {
+        e.preventDefault();
+        this.adjustMissileCount(-1);
       }
     });
   }
@@ -589,8 +634,8 @@ export class TacticalMap {
 
   getCruiseMissileWeapon() {
     if (!this.playerUnit || !this.playerUnit.weapons) return null;
-    return this.playerUnit.weapons.find(w => w.id === 'ship_cruise_missile' || w.id === 'bomber_guided_heavy_bomb' || w.id === 'ship_heavy_asm') ||
-           this.playerUnit.weapons.find(w => w.category?.includes('cruise') || w.category?.includes('guided bomb') || w.category?.includes('anti_ship')) ||
+    return this.playerUnit.weapons.find(w => w.id === 'ship_cruise_missile' || w.id === 'bomber_guided_heavy_bomb' || w.id === 'ship_heavy_asm' || w.id === 'tomahawk' || w.id === 'harpoon' || w.id === 'ship_anti_ship' || w.id === 'ship_land_attack') ||
+           this.playerUnit.weapons.find(w => w.category?.includes('cruise') || w.category?.includes('guided bomb') || w.category?.includes('anti_ship') || w.category?.includes('anti-ship')) ||
            null;
   }
 
@@ -668,7 +713,8 @@ export class TacticalMap {
       } else {
         const maxSalvo = (wpn && wpn.currentAmmo > 0) ? wpn.currentAmmo : 8;
         if (this.selectedTargets.length < maxSalvo) {
-          this.selectedTargets.push(target);
+          const tgtCopy = { ...target, missileCount: target.missileCount || 2 };
+          this.selectedTargets.push(tgtCopy);
           soundManager.playRadarLock();
         }
       }
@@ -678,11 +724,32 @@ export class TacticalMap {
         this.selectedTargets = [];
         soundManager.playClick();
       } else {
-        this.selectedTargets = [target];
+        const tgtCopy = { ...target, missileCount: target.missileCount || 2 };
+        this.selectedTargets = [tgtCopy];
         soundManager.playRadarLock();
       }
     }
     this.updateTargetDistances();
+    this.renderTargetsList();
+    this.updateValidity();
+  }
+
+  adjustMissileCount(delta, targetId = null) {
+    if (this.selectedTargets.length === 0) return;
+    if (targetId) {
+      const tgt = this.selectedTargets.find(t => t.id === targetId);
+      if (tgt) {
+        tgt.missileCount = Math.max(1, (tgt.missileCount || 2) + delta);
+        soundManager.playClick();
+      }
+    } else {
+      // Adjust last selected target
+      const tgt = this.selectedTargets[this.selectedTargets.length - 1];
+      if (tgt) {
+        tgt.missileCount = Math.max(1, (tgt.missileCount || 2) + delta);
+        soundManager.playClick();
+      }
+    }
     this.renderTargetsList();
     this.updateValidity();
   }
@@ -712,20 +779,26 @@ export class TacticalMap {
     if (!wpn) return { isValid: false, reason: 'NO_WEAPON' };
     if (this.selectedTargets.length === 0) return { isValid: false, reason: 'NO_TARGETS' };
     if (wpn.currentAmmo <= 0) return { isValid: false, reason: 'NO_AMMO' };
-    if ((typeof wpn.isReady === 'function' && !wpn.isReady()) || wpn.isReady === false) {
+    if ((typeof wpn.isReady === 'function' && !wpn.isReady()) || wpn.isReady === false || (wpn.reloadTimer && wpn.reloadTimer > 0)) {
       return { isValid: false, reason: 'RELOADING', reloadTime: wpn.reloadTimer || 0 };
     }
 
     const hasOutOfRange = this.selectedTargets.some(t => !t.inRange);
     if (hasOutOfRange) return { isValid: false, reason: 'OUT_OF_RANGE' };
 
-    return { isValid: true, reason: 'READY' };
+    const totalMissilesRequested = this.selectedTargets.reduce((sum, t) => sum + (t.missileCount || 2), 0);
+    if (totalMissilesRequested > wpn.currentAmmo) {
+      return { isValid: false, reason: 'NO_AMMO', required: totalMissilesRequested, available: wpn.currentAmmo };
+    }
+
+    return { isValid: true, reason: 'READY', totalMissiles: totalMissilesRequested };
   }
 
   updateValidity() {
     const check = this._isSalvoValid();
     const countEl = this.modalEl ? this.modalEl.querySelector('#tac-target-count') : null;
-    if (countEl) countEl.textContent = `(${this.selectedTargets.length})`;
+    const totalMissiles = this.selectedTargets.reduce((sum, t) => sum + (t.missileCount || 2), 0);
+    if (countEl) countEl.textContent = `(${this.selectedTargets.length} tgts / ${totalMissiles} msls)`;
 
     if (!this.validityBadge || !this.btnLaunch) return;
 
@@ -739,19 +812,19 @@ export class TacticalMap {
       this.btnLaunch.disabled = true;
     } else if (check.reason === 'OUT_OF_RANGE') {
       this.validityBadge.className = 'tac-validity-box validity-out-range';
-      this.validityBadge.textContent = `TARGET OUT OF RANGE (> ${this.maxCruiseRange}m)`;
+      this.validityBadge.textContent = `OUT_OF_RANGE (> ${this.maxCruiseRange}m)`;
       this.btnLaunch.disabled = true;
     } else if (check.reason === 'RELOADING') {
       this.validityBadge.className = 'tac-validity-box validity-reloading';
-      this.validityBadge.textContent = 'VLS CANISTERS RELOADING...';
+      this.validityBadge.textContent = `RELOADING... (${(check.reloadTime || 0).toFixed(1)}s)`;
       this.btnLaunch.disabled = true;
     } else if (check.reason === 'NO_AMMO') {
       this.validityBadge.className = 'tac-validity-box validity-no-ammo';
-      this.validityBadge.textContent = 'NO CRUISE MISSILES REMAINING';
+      this.validityBadge.textContent = check.required ? `NO_AMMO (${check.required} REQUIRED, ${check.available} AVAILABLE)` : 'NO_AMMO: CANISTERS EMPTY';
       this.btnLaunch.disabled = true;
     } else if (check.isValid) {
       this.validityBadge.className = 'tac-validity-box validity-ready';
-      this.validityBadge.textContent = `STRIKE READY • PRESS FIRE (${this.selectedTargets.length} TARGETS)`;
+      this.validityBadge.textContent = `STRIKE READY • PRESS ENTER / FIRE (${totalMissiles} MISSILES)`;
       this.btnLaunch.disabled = false;
     }
   }
@@ -775,6 +848,7 @@ export class TacticalMap {
 
       const locName = (i18n.lang === 'fa' && tgt.nameFa) ? tgt.nameFa : tgt.name;
       const statusText = tgt.inRange ? `${tgt.distance}m [IN RANGE]` : `${tgt.distance}m [OUT OF RANGE]`;
+      const mCount = tgt.missileCount || 2;
 
       card.innerHTML = `
         <span class="tac-tgt-num">[${i + 1}]</span>
@@ -782,9 +856,22 @@ export class TacticalMap {
           <span class="tac-tgt-name">${locName}</span>
           <span class="tac-tgt-dist">${statusText}</span>
         </div>
+        <div class="tac-missile-counter">
+          <button class="tac-count-btn count-minus" title="Decrease missiles (-)">-</button>
+          <span class="tac-missile-count">${mCount}🚀</span>
+          <button class="tac-count-btn count-plus" title="Increase missiles (+)">+</button>
+        </div>
         <span class="tac-tgt-del" title="Remove target">&times;</span>
       `;
 
+      card.querySelector('.count-minus').addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.adjustMissileCount(-1, tgt.id);
+      });
+      card.querySelector('.count-plus').addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.adjustMissileCount(1, tgt.id);
+      });
       card.querySelector('.tac-tgt-del').addEventListener('click', (e) => {
         e.stopPropagation();
         this.removeTarget(tgt.id);
@@ -801,87 +888,95 @@ export class TacticalMap {
     const wpn = this.getCruiseMissileWeapon();
     if (!wpn || !this.playerUnit || !this.gameState) return;
 
-    const numMissilesToFire = Math.min(wpn.currentAmmo, this.selectedTargets.length);
-    if (numMissilesToFire <= 0) return;
-
     soundManager.playMissileLaunch();
+    let firedCount = 0;
 
-    for (let i = 0; i < numMissilesToFire; i++) {
-      const tgt = this.selectedTargets[i % this.selectedTargets.length];
-      wpn.discharge();
+    for (const tgt of this.selectedTargets) {
+      const count = Math.max(1, tgt.missileCount || 2);
+      for (let m = 0; m < count; m++) {
+        if (wpn.currentAmmo <= 0) break;
+        wpn.discharge();
+        firedCount++;
 
-      // Launch position and physics for Bomb vs Cruise Missile
-      const isBomb = (wpn.type === 'bomb' || wpn.category?.includes('guided bomb') || wpn.category?.includes('bomb') || this.playerUnit.type === 'bomber');
-      
-      let startPos;
-      let velocity;
-      let projType = 'missile';
-      let cat = 'land-attack cruise missile';
-      let isCruise = true;
-      let grav = 0;
-      let vfx = 'vfx_missile_cruise';
-      let sfx = 'sfx_missile_launch';
-      let guidance = 'inertial+terminal';
+        // Launch position and physics for Bomb vs Cruise Missile
+        const isBomb = (wpn.type === 'bomb' || wpn.category?.includes('guided bomb') || wpn.category?.includes('bomb') || this.playerUnit.type === 'bomber');
+        
+        let startPos;
+        let velocity;
+        let projType = 'missile';
+        let cat = 'land-attack cruise missile';
+        let isCruise = true;
+        let grav = 0;
+        let vfx = 'vfx_missile_cruise';
+        let sfx = 'sfx_missile_launch';
+        let guidance = 'inertial+terminal';
 
-      if (isBomb) {
-        // Precision Guided Bomb dropped from internal bay of strategic bomber
-        startPos = { x: this.playerUnit.position.x, y: this.playerUnit.position.y - 1.8, z: this.playerUnit.position.z };
-        const acSpd = this.playerUnit.speed || 30;
-        const acHeading = this.playerUnit.heading || 0;
-        velocity = {
-          x: Math.sin(acHeading) * acSpd,
-          y: -8.0,
-          z: Math.cos(acHeading) * acSpd
-        };
-        projType = 'bomb';
-        cat = 'guided bomb';
-        isCruise = false;
-        grav = 9.8;
-        vfx = 'vfx_bomb_explosion';
-        sfx = 'sfx_bomb_drop';
-        guidance = 'GPS';
-      } else {
-        // Ship VLS Vertical Booster Launch
-        const lPoints = this.playerUnit.launchPoints || [];
-        const activeLp = lPoints.length > 0 ? lPoints[i % lPoints.length] : { offset: { x: 0, y: 2.2, z: 8.0 } };
-        startPos = this.playerUnit.transformLocalOffsetToWorld ?
-                         this.playerUnit.transformLocalOffsetToWorld(activeLp.offset) :
-                         { x: this.playerUnit.position.x, y: this.playerUnit.position.y + 2.2, z: this.playerUnit.position.z };
-        velocity = { x: 0, y: 32.0, z: 0 }; // VLS vertical boost
+        if (isBomb) {
+          // Precision Guided Bomb dropped from internal bay of strategic bomber
+          startPos = { x: this.playerUnit.position.x, y: this.playerUnit.position.y - 1.8, z: this.playerUnit.position.z };
+          const acSpd = this.playerUnit.speed || 30;
+          const acHeading = this.playerUnit.heading || 0;
+          velocity = {
+            x: Math.sin(acHeading) * acSpd,
+            y: -8.0,
+            z: Math.cos(acHeading) * acSpd
+          };
+          projType = 'bomb';
+          cat = 'guided bomb';
+          isCruise = false;
+          grav = 9.8;
+          vfx = 'vfx_bomb_explosion';
+          sfx = 'sfx_bomb_drop';
+          guidance = 'GPS';
+        } else {
+          // Ship VLS Vertical Booster Launch
+          const lPoints = this.playerUnit.launchPoints || [];
+          const activeLp = lPoints.length > 0 ? lPoints[firedCount % lPoints.length] : { offset: { x: 0, y: 2.2, z: 8.0 } };
+          startPos = this.playerUnit.transformLocalOffsetToWorld ?
+                           this.playerUnit.transformLocalOffsetToWorld(activeLp.offset) :
+                           { x: this.playerUnit.position.x, y: this.playerUnit.position.y + 2.2, z: this.playerUnit.position.z };
+          velocity = { x: 0, y: 32.0, z: 0 }; // VLS vertical boost
+        }
+
+        const isShipTarget = (tgt.type === 'unit') && (tgt.domain === 'sea' || tgt.baseClass === 'ship');
+        if (isShipTarget && (wpn.id === 'ship_heavy_asm' || wpn.id === 'ship_asm_missile' || wpn.id === 'harpoon' || wpn.category?.includes('anti_ship') || wpn.category?.includes('anti-ship'))) {
+          cat = 'anti-ship missile';
+          guidance = 'radar';
+        }
+
+        const proj = new Projectile({
+          sourceUnitId: this.playerUnit.id,
+          sourceType: this.playerUnit.type,
+          targetUnitId: (tgt.type === 'unit') ? tgt.id : null,
+          targetStructureId: (tgt.type === 'structure') ? tgt.id : null,
+          team: this.playerUnit.team,
+          startPosition: startPos,
+          targetPosition: { ...tgt.position },
+          speed: wpn.speed || (isBomb ? 45 : 85),
+          damage: wpn.damage || 180,
+          projectileType: projType,
+          category: cat,
+          fuseType: 'impact',
+          seekerCone: 75,
+          isCruiseMissile: isCruise,
+          cruiseAltitude: 12.0,
+          gravity: grav,
+          velocity: velocity,
+          blastRadius: wpn.blastRadius || 10.0,
+          guidance: guidance,
+          turnRate: isBomb ? 2.5 : 1.4,
+          vfxKey: vfx,
+          sfxKey: sfx
+        });
+
+        this.gameState.addProjectile(proj);
       }
-
-      const proj = new Projectile({
-        sourceUnitId: this.playerUnit.id,
-        sourceType: this.playerUnit.type,
-        targetUnitId: (tgt.type === 'unit') ? tgt.id : null,
-        targetStructureId: (tgt.type === 'structure') ? tgt.id : null,
-        team: this.playerUnit.team,
-        startPosition: startPos,
-        targetPosition: { ...tgt.position },
-        speed: wpn.speed || (isBomb ? 45 : 85),
-        damage: wpn.damage || 180,
-        projectileType: projType,
-        category: cat,
-        fuseType: 'impact',
-        seekerCone: 75,
-        isCruiseMissile: isCruise,
-        cruiseAltitude: 12.0,
-        gravity: grav,
-        velocity: velocity,
-        blastRadius: wpn.blastRadius || 10.0,
-        guidance: guidance,
-        turnRate: isBomb ? 2.5 : 1.4,
-        vfxKey: vfx,
-        sfxKey: sfx
-      });
-
-      this.gameState.addProjectile(proj);
     }
 
     if (this.onLaunchSalvo) {
       this.onLaunchSalvo({
         targets: [...this.selectedTargets],
-        count: numMissilesToFire
+        count: firedCount
       });
     }
 
@@ -976,6 +1071,7 @@ export class TacticalMap {
     const h = this.canvas.height;
     if (!ctx) return;
 
+    const wpn = this.getCruiseMissileWeapon();
     ctx.clearRect(0, 0, w, h);
 
     // 1. CRT Radar Grid Background
@@ -1096,14 +1192,16 @@ export class TacticalMap {
         ctx.lineWidth = 2;
         ctx.strokeRect(sc.x - 10, sc.y - 10, 20, 20);
 
-        // Sequence badge
-        const sIdx = this.selectedTargets.findIndex(t => t.id === st.id) + 1;
+        // Sequence badge & missile count
+        const sTarget = this.selectedTargets.find(t => t.id === st.id);
+        const sIdx = this.selectedTargets.indexOf(sTarget) + 1;
+        const sCount = sTarget ? (sTarget.missileCount || 2) : 2;
         ctx.fillStyle = '#00ffcc';
-        ctx.fillRect(sc.x + 8, sc.y - 14, 16, 12);
+        ctx.fillRect(sc.x + 8, sc.y - 14, 28, 12);
         ctx.fillStyle = '#021a14';
         ctx.font = '800 10px Rajdhani, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(String(sIdx), sc.x + 16, sc.y - 5);
+        ctx.fillText(`${sIdx} (${sCount}x)`, sc.x + 22, sc.y - 5);
       }
 
       ctx.fillStyle = isPlayer ? '#38bdf8' : '#ef4444';
@@ -1148,13 +1246,15 @@ export class TacticalMap {
         ctx.lineWidth = 2;
         ctx.strokeRect(uc.x - 9, uc.y - 9, 18, 18);
 
-        const sIdx = this.selectedTargets.findIndex(t => t.id === u.id) + 1;
+        const uTarget = this.selectedTargets.find(t => t.id === u.id);
+        const sIdx = this.selectedTargets.indexOf(uTarget) + 1;
+        const sCount = uTarget ? (uTarget.missileCount || 2) : 2;
         ctx.fillStyle = '#ef4444';
-        ctx.fillRect(uc.x + 8, uc.y - 14, 16, 12);
+        ctx.fillRect(uc.x + 8, uc.y - 14, 28, 12);
         ctx.fillStyle = '#ffffff';
         ctx.font = '800 10px Rajdhani, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(String(sIdx), uc.x + 16, uc.y - 5);
+        ctx.fillText(`${sIdx} (${sCount}x)`, uc.x + 22, uc.y - 5);
       }
 
       ctx.fillStyle = isPlayer ? '#38bdf8' : '#f87171';

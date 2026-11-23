@@ -209,7 +209,8 @@ async function runHeadlessTestSuites() {
     { name: '12. Stage 93 SAM Launchers & Vehicle Movement Suite', script: 'scripts/test_sam_launchers_and_movement.js' },
     { name: '13. Stage 94 Camera-Relative WASD & War Thunder Orbit Scheme', script: 'scripts/test_camera_relative_wasd.js' },
     { name: '14. Stage 95 Bombers 3000m Altitude, CCIP & Continuous Salvo Release', script: 'scripts/test_bomber_altitude_ccip.js' },
-    { name: '15. Stage 96 Fighter Radar Lock & FLIR Targeting Suite', script: 'scripts/test_fighter_radar_flir.js' }
+    { name: '15. Stage 96 Fighter Radar Lock & FLIR Targeting Suite', script: 'scripts/test_fighter_radar_flir.js' },
+    { name: '16. Stage 97 Ship Tab Map & SAM Radar Lock Suite', script: 'scripts/test_ship_tabmap_sam.js' }
   ];
 
   const results = [];

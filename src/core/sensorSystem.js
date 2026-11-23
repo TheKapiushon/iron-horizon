@@ -254,7 +254,7 @@ export function updateUnitSensors(unit, dt, gameState) {
   let isBeingLocked = false;
   let isBeingPainted = false;
 
-  if (gameState.getUnits && unit.domain === 'air') {
+  if (gameState.getUnits && (unit.domain === 'air' || unit.domain === 'sea' || unit.baseClass === 'ship' || unit.type === 'ship')) {
     for (const emitter of gameState.getUnits()) {
       if (emitter.id === unit.id || emitter.team === unit.team || emitter.health <= 0) continue;
       if (!emitter.isRadarEmitting) continue;
@@ -350,10 +350,17 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
       unit.lockTimer = 0;
       unit.lockProgress = 0;
     } else if (unit.lockState !== 'locking' && unit.lockState !== 'locked') {
-      // Find best track (closest or lowest bearing deviation within lock range if fighter)
+      // Find best track (closest or lowest bearing deviation within lock range if fighter, or air threats if naval SAM)
       if (tracks.length > 0) {
-        const eligible = isFighter ? tracks.filter(t => t.distance <= lockMaxSim) : tracks;
-        const pool = eligible.length > 0 ? eligible : tracks;
+        const isShip = (unit.domain === 'sea' || unit.baseClass === 'ship' || unit.type === 'ship');
+        let pool = tracks;
+        if (isShip) {
+          const airTracks = tracks.filter(t => t.domain === 'air');
+          if (airTracks.length > 0) pool = airTracks;
+        } else if (isFighter) {
+          const eligible = tracks.filter(t => t.distance <= lockMaxSim);
+          if (eligible.length > 0) pool = eligible;
+        }
         const sorted = [...pool].sort((a, b) => a.azDiffDeg - b.azDiffDeg || a.distance - b.distance);
         unit.potentialTargetId = sorted[0].id;
         unit.lockState = 'locking';
