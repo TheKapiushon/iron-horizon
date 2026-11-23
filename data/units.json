@@ -1004,11 +1004,11 @@
       "domain": "sea",
       "waterlineOffset": 2.55,
       "hp": 198,
-      "speed": 7.3,
+      "speed": 10.2,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -1289,8 +1289,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -9308,11 +9308,11 @@
       "domain": "sea",
       "waterlineOffset": 26.98,
       "hp": 820,
-      "speed": 6.9,
+      "speed": 9.7,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -9593,8 +9593,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -9725,7 +9725,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 6.9
+        "maxSpeed": 9.7
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -10038,11 +10038,11 @@
       "domain": "sea",
       "waterlineOffset": 13.19,
       "hp": 760,
-      "speed": 7.3,
+      "speed": 10.2,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -10323,8 +10323,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -10455,7 +10455,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.3
+        "maxSpeed": 10.2
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -10768,11 +10768,11 @@
       "domain": "sea",
       "waterlineOffset": 11.87,
       "hp": 740,
-      "speed": 7,
+      "speed": 9.8,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -11053,8 +11053,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -11185,7 +11185,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7
+        "maxSpeed": 9.8
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -11498,11 +11498,11 @@
       "domain": "sea",
       "waterlineOffset": 24.34,
       "hp": 1900,
-      "speed": 7,
+      "speed": 9.8,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -11783,8 +11783,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -11915,7 +11915,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7
+        "maxSpeed": 9.8
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -18255,11 +18255,11 @@
       "domain": "sea",
       "waterlineOffset": 22.83,
       "hp": 1250,
-      "speed": 7.1,
+      "speed": 9.9,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -18540,8 +18540,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -18672,7 +18672,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.1
+        "maxSpeed": 9.9
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -18987,11 +18987,11 @@
       "domain": "sea",
       "waterlineOffset": 12.3,
       "hp": 880,
-      "speed": 8.1,
+      "speed": 11.3,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -19272,8 +19272,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -19404,7 +19404,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 8.1
+        "maxSpeed": 11.3
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -19719,11 +19719,11 @@
       "domain": "sea",
       "waterlineOffset": 12.3,
       "hp": 580,
-      "speed": 8,
+      "speed": 11.2,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -20004,8 +20004,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -20136,7 +20136,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 8
+        "maxSpeed": 11.2
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -20451,11 +20451,11 @@
       "domain": "sea",
       "waterlineOffset": 30.31,
       "hp": 1800,
-      "speed": 6.9,
+      "speed": 9.7,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -20736,8 +20736,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -20868,7 +20868,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 6.9
+        "maxSpeed": 9.7
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -22984,11 +22984,11 @@
       "domain": "sea",
       "waterlineOffset": 2.55,
       "hp": 900,
-      "speed": 7.5,
+      "speed": 10.5,
       "minSpeed": 0,
       "turnRate": 0.55,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -23241,8 +23241,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -23373,7 +23373,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.5
+        "maxSpeed": 10.5
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -24766,11 +24766,11 @@
       "domain": "sea",
       "waterlineOffset": 1.55,
       "hp": 720,
-      "speed": 7.3,
+      "speed": 10.2,
       "minSpeed": 0,
       "turnRate": 0.6,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -25023,8 +25023,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -25155,7 +25155,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.3
+        "maxSpeed": 10.2
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -25471,11 +25471,11 @@
       "domain": "sea",
       "waterlineOffset": 13,
       "hp": 900,
-      "speed": 7.1,
+      "speed": 9.9,
       "minSpeed": 0,
       "turnRate": 0.48,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -25728,8 +25728,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -25860,7 +25860,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.1
+        "maxSpeed": 9.9
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [

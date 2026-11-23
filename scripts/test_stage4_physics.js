@@ -57,11 +57,11 @@ assert(tk.gunElevationLimits.maxPitch === 0.40, `Tank gun maxPitch = 0.40 rad (a
 assert(tk.slopeLimit === 0.55, `Tank slopeLimit = 0.55 (actual: ${tk.slopeLimit})`);
 assert(tk.suspensionStiffness === 26.0, `Tank suspensionStiffness = 26.0 (actual: ${tk.suspensionStiffness})`);
 
-// Ship parameters
+// Ship parameters (Boosted +40%)
 const sh = physAll.ship;
-assert(sh.maxSpeed === 7.5, `Ship maxSpeed = 7.5 m/s (actual: ${sh.maxSpeed})`);
-assert(sh.acceleration === 0.7, `Ship acceleration = 0.7 m/s² (actual: ${sh.acceleration})`);
-assert(sh.braking === 0.45, `Ship braking = 0.45 m/s² (actual: ${sh.braking})`);
+assert(sh.maxSpeed === 10.5, `Ship maxSpeed = 10.5 m/s (actual: ${sh.maxSpeed})`);
+assert(sh.acceleration === 0.98, `Ship acceleration = 0.98 m/s² (actual: ${sh.acceleration})`);
+assert(sh.braking === 0.63, `Ship braking = 0.63 m/s² (actual: ${sh.braking})`);
 assert(sh.rudderRate === 0.45, `Ship rudderRate = 0.45 rad/s (actual: ${sh.rudderRate})`);
 assert(sh.turningRadius === 55.0, `Ship turningRadius = 55.0 m (actual: ${sh.turningRadius})`);
 assert(sh.waveResponse.pitchClampDeg === 6.0, `Ship wave pitchClamp = 6.0 deg (actual: ${sh.waveResponse.pitchClampDeg})`);

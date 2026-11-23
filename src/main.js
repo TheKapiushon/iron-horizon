@@ -603,7 +603,7 @@ function gameLoop(currentTime) {
         const isPod = Boolean(renderer.chaseCamera && renderer.chaseCamera.isPodView);
         const vDomain = selectedUnit ? (selectedUnit.domain || selectedUnit.type || selectedUnit.baseClass) : null;
         const camYaw = renderer.chaseCamera ? renderer.chaseCamera.yaw : 0;
-        activeCommand = directInput.getCommand(aimInfo, isPod, vDomain, camYaw);
+        activeCommand = directInput.getCommand(aimInfo, isPod, vDomain, camYaw, renderer.chaseCamera);
         renderer.sightModeActive = activeCommand.sightMode;
 
         // Recenter camera behind vehicle (KeyC)

@@ -1554,13 +1554,14 @@ export class GameRenderer {
         }
 
         mesh.position.set(unit.position.x, unit.position.y, unit.position.z);
-        if (unit.type === 'fighter' && unit.quaternion) {
+        const isAirVehicle = (unit.domain === 'air' || unit.baseClass === 'fighter' || unit.baseClass === 'bomber' || unit.type === 'fighter' || unit.type === 'bomber');
+        if (isAirVehicle && unit.quaternion) {
           mesh.quaternion.set(unit.quaternion.x, unit.quaternion.y, unit.quaternion.z, unit.quaternion.w);
         } else {
           mesh.rotation.order = 'YXZ';
           mesh.rotation.y = unit.heading;
-          // STAGE 1: Removed sign inversion (positive X rotation pitches nose DOWN in Three.js)
-          mesh.rotation.x = (unit.pitch || 0) + (unit.hullRecoilPitch || 0);
+          // In Three.js, positive X rotation pitches nose down; nose up (+pitch) requires -unit.pitch
+          mesh.rotation.x = -(unit.pitch || 0) + (unit.hullRecoilPitch || 0);
           mesh.rotation.z = (unit.roll || 0) + (unit.hullRecoilRoll || 0);
         }
 

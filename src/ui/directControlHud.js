@@ -2743,27 +2743,27 @@ export class DirectControlHud {
 
     if (isBomber) {
       return isFa
-        ? '[WASD: هدایت نسبی به دید دوربین (W: شتاب/تراتل | A/D: گردش | S: ترمز) | ماوس: چرخش آزاد دوربین | C: بازنشانی دوربین | فلش‌ها: زاویه پرواز (Roll/Pitch) | چرخ ماوس: سلاح | +/-: فاصله دوربین | کلیک/Space/B: بمب | Tab: نقشه تاکتیکی | V: پاد هدف‌گیری | G: چرخ | Shift: دوربین سلاح]'
-        : '[WASD: CAM-RELATIVE FLIGHT (W: THRUST | A/D: TURN | S: BRAKE) | MOUSE: FREE-LOOK CAM | C: RECENTER CAM | ARROWS: ATTITUDE (ROLL/PITCH) | WHEEL: WPN | +/-: CAM DIST | LMB/SPACE/B: BOMBS | TAB: TAC MAP | V: TARGETING POD | G: GEAR | SHIFT: WPN CAM]';
+        ? '[W: پرواز در راستای دید سه‌بعدی دوربین (شیرجه/اوج‌گیری) و شتاب | A/D: حرکت به چپ/راست دید دوربین | S: کاهش سرعت | ماوس: چرخش ۳۶۰ درجه دوربین | فلش‌ها: زاویه پرواز | چرخ ماوس: سلاح | +/-: فاصله دوربین | کلیک/Space/B: بمب | Tab: نقشه تاکتیکی | V: پاد هدف‌گیری | G: چرخ]'
+        : '[W: FLY TO 3D CAM VIEW (DIVE/CLIMB) & THRUST | A/D: MOVE LEFT/RIGHT OF CAM | S: SLOW DOWN | MOUSE: 360° ORBIT CAM | ARROWS: ATTITUDE | WHEEL: WPN | +/-: CAM DIST | LMB/SPACE/B: BOMBS | TAB: TAC MAP | V: POD | G: GEAR]';
     }
     if (isFighter) {
       return isFa
-        ? '[WASD: هدایت نسبی به دید دوربین (W: تراتل/پس‌سوز | A/D: بنک و گردش | S: ترمز) | ماوس: چرخش آزاد دوربین | C: بازنشانی دوربین | فلش‌ها: زاویه پرواز (Roll/Pitch) | چرخ ماوس: سلاح | +/-: فاصله دوربین | کلیک چپ: توپ | Space: موشک | G: چرخ | Shift: دوربین سلاح]'
-        : '[WASD: CAM-RELATIVE FLIGHT (W: THROTTLE/AB | A/D: BANK/TURN | S: BRAKE) | MOUSE: FREE-LOOK CAM | C: RECENTER CAM | ARROWS: ATTITUDE (ROLL/PITCH) | WHEEL: WPN | +/-: CAM DIST | LMB: CANNON | SPACE: AAM | G: GEAR | SHIFT: WPN CAM]';
+        ? '[W: پرواز در راستای دید سه‌بعدی دوربین (شیرجه/اوج‌گیری) و پس‌سوز | A/D: حرکت به چپ/راست دید دوربین | S: کاهش سرعت | ماوس: چرخش ۳۶۰ درجه دوربین | فلش‌ها: زاویه پرواز | چرخ ماوس: سلاح | +/-: فاصله دوربین | کلیک: توپ | Space: موشک | G: چرخ | Shift: دوربین سلاح]'
+        : '[W: FLY TO 3D CAM VIEW (DIVE/CLIMB) & AB | A/D: MOVE LEFT/RIGHT OF CAM | S: SLOW DOWN | MOUSE: 360° ORBIT CAM | ARROWS: ATTITUDE | WHEEL: WPN | +/-: CAM DIST | LMB: CANNON | SPACE: AAM | G: GEAR | SHIFT: WPN CAM]';
     }
     if (isShip) {
       return isFa
-        ? '[WASD: ناوبری نسبی به دوربین (W/A/D: شتاب و سکان | S: ترمز/دنده عقب) | ماوس: چرخش دوربین و هدف‌گیری برجک | C: بازنشانی دوربین | چرخ ماوس: تعویض سلاح | کلیک: توپ | Space: موشک | Tab: نقشه تاکتیکی | Shift: دوربین موشک]'
-        : '[WASD: CAM-RELATIVE NAV (W/A/D: STEER & THROTTLE | S: BRAKE/REV) | MOUSE: FREE-LOOK & AIM TURRETS | C: RECENTER CAM | WHEEL: SWITCH WPN | LMB: MAIN GUN | SPACE: VLS MISSILE | TAB: TAC MAP | SHIFT: WPN CAM]';
+        ? '[W: حرکت به جلو | S: ترمز/دنده عقب | A: گردش به چپ | D: گردش به راست (کنترل بدنه) | ماوس: چرخش ۳۶۰ درجه دوربین و هدف‌گیری برجک‌ها | C: بازنشانی دوربین | چرخ ماوس: تعویض سلاح | کلیک: توپ | Space: موشک | Tab: نقشه تاکتیکی]'
+        : '[W: AHEAD | S: BRAKE/REV | A: STEER LEFT | D: STEER RIGHT (HULL-RELATIVE) | MOUSE: 360° ORBIT CAM & AIM TURRETS | C: RECENTER | WHEEL: WPN | LMB: GUN | SPACE: VLS | TAB: TAC MAP]';
     }
     if (isSam) {
       return isFa
-        ? '[WASD: حرکت نسبی به دوربین (W: جلو | A/D: فرمان آکرمن | S: ترمز/دنده عقب) | ماوس: چرخش دوربین و هدایت پرتابگر | C: بازنشانی دوربین | چرخ ماوس: تعویض سلاح | کلیک/Space: شلیک سام | کلیک راست: رادار | Shift: دوربین موشک]'
-        : '[WASD: CAM-RELATIVE DRIVE (W: FORWARD | A/D: ACKERMANN STEER | S: BRAKE/REV) | MOUSE: FREE-LOOK & AIM LAUNCHER | C: RECENTER CAM | WHEEL: SWITCH WPN | LMB/SPACE: FIRE SAM | RMB: RADAR | SHIFT: WPN CAM]';
+        ? '[W: حرکت به جلو | S: ترمز/دنده عقب | A: فرمان چپ | D: فرمان راست (کنترل شاسی) | ماوس: چرخش ۳۶۰ درجه دوربین و هدایت پرتابگر | C: بازنشانی دوربین | چرخ ماوس: سلاح | کلیک/Space: شلیک سام | کلیک راست: رادار]'
+        : '[W: FORWARD | S: BRAKE/REV | A: STEER LEFT | D: STEER RIGHT (HULL-RELATIVE) | MOUSE: 360° ORBIT CAM & AIM LAUNCHER | C: RECENTER | WHEEL: WPN | LMB/SPACE: SAM | RMB: RADAR]';
     }
     return isFa
-      ? '[WASD: حرکت نسبی به دوربین (W: جلو | A/D: گردش/پیووت | S: ترمز/دنده عقب) | ماوس: چرخش دوربین و برجک تانک | C: بازنشانی دوربین | چرخ ماوس: گلوله | کلیک: توپ | کلیک راست: دید هدف‌گیری | Shift: دوربین گلوله]'
-      : '[WASD: CAM-RELATIVE MOVE (W: DRIVE | A/D: PIVOT/STEER | S: BRAKE/REV) | MOUSE: FREE-LOOK & AIM TURRET | C: RECENTER CAM | WHEEL: CYCLE SHELL | LMB: MAIN GUN | RMB: SIGHT | SPACE: COAX MG | SHIFT: WPN CAM]';
+      ? '[W: حرکت به جلو | S: ترمز/دنده عقب | A: گردش چپ | D: گردش راست (کنترل شاسی تانک) | ماوس: چرخش ۳۶۰ درجه دوربین و برجک تانک | C: بازنشانی دوربین | چرخ ماوس: تعویض گلوله | کلیک: توپ اصلی | کلیک راست: دید زوم]'
+      : '[W: DRIVE FORWARD | S: BRAKE/REV | A: STEER LEFT | D: STEER RIGHT (HULL-RELATIVE) | MOUSE: 360° ORBIT CAM & AIM TURRET | C: RECENTER | WHEEL: SHELL | LMB: GUN | RMB: SIGHT]';
   }
 
   update(unit, aimInfo, isSightMode, gunScreenPos = null, visibleUnitScreenPositions = [], latestImpactHit = null, leadInfo = null, offScreenThreats = [], gameState = null, bombImpact = null, podInfo = null) {

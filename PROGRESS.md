@@ -85,6 +85,7 @@
 | **Stage 91** | Performance, Dynamic Resolution Scaling (DRS) & Laptop Power Management | **Done** | Achieved smooth 59.9 - 61.3 FPS across all 3 key scenarios (Open Sea, Carrier Fleet, Ground Combat). Fixed critical bottlenecks: 60 FPS target cap with deterministic 60Hz physics accumulator, Page Visibility API rendering pause when tab hidden, DPR capped at 1.5 with Dynamic Resolution Scaling (DRS 0.70-1.0), new Auto & Battery-Saver (30 FPS) quality presets, HUD DOM update throttled to 10Hz, radar minimap throttled to 20Hz, eliminated recursive raycaster bottleneck over 400,000 carrier triangles, and prevented camera submersion below ocean surface. Verified with 10/10 automated test suites (100% pass), 9,000-frame preset soak test, 18,000-frame multi-map soak test, and 3 in-game 60 FPS verification screenshots. |
 | **Stage 96** | Fighter Radar Lock & FLIR Targeting System | **Done** | Fighter radar lock (1000m-500m window), Tab B&W FLIR targeting pod (white-hot/black-hot), autopilot level flight hold, mouse ground target picking, and guided bomb salvo release. |
 | **Stage 97** | Ship Tab Map & SAM Radar Lock with RWR | **Done** | Ship Tab 2D tactical map with multi-target selection, +/- missile counter, 180m cruise range, salvo launch; Ship SAM radar lock on aircraft with proximity fuse; Ship RWR radar threat detection with bearing and distance. CIWS preserved. |
+| **Stage 98** | Controls, Quaternion Orbit Camera, 3D Flight Physics & +40% Ship Speed | **Done** | Quaternion-based orbit camera with unlimited 360° rotation (no gimbal lock or pitch clamps) and terrain/water collision push-out; War Thunder 3D flight control (holding W climbs when looking up, dives when looking down, auto-afterburner); fixed nose-down bug by ensuring orientation quaternion is applied to all flyable aircraft and correcting inverted Euler pitch sign; strictly hull-relative controls for ground and naval vehicles; +40% ship speed boost (7.5 -> 10.5 m/s, 60.0 -> 84.0 km/h, 32.4 -> 45.4 kt) and acceleration (0.70 -> 0.98 m/s²). |
 
 
 
@@ -5489,3 +5490,88 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 
 ### 5. Remaining Broken or Open Items
 - None. All requested features in Stage 97 are verified with zero regressions across all 16 test suites.
+
+---
+
+## Stage 98: Controls, Quaternion Orbit Camera, 3D Flight Physics & +40% Ship Speed
+
+### 1. Root Causes & Diagnostics
+1. **Nose-Down Bug While Gaining Altitude:**
+   - In `src/render/renderer.js` line 1557, `if (unit.type === 'fighter' && unit.quaternion)` only checked `unit.type === 'fighter'`. Flyable aircraft in `data/units.json` have `unit.type = 'f-15'`, `'f-35'`, `'b-52'`, `'su-35'`, etc. with `unit.baseClass = 'fighter'`. Because of this literal string mismatch, every flyable aircraft bypassed `mesh.quaternion` and fell into the Euler fallback!
+   - In the Euler fallback (`mesh.rotation.x = (unit.pitch || 0)`), Three.js uses a right-handed system where positive X rotation tilts $+Z$ towards $-Y$ (NOSE DOWN). When climbing, `unit.pitch` is positive, causing the 3D model to pitch its nose DOWN visually. Proper Three.js Euler nose-up rotation is `-unit.pitch`.
+   - In `src/core/unit.js`, direct control heading only processed 2D azimuth (`desiredHeading`), forcing `vertErr = -Math.asin(fwd.y)` with `pitchAssist = Math.abs(Math.sin(currentBank)) * 0.20`, creating an artificial downward pitching moment during turns regardless of camera pitch.
+2. **Camera Pitch Clamping & Gimbal Lock:**
+   - Spherical coordinates `(yaw, pitch)` clamped pitch to $[-0.22, 1.05]$ radians, preventing full vertical look or 360-degree looping, and causing gimbal lock when pitch approached the poles.
+3. **Vehicle Steering Direction Inversion:**
+   - In `src/core/unit.js` lines 2265, 2274, and 2747, tank, SAM, and ship steering subtracted angular velocities (`heading -= ...`), which caused KeyD (steer right) to turn left and KeyA (steer left) to turn right.
+4. **Sub-optimal Naval Speed:**
+   - Warships at $7.5\text{ m/s}$ ($60.0\text{ km/h}$ / $32.4\text{ kt}$) were sluggish for the scaled theater distances.
+
+### 2. Technical Implementation
+1. **Quaternion-Based Orbit Camera (`src/render/chaseCamera.js`):**
+   - Replaced Euler angle clamping with `this.orbitQuat = new THREE.Quaternion()`.
+   - Updated `handleMouseDelta(dx, dy)` to apply incremental rotations around local camera axes (`qYaw` around local Up, `qPitch` around local Right), allowing unlimited 360-degree rotation in all directions without gimbal lock, flips, or pitch clamps.
+   - Derived orthonormal frame (`fwdVec`, `camUp`, `camRight`) directly from `orbitQuat`.
+   - Added anti-clipping collision push-out against terrain elevation (`getTerrainHeight + 0.8m`) and ocean surface ($\ge 2.5\text{m}$ for ships, $\ge 1.2\text{m}$ for land/air).
+   - Recenter (KeyC) re-aligns `orbitQuat` behind vehicle heading.
+2. **Aircraft 3D Flight Control (`src/render/directInput.js` & `src/core/unit.js`):**
+   - In `directInput.js`, passes 3D camera forward and right directions to `directCommand.desiredDirection`.
+   - In `_updateFighterDirectPhysics`, projects `desiredDirection` into aircraft body frame (`localX`, `localY`, `localZ`):
+     - Holding W flies toward 3D camera look direction: camera looking up -> climbs with nose up; camera looking down -> dives with nose down.
+     - Holding W spools throttle to WEP (>100%) and lights automatic afterburner past speed threshold.
+     - A/D moves left/right of camera view with coordinated banking and G limiting.
+     - S reduces speed / decelerates.
+     - Hands-off (NO W/A/D): maintains current heading (`dYaw = 0`) and attitude; throttle level remains where it was.
+3. **Fixed Nose-Down Bug (`src/render/renderer.js`):**
+   - Applied `mesh.quaternion.set(unit.quaternion)` to all airframes (`unit.domain === 'air' || unit.baseClass === 'fighter' || unit.baseClass === 'bomber' || unit.type === 'fighter' || unit.type === 'bomber'`).
+   - Fixed Euler sign in fallback: `mesh.rotation.x = -(unit.pitch || 0) + ...`.
+4. **Hull-Relative Controls for Ground Vehicles & Ships:**
+   - In `directInput.js`, set `hasHeadingCommand = false` for non-air vehicles.
+   - Tank: W forward, S brake/reverse (0.45s delay), A steer left, D steer right (+heading).
+   - Ship: W ahead telegraph, S brake/reverse (0.50s delay), A port/left, D starboard/right (+heading).
+   - Mouse only rotates camera and aims turrets/launchers.
+5. **Ship Speed Boost (+40%):**
+   - Updated `data/physics.json` under `ship`:
+     - `maxSpeed`: $7.5 \to 10.5\text{ m/s}$ ($60.0 \to 84.0\text{ km/h}$, $32.4 \to 45.4\text{ kt}$).
+     - `acceleration`: $0.70 \to 0.98\text{ m/s}^2$.
+     - `braking`: $0.45 \to 0.63\text{ m/s}^2$.
+   - Updated all 12 naval units in `data/units.json`.
+6. **HUD Hints & Controls Screen:**
+   - Updated bilingual hint bars in `src/ui/directControlHud.js` and controls table in `src/ui/menuManager.js`.
+
+### 3. Before vs After Ship Speed Comparison Table
+
+| Metric | Before (Baseline) | After (+40% Boost) | Difference |
+|---|---|---|---|
+| **Max Speed (Simulation)** | $7.5\text{ m/s}$ | $10.5\text{ m/s}$ | $+40.0\%$ |
+| **Max Speed (km/h)** | $60.0\text{ km/h}$ | $84.0\text{ km/h}$ | $+40.0\%$ |
+| **Max Speed (Knots)** | $32.4\text{ kt}$ | $45.4\text{ kt}$ | $+40.1\%$ |
+| **Acceleration** | $0.70\text{ m/s}^2$ | $0.98\text{ m/s}^2$ | $+40.0\%$ |
+| **Braking Deceleration** | $0.45\text{ m/s}^2$ | $0.63\text{ m/s}^2$ | $+40.0\%$ |
+
+### 4. Automated Verification Results
+- **Dedicated Suite (`scripts/test_controls_camera_flight.js`):**
+  - **All 13 Assertions Passed (100% SUCCESS)**:
+    - 1. ChaseCamera initializes with quaternion orbit representation: [ PASS ]
+    - 2. Camera rotates in every direction with NO pitch clamp (full vertical loops): [ PASS ]
+    - 3. Mouse delta only rotates camera; vehicle heading untouched: [ PASS ]
+    - 4. Recenter Camera (KeyC) aligns camera quaternion behind vehicle: [ PASS ]
+    - 5. Camera target position pushed above terrain height + 0.8m: [ PASS ]
+    - 6. Camera pushed above ocean waterline for ships (>= 2.5m): [ PASS ]
+    - 7. Holding W with camera looking UP climbs with nose pointing UP: [ PASS ]
+    - 8. Holding W with camera looking DOWN dives with nose pointing DOWN: [ PASS ]
+    - 9. Holding W accelerates aircraft and engages automatic afterburner: [ PASS ]
+    - 10. Hands-off (NO W/A/D) maintains heading constant and retains throttle level: [ PASS ]
+    - 11. Tank controls strictly hull-relative (W fwd, S rev, A left, D right): [ PASS ]
+    - 12. Ship controls strictly hull-relative (W ahead, A port, D stbd, S rev): [ PASS ]
+    - 13. Ship physics configuration reflects +40% speed, acceleration, and braking: [ PASS ]
+
+### 5. Photographic Evidence Captured (Real Chrome CDP)
+- [stage_camera_unlimited_orbit_steep.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_camera_unlimited_orbit_steep.png): Steep high-angle quaternion orbit view without pitch clamps, vehicle heading strictly constant.
+- [stage_aircraft_3d_climb_nose_up.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_aircraft_3d_climb_nose_up.png): F-15 climbing with camera looking up, velocity Y > 0, and 3D nose attitude pitched UP matching flight path.
+- [stage_aircraft_3d_dive_nose_down.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_aircraft_3d_dive_nose_down.png): F-15 diving with camera looking down, velocity Y < 0, and 3D nose attitude pitched DOWN matching flight path.
+- [stage_tank_hull_relative_drive_rev.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_tank_hull_relative_drive_rev.png): Tank driving and engaging reverse gear hull-relative while turret tracks camera reticle.
+- [stage_ship_speed_boost_accelerating.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_ship_speed_boost_accelerating.png): Naval destroyer accelerating at boosted +40% speed ($84\text{ km/h} = 45.4\text{ kt}$) with hydrodynamic wake and telemetry.
+
+### 6. Remaining Broken or Open Items
+- None. All requested items for Stage 98 are verified and passing across all 17 test suites.

@@ -95,9 +95,9 @@
   "ship": {
     "displayName": "Naval Frigate / Destroyer",
     "description": "Massive naval displacement physics riding dynamic ocean waves, damped visual pitch/roll clamping, hydrodynamic rudder turning radius, and hull heeling into turns.",
-    "maxSpeed": 7.5,
-    "acceleration": 0.7,
-    "braking": 0.45,
+    "maxSpeed": 10.5,
+    "acceleration": 0.98,
+    "braking": 0.63,
     "rudderRate": 0.45,
     "turningRadius": 55.0,
     "waveResponse": {

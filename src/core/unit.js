@@ -2262,7 +2262,7 @@ export class Unit {
         const isMoving = Math.abs(this.speed) > 0.08;
         if (isMoving) {
           const omega = (this.speed / wheelbase) * Math.tan(steerAngle);
-          this.heading = normalizeAngle(this.heading - omega * dt);
+          this.heading = normalizeAngle(this.heading + omega * dt);
         }
       } else {
         const basePivot = phys.hullTurnRate || cfg.pivotTurnRate || 1.4;
@@ -2271,7 +2271,7 @@ export class Unit {
         const isMoving = Math.abs(this.speed) > 0.4;
         const turnRate = isMoving ? movingRate : pivotRate;
         const steerDir = (this.speed < -0.4) ? -steer : steer;
-        this.heading = normalizeAngle(this.heading - steerDir * turnRate * dt);
+        this.heading = normalizeAngle(this.heading + steerDir * turnRate * dt);
       }
     } else {
       this._tankTurnSign = null;
@@ -2743,8 +2743,7 @@ export class Unit {
 
     if (Math.abs(this.rudderAngle) > 0.005 && Math.abs(this.speed) > 0.05) {
       const turnDir = (this.speed < -0.05) ? -Math.sign(this.rudderAngle) : Math.sign(this.rudderAngle);
-      const sign = hasHeadingCommand ? 1 : -1;
-      this.heading = normalizeAngle(this.heading + sign * turnDir * effectiveTurnRate * (Math.abs(this.rudderAngle) / maxRudder) * dt);
+      this.heading = normalizeAngle(this.heading + turnDir * effectiveTurnRate * (Math.abs(this.rudderAngle) / maxRudder) * dt);
     }
 
     // 5. Position integration & Sea-only restriction
@@ -3448,39 +3447,66 @@ export class Unit {
       dPitch = (arrowPitch > 0 ? -1 : 1) * maxPitchRate * dt;
     }
 
-    // 2. Camera-Relative Heading Navigation (W/A/S/D act relative to camera view)
-    const hasHeadingCommand = Boolean(this.directCommand.hasHeadingCommand && this.directCommand.desiredHeading !== null && this.directCommand.desiredHeading !== undefined);
+    // 2. Camera-Relative 3D Flight Navigation (W/A/D act relative to camera view)
+    const hasHeadingCommand = Boolean(this.directCommand.hasHeadingCommand && (this.directCommand.desiredDirection || this.directCommand.desiredHeading !== null));
 
     if (hasHeadingCommand) {
-      const curHeading = Math.atan2(fwd.x, fwd.z);
-      let headingDiff = normalizeAngle(this.directCommand.desiredHeading - curHeading);
+      const desDir = this.directCommand.desiredDirection;
+      if (desDir) {
+        // Full 3D Camera Guidance:
+        // Project target 3D look direction into aircraft body coordinates
+        const localX = right.x * desDir.x + right.y * desDir.y + right.z * desDir.z;
+        const localY = up.x * desDir.x + up.y * desDir.y + up.z * desDir.z;
+        const localZ = fwd.x * desDir.x + fwd.y * desDir.y + fwd.z * desDir.z;
 
-      // Handle 180-degree case without flipping back and forth
-      if (Math.abs(headingDiff) >= Math.PI - 0.05) {
-        if (!this._aircraftTurnSign) this._aircraftTurnSign = 1;
-        headingDiff = this._aircraftTurnSign * Math.PI;
+        // Pitch Error: localY > 0 -> target above -> pitch up (dPitch < 0)
+        //              localY < 0 -> target below -> pitch down (dPitch > 0)
+        const pitchError = Math.atan2(localY, Math.max(0.01, localZ));
+        if (!hasArrowPitch) {
+          dPitch = -Math.sign(pitchError) * Math.min(Math.abs(pitchError), maxPitchRate * dt);
+        }
+
+        // Yaw & Roll Error: localX > 0 -> target right -> bank and yaw right
+        //                   localX < 0 -> target left -> bank and yaw left
+        const yawError = Math.atan2(localX, Math.max(0.01, localZ));
+        const desiredBank = Math.max(-1.15, Math.min(1.15, -Math.sign(yawError) * Math.min(Math.PI * 0.5, Math.abs(yawError)) * 1.5));
+        const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
+        const bankError = desiredBank - currentBank;
+
+        if (!hasArrowRoll) {
+          dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
+        }
+
+        dYaw = Math.sign(yawError) * Math.min(Math.abs(yawError), maxYawRate * 0.85 * dt);
       } else {
-        this._aircraftTurnSign = Math.sign(headingDiff) || 1;
-      }
+        // 2D horizontal heading fallback
+        const curHeading = Math.atan2(fwd.x, fwd.z);
+        let headingDiff = normalizeAngle(this.directCommand.desiredHeading - curHeading);
 
-      // Coordinated bank-and-turn (War Thunder style with G and bank limits)
-      const desiredBank = Math.max(-1.15, Math.min(1.15, -Math.sign(headingDiff) * Math.min(Math.PI * 0.5, Math.abs(headingDiff)) * 1.5));
-      const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
-      const bankError = desiredBank - currentBank;
+        if (Math.abs(headingDiff) >= Math.PI - 0.05) {
+          if (!this._aircraftTurnSign) this._aircraftTurnSign = 1;
+          headingDiff = this._aircraftTurnSign * Math.PI;
+        } else {
+          this._aircraftTurnSign = Math.sign(headingDiff) || 1;
+        }
 
-      if (!hasArrowRoll) {
-        dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
-      }
+        const desiredBank = Math.max(-1.15, Math.min(1.15, -Math.sign(headingDiff) * Math.min(Math.PI * 0.5, Math.abs(headingDiff)) * 1.5));
+        const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
+        const bankError = desiredBank - currentBank;
 
-      dYaw = Math.sign(headingDiff) * Math.min(Math.abs(headingDiff), maxYawRate * 0.85 * dt);
+        if (!hasArrowRoll) {
+          dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
+        }
 
-      if (!hasArrowPitch) {
-        const vertErr = -Math.asin(Math.max(-1, Math.min(1, fwd.y)));
-        const pitchAssist = Math.abs(Math.sin(currentBank)) * 0.20;
-        dPitch = Math.sign(vertErr) * Math.min(Math.abs(vertErr), maxPitchRate * dt * 0.5) - pitchAssist * dt;
+        dYaw = Math.sign(headingDiff) * Math.min(Math.abs(headingDiff), maxYawRate * 0.85 * dt);
+
+        if (!hasArrowPitch) {
+          const vertErr = -Math.asin(Math.max(-1, Math.min(1, fwd.y)));
+          dPitch = Math.sign(vertErr) * Math.min(Math.abs(vertErr), maxPitchRate * dt * 0.5);
+        }
       }
     } else {
-      // With NO heading key pressed, maintain current heading and auto-level attitude
+      // With NO heading key pressed (hands-off), maintain current heading and attitude
       this._aircraftTurnSign = null;
       dYaw = 0;
 
@@ -3490,8 +3516,7 @@ export class Unit {
       }
 
       if (!hasArrowPitch) {
-        const vertErr = -Math.asin(Math.max(-1, Math.min(1, fwd.y)));
-        dPitch = Math.sign(vertErr) * Math.min(Math.abs(vertErr), maxPitchRate * dt * 0.5);
+        dPitch = 0; // Hold current pitch attitude without forced pitch moments
       }
     }
 

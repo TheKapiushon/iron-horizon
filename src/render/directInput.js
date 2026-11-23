@@ -434,7 +434,7 @@ export class DirectInputManager {
     return d;
   }
 
-  getCommand(aimInfo = null, isPodView = false, vehicleDomain = null, camYaw = 0) {
+  getCommand(aimInfo = null, isPodView = false, vehicleDomain = null, camYaw = 0, chaseCamera = null) {
     this._isPodView = Boolean(isPodView);
     const isAir = (vehicleDomain === 'air' || vehicleDomain === 'fighter' || vehicleDomain === 'bomber');
 
@@ -443,30 +443,60 @@ export class DirectInputManager {
     const keyA = this.keys.has('KeyA') || (!isAir && this.keys.has('ArrowLeft'));
     const keyD = this.keys.has('KeyD') || (!isAir && this.keys.has('ArrowRight'));
 
-    // Camera-relative desired heading calculation (War Thunder style for ALL vehicles)
-    // W: camYaw (0)
-    // A: camYaw - 90 deg (-pi/2)
-    // D: camYaw + 90 deg (+pi/2)
-    // W+A: camYaw - 45 deg (-pi/4)
-    // W+D: camYaw + 45 deg (+pi/4)
-    // S: slow down / brake (maintains heading)
-    let dz = 0;
-    let dx = 0;
-    if (keyW) dz += 1;
-    if (keyD) dx += 1;
-    if (keyA) dx -= 1;
-
     let hasHeadingCommand = false;
     let desiredHeading = null;
+    let desiredDirection = null;
     let relativeAngle = null;
 
-    if (dz !== 0 || dx !== 0) {
-      hasHeadingCommand = true;
-      relativeAngle = Math.atan2(dx, dz);
-      let targetH = (camYaw + relativeAngle) % (2 * Math.PI);
-      if (targetH > Math.PI) targetH -= 2 * Math.PI;
-      if (targetH < -Math.PI) targetH += 2 * Math.PI;
-      desiredHeading = targetH;
+    if (isAir) {
+      // Aircraft 3D flight control (War Thunder style):
+      // W: flies toward 3D direction camera is looking (mouse pulled down -> dives, mouse pulled up -> climbs)
+      // D: moves toward right of camera view; A: moves toward left of camera view
+      // S: reduces speed / throttle (does NOT steer)
+      // Hands-off (no W/A/D): keeps current heading, throttle level remains where it was
+      const camFwd = (chaseCamera && typeof chaseCamera.getLookDirection === 'function')
+        ? chaseCamera.getLookDirection()
+        : (aimInfo && aimInfo.direction ? aimInfo.direction : { x: Math.sin(camYaw), y: 0, z: Math.cos(camYaw) });
+
+      const camRight = (chaseCamera && typeof chaseCamera.getRightDirection === 'function')
+        ? chaseCamera.getRightDirection()
+        : { x: Math.cos(camYaw), y: 0, z: -Math.sin(camYaw) };
+
+      let dirX = 0;
+      let dirY = 0;
+      let dirZ = 0;
+
+      if (keyW) {
+        dirX += camFwd.x;
+        dirY += (camFwd.y !== undefined ? camFwd.y : 0);
+        dirZ += camFwd.z;
+      }
+      if (keyD) {
+        dirX += camRight.x;
+        dirY += (camRight.y !== undefined ? camRight.y : 0);
+        dirZ += camRight.z;
+      }
+      if (keyA) {
+        dirX -= camRight.x;
+        dirY -= (camRight.y !== undefined ? camRight.y : 0);
+        dirZ -= camRight.z;
+      }
+
+      const mag = Math.hypot(dirX, dirY, dirZ);
+      if (mag > 0.0001 && (keyW || keyA || keyD)) {
+        hasHeadingCommand = true;
+        desiredDirection = { x: dirX / mag, y: dirY / mag, z: dirZ / mag };
+        desiredHeading = Math.atan2(dirX, dirZ);
+        relativeAngle = Math.atan2(keyD ? 1 : (keyA ? -1 : 0), keyW ? 1 : 0);
+      }
+    } else {
+      // Ships & Ground Vehicles: strictly HULL-RELATIVE.
+      // W: forward, S: reverse/brake, A: steer left, D: steer right.
+      // Mouse only rotates camera and turret/guns.
+      hasHeadingCommand = false;
+      desiredHeading = null;
+      desiredDirection = null;
+      relativeAngle = null;
     }
 
     let throttle = 0;
@@ -552,6 +582,7 @@ export class DirectInputManager {
       keyD,
       hasHeadingCommand,
       desiredHeading,
+      desiredDirection,
       camYaw,
       relativeAngle,
       recenterCamera,

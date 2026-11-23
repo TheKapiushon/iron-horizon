@@ -12,7 +12,8 @@ export class ChaseCamera {
     this.camera = camera;
     this.scene = scene;
 
-    // Free-orbit spherical angles
+    // Free-orbit spherical angles & quaternion orientation
+    this.orbitQuat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.2)).normalize();
     this.yaw = 0; // Radians
     this.pitch = 0.2; // Radians
     this.distance = 15; // Current distance from target
@@ -489,11 +490,27 @@ export class ChaseCamera {
     this.pitch = 0.20;
     this.freeLookYaw = 0;
     this.freeLookPitch = 0;
+    const qH = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw);
+    const qP = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -this.pitch);
+    this.orbitQuat.copy(qH).multiply(qP).normalize();
+  }
+
+  getLookDirection() {
+    return new THREE.Vector3(0, 0, 1).applyQuaternion(this.orbitQuat).normalize();
+  }
+
+  getRightDirection() {
+    return new THREE.Vector3(1, 0, 0).applyQuaternion(this.orbitQuat).normalize();
+  }
+
+  getUpDirection() {
+    return new THREE.Vector3(0, 1, 0).applyQuaternion(this.orbitQuat).normalize();
   }
 
   reset() {
     this.yaw = 0;
     this.pitch = 0.2;
+    this.orbitQuat.setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.2)).normalize();
     this.isSightMode = false;
     this.currentFov = this.normalFov;
     if (this.camera) {
@@ -567,6 +584,9 @@ export class ChaseCamera {
     // Align initial camera yaw with unit heading
     this.yaw = unit.heading || 0;
     this.pitch = cfg.pitchOffset || 0.15;
+    const qH = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw);
+    const qP = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -this.pitch);
+    this.orbitQuat.copy(qH).multiply(qP).normalize();
 
     const centerY = (unit.type === 'ship') ? (0.45 + (cfg.centerOffsetY !== undefined ? cfg.centerOffsetY : 1.9)) : (unit.position.y + (cfg.centerOffsetY !== undefined ? cfg.centerOffsetY : (unit.type === 'fighter' ? 0.0 : 1.25)));
     this.focusPoint.set(unit.position.x, centerY, unit.position.z);
@@ -586,17 +606,17 @@ export class ChaseCamera {
 
     const sens = this.mouseSensitivity * (this.sensitivityScale || 1.0);
     const pitchDelta = (this.invertY ? dy : -dy) * sens;
+    const yawDelta = -dx * sens;
 
-    if (this.freeLookActive) {
-      // Free-look mode: rotate freeLookYaw/Pitch
-      this.freeLookYaw = normalizeAngle(this.freeLookYaw - dx * sens);
-      this.freeLookPitch += pitchDelta;
-      this.freeLookPitch = Math.max(this.minPitch, Math.min(this.maxPitch, this.freeLookPitch));
-    } else {
-      // Normal free-orbit camera across all vehicles
-      this.yaw = normalizeAngle(this.yaw - dx * sens);
-      this.pitch = Math.max(this.minPitch, Math.min(this.maxPitch, this.pitch + pitchDelta));
-    }
+    // Quaternion-based orbit camera: 360-degree rotation in every direction with no pitch/yaw clamps
+    const qPitch = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -pitchDelta);
+    const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yawDelta);
+    this.orbitQuat.multiply(qYaw).multiply(qPitch).normalize();
+
+    // Derived spherical angles for HUD and diagnostics
+    const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(this.orbitQuat);
+    this.yaw = Math.atan2(fwd.x, fwd.z);
+    this.pitch = Math.asin(Math.max(-1, Math.min(1, fwd.y)));
   }
 
   handleZoomDelta(delta, unit) {
@@ -925,26 +945,16 @@ export class ChaseCamera {
     const focusLagSmoothing = Math.max(4.0, smoothing * (1.0 - speedRatio * 0.2));
     this.focusPoint.lerp(targetFocus, 1 - Math.exp(-focusLagSmoothing * dt));
 
-    // 4. Calculate camera vectors
-    const forwardX = Math.sin(effYaw) * Math.cos(effPitch);
-    const forwardY = Math.sin(effPitch);
-    const forwardZ = Math.cos(effYaw) * Math.cos(effPitch);
-    const fwdVec = new THREE.Vector3(forwardX, forwardY, forwardZ).normalize();
-
-    // Base right vector perpendicular to forward and world up (0, 1, 0)
-    let camRight = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), fwdVec);
-    if (camRight.lengthSq() < 0.0001) camRight = new THREE.Vector3(1, 0, 0);
-    else camRight.normalize();
-
-    // Base orthonormal up vector
-    let baseUp = new THREE.Vector3().crossVectors(fwdVec, camRight).normalize();
-    let camUp = baseUp.clone();
+    // 4. Calculate camera orthonormal vectors from quaternion orbit orientation
+    const fwdVec = new THREE.Vector3(0, 0, 1).applyQuaternion(this.orbitQuat).normalize();
+    let camUp = new THREE.Vector3(0, 1, 0).applyQuaternion(this.orbitQuat).normalize();
+    let camRight = new THREE.Vector3(1, 0, 0).applyQuaternion(this.orbitQuat).normalize();
 
     // Dynamic camera up vector: banking for fighter, strictly upright for ground & naval
     if (unit.type === 'fighter' && unit.roll !== undefined && !this.freeLookActive) {
       const rollTilt = -(unit.roll || 0) * 0.25;
       camUp = new THREE.Vector3()
-        .addScaledVector(baseUp, Math.cos(rollTilt))
+        .addScaledVector(camUp, Math.cos(rollTilt))
         .addScaledVector(camRight, Math.sin(rollTilt))
         .normalize();
     }
@@ -991,16 +1001,26 @@ export class ChaseCamera {
         this.focusPoint.y - fwdVec.y * this.distance + camUp.y * anchorElevation,
         this.focusPoint.z - fwdVec.z * this.distance + camUp.z * anchorElevation + shoulderOffsetZ
       );
-      this.camera.position.lerp(this.targetPosition, 1 - Math.exp(-smoothing * dt));
-
-      // Terrain and sea surface anti-clipping clamp: guarantee camera clearance above ground and ocean
+      // Terrain and sea surface collision push-out: guarantee camera clearance above ground and ocean
       if (typeof getTerrainHeight === 'function') {
-        const groundH = getTerrainHeight(this.camera.position.x, this.camera.position.z);
-        if (Number.isFinite(groundH) && this.camera.position.y < groundH + 0.8) {
-          this.camera.position.y = groundH + 0.8;
+        const targetGroundH = getTerrainHeight(this.targetPosition.x, this.targetPosition.z);
+        if (Number.isFinite(targetGroundH) && this.targetPosition.y < targetGroundH + 0.8) {
+          this.targetPosition.y = targetGroundH + 0.8;
         }
       }
       const minWaterY = (unit.type === 'ship' || unit.domain === 'sea') ? 2.5 : 1.2;
+      if (this.targetPosition.y < minWaterY) {
+        this.targetPosition.y = minWaterY;
+      }
+
+      this.camera.position.lerp(this.targetPosition, 1 - Math.exp(-smoothing * dt));
+
+      if (typeof getTerrainHeight === 'function') {
+        const curGroundH = getTerrainHeight(this.camera.position.x, this.camera.position.z);
+        if (Number.isFinite(curGroundH) && this.camera.position.y < curGroundH + 0.8) {
+          this.camera.position.y = curGroundH + 0.8;
+        }
+      }
       if (this.camera.position.y < minWaterY) {
         this.camera.position.y = minWaterY;
       }
