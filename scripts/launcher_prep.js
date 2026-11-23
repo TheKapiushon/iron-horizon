@@ -205,7 +205,8 @@ async function runHeadlessTestSuites() {
     { name: '8. Stage 88 Ship Waterline & Carrier Optimization Suite', script: 'scripts/test_carrier_deck_and_waterline.js' },
     { name: '9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery', script: 'scripts/test_clean_map_pipeline.js' },
     { name: '10. Stage 90 Natural Lighting & Physical Sky Pipeline', script: 'scripts/test_lighting_and_sky.js' },
-    { name: '11. Stage 90 Carrier Real Model, Waterline & Tank Contact', script: 'scripts/test_carrier_waterline_tank_contact.js' }
+    { name: '11. Stage 90 Carrier Real Model, Waterline & Tank Contact', script: 'scripts/test_carrier_waterline_tank_contact.js' },
+    { name: '12. Stage 93 SAM Launchers & Vehicle Movement Suite', script: 'scripts/test_sam_launchers_and_movement.js' }
   ];
 
   const results = [];

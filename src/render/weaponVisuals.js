@@ -644,13 +644,8 @@ export function createFighterHardpointsVisual(unitSpec = null, modelScale = 1.0,
       collarMesh.scale.setScalar(metersToLocal(1.0, modelScale));
       hpNode.add(collarMesh);
     } else if (mountType === 'launcher_tube') {
-      // SAM missile launch canister tube
-      const tubeGeo = new THREE.CylinderGeometry(0.38, 0.38, 7.2, 16);
-      tubeGeo.rotateX(Math.PI * 0.5);
-      const tubeMesh = new THREE.Mesh(tubeGeo, podMat);
-      tubeMesh.name = `tube_${hp.id}`;
-      tubeMesh.scale.setScalar(metersToLocal(1.0, modelScale));
-      hpNode.add(tubeMesh);
+      // SAM missile launch canister tube: Authentic canisters are part of the model mesh.
+      // Zero procedural cylinders are created to prevent duplicate overlapping objects.
     }
 
     // 2. Determine whether this hardpoint is loaded with a weapon
@@ -706,10 +701,10 @@ export function createFighterHardpointsVisual(unitSpec = null, modelScale = 1.0,
         weaponVisual.userData = { isVls: true, hasAmmo: true };
         weaponRadius = 0.26;
       } else if (mountType === 'launcher_tube') {
-        // SAM missile inside tube
-        weaponVisual = createSamMissileMesh(modelScale);
-        weaponVisual.userData = { isTube: true, hasAmmo: true };
-        weaponRadius = 0.26;
+        // SAM missile slots: In accordance with authentic missile doctrine, sealed canisters
+        // (S-400, Patriot) do not display exposed missile meshes at rest.
+        // The missile appears only when it emerges from the canister tube mouth upon launch.
+        weaponVisual = null;
       } else {
         // External Pylon Stations
         if (isOutboard) {

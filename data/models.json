@@ -53,13 +53,12 @@
       "nodeMap": {
         "landingGear": [],
         "bayDoors": [],
-        "turret": "SM_S400_VarA_01_01_Rockets_4_1",
+        "turret": null,
         "gunBarrel": null,
         "radar": null,
         "rotors": [],
         "missiles": [
-          "SM_S400_VarA_01_01_Rockets_4_1",
-          "SM_S400_VarA_01_01_Rockets_4.001_0"
+          "SM_S400_VarA_01_01_Rockets_4_1"
         ]
       },
       "hasSeparableParts": true,
@@ -2848,12 +2847,14 @@
       "nodeMap": {
         "landingGear": [],
         "bayDoors": [],
-        "turret": null,
+        "turret": "Object_4",
         "gunBarrel": null,
         "radar": null,
         "rotors": [],
         "missiles": [
-          "MIM-104 Patriot Surface-To-Air Missile (SAM).obj.cleaner.materialmerger.gles"
+          "Object_5",
+          "Object_6",
+          "Object_7"
         ]
       },
       "hasSeparableParts": true,

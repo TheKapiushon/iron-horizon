@@ -97,9 +97,14 @@ export class ModelAnimationManager {
       turretNode = innerModel.getObjectByName(nodeMap.turret);
     }
     if (!turretNode) {
-      turretNode = innerModel.getObjectByName('turretGroup') ||
-                   innerModel.getObjectByName('Turret_995') ||
-                   innerModel.getObjectByName('Object_2');
+      // Do not assign Object_2 on Patriot as turret (Object_2 is trailer chassis)
+      const isPatriot = (modelConfig.id === 'patriot' || modelConfig.name?.includes('Patriot'));
+      if (isPatriot) {
+        turretNode = innerModel.getObjectByName('Object_4');
+      } else {
+        turretNode = innerModel.getObjectByName('turretGroup') ||
+                     innerModel.getObjectByName('Turret_995');
+      }
     }
 
     let barrelNode = null;
@@ -135,11 +140,24 @@ export class ModelAnimationManager {
     if (missileNodes.length === 0) {
       const s400Tubes = innerModel.getObjectByName('SM_S400_VarA_01_01_Rockets_4_1');
       if (s400Tubes) missileNodes.push(s400Tubes);
-      const patriotBox = innerModel.getObjectByName('Object_6');
-      if (patriotBox) missileNodes.push(patriotBox);
+      ['Object_5', 'Object_6', 'Object_7'].forEach(name => {
+        const n = innerModel.getObjectByName(name);
+        if (n) missileNodes.push(n);
+      });
     }
 
-    // 5. Rotor / Propeller Nodes
+    // 5. Wheel and Steering Nodes (Wheeled Chassis)
+    const wheelNodes = [];
+    const frontWheelNodes = [];
+    innerModel.traverse(child => {
+      if (child.isMesh && (/(wheel|tire)/i.test(child.name) || (child.parent && /(wheel|tire)/i.test(child.parent.name)))) {
+        wheelNodes.push(child);
+        const zPos = child.position.z !== 0 ? child.position.z : (child.parent ? child.parent.position.z : 0);
+        if (zPos > 0.1) frontWheelNodes.push(child);
+      }
+    });
+
+    // 6. Rotor / Propeller Nodes
     const rotorNodes = [];
     (nodeMap.rotors || []).forEach(name => {
       const n = innerModel.getObjectByName(name);
@@ -186,6 +204,13 @@ export class ModelAnimationManager {
         nodes: missileNodes,
         hasNodes: missileNodes.length > 0,
         currentElevation: 0.0
+      },
+      // Wheeled Chassis & Steering
+      wheels: {
+        nodes: wheelNodes,
+        frontWheels: frontWheelNodes,
+        hasNodes: wheelNodes.length > 0,
+        radius: 0.45
       },
       // Rotors
       rotors: {
@@ -390,14 +415,16 @@ export class ModelAnimationManager {
     // -------------------------------------------------------------------------
     // 6. Missile Canister Actuation (SAM Batteries)
     // -------------------------------------------------------------------------
-    if (unit.type === 'sam_long' || unit.type === 'sam_medium') {
+    const isSamVehicle = Boolean(unit.isSam || unit.type === 'sam_long' || unit.type === 'sam_medium' || unit.type === 's-400' || unit.type === 'patriot' || unit.baseClass === 'sam_long' || unit.baseClass === 'sam_medium');
+    if (isSamVehicle) {
       const mis = anim.missiles;
       if (mis.hasNodes) {
-        // Target elevation angle: S-400 erects to 90 deg (1.57 rad), Patriot to ~35 deg (0.61 rad)
-        const targetElev = unit.type === 'sam_long' ? Math.PI * 0.5 : 0.61;
-        // Interpolate elevation smoothly based on unit.launcherElevation
-        const factor = (unit.launcherElevation !== undefined) ? unit.launcherElevation : 0.95;
-        mis.currentElevation = THREE.MathUtils.lerp(mis.currentElevation, factor * targetElev, dt * 2.5);
+        const isS400 = (unit.type === 'sam_long' || unit.type === 's-400' || unit.baseClass === 'sam_long');
+        const maxElev = isS400 ? (Math.PI * 0.5) : 0.65;
+        // Elevate when tracking, locked, firing or when unit.launcherElevation is set
+        const elevFactor = (unit.launcherElevation !== undefined) ? unit.launcherElevation : ((unit.lockState === 'locked' || unit.lockState === 'tracking' || unit.lockState === 'locking') ? 1.0 : 0.0);
+        const targetElev = elevFactor * maxElev;
+        mis.currentElevation = THREE.MathUtils.lerp(mis.currentElevation, targetElev, dt * 2.8);
 
         mis.nodes.forEach(node => {
           node.rotation.x = mis.currentElevation;
@@ -406,7 +433,25 @@ export class ModelAnimationManager {
     }
 
     // -------------------------------------------------------------------------
-    // 7. Turboprop / Turbofan Rotors (Tu-95, B-52, Ship Propellers)
+    // 7. Wheeled Chassis Steering & Wheel Rotation (SAMs & Trucks)
+    // -------------------------------------------------------------------------
+    const whl = anim.wheels;
+    if (whl && whl.hasNodes) {
+      const spd = unit.speed || 0;
+      const dRoll = (spd * dt) / (whl.radius || 0.45);
+      whl.nodes.forEach(w => {
+        w.rotation.x += dRoll;
+      });
+      const steerAngle = (unit.wheelSteerAngle !== undefined)
+        ? unit.wheelSteerAngle
+        : ((unit.directCommand && unit.directCommand.steer !== undefined) ? unit.directCommand.steer * 0.524 : 0);
+      whl.frontWheels.forEach(w => {
+        w.rotation.y = steerAngle;
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. Turboprop / Turbofan Rotors (Tu-95, B-52, Ship Propellers)
     // -------------------------------------------------------------------------
     const rotors = anim.rotors;
     if (rotors.hasNodes) {

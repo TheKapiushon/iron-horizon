@@ -5089,3 +5089,82 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [stage90_ship_waterline_side_view.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage90_ship_waterline_side_view.png): Water-level view of warship floating with mathematically calibrated waterline offset ($13.19\text{m}$), with hull draft correctly submerged and deck well above water.
 - [stage90_tank_ground_contact_flat.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage90_tank_ground_contact_flat.png): Close-up ground view of heavy tank on flat desert terrain showing track bottoms touching the ground with $4\text{cm}$ ride clearance and zero ground penetration.
 - [stage90_tank_ground_contact_slope.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage90_tank_ground_contact_slope.png): Side view of heavy tank on an 18-degree slope showing chassis pitch smoothly aligned with terrain normal and tracks resting flush on the incline.
+
+---
+
+## 58. STAGE 93: SAM Launchers & SAM Vehicle Movement Verification
+
+### 1. Root Cause Analysis & Hierarchy Audit
+1. **Artificial Procedural Objects at Rest:**
+   - In `src/render/weaponVisuals.js`, any weapon with `mountType === 'launcher_tube'` or hardpoint category `sam` was generating procedural `CylinderGeometry` tubes and instantiating placeholder missiles (`createSamMissileMesh`) resting on top of the vehicle.
+   - For authentic military SAM systems (S-400 Triumf and MIM-104 Patriot), missiles are sealed inside factory transport-launch canisters (TLCs). Drawing external procedural missiles or secondary tubes on top of the GLB model's existing canister geometry cluttered the vehicles with artificial floating meshes.
+2. **Model Node Hierarchy Breakdown:**
+   - **S-400 (`s-400.glb`):**
+     - Node 7 (`SM_S400_VarA_01_01_Truck_1_3`) contains the 8x8 chassis, cab, and outriggers.
+     - Node 3 (`SM_S400_VarA_01_01_Rockets_4_1`) contains hydraulic lifting arms (`Object_5`) and the 4 large 5P85 launcher tubes (`Object_6`).
+     - Real S-400 TEL has no azimuth traverse turntable; it elevates vertically $90^\circ$ around its rear hinge pivot ($y=1.8\text{m}, z=-1.5\text{m}$).
+   - **Patriot (`Patriot.glb`):**
+     - Node 2 (`Object_2`) is the trailer frame, tandem axles, and wheels.
+     - Node 4 (`Object_4`) is the traversing turntable pedestal.
+     - Node 5 & 6 (`Object_5`, `Object_6`) are the four M901 missile canisters.
+     - Node 7 (`Object_7`) is the hydraulic erector cylinder.
+     - Previous code assigned `Object_2` as turret yaw, causing the trailer wheels to spin instead of the launcher pedestal.
+3. **Wheeled Chassis Kinematics:**
+   - Previously, SAM vehicles shared generic tank physics allowing neutral pivot turns (spinning in place with speed $= 0$).
+   - A multi-axle wheeled heavy truck (e.g. BAZ-6909 / MZKT-7930 8x8) possesses Ackermann front-axle steering; it cannot spin in place and has a physical turning radius $R \ge 11.2\text{m}$.
+
+### 2. Technical Implementation
+1. **Zero Procedural Objects at Rest Invariant:**
+   - Refactored `src/render/weaponVisuals.js`: eradicated all procedural tube cylinders and resting missiles for sealed canister SAMs.
+   - If a SAM system uses sealed canisters (S-400, Patriot), the vehicle displays purely its authentic GLB geometry at rest.
+2. **Authentic Slot Ejection & Sequential Tube Cycling:**
+   - Configured exact tube mouth hardpoint coordinates in `data/hardpoints.json` and `data/units.json`:
+     - S-400: `launcher_tube_01` (Port Upper: $x=-0.42, y=2.46, z=-6.30$), `launcher_tube_02` (Starboard Upper: $x=0.42, y=2.46, z=-6.30$), `launcher_tube_03` (Port Lower: $x=-0.42, y=0.56, z=-6.30$), `launcher_tube_04` (Starboard Lower: $x=0.42, y=0.56, z=-6.30$).
+     - Patriot: `launcher_tube_01..04` ($x=\pm 0.55, y=1.95/2.85, z=0.65$).
+   - In `src/core/unit.js`, implemented `getSamSlotLaunchTransform(slotIndex, activeSlot)`:
+     - When S-400 launcher erects to $90^\circ$, tube mouths swing upwards around the hinge pivot to $y \approx 6.6\text{m}$ above ground.
+     - Missiles emerge sequentially: Slot 1 $\to$ Slot 2 $\to$ Slot 3 $\to$ Slot 4, refilling on reload.
+3. **Turntable Traverse & Canister Elevation Animation:**
+   - Updated `data/models.json`:
+     - `s-400`: `turret: null` (fixed in azimuth), `missiles: ['SM_S400_VarA_01_01_Rockets_4_1']`.
+     - `patriot`: `turret: 'Object_4'`, `missiles: ['Object_5', 'Object_6', 'Object_7']`.
+   - Updated `src/render/modelAnimationManager.js` to animate all Patriot canister and erector meshes together during elevation without clipping or detachment.
+4. **Wheeled Ackermann Kinematics & Ground Contact:**
+   - In `src/core/unit.js` (`_updateTankDirectPhysics`):
+     - At speed $= 0$, turn rate $\omega = 0$ (strict zero stationary pivot).
+     - At speed $v \ne 0$, angular velocity $\omega = \frac{v}{L} \tan(\delta_{\text{steer}})$, producing a realistic $11.91\text{m}$ turning radius at full $30^\circ$ steering lock.
+     - Wheels roll ($\Delta \theta = \frac{v \cdot \Delta t}{r_{\text{wheel}}}$) and front steering knuckles angle with turn input.
+     - Four-point ground contact evaluation enforces max penetration $\le 0.10\text{m}$ (measured actual: $0.000\text{m}$) across flat valleys, slopes, and ridges.
+
+### 3. Automated Verification Results
+1. **Dedicated SAM Automated Suite (`scripts/test_sam_launchers_and_movement.js`):**
+   - **29 / 29 assertions passed (100% SUCCESS)**.
+   - Zero procedural objects at rest verified on S-400 and Patriot.
+   - Sequential 4-slot tube cycling ($1 \to 2 \to 3 \to 4$) verified with authentic vertical launch coordinates ($y = 6.60\text{m}$).
+   - Left/right slot symmetry verified ($-0.42\text{m}$ vs $+0.42\text{m}$).
+   - Patriot angled launch trajectory ($v_y = 34.9\text{m/s}, v_{\text{horiz}} = 77.5\text{m/s}$) verified.
+   - Zero-speed stationary turn rate strictly $0.0000\text{ rad/s}$ (no sliding or spinning in place).
+   - Ackermann turning radius at full lock verified at $11.91\text{m}$ (exceeds $10.5\text{m}$ requirement).
+   - Four-point ground contact penetration verified $\le 0.10\text{m}$ across all test terrains (Flat Valley: $0.000\text{m}$, Gentle Slope: $0.000\text{m}$, Moderate Hill: $0.000\text{m}$, Ridge Incline: $0.000\text{m}$).
+2. **Unified Launcher Pipeline (`scripts/launcher_prep.js test`):**
+   - **ALL 12 TEST SUITES PASSED (100% SUCCESS)**:
+     - 1. Stage 4 War Thunder Physics: [ PASS ]
+     - 2. Stage 5E Headless Balance Sim: [ PASS ]
+     - 3. Stage 75 Weapon Mounting & Nozzle Calibration: [ PASS ]
+     - 4. Stage 82 Movement Controls & Tab Map Suite: [ PASS ]
+     - 5. Stage 84 Speed & Unit Believability Suite: [ PASS ]
+     - 6. Stage 85 Aircraft Attachment & Clean Gear Suite: [ PASS ]
+     - 7. Stage 87 Mach 2 Flight Feel & Physics Suite: [ PASS ]
+     - 8. Stage 88 Ship Waterline & Carrier Optimization Suite: [ PASS ]
+     - 9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery: [ PASS ]
+     - 10. Stage 90 Natural Lighting & Physical Sky Pipeline: [ PASS ]
+     - 11. Stage 90 Carrier Real Model, Waterline & Tank Contact: [ PASS ]
+     - 12. Stage 93 SAM Launchers & Vehicle Movement Suite: [ PASS ]
+
+### 4. Photographic Evidence Captured
+- [sam_s400_rest_model_lab.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/sam_s400_rest_model_lab.png): S-400 TEL at rest in Model Lab, showing clean authentic 8x8 chassis and 5P85 canister tubes with zero artificial procedural cylinders or missiles.
+- [sam_patriot_rest_model_lab.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/sam_patriot_rest_model_lab.png): MIM-104 Patriot launcher at rest in Model Lab, showing clean M901 quad-canister assembly on traversing pedestal with zero procedural clutter.
+- [sam_s400_vertical_launch.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/sam_s400_vertical_launch.png): S-400 in game with launcher erected $90^\circ$ vertically, firing a 48N6E long-range missile out of its authentic upper tube slot with rocket exhaust plume and muzzle smoke.
+- [sam_patriot_traverse_launch.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/sam_patriot_traverse_launch.png): Patriot launcher in game with pedestal traversed toward target and canisters elevated at $38^\circ$, launching a missile along an authentic trajectory.
+- [sam_s400_slope_ground_contact.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/sam_s400_slope_ground_contact.png): S-400 8x8 heavy truck on a terrain slope, demonstrating pitch and roll alignment with terrain normal and 4-point ground contact with zero sinking and zero sliding.
+

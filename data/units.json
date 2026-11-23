@@ -1765,67 +1765,83 @@
       "hardpoints": [
         {
           "id": "launcher_tube_01",
-          "name": "5P85 Tube 1 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.23,
-            "z": -2.025
+          "name": "5P85 Tube 1 (Port Upper)",
+          "localPosition": {
+            "x": -0.42,
+            "y": 2.46,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_02",
-          "name": "5P85 Tube 2 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.23,
-            "z": -2.025
+          "name": "5P85 Tube 2 (Starboard Upper)",
+          "localPosition": {
+            "x": 0.42,
+            "y": 2.46,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_03",
-          "name": "5P85 Tube 3 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.23,
-            "z": -4.725
+          "name": "5P85 Tube 3 (Port Lower)",
+          "localPosition": {
+            "x": -0.42,
+            "y": 0.56,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_04",
-          "name": "5P85 Tube 4 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.23,
-            "z": -4.725
+          "name": "5P85 Tube 4 (Starboard Lower)",
+          "localPosition": {
+            "x": 0.42,
+            "y": 0.56,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         }
       ],
       "loadout": [
@@ -1994,67 +2010,83 @@
       "hardpoints": [
         {
           "id": "launcher_tube_01",
-          "name": "M901 Canister 1 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.06,
-            "z": -1.5
+          "name": "M901 Canister 1 (Port Upper)",
+          "localPosition": {
+            "x": -0.55,
+            "y": 2.85,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_02",
-          "name": "M901 Canister 2 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.06,
-            "z": -1.5
+          "name": "M901 Canister 2 (Starboard Upper)",
+          "localPosition": {
+            "x": 0.55,
+            "y": 2.85,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_03",
-          "name": "M901 Canister 3 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.06,
-            "z": -3.5
+          "name": "M901 Canister 3 (Port Lower)",
+          "localPosition": {
+            "x": -0.55,
+            "y": 1.95,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_04",
-          "name": "M901 Canister 4 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.06,
-            "z": -3.5
+          "name": "M901 Canister 4 (Starboard Lower)",
+          "localPosition": {
+            "x": 0.55,
+            "y": 1.95,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         }
       ],
       "loadout": [
@@ -7765,67 +7797,83 @@
       "hardpoints": [
         {
           "id": "launcher_tube_01",
-          "name": "M901 Canister 1 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.06,
-            "z": -1.5
+          "name": "M901 Canister 1 (Port Upper)",
+          "localPosition": {
+            "x": -0.55,
+            "y": 2.85,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_02",
-          "name": "M901 Canister 2 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.06,
-            "z": -1.5
+          "name": "M901 Canister 2 (Starboard Upper)",
+          "localPosition": {
+            "x": 0.55,
+            "y": 2.85,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_03",
-          "name": "M901 Canister 3 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.06,
-            "z": -3.5
+          "name": "M901 Canister 3 (Port Lower)",
+          "localPosition": {
+            "x": -0.55,
+            "y": 1.95,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_04",
-          "name": "M901 Canister 4 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.06,
-            "z": -3.5
+          "name": "M901 Canister 4 (Starboard Lower)",
+          "localPosition": {
+            "x": 0.55,
+            "y": 1.95,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         }
       ],
       "loadout": [
@@ -16697,67 +16745,83 @@
       "hardpoints": [
         {
           "id": "launcher_tube_01",
-          "name": "5P85 Tube 1 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.23,
-            "z": -2.025
+          "name": "5P85 Tube 1 (Port Upper)",
+          "localPosition": {
+            "x": -0.42,
+            "y": 2.46,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_02",
-          "name": "5P85 Tube 2 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.23,
-            "z": -2.025
+          "name": "5P85 Tube 2 (Starboard Upper)",
+          "localPosition": {
+            "x": 0.42,
+            "y": 2.46,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_03",
-          "name": "5P85 Tube 3 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.23,
-            "z": -4.725
+          "name": "5P85 Tube 3 (Port Lower)",
+          "localPosition": {
+            "x": -0.42,
+            "y": 0.56,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_04",
-          "name": "5P85 Tube 4 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.23,
-            "z": -4.725
+          "name": "5P85 Tube 4 (Starboard Lower)",
+          "localPosition": {
+            "x": 0.42,
+            "y": 0.56,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         }
       ],
       "loadout": [

@@ -5,6 +5,7 @@
 
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 import modelsCatalog from '../../data/models.json' assert { type: 'json' };
+import hardpointsCatalog from '../../data/hardpoints.json' assert { type: 'json' };
 import { getPhysicsConfig } from './physicsConfig.js';
 import { getTerrainAt, getTerrainHeight, getWaterHeight, getActiveTerrainMap, MAP_SIZE, HALF_MAP, SEA_LEVEL } from './terrain.js';
 import { Projectile } from './projectile.js';
@@ -409,7 +410,8 @@ export class Unit {
     this.floodingDamageTimer = 0;
 
     // Initialize Hardpoints & Data-Driven Weapons System (Stage 5A)
-    this.hardpoints = spec.hardpoints ? [...spec.hardpoints] : [];
+    const catalogHp = (hardpointsCatalog && hardpointsCatalog.models && (hardpointsCatalog.models[this.modelId] || hardpointsCatalog.models[this.type] || hardpointsCatalog.models[unitKey]))?.hardpoints;
+    this.hardpoints = catalogHp ? [...catalogHp] : (spec.hardpoints ? [...spec.hardpoints] : []);
     this.launchPoints = spec.launchPoints ? JSON.parse(JSON.stringify(spec.launchPoints)) : [];
     this.weapons = createWeaponsForUnit(spec);
     this.abilities = createAbilitiesForUnit(this);
@@ -583,6 +585,97 @@ export class Unit {
     };
   }
 
+  /**
+   * Calculates the exact real-time launch position and ejection velocity for a SAM canister slot,
+   * taking into account launcher elevation, traverse azimuth, and chassis orientation.
+   * Ensures missiles emerge from the authentic 3D tube mouth with zero floating/synthetic offset.
+   * @param {number} slotIndex
+   * @param {Object} [activeSlot]
+   * @returns {{ position: {x:number, y:number, z:number}, velocity: {x:number, y:number, z:number}, slotId: string }}
+   */
+  getSamSlotLaunchTransform(slotIndex = 0, activeSlot = null) {
+    const isS400 = (this.type === 'sam_long' || this.type === 's-400' || this.baseClass === 'sam_long');
+    const isPatriot = (this.type === 'sam_medium' || this.type === 'patriot' || this.baseClass === 'sam_medium');
+
+    let x0 = 0, y0 = 2.4, z0 = -2.0;
+    if (activeSlot && (activeSlot.localPosition || activeSlot.offset)) {
+      const pos = activeSlot.localPosition || activeSlot.offset;
+      x0 = pos.x || 0;
+      y0 = pos.y || 2.4;
+      z0 = pos.z || -2.0;
+    } else {
+      const xOffsets = [-0.42, 0.42, -0.42, 0.42];
+      const yOffsets = [2.46, 2.46, 0.56, 0.56];
+      const idx = slotIndex % 4;
+      x0 = xOffsets[idx];
+      y0 = yOffsets[idx];
+      z0 = isS400 ? -6.3 : 0.65;
+    }
+
+    let localX = x0, localY = y0, localZ = z0;
+    let initialVelocity = null;
+
+    if (isS400) {
+      // S-400 Cold-Launch: Canister erector rotates around rear hinge pivot [0, 1.8m, -1.5m]
+      const elev = (this.launcherElevation !== undefined ? this.launcherElevation : 1.0) * (Math.PI * 0.5);
+      const Yh = 1.8, Zh = -1.5;
+      const dy = y0 - Yh;
+      const dz = z0 - Zh;
+      localY = Yh + dy * Math.cos(elev) - dz * Math.sin(elev);
+      localZ = Zh + dy * Math.sin(elev) + dz * Math.cos(elev);
+      localX = x0;
+
+      // Vertical launch gas booster ejection
+      initialVelocity = {
+        x: (Math.random() - 0.5) * 3.0,
+        y: 65.0,
+        z: (Math.random() - 0.5) * 3.0
+      };
+    } else if (isPatriot) {
+      // Patriot M901: Canisters elevate in pitch, turntable traverses in yaw
+      const elev = (this.launcherElevation !== undefined ? this.launcherElevation : 0.65) * 0.65;
+      const turrYaw = (this.turretYaw !== undefined ? this.turretYaw : this.heading) - this.heading;
+
+      // 1. Elevate canisters in pitch around rear hinge (Y=1.9m, Z=0.0m)
+      const pY = 1.9 + (y0 - 1.9) * Math.cos(elev) - (z0 - 0.0) * Math.sin(elev);
+      const pZ = 0.0 + (y0 - 1.9) * Math.sin(elev) + (z0 - 0.0) * Math.cos(elev);
+
+      // 2. Traverse turntable in yaw
+      localX = x0 * Math.cos(turrYaw) + pZ * Math.sin(turrYaw);
+      localY = pY;
+      localZ = -x0 * Math.sin(turrYaw) + pZ * Math.cos(turrYaw);
+
+      // Angled canister ejection along launcher vector in world coordinates
+      const worldAimYaw = this.heading + turrYaw;
+      const spd = 85.0;
+      initialVelocity = {
+        x: Math.sin(worldAimYaw) * Math.cos(elev) * spd,
+        y: Math.sin(elev) * spd,
+        z: Math.cos(worldAimYaw) * Math.cos(elev) * spd
+      };
+    } else {
+      // Other SAMs (Pantsir-S1, Avenger)
+      const turrYaw = (this.turretYaw !== undefined ? this.turretYaw : this.heading) - this.heading;
+      const elev = (this.turretPitch || 0);
+      localX = x0 * Math.cos(turrYaw) + z0 * Math.sin(turrYaw);
+      localY = y0 + Math.sin(elev) * 1.5;
+      localZ = -x0 * Math.sin(turrYaw) + z0 * Math.cos(turrYaw);
+      const worldAimYaw = this.heading + turrYaw;
+      initialVelocity = {
+        x: Math.sin(worldAimYaw) * 60.0,
+        y: Math.sin(elev) * 60.0 + 20.0,
+        z: Math.cos(worldAimYaw) * 60.0
+      };
+    }
+
+    const worldPos = this.transformLocalOffsetToWorld({ x: localX, y: localY, z: localZ });
+    return {
+      position: worldPos,
+      velocity: initialVelocity,
+      slotId: activeSlot ? activeSlot.id : `slot_${slotIndex + 1}`
+    };
+  }
+
   getActiveWeapon() {
     return (this.weapons && this.weapons[this.selectedWeaponIndex]) || null;
   }
@@ -601,6 +694,7 @@ export class Unit {
   applyDirectCommand(cmd, gameState = null) {
     this.directCommand = cmd;
     if (cmd) {
+      this.isDirectControlled = true;
       if (cmd.reload) {
         this.reloadActiveWeapon();
       }
@@ -1126,6 +1220,16 @@ export class Unit {
       // Smooth lead-pursuit turn rate
       desiredOmega = Math.sign(angleDiff) * Math.min(this.turnRate, Math.abs(angleDiff) * 3.2);
 
+      if (this.isSam) {
+        if (Math.abs(this.speed) < 0.08) {
+          desiredOmega = 0;
+          this.angularVelocity = 0;
+        } else {
+          const wheelbase = (this.type === 's-400' || this.baseClass === 'sam_long') ? 6.8 : 5.8;
+          const maxOmega = (Math.abs(this.speed) / wheelbase) * Math.tan(0.524);
+          desiredOmega = Math.max(-maxOmega, Math.min(maxOmega, desiredOmega));
+        }
+      }
       const turnAccel = Math.abs(desiredOmega) > Math.abs(this.angularVelocity) ? this.turnAcceleration : this.turnDeceleration;
       const omegaDiff = desiredOmega - this.angularVelocity;
       this.angularVelocity += Math.sign(omegaDiff) * Math.min(Math.abs(omegaDiff), turnAccel * dt);
@@ -1661,46 +1765,61 @@ export class Unit {
     }
 
     let initialVelocity = null;
-    if (this.type === 'sam_long' || this.baseClass === 'sam_long') {
-      // S-400 VLS: Vertical launch booster ejection
-      initialVelocity = {
-        x: (Math.random() - 0.5) * 4,
-        y: 65,
-        z: (Math.random() - 0.5) * 4
-      };
-    } else if (this.type === 'sam_medium' || this.baseClass === 'sam_medium') {
-      // Patriot: Angled canister ejection directed towards target
-      if (target && target.position) {
-        const tDx = target.position.x - this.position.x;
-        const tDy = target.position.y - this.position.y;
-        const tDz = target.position.z - this.position.z;
-        const tDistH = Math.hypot(tDx, tDz) || 1;
-        const launchElev = Math.max(0.35, Math.min(1.2, Math.atan2(tDy + 12, tDistH)));
-        const cosE = Math.cos(launchElev);
-        const sinE = Math.sin(launchElev);
-        const aimYaw = Math.atan2(tDx, tDz);
-        const spd = pSpeed || 110;
-        initialVelocity = {
-          x: Math.sin(aimYaw) * cosE * (spd * 0.75),
-          y: sinE * (spd * 0.75),
-          z: Math.cos(aimYaw) * cosE * (spd * 0.75)
-        };
-      } else {
-        const radYaw = this.turretYaw !== undefined ? this.turretYaw : this.heading;
-        const elevAngle = 0.85; // ~49 deg
-        const cosE = Math.cos(elevAngle);
-        initialVelocity = {
-          x: Math.sin(radYaw) * cosE * 58,
-          y: Math.sin(elevAngle) * 58,
-          z: Math.cos(radYaw) * cosE * 58
-        };
-      }
-    }
+    let startPos = null;
 
-    if (gameState && gameState.addProjectile) {
-      let startPos = {
+    if (this.isSam) {
+      // SAM Multi-Tube Sequential Slot Launch (S-400, Patriot, Pantsir, Avenger)
+      const tubeSlots = (this.hardpoints && this.hardpoints.length > 0)
+        ? this.hardpoints.filter(h => h.mountType === 'launcher_tube')
+        : [];
+      const numSlots = tubeSlots.length > 0 ? tubeSlots.length : 4;
+      const slotIndex = (this.currentSamSlotIndex || 0) % numSlots;
+      this.currentSamSlotIndex = (slotIndex + 1) % numSlots;
+      const activeSlot = tubeSlots.length > 0 ? tubeSlots[slotIndex] : null;
+
+      const launchTransform = this.getSamSlotLaunchTransform(slotIndex, activeSlot);
+      startPos = launchTransform.position;
+      initialVelocity = launchTransform.velocity;
+      this.lastLaunchedSlot = launchTransform.slotId;
+      this.lastLaunchTime = (gameState && gameState.time) || 0;
+    } else {
+      if (this.type === 'sam_long' || this.baseClass === 'sam_long') {
+        initialVelocity = {
+          x: (Math.random() - 0.5) * 4,
+          y: 65,
+          z: (Math.random() - 0.5) * 4
+        };
+      } else if (this.type === 'sam_medium' || this.baseClass === 'sam_medium') {
+        if (target && target.position) {
+          const tDx = target.position.x - this.position.x;
+          const tDy = target.position.y - this.position.y;
+          const tDz = target.position.z - this.position.z;
+          const tDistH = Math.hypot(tDx, tDz) || 1;
+          const launchElev = Math.max(0.35, Math.min(1.2, Math.atan2(tDy + 12, tDistH)));
+          const cosE = Math.cos(launchElev);
+          const sinE = Math.sin(launchElev);
+          const aimYaw = Math.atan2(tDx, tDz);
+          const spd = pSpeed || 110;
+          initialVelocity = {
+            x: Math.sin(aimYaw) * cosE * (spd * 0.75),
+            y: sinE * (spd * 0.75),
+            z: Math.cos(aimYaw) * cosE * (spd * 0.75)
+          };
+        } else {
+          const radYaw = this.turretYaw !== undefined ? this.turretYaw : this.heading;
+          const elevAngle = 0.85;
+          const cosE = Math.cos(elevAngle);
+          initialVelocity = {
+            x: Math.sin(radYaw) * cosE * 58,
+            y: Math.sin(elevAngle) * 58,
+            z: Math.cos(radYaw) * cosE * 58
+          };
+        }
+      }
+
+      startPos = {
         x: this.position.x,
-        y: this.position.y + (this.type === 'sam_long' ? 4.2 : (this.type === 'sam_medium' ? 2.8 : (this.domain === 'air' ? 0.2 : 1.2))),
+        y: this.position.y + (this.domain === 'air' ? 0.2 : 1.2),
         z: this.position.z
       };
       if (this.hardpoints && this.hardpoints.length > 0) {
@@ -1710,7 +1829,9 @@ export class Unit {
           startPos = this.transformLocalOffsetToWorld(hpOffset);
         }
       }
+    }
 
+    if (gameState && gameState.addProjectile) {
       const proj = new Projectile({
         sourceUnitId: this.id,
         sourceType: this.type,
@@ -2030,16 +2151,33 @@ export class Unit {
     const engMult = engHealth <= 0 ? 0 : (engHealth <= 0.5 ? 0.45 : 1.0);
     const trkMult = trkHealth <= 0 ? 0.2 : (trkHealth <= 0.5 ? 0.55 : 1.0);
 
-    // 1. Steering & Pivot Turn (from data/physics.json hullTurnRate)
-    const basePivot = phys.hullTurnRate || cfg.pivotTurnRate || 1.4;
-    const pivotRate = basePivot * trkMult;
-    const movingRate = (basePivot * 0.85) * trkMult;
-    const isMoving = Math.abs(this.speed) > 0.4;
-    const turnRate = isMoving ? movingRate : pivotRate;
+    // 1. Steering & Pivot Turn (Tracked Tanks vs Wheeled SAM Trucks)
+    if (this.isSam) {
+      // Wheeled Ackermann kinematics for SAM vehicles (S-400 8x8, Patriot trailer/tractor, Pantsir 8x8)
+      // When stopped (speed == 0), neutral pivot turn is strictly ZERO (no sliding/spinning in place)
+      const wheelbase = (this.type === 's-400' || this.baseClass === 'sam_long') ? 6.8 : 5.8;
+      const maxSteerAngle = 0.524; // 30 degrees maximum steering angle
+      const steerAngle = steer * maxSteerAngle;
+      this.wheelSteerAngle = steerAngle;
+      this.wheelRotation = (this.wheelRotation || 0) + (this.speed * dt) / 0.45;
 
-    if (Math.abs(steer) > 0.01) {
-      const steerDir = (this.speed < -0.4) ? -steer : steer;
-      this.heading = normalizeAngle(this.heading - steerDir * turnRate * dt);
+      const isMoving = Math.abs(this.speed) > 0.08;
+      if (isMoving && Math.abs(steer) > 0.01) {
+        // Turning radius R = wheelbase / tan(|steerAngle|) >= 11.0m
+        const omega = (this.speed / wheelbase) * Math.tan(steerAngle);
+        this.heading = normalizeAngle(this.heading - omega * dt);
+      }
+    } else {
+      const basePivot = phys.hullTurnRate || cfg.pivotTurnRate || 1.4;
+      const pivotRate = basePivot * trkMult;
+      const movingRate = (basePivot * 0.85) * trkMult;
+      const isMoving = Math.abs(this.speed) > 0.4;
+      const turnRate = isMoving ? movingRate : pivotRate;
+
+      if (Math.abs(steer) > 0.01) {
+        const steerDir = (this.speed < -0.4) ? -steer : steer;
+        this.heading = normalizeAngle(this.heading - steerDir * turnRate * dt);
+      }
     }
 
     // 2. Terrain slope gradient calculation along forward direction

@@ -1639,27 +1639,6 @@ export class GameRenderer {
           }
         }
 
-        // SAM Air Defense Unit Animation (Stage 5C-2)
-        if (unit.type === 'sam_long') {
-          const modelGroup = mesh.getObjectByName('unitModelMesh');
-          if (modelGroup) {
-            const rocketNode = modelGroup.getObjectByName('SM_S400_VarA_01_01_Rockets_4_1');
-            if (rocketNode) {
-              // Elevate the 4 VLS missile canisters up to 90 degrees vertical
-              const elevAngle = (unit.launcherElevation || 0) * (Math.PI * 0.5);
-              rocketNode.rotation.x = elevAngle;
-            }
-          }
-        } else if (unit.type === 'sam_medium') {
-          const modelGroup = mesh.getObjectByName('unitModelMesh');
-          if (modelGroup) {
-            const canisters = modelGroup.getObjectByName('Object_6');
-            if (canisters) {
-              canisters.rotation.x = (unit.launcherElevation || 0) * 0.25;
-            }
-          }
-        }
-
         // Dynamic bow wave and stern wake scaling for naval units
         if (unit.type === 'ship' || unit.domain === 'sea') {
           this._updateShipWake(unit, mesh);
