@@ -1,0 +1,2640 @@
+{
+  "f-5": {
+    "bounds": {
+      "span": 12.569085333262912,
+      "length": 14.482949271800978,
+      "height": 3.648501123494628,
+      "rearZ": -7.241412832796819,
+      "noseZ": 7.241536439004158,
+      "bellyY": -1.827345179302593
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "left",
+        "spanFraction": 0.135,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": -0.85,
+          "y": 0.36175549479418345,
+          "z": 3.62
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.73,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -4.59,
+          "y": -0.18551967373001044,
+          "z": -1.45
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.73,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 4.59,
+          "y": -0.18551967373001044,
+          "z": -1.45
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -2.83,
+          "y": -0.792,
+          "z": -2.9
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 2.83,
+          "y": -0.792,
+          "z": -2.9
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Station Centerline Pylon",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -1.364,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": -0.82,
+            "y": -0.19,
+            "z": -7.24
+          },
+          "radius": 0.55,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": 0.82,
+            "y": -0.19,
+            "z": -7.24
+          },
+          "radius": 0.55,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "f-16": {
+    "bounds": {
+      "span": 9.575854861953538,
+      "length": 14.991776250265485,
+      "height": 4.635586443934716,
+      "rearZ": -7.493150630612445,
+      "noseZ": 7.49862561965304,
+      "bellyY": -2.317392867089417
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "left",
+        "spanFraction": 0.178,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": -0.85,
+          "y": -1.138,
+          "z": 3.75
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.929,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -4.45,
+          "y": -1.01,
+          "z": 2.68
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.929,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 4.45,
+          "y": -1.01,
+          "z": 2.68
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -2.15,
+          "y": -1.01,
+          "z": 3.57
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 2.15,
+          "y": -1.01,
+          "z": 3.57
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Station Centerline Pylon",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -1.962,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Central Exhaust Nozzle",
+          "position": {
+            "x": 0,
+            "y": -0.09,
+            "z": -7.49
+          },
+          "radius": 0.83,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "f-4": {
+    "bounds": {
+      "span": 11.788048891706719,
+      "length": 19.181347163543702,
+      "height": 5.4710733467295585,
+      "rearZ": -9.590698822061157,
+      "noseZ": 9.590648341482543,
+      "bellyY": -2.7382827483850103
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "right",
+        "spanFraction": 0.161,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": 0.95,
+          "y": -0.341,
+          "z": 4.8
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.93,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -5.48,
+          "y": -0.386,
+          "z": -4.08
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.93,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 5.48,
+          "y": -0.386,
+          "z": -4.08
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -2.65,
+          "y": -2.532,
+          "z": -1.98
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 2.65,
+          "y": -2.532,
+          "z": -1.98
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Station Centerline Pylon",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -0.838,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": -0.77,
+            "y": -0.28,
+            "z": -9.59
+          },
+          "radius": 0.82,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": 0.77,
+            "y": -0.28,
+            "z": -9.59
+          },
+          "radius": 0.82,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "su-27": {
+    "bounds": {
+      "span": 13.823367515775018,
+      "length": 21.875223807711443,
+      "height": 9.797927612843937,
+      "rearZ": -10.937918046860146,
+      "noseZ": 10.937305760851299,
+      "bellyY": -4.898637424689009
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "right",
+        "spanFraction": 0.137,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": 0.95,
+          "y": -0.376,
+          "z": 5.47
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.93,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -6.43,
+          "y": -1.837,
+          "z": -4.96
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.93,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 6.43,
+          "y": -1.837,
+          "z": -4.96
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -3.11,
+          "y": -1.977,
+          "z": -4.74
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 3.11,
+          "y": -1.977,
+          "z": -4.74
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Station Centerline Pylon",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -1.277,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": -1.24,
+            "y": -0.49,
+            "z": -10.94
+          },
+          "radius": 1.47,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": 1.24,
+            "y": -0.49,
+            "z": -10.94
+          },
+          "radius": 1.47,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "su-35": {
+    "bounds": {
+      "span": 14.781635896377397,
+      "length": 21.87853040771485,
+      "height": 6.143044663691013,
+      "rearZ": -10.939259636894533,
+      "noseZ": 10.939270770820318,
+      "bellyY": -3.0746431641060927
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "right",
+        "spanFraction": 0.129,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": 0.95,
+          "y": -0.371,
+          "z": 5.47
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.93,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -6.87,
+          "y": -0.366,
+          "z": -5
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.93,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 6.87,
+          "y": -0.366,
+          "z": -5
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -3.33,
+          "y": -0.3,
+          "z": -5.06
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 3.33,
+          "y": -0.3,
+          "z": -5.06
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Station Centerline Pylon",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -0.604,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": -1.33,
+            "y": -0.31,
+            "z": -10.94
+          },
+          "radius": 0.92,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": 1.33,
+            "y": -0.31,
+            "z": -10.94
+          },
+          "radius": 0.92,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "su-57": {
+    "bounds": {
+      "span": 14.528088223540205,
+      "length": 20.08034723342896,
+      "height": 4.6824199193127045,
+      "rearZ": -10.040175343483279,
+      "noseZ": 10.04017188994568,
+      "bellyY": -2.3439568631230077
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "right",
+        "spanFraction": 0.131,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": 0.95,
+          "y": -0.306,
+          "z": 5.02
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.931,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -6.76,
+          "y": 0.026,
+          "z": -4.96
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.931,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 6.76,
+          "y": 0.026,
+          "z": -4.96
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -3.27,
+          "y": -0.021,
+          "z": -4.67
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 3.27,
+          "y": -0.021,
+          "z": -4.67
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Internal Center Weapons Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -0.359,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": -1.31,
+            "y": -0.24,
+            "z": -10.04
+          },
+          "radius": 0.7,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": 1.31,
+            "y": -0.24,
+            "z": -10.04
+          },
+          "radius": 0.7,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "mig-29": {
+    "bounds": {
+      "span": 11.11120631414328,
+      "length": 17.283160036712648,
+      "height": 4.714731922645487,
+      "rearZ": -8.641624406066041,
+      "noseZ": 8.641535630646608,
+      "bellyY": -2.359962846375185
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "right",
+        "spanFraction": 0.171,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": 0.95,
+          "y": -0.507,
+          "z": 4.32
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.931,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -5.17,
+          "y": -0.498,
+          "z": -4.24
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.931,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 5.17,
+          "y": -0.498,
+          "z": -4.24
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -2.5,
+          "y": -0.379,
+          "z": -4.54
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 2.5,
+          "y": -0.379,
+          "z": -4.54
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Station Centerline Pylon",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -0.734,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": -1,
+            "y": -0.24,
+            "z": -8.64
+          },
+          "radius": 0.71,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": 1,
+            "y": -0.24,
+            "z": -8.64
+          },
+          "radius": 0.71,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "mig-23": {
+    "bounds": {
+      "span": 7.450475454711914,
+      "length": 16.696635328674315,
+      "height": 4.282769858093263,
+      "rearZ": -8.348471224870606,
+      "noseZ": 8.348164103803711,
+      "bellyY": -2.1449711767456057
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "right",
+        "spanFraction": 0.255,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": 0.95,
+          "y": 0.42469073811035196,
+          "z": 4.17
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.88,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -3.28,
+          "y": -0.307,
+          "z": -5.6
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.88,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 3.28,
+          "y": -0.307,
+          "z": -5.6
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -1.68,
+          "y": -0.147,
+          "z": -4.45
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 1.68,
+          "y": -0.147,
+          "z": -4.45
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Station Centerline Pylon",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -1.638,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Central Exhaust Nozzle",
+          "position": {
+            "x": 0,
+            "y": -0.09,
+            "z": -8.35
+          },
+          "radius": 0.77,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "mig-21": {
+    "bounds": {
+      "span": 6.406569904511399,
+      "length": 14.086196958825905,
+      "height": 3.7113459655090435,
+      "rearZ": -7.0430881987137,
+      "noseZ": 7.043108760112204,
+      "bellyY": -1.8577123800112576
+    },
+    "hardpoints": [
+      {
+        "id": "hp_internal_gun",
+        "name": "Internal Cannon",
+        "type": "gun",
+        "mountType": "turret",
+        "side": "right",
+        "spanFraction": 0.297,
+        "chordFraction": 0.25,
+        "localPosition": {
+          "x": 0.95,
+          "y": 0.36909519929416823,
+          "z": 3.52
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "cannon"
+        ],
+        "maxWeight": 250
+      },
+      {
+        "id": "hp_wing_l_out",
+        "name": "Station 1: Left Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "left",
+        "spanFraction": 0.88,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": -2.82,
+          "y": -0.603,
+          "z": -2.48
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_r_out",
+        "name": "Station End: Right Wing Outboard",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "side": "right",
+        "spanFraction": 0.88,
+        "chordFraction": 0.4,
+        "localPosition": {
+          "x": 2.82,
+          "y": -0.603,
+          "z": -2.48
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_short"
+        ],
+        "maxWeight": 200
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Station Inboard: Left Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "left",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": -1.44,
+          "y": -0.559,
+          "z": -3.23
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Station Inboard: Right Wing",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "side": "right",
+        "spanFraction": 0.45,
+        "chordFraction": 0.48,
+        "localPosition": {
+          "x": 1.44,
+          "y": -0.559,
+          "z": -3.23
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "aam_medium",
+          "bomb_medium",
+          "rocket_pod"
+        ],
+        "maxWeight": 1000
+      },
+      {
+        "id": "hp_fuselage_c",
+        "name": "Station Centerline Pylon",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -1.105,
+          "z": 0.3
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "aam_medium"
+        ],
+        "maxWeight": 1500
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 1,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_c",
+          "name": "Central Exhaust Nozzle",
+          "position": {
+            "x": 0,
+            "y": -0.08,
+            "z": -7.04
+          },
+          "radius": 0.67,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "b-52": {
+    "bounds": {
+      "span": 56.37271128236769,
+      "length": 49.121420500872105,
+      "height": 11.536423883049874,
+      "rearZ": -24.55040484631674,
+      "noseZ": 24.57101565455536,
+      "bellyY": -5.765328895740611
+    },
+    "hardpoints": [
+      {
+        "id": "hp_bay_fwd",
+        "name": "Forward Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.35,
+        "localPosition": {
+          "x": 0,
+          "y": -5.432,
+          "z": 7.38
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      },
+      {
+        "id": "hp_bay_mid",
+        "name": "Main Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -5.432,
+          "z": 0.01
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 8000
+      },
+      {
+        "id": "hp_bay_aft",
+        "name": "Aft Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.65,
+        "localPosition": {
+          "x": 0,
+          "y": -5.359,
+          "z": -7.36
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      },
+      {
+        "id": "hp_wing_l_in",
+        "name": "Left Inboard Heavy Pylon (HSAB)",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.22,
+        "side": "left",
+        "spanFraction": 0.22,
+        "chordFraction": 0.45,
+        "localPosition": {
+          "x": -6.2,
+          "y": -4.565328895740611,
+          "z": -7.83
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 6000
+      },
+      {
+        "id": "hp_wing_r_in",
+        "name": "Right Inboard Heavy Pylon (HSAB)",
+        "type": "pylon",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.22,
+        "side": "right",
+        "spanFraction": 0.22,
+        "chordFraction": 0.45,
+        "localPosition": {
+          "x": 6.2,
+          "y": -4.565328895740611,
+          "z": -7.83
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 6000
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 8,
+      "hasAfterburner": false,
+      "nozzles": [
+        {
+          "id": "nozzle_pod2_l4",
+          "name": "Outer Left Pod - Outboard Nozzle",
+          "position": {
+            "x": -18.65,
+            "y": -1.47,
+            "z": -6.8
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_l3",
+          "name": "Outer Left Pod - Inboard Nozzle",
+          "position": {
+            "x": -17.85,
+            "y": -1.47,
+            "z": -6.8
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_l2",
+          "name": "Inner Left Pod - Outboard Nozzle",
+          "position": {
+            "x": -10.95,
+            "y": -1.47,
+            "z": -4.2
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_l1",
+          "name": "Inner Left Pod - Inboard Nozzle",
+          "position": {
+            "x": -10.15,
+            "y": -1.47,
+            "z": -4.2
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_r1",
+          "name": "Inner Right Pod - Inboard Nozzle",
+          "position": {
+            "x": 10.15,
+            "y": -1.47,
+            "z": -4.2
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod1_r2",
+          "name": "Inner Right Pod - Outboard Nozzle",
+          "position": {
+            "x": 10.95,
+            "y": -1.47,
+            "z": -4.2
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_r3",
+          "name": "Outer Right Pod - Inboard Nozzle",
+          "position": {
+            "x": 17.85,
+            "y": -1.47,
+            "z": -6.8
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_pod2_r4",
+          "name": "Outer Right Pod - Outboard Nozzle",
+          "position": {
+            "x": 18.65,
+            "y": -1.47,
+            "z": -6.8
+          },
+          "radius": 0.42,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "b2": {
+    "bounds": {
+      "span": 52.34884611330405,
+      "length": 21.481695916056378,
+      "height": 9.67615128857235,
+      "rearZ": -10.742266144470353,
+      "noseZ": 10.739429771586023,
+      "bellyY": -4.837853322159889
+    },
+    "hardpoints": [
+      {
+        "id": "hp_bay_fwd",
+        "name": "Forward Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.35,
+        "localPosition": {
+          "x": 0,
+          "y": 0.076,
+          "z": 3.22
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      },
+      {
+        "id": "hp_bay_mid",
+        "name": "Main Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": 0.199,
+          "z": 0
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 8000
+      },
+      {
+        "id": "hp_bay_aft",
+        "name": "Aft Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.65,
+        "localPosition": {
+          "x": 0,
+          "y": 0.346,
+          "z": -3.22
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 4,
+      "hasAfterburner": false,
+      "nozzles": [
+        {
+          "id": "slot_exhaust_l2",
+          "name": "Outer Left Slot Exhaust",
+          "position": {
+            "x": -4.35,
+            "y": 2.13,
+            "z": -9.24
+          },
+          "radius": 0.35,
+          "width": 1.2,
+          "height": 0.25,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "slot"
+        },
+        {
+          "id": "slot_exhaust_l1",
+          "name": "Inner Left Slot Exhaust",
+          "position": {
+            "x": -2.95,
+            "y": 2.13,
+            "z": -9.24
+          },
+          "radius": 0.35,
+          "width": 1.2,
+          "height": 0.25,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "slot"
+        },
+        {
+          "id": "slot_exhaust_r1",
+          "name": "Inner Right Slot Exhaust",
+          "position": {
+            "x": 2.95,
+            "y": 2.13,
+            "z": -9.24
+          },
+          "radius": 0.35,
+          "width": 1.2,
+          "height": 0.25,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "slot"
+        },
+        {
+          "id": "slot_exhaust_r2",
+          "name": "Outer Right Slot Exhaust",
+          "position": {
+            "x": 4.35,
+            "y": 2.13,
+            "z": -9.24
+          },
+          "radius": 0.35,
+          "width": 1.2,
+          "height": 0.25,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "slot"
+        }
+      ]
+    }
+  },
+  "tu-95": {
+    "bounds": {
+      "span": 48.17725325749877,
+      "length": 51.087268055931766,
+      "height": 14.605576605692553,
+      "rearZ": -25.54326090088631,
+      "noseZ": 25.544007155045456,
+      "bellyY": -7.305602329132513
+    },
+    "hardpoints": [
+      {
+        "id": "hp_bay_fwd",
+        "name": "Forward Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.35,
+        "localPosition": {
+          "x": 0,
+          "y": -4.204,
+          "z": 7.66
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      },
+      {
+        "id": "hp_bay_mid",
+        "name": "Main Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -4.198,
+          "z": 0
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 8000
+      },
+      {
+        "id": "hp_bay_aft",
+        "name": "Aft Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.65,
+        "localPosition": {
+          "x": 0,
+          "y": -3.998,
+          "z": -7.66
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 4,
+      "hasAfterburner": false,
+      "nozzles": [
+        {
+          "id": "nozzle_nacelle_l2",
+          "name": "Outer Left Nacelle",
+          "position": {
+            "x": -13.8,
+            "y": -0.82,
+            "z": -6.4
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_l1",
+          "name": "Inner Left Nacelle",
+          "position": {
+            "x": -7.2,
+            "y": -0.82,
+            "z": -3.1
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_r1",
+          "name": "Inner Right Nacelle",
+          "position": {
+            "x": 7.2,
+            "y": -0.82,
+            "z": -3.1
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_nacelle_r2",
+          "name": "Outer Right Nacelle",
+          "position": {
+            "x": 13.8,
+            "y": -0.82,
+            "z": -6.4
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "tu-160": {
+    "bounds": {
+      "span": 55.645722644895855,
+      "length": 52.900139731908645,
+      "height": 12.730042992757983,
+      "rearZ": -26.450114440592625,
+      "noseZ": 26.450025291316024,
+      "bellyY": -6.373200801973796
+    },
+    "hardpoints": [
+      {
+        "id": "hp_bay_fwd",
+        "name": "Forward Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.35,
+        "localPosition": {
+          "x": 0,
+          "y": -3.13,
+          "z": 7.93
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      },
+      {
+        "id": "hp_bay_mid",
+        "name": "Main Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -3.172,
+          "z": 0
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 8000
+      },
+      {
+        "id": "hp_bay_aft",
+        "name": "Aft Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.65,
+        "localPosition": {
+          "x": 0,
+          "y": -3.167,
+          "z": -7.94
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 4,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_l2",
+          "name": "Outer Left NK-32 Nozzle",
+          "position": {
+            "x": -3.55,
+            "y": -1.03,
+            "z": -26.45
+          },
+          "radius": 0.52,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_l1",
+          "name": "Inner Left NK-32 Nozzle",
+          "position": {
+            "x": -2.45,
+            "y": -1.03,
+            "z": -26.45
+          },
+          "radius": 0.52,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r1",
+          "name": "Inner Right NK-32 Nozzle",
+          "position": {
+            "x": 2.45,
+            "y": -1.03,
+            "z": -26.45
+          },
+          "radius": 0.52,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r2",
+          "name": "Outer Right NK-32 Nozzle",
+          "position": {
+            "x": 3.55,
+            "y": -1.03,
+            "z": -26.45
+          },
+          "radius": 0.52,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "tu-22": {
+    "bounds": {
+      "span": 34.13940496203613,
+      "length": 42.37495798876953,
+      "height": 9.289453892684946,
+      "rearZ": -21.189850121075196,
+      "noseZ": 21.185107867694335,
+      "bellyY": -4.642345645134648
+    },
+    "hardpoints": [
+      {
+        "id": "hp_bay_fwd",
+        "name": "Forward Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.35,
+        "localPosition": {
+          "x": 0,
+          "y": -4.642345645134648,
+          "z": 6.35
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      },
+      {
+        "id": "hp_bay_mid",
+        "name": "Main Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.5,
+        "localPosition": {
+          "x": 0,
+          "y": -1.391,
+          "z": 0
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 8000
+      },
+      {
+        "id": "hp_bay_aft",
+        "name": "Aft Internal Bomb Bay",
+        "type": "bay",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "side": "center",
+        "spanFraction": 0,
+        "chordFraction": 0.65,
+        "localPosition": {
+          "x": 0,
+          "y": -0.501,
+          "z": -6.36
+        },
+        "localOrientation": [
+          0,
+          0,
+          0
+        ],
+        "allowedCategories": [
+          "bomb_heavy",
+          "bomb_medium",
+          "cruise_missile"
+        ],
+        "maxWeight": 5000
+      }
+    ],
+    "engineConfig": {
+      "nozzleCount": 2,
+      "hasAfterburner": true,
+      "nozzles": [
+        {
+          "id": "nozzle_l",
+          "name": "Left Engine Nozzle",
+          "position": {
+            "x": -2.22,
+            "y": -0.46,
+            "z": -21.19
+          },
+          "radius": 1.39,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
+          "id": "nozzle_r",
+          "name": "Right Engine Nozzle",
+          "position": {
+            "x": 2.22,
+            "y": -0.46,
+            "z": -21.19
+          },
+          "radius": 1.39,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        }
+      ]
+    }
+  },
+  "a-10": {
+    "error": "Failed to load template"
+  }
+}

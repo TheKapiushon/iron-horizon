@@ -41,8 +41,9 @@ export class HardpointEditor {
     this.selectedHpId = null;
     this.loadoutMode = 'full'; // 'full' | 'partial' | 'empty'
     this.doorsOpen = false;
-    this.ghostWeaponType = 'aim9'; // 'none' | 'aim9' | 'aim120' | 'mk84' | 'mk82' | 'hydra70' | 'r73' | 'r77'
+    this.ghostWeaponType = 'all'; // 'all' | 'none' | 'aim9' | 'aim120' | 'mk84' | 'mk82' | 'hydra70' | 'r73' | 'r77'
     this.snapToSurfaceEnabled = true;
+    this.confirmedHardpointsSet = new Set(['f-35', 'f-22', 'f-18', 'f-15', 'b1']);
 
     // Engine nozzle state
     this.selectedNozzleId = null;
@@ -158,6 +159,14 @@ export class HardpointEditor {
             </div>
           </div>
 
+          <!-- Hardpoints Confirmation Banner & Button -->
+          <div id="hp-confirm-box" style="background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; border-radius: 8px; padding: 10px;">
+            <div id="hp-confirm-banner" style="font-size: 11px; line-height: 1.4; margin-bottom: 6px;"></div>
+            <button id="btn-confirm-hardpoints" style="width: 100%; padding: 6px; font-size: 11px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; transition: all 0.2s;">
+              ✅ CONFIRM STATIONS VISUALLY
+            </button>
+          </div>
+
           <!-- Hardpoints Station List -->
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
@@ -235,6 +244,7 @@ export class HardpointEditor {
               <div style="flex: 1.2;">
                 <label style="color: #64748b; font-size: 10px; display: block; margin-bottom: 2px;">GHOST WEAPON (Real Size)</label>
                 <select id="insp-ghost-select" style="width: 100%; background: #0f172a; color: #38bdf8; border: 1px solid #0284c7; border-radius: 4px; padding: 4px; font-size: 11px; box-sizing: border-box;">
+                  <option value="all">All Stations (Ghost Loadout)</option>
                   <option value="aim9">AIM-9 Sidewinder (2.9m)</option>
                   <option value="aim120">AIM-120 AMRAAM (3.7m)</option>
                   <option value="mk84">Mk 84 2000lb Bomb (3.8m)</option>
@@ -486,6 +496,12 @@ export class HardpointEditor {
     p.querySelector('#btn-add-station').addEventListener('click', () => {
       this.addNewStation();
     });
+    const confirmHpBtn = p.querySelector('#btn-confirm-hardpoints');
+    if (confirmHpBtn) {
+      confirmHpBtn.addEventListener('click', () => {
+        this.confirmHardpointsVisually();
+      });
+    }
     p.querySelector('#btn-mirror-station').addEventListener('click', () => {
       this.mirrorSelectedStation();
     });
@@ -921,11 +937,30 @@ export class HardpointEditor {
         }
 
         // Real-size Ghost Weapon Preview
-        if (hp.id === this.selectedHpId && this.ghostWeaponType && this.ghostWeaponType !== 'none') {
-          const ghost = this.createGhostWeaponVisual(this.ghostWeaponType, modelScale);
-          if (ghost) {
-            ghost.position.set(0, -(hp.pylonHeight || 0.12) - 0.08, 0);
-            markerGroup.add(ghost);
+        if (this.ghostWeaponType && this.ghostWeaponType !== 'none') {
+          let ghostType = this.ghostWeaponType;
+          if (ghostType === 'all') {
+            const isRussian = this.activeModelId && (this.activeModelId.includes('su-') || this.activeModelId.includes('mig-'));
+            const isBomber = this.activeModelId && (this.activeModelId.includes('b-') || this.activeModelId.includes('b1') || this.activeModelId.includes('b2') || this.activeModelId.includes('tu-'));
+            if (hp.mountType === 'internal_bay' || isBomber) {
+              ghostType = 'mk84';
+            } else if (hp.id.includes('out') || hp.id.includes('tip') || hp.id.includes('station_1')) {
+              ghostType = isRussian ? 'r73' : 'aim9';
+            } else if (hp.id.includes('in') || hp.id.includes('mid')) {
+              ghostType = isRussian ? 'r77' : 'aim120';
+            } else if (hp.id.includes('fuselage') || hp.id.includes('belly') || hp.id.includes('center')) {
+              ghostType = 'mk84';
+            } else {
+              ghostType = isRussian ? 'r73' : 'aim9';
+            }
+          }
+          if (this.ghostWeaponType === 'all' || hp.id === this.selectedHpId) {
+            const ghost = this.createGhostWeaponVisual(ghostType, modelScale);
+            if (ghost) {
+              const pylonH = (hp.pylonHeight !== undefined) ? hp.pylonHeight : 0.12;
+              ghost.position.set(0, -pylonH - 0.08, 0);
+              markerGroup.add(ghost);
+            }
           }
         }
 
@@ -1482,6 +1517,41 @@ export class HardpointEditor {
 
       listEl.appendChild(item);
     });
+
+    // Update Confirmation status banner
+    const banner = this.panelElement.querySelector('#hp-confirm-banner');
+    const confirmBtn = this.panelElement.querySelector('#btn-confirm-hardpoints');
+    const isRef = ['f-35', 'f-22', 'f-18', 'f-15', 'b1'].includes(this.activeModelId);
+    const isConfirmed = isRef || this.confirmedHardpointsSet.has(this.activeModelId);
+
+    if (banner && confirmBtn) {
+      if (isRef) {
+        banner.style.color = '#38bdf8';
+        banner.innerHTML = '🛡️ <b>Reference Aircraft:</b> Station positions and geometry strictly verified and anchored.';
+        confirmBtn.style.background = '#1e293b';
+        confirmBtn.style.color = '#38bdf8';
+        confirmBtn.textContent = '🛡️ REFERENCE VERIFIED';
+      } else if (isConfirmed) {
+        banner.style.color = '#86efac';
+        banner.innerHTML = '✅ <b>Stations Confirmed:</b> Visual positions reviewed and confirmed by user.';
+        confirmBtn.style.background = '#334155';
+        confirmBtn.style.color = '#86efac';
+        confirmBtn.textContent = '✅ CONFIRMED';
+      } else {
+        banner.style.color = '#fde68a';
+        banner.innerHTML = '⚠️ <b>Visual Confirmation Required:</b> Stations surface-snapped via raycasting. Review ghost previews and click below to confirm.';
+        confirmBtn.style.background = '#059669';
+        confirmBtn.style.color = '#ffffff';
+        confirmBtn.textContent = '✅ CONFIRM STATIONS VISUALLY';
+      }
+    }
+  }
+
+  confirmHardpointsVisually() {
+    if (!this.activeModelId) return;
+    this.confirmedHardpointsSet.add(this.activeModelId);
+    this.updateStationsListUI();
+    this.showToast(`✅ Stations visually confirmed for ${this.activeModelId}!`);
   }
 
   updateInspectorUI() {

@@ -1,0 +1,2224 @@
+{
+  "f-35": {
+    "boundsMeters": {
+      "minX": -5.567,
+      "maxX": 5.567,
+      "minY": -2.539,
+      "maxY": 2.538,
+      "minZ": -7.849,
+      "maxZ": 7.843,
+      "span": 11.133,
+      "length": 15.691,
+      "height": 5.077
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          -0.95,
+          0.4,
+          2.6
+        ],
+        "surfaceHit": [
+          -0.95,
+          -1.036,
+          2.6
+        ],
+        "gapY": 1.436
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          -4.95,
+          -0.22,
+          -1.6
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          4.95,
+          -0.22,
+          -1.6
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -2.25,
+          -0.39,
+          -0.9
+        ],
+        "surfaceHit": [
+          -2.25,
+          -0.815,
+          -0.9
+        ],
+        "gapY": 0.425
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          2.25,
+          -0.39,
+          -0.9
+        ],
+        "surfaceHit": [
+          2.25,
+          -0.815,
+          -0.9
+        ],
+        "gapY": 0.425
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "pos": [
+          0,
+          -0.91,
+          0.4
+        ],
+        "surfaceHit": [
+          0,
+          -1.434,
+          0.4
+        ],
+        "gapY": 0.524
+      }
+    ],
+    "nozzleCount": 1,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_c",
+        "pos": [
+          0,
+          -0.03367376876698359,
+          -7.45
+        ],
+        "radius": 0.48
+      }
+    ],
+    "namedNodes": [
+      "leftExhaustDoor_27",
+      "rightExhaustDoor_28",
+      "leftEngineDoor_32",
+      "rightEngineDoor_33"
+    ]
+  },
+  "f-22": {
+    "boundsMeters": {
+      "minX": -6.823,
+      "maxX": 6.822,
+      "minY": -2.695,
+      "maxY": 2.687,
+      "minZ": -9.446,
+      "maxZ": 9.441,
+      "span": 13.645,
+      "length": 18.887,
+      "height": 5.383
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          -1.25,
+          0.45,
+          3.2
+        ],
+        "surfaceHit": [
+          -1.25,
+          -1.349,
+          3.2
+        ],
+        "gapY": 1.799
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.08,
+        "pos": [
+          -5.15,
+          -0.55,
+          -3.2
+        ],
+        "surfaceHit": [
+          -5.15,
+          -0.641,
+          -3.2
+        ],
+        "gapY": 0.091
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.08,
+        "pos": [
+          5.15,
+          -0.55,
+          -3.2
+        ],
+        "surfaceHit": [
+          5.15,
+          -0.641,
+          -3.2
+        ],
+        "gapY": 0.091
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -2.85,
+          -0.58,
+          -1.8
+        ],
+        "surfaceHit": [
+          -2.85,
+          -0.65,
+          -1.8
+        ],
+        "gapY": 0.07
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          2.85,
+          -0.58,
+          -1.8
+        ],
+        "surfaceHit": [
+          2.85,
+          -0.65,
+          -1.8
+        ],
+        "gapY": 0.07
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "internal_bay",
+        "pylonHeight": 0,
+        "pos": [
+          0,
+          -0.85,
+          0.5
+        ],
+        "surfaceHit": [
+          0,
+          -1.463,
+          0.5
+        ],
+        "gapY": 0.613
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -1.15,
+          -0.39,
+          -8.85
+        ],
+        "radius": 0.44
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          1.15,
+          -0.39,
+          -8.85
+        ],
+        "radius": 0.44
+      }
+    ],
+    "namedNodes": []
+  },
+  "f-18": {
+    "boundsMeters": {
+      "minX": -6.422,
+      "maxX": 6.422,
+      "minY": -2.355,
+      "maxY": 2.35,
+      "minZ": -8.542,
+      "maxZ": 8.542,
+      "span": 12.844,
+      "length": 17.083,
+      "height": 4.705
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          0,
+          0.35,
+          4.8
+        ],
+        "surfaceHit": [
+          0,
+          -1.003,
+          4.8
+        ],
+        "gapY": 1.353
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.05,
+        "pos": [
+          -6.15,
+          -0.15,
+          -1.85
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.05,
+        "pos": [
+          6.15,
+          -0.15,
+          -1.85
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -2.45,
+          -0.55,
+          -0.95
+        ],
+        "surfaceHit": [
+          -2.45,
+          -0.318,
+          -0.95
+        ],
+        "gapY": -0.232
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          2.45,
+          -0.55,
+          -0.95
+        ],
+        "surfaceHit": [
+          2.45,
+          -0.318,
+          -0.95
+        ],
+        "gapY": -0.232
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.75,
+          0.2
+        ],
+        "surfaceHit": [
+          0,
+          -1.018,
+          0.2
+        ],
+        "gapY": 0.268
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -0.65,
+          0.08,
+          -8.05
+        ],
+        "radius": 0.4
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          0.65,
+          0.08,
+          -8.05
+        ],
+        "radius": 0.4
+      }
+    ],
+    "namedNodes": []
+  },
+  "f-15": {
+    "boundsMeters": {
+      "minX": -6.528,
+      "maxX": 6.528,
+      "minY": -2.855,
+      "maxY": 2.849,
+      "minZ": -9.69,
+      "maxZ": 9.691,
+      "span": 13.056,
+      "length": 19.381,
+      "height": 5.705
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          1.15,
+          0.45,
+          3.2
+        ],
+        "surfaceHit": [
+          1.15,
+          -0.168,
+          3.2
+        ],
+        "gapY": 0.618
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.08,
+        "pos": [
+          -4.85,
+          -0.55,
+          -1.8
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.08,
+        "pos": [
+          4.85,
+          -0.55,
+          -1.8
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.14,
+        "pos": [
+          -2.68,
+          -0.65,
+          -0.6
+        ],
+        "surfaceHit": [
+          -2.68,
+          -0.376,
+          -0.6
+        ],
+        "gapY": -0.274
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.14,
+        "pos": [
+          2.68,
+          -0.65,
+          -0.6
+        ],
+        "surfaceHit": [
+          2.68,
+          -0.376,
+          -0.6
+        ],
+        "gapY": -0.274
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.85,
+          0.4
+        ],
+        "surfaceHit": [
+          0,
+          -1.346,
+          0.4
+        ],
+        "gapY": 0.496
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -0.92,
+          0.11,
+          -8.95
+        ],
+        "radius": 0.44
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          0.92,
+          0.11,
+          -8.95
+        ],
+        "radius": 0.44
+      }
+    ],
+    "namedNodes": []
+  },
+  "b1": {
+    "boundsMeters": {
+      "minX": -19.969,
+      "maxX": 19.969,
+      "minY": -4.43,
+      "maxY": 4.427,
+      "minZ": -22.247,
+      "maxZ": 22.228,
+      "span": 39.938,
+      "length": 44.475,
+      "height": 8.858
+    },
+    "hpCount": 3,
+    "hpAnalysis": [
+      {
+        "id": "hp_bay_fwd",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -2.9120000000000004,
+          6.23
+        ],
+        "surfaceHit": [
+          0,
+          -3.101,
+          6.23
+        ],
+        "gapY": 0.189
+      },
+      {
+        "id": "hp_bay_mid",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -3.12,
+          0
+        ],
+        "surfaceHit": [
+          0,
+          -3.122,
+          0
+        ],
+        "gapY": 0.002
+      },
+      {
+        "id": "hp_bay_aft",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -2.9120000000000004,
+          -6.23
+        ],
+        "surfaceHit": [
+          0,
+          -3.229,
+          -6.23
+        ],
+        "gapY": 0.317
+      }
+    ],
+    "nozzleCount": 4,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l1",
+        "pos": [
+          -2.15,
+          0.6782633344548316,
+          -7.5
+        ],
+        "radius": 0.45
+      },
+      {
+        "id": "nozzle_l2",
+        "pos": [
+          -3.05,
+          0.6782633344548316,
+          -7.5
+        ],
+        "radius": 0.45
+      },
+      {
+        "id": "nozzle_r1",
+        "pos": [
+          2.15,
+          0.6782633344548316,
+          -7.5
+        ],
+        "radius": 0.45
+      },
+      {
+        "id": "nozzle_r2",
+        "pos": [
+          3.05,
+          0.6782633344548316,
+          -7.5
+        ],
+        "radius": 0.45
+      }
+    ],
+    "namedNodes": []
+  },
+  "f-5": {
+    "boundsMeters": {
+      "minX": -6.285,
+      "maxX": 6.284,
+      "minY": -1.827,
+      "maxY": 1.821,
+      "minZ": -7.241,
+      "maxZ": 7.242,
+      "span": 12.569,
+      "length": 14.483,
+      "height": 3.649
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          0.25,
+          0.3,
+          4.2
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.05,
+        "pos": [
+          -3.95,
+          0.08,
+          -1.45
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.05,
+        "pos": [
+          3.95,
+          0.08,
+          -1.45
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -1.65,
+          -0.12,
+          -0.75
+        ],
+        "surfaceHit": [
+          -1.65,
+          -0.662,
+          -0.75
+        ],
+        "gapY": 0.542
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          1.65,
+          -0.12,
+          -0.75
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.42,
+          0.3
+        ],
+        "surfaceHit": [
+          0,
+          -1.364,
+          0.3
+        ],
+        "gapY": 0.944
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -0.52,
+          -0.6224855069296079,
+          -5.602208175426399
+        ],
+        "radius": 0.32
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          0.52,
+          -0.6224855069296079,
+          -5.602208175426399
+        ],
+        "radius": 0.32
+      }
+    ],
+    "namedNodes": []
+  },
+  "f-16": {
+    "boundsMeters": {
+      "minX": -4.787,
+      "maxX": 4.788,
+      "minY": -2.317,
+      "maxY": 2.318,
+      "minZ": -7.493,
+      "maxZ": 7.499,
+      "span": 9.576,
+      "length": 14.992,
+      "height": 4.636
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          -0.85,
+          0.35,
+          2.4
+        ],
+        "surfaceHit": [
+          -0.85,
+          -1.14,
+          2.4
+        ],
+        "gapY": 1.49
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.05,
+        "pos": [
+          -4.75,
+          0,
+          -0.5
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.05,
+        "pos": [
+          4.75,
+          0,
+          -0.5
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -2.4,
+          -0.2,
+          0
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          2.4,
+          -0.2,
+          0
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.5,
+          0.5
+        ],
+        "surfaceHit": [
+          0,
+          -1.962,
+          0.5
+        ],
+        "gapY": 1.462
+      }
+    ],
+    "nozzleCount": 1,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_c",
+        "pos": [
+          0,
+          0.05,
+          -7.45
+        ],
+        "radius": 0.45
+      }
+    ],
+    "namedNodes": [
+      "EngineL01_17"
+    ]
+  },
+  "f-4": {
+    "boundsMeters": {
+      "minX": -5.894,
+      "maxX": 5.894,
+      "minY": -2.738,
+      "maxY": 2.733,
+      "minZ": -9.591,
+      "maxZ": 9.591,
+      "span": 11.788,
+      "length": 19.181,
+      "height": 5.471
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          0.9359999999999999,
+          0.4,
+          3.456
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          -5.382,
+          -0.1,
+          -2.304
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          5.382,
+          -0.1,
+          -2.304
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -2.574,
+          -0.25,
+          -1.152
+        ],
+        "surfaceHit": [
+          -2.574,
+          -0.769,
+          -1.152
+        ],
+        "gapY": 0.519
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          2.574,
+          -0.25,
+          -1.152
+        ],
+        "surfaceHit": [
+          2.574,
+          -0.769,
+          -1.152
+        ],
+        "gapY": 0.519
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.6,
+          0.384
+        ],
+        "surfaceHit": [
+          0,
+          -0.837,
+          0.384
+        ],
+        "gapY": 0.237
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -0.85,
+          0.38676577021174124,
+          -8.971215383885863
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          0.85,
+          0.38676577021174124,
+          -8.971215383885863
+        ],
+        "radius": 0.42
+      }
+    ],
+    "namedNodes": []
+  },
+  "su-27": {
+    "boundsMeters": {
+      "minX": -6.912,
+      "maxX": 6.911,
+      "minY": -4.899,
+      "maxY": 4.899,
+      "minZ": -10.938,
+      "maxZ": 10.937,
+      "span": 13.823,
+      "length": 21.875,
+      "height": 9.798
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          1.176,
+          0.47200000000000003,
+          3.9419999999999997
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          -6.762,
+          -0.11800000000000001,
+          -2.6279999999999997
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          6.762,
+          -0.11800000000000001,
+          -2.6279999999999997
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -3.234,
+          -0.29500000000000004,
+          -1.3139999999999998
+        ],
+        "surfaceHit": [
+          -3.234,
+          -1.264,
+          -1.314
+        ],
+        "gapY": 0.969
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          3.234,
+          -0.29500000000000004,
+          -1.3139999999999998
+        ],
+        "surfaceHit": [
+          3.234,
+          -1.602,
+          -1.314
+        ],
+        "gapY": 1.307
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.708,
+          0.438
+        ],
+        "surfaceHit": [
+          0,
+          -1.248,
+          0.438
+        ],
+        "gapY": 0.54
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -1.25,
+          -3.203024867761231,
+          -10.35
+        ],
+        "radius": 0.45
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          1.25,
+          -3.203024867761231,
+          -10.35
+        ],
+        "radius": 0.45
+      }
+    ],
+    "namedNodes": []
+  },
+  "su-35": {
+    "boundsMeters": {
+      "minX": -7.391,
+      "maxX": 7.391,
+      "minY": -3.075,
+      "maxY": 3.068,
+      "minZ": -10.939,
+      "maxZ": 10.939,
+      "span": 14.782,
+      "length": 21.879,
+      "height": 6.143
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          1.224,
+          0.47200000000000003,
+          3.9419999999999997
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          -7.038,
+          -0.11800000000000001,
+          -2.6279999999999997
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          7.038,
+          -0.11800000000000001,
+          -2.6279999999999997
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -3.366,
+          -0.29500000000000004,
+          -1.3139999999999998
+        ],
+        "surfaceHit": [
+          -3.366,
+          -0.279,
+          -1.314
+        ],
+        "gapY": -0.016
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          3.366,
+          -0.29500000000000004,
+          -1.3139999999999998
+        ],
+        "surfaceHit": [
+          3.366,
+          -0.279,
+          -1.314
+        ],
+        "gapY": -0.016
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.708,
+          0.438
+        ],
+        "surfaceHit": [
+          0,
+          -0.602,
+          0.438
+        ],
+        "gapY": -0.106
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -1.25,
+          -0.78,
+          -7.2
+        ],
+        "radius": 0.46
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          1.25,
+          -0.78,
+          -7.2
+        ],
+        "radius": 0.46
+      }
+    ],
+    "namedNodes": []
+  },
+  "su-57": {
+    "boundsMeters": {
+      "minX": -7.264,
+      "maxX": 7.264,
+      "minY": -2.344,
+      "maxY": 2.338,
+      "minZ": -10.04,
+      "maxZ": 10.04,
+      "span": 14.528,
+      "length": 20.08,
+      "height": 4.682
+    },
+    "hpCount": 7,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          1.15,
+          0.35,
+          3.4
+        ],
+        "surfaceHit": [
+          1.15,
+          0.182,
+          3.4
+        ],
+        "gapY": 0.168
+      },
+      {
+        "id": "hp_bay_main_fwd",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -0.45,
+          1.2
+        ],
+        "surfaceHit": [
+          0,
+          -0.35,
+          1.2
+        ],
+        "gapY": -0.1
+      },
+      {
+        "id": "hp_bay_main_aft",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -0.45,
+          -1.2
+        ],
+        "surfaceHit": [
+          0,
+          -0.368,
+          -1.2
+        ],
+        "gapY": -0.082
+      },
+      {
+        "id": "hp_bay_side_l",
+        "mountType": "internal_bay",
+        "pos": [
+          -2.1,
+          -0.05,
+          0.5
+        ],
+        "surfaceHit": [
+          -2.1,
+          -0.176,
+          0.5
+        ],
+        "gapY": 0.126
+      },
+      {
+        "id": "hp_bay_side_r",
+        "mountType": "internal_bay",
+        "pos": [
+          2.1,
+          -0.05,
+          0.5
+        ],
+        "surfaceHit": [
+          2.1,
+          -0.186,
+          0.5
+        ],
+        "gapY": 0.136
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.08,
+        "pos": [
+          -5.6,
+          -0.12,
+          -2.1
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.08,
+        "pos": [
+          5.6,
+          -0.12,
+          -2.1
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -1.35,
+          0.07,
+          -8.2
+        ],
+        "radius": 0.46
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          1.35,
+          0.07,
+          -8.2
+        ],
+        "radius": 0.46
+      }
+    ],
+    "namedNodes": []
+  },
+  "mig-29": {
+    "boundsMeters": {
+      "minX": -5.556,
+      "maxX": 5.556,
+      "minY": -2.36,
+      "maxY": 2.355,
+      "minZ": -8.642,
+      "maxZ": 8.642,
+      "span": 11.111,
+      "length": 17.283,
+      "height": 4.715
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          0.912,
+          0.376,
+          3.114
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          -5.244000000000001,
+          -0.094,
+          -2.076
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          5.244000000000001,
+          -0.094,
+          -2.076
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -2.508,
+          -0.23500000000000001,
+          -1.038
+        ],
+        "surfaceHit": [
+          -2.508,
+          -0.39,
+          -1.038
+        ],
+        "gapY": 0.155
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          2.508,
+          -0.23500000000000001,
+          -1.038
+        ],
+        "surfaceHit": [
+          2.508,
+          -0.39,
+          -1.038
+        ],
+        "gapY": 0.155
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.564,
+          0.34600000000000003
+        ],
+        "surfaceHit": [
+          0,
+          -0.737,
+          0.346
+        ],
+        "gapY": 0.173
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -1.05,
+          0.5957798039747783,
+          -8.123126941702077
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          1.05,
+          0.5957798039747783,
+          -8.123126941702077
+        ],
+        "radius": 0.42
+      }
+    ],
+    "namedNodes": []
+  },
+  "mig-23": {
+    "boundsMeters": {
+      "minX": -3.725,
+      "maxX": 3.725,
+      "minY": -2.145,
+      "maxY": 2.138,
+      "minZ": -8.348,
+      "maxZ": 8.348,
+      "span": 7.45,
+      "length": 16.697,
+      "height": 4.283
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          1.1176000000000001,
+          0.38560000000000005,
+          3.006
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          -3.8,
+          -0.35,
+          -1.2
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          3.8,
+          -0.35,
+          -1.2
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -1.85,
+          -0.4,
+          -0.4
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          1.85,
+          -0.4,
+          -0.4
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.5784,
+          0.334
+        ],
+        "surfaceHit": [
+          0,
+          -1.634,
+          0.334
+        ],
+        "gapY": 1.056
+      }
+    ],
+    "nozzleCount": 1,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_c",
+        "pos": [
+          0,
+          -0.3250015889103939,
+          -7.8
+        ],
+        "radius": 0.48
+      }
+    ],
+    "namedNodes": []
+  },
+  "mig-21": {
+    "boundsMeters": {
+      "minX": -3.203,
+      "maxX": 3.203,
+      "minY": -1.858,
+      "maxY": 1.854,
+      "minZ": -7.043,
+      "maxZ": 7.043,
+      "span": 6.407,
+      "length": 14.086,
+      "height": 3.711
+    },
+    "hpCount": 6,
+    "hpAnalysis": [
+      {
+        "id": "hp_internal_gun",
+        "mountType": "turret",
+        "pos": [
+          0.5720000000000001,
+          0.3296,
+          2.538
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          -3.289,
+          -0.0824,
+          -1.692
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_out",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.06,
+        "pos": [
+          3.289,
+          -0.0824,
+          -1.692
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          -1.5730000000000002,
+          -0.20600000000000002,
+          -0.846
+        ],
+        "surfaceHit": [
+          -1.573,
+          -0.586,
+          -0.846
+        ],
+        "gapY": 0.38
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.12,
+        "pos": [
+          1.5730000000000002,
+          -0.20600000000000002,
+          -0.846
+        ],
+        "surfaceHit": [
+          1.573,
+          -0.586,
+          -0.846
+        ],
+        "gapY": 0.38
+      },
+      {
+        "id": "hp_fuselage_c",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.18,
+        "pos": [
+          0,
+          -0.4944,
+          0.282
+        ],
+        "surfaceHit": [
+          0,
+          -1.104,
+          0.282
+        ],
+        "gapY": 0.61
+      }
+    ],
+    "nozzleCount": 1,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_c",
+        "pos": [
+          0,
+          0.6382586182807573,
+          -6.9
+        ],
+        "radius": 0.42
+      }
+    ],
+    "namedNodes": []
+  },
+  "b-52": {
+    "boundsMeters": {
+      "minX": -28.186,
+      "maxX": 28.186,
+      "minY": -5.765,
+      "maxY": 5.771,
+      "minZ": -24.55,
+      "maxZ": 24.571,
+      "span": 56.373,
+      "length": 49.121,
+      "height": 11.536
+    },
+    "hpCount": 5,
+    "hpAnalysis": [
+      {
+        "id": "hp_bay_fwd",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -1.65,
+          6
+        ],
+        "surfaceHit": [
+          0,
+          -5.432,
+          6
+        ],
+        "gapY": 3.782
+      },
+      {
+        "id": "hp_bay_mid",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -1.75,
+          0
+        ],
+        "surfaceHit": [
+          0,
+          -5.432,
+          0
+        ],
+        "gapY": 3.682
+      },
+      {
+        "id": "hp_bay_aft",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -1.65,
+          -6
+        ],
+        "surfaceHit": [
+          0,
+          -5.432,
+          -6
+        ],
+        "gapY": 3.782
+      },
+      {
+        "id": "hp_wing_l_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.25,
+        "pos": [
+          -6.2,
+          -0.85,
+          -1.5
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_wing_r_in",
+        "mountType": "external_pylon",
+        "pylonHeight": 0.25,
+        "pos": [
+          6.2,
+          -0.85,
+          -1.5
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      }
+    ],
+    "nozzleCount": 8,
+    "hasAfterburner": false,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_pod2_l4",
+        "pos": [
+          -18.65,
+          -1.4733797375640154,
+          -6.8
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_pod2_l3",
+        "pos": [
+          -17.85,
+          -1.4733797375640154,
+          -6.8
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_pod1_l2",
+        "pos": [
+          -10.95,
+          -1.4733797375640154,
+          -4.2
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_pod1_l1",
+        "pos": [
+          -10.15,
+          -1.4733797375640154,
+          -4.2
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_pod1_r1",
+        "pos": [
+          10.15,
+          -1.4733797375640154,
+          -4.2
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_pod1_r2",
+        "pos": [
+          10.95,
+          -1.4733797375640154,
+          -4.2
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_pod2_r3",
+        "pos": [
+          17.85,
+          -1.4733797375640154,
+          -6.8
+        ],
+        "radius": 0.42
+      },
+      {
+        "id": "nozzle_pod2_r4",
+        "pos": [
+          18.65,
+          -1.4733797375640154,
+          -6.8
+        ],
+        "radius": 0.42
+      }
+    ],
+    "namedNodes": [
+      "EngineBlades_0",
+      "Engines_1"
+    ]
+  },
+  "b2": {
+    "boundsMeters": {
+      "minX": -26.174,
+      "maxX": 26.174,
+      "minY": -4.838,
+      "maxY": 4.838,
+      "minZ": -10.742,
+      "maxZ": 10.739,
+      "span": 52.349,
+      "length": 21.482,
+      "height": 9.676
+    },
+    "hpCount": 3,
+    "hpAnalysis": [
+      {
+        "id": "hp_bay_fwd",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -1.55,
+          2.5
+        ],
+        "surfaceHit": [
+          0,
+          0.103,
+          2.5
+        ],
+        "gapY": -1.653
+      },
+      {
+        "id": "hp_bay_mid",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -1.55,
+          0
+        ],
+        "surfaceHit": [
+          0,
+          0.199,
+          0
+        ],
+        "gapY": -1.749
+      },
+      {
+        "id": "hp_bay_aft",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -1.55,
+          -2.5
+        ],
+        "surfaceHit": [
+          0,
+          0.289,
+          -2.5
+        ],
+        "gapY": -1.839
+      }
+    ],
+    "nozzleCount": 4,
+    "hasAfterburner": false,
+    "nzAnalysis": [
+      {
+        "id": "slot_exhaust_l2",
+        "pos": [
+          -4.35,
+          1.15,
+          -9.2
+        ],
+        "radius": 0.35
+      },
+      {
+        "id": "slot_exhaust_l1",
+        "pos": [
+          -2.95,
+          1.15,
+          -9.2
+        ],
+        "radius": 0.35
+      },
+      {
+        "id": "slot_exhaust_r1",
+        "pos": [
+          2.95,
+          1.15,
+          -9.2
+        ],
+        "radius": 0.35
+      },
+      {
+        "id": "slot_exhaust_r2",
+        "pos": [
+          4.35,
+          1.15,
+          -9.2
+        ],
+        "radius": 0.35
+      }
+    ],
+    "namedNodes": []
+  },
+  "tu-95": {
+    "boundsMeters": {
+      "minX": -24.089,
+      "maxX": 24.089,
+      "minY": -7.306,
+      "maxY": 7.3,
+      "minZ": -25.543,
+      "maxZ": 25.544,
+      "span": 48.177,
+      "length": 51.087,
+      "height": 14.606
+    },
+    "hpCount": 3,
+    "hpAnalysis": [
+      {
+        "id": "hp_bay_fwd",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -3.3880000000000003,
+          6.468000000000001
+        ],
+        "surfaceHit": [
+          0,
+          -4.204,
+          6.468
+        ],
+        "gapY": 0.816
+      },
+      {
+        "id": "hp_bay_mid",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -3.63,
+          0
+        ],
+        "surfaceHit": [
+          0,
+          -4.198,
+          0
+        ],
+        "gapY": 0.568
+      },
+      {
+        "id": "hp_bay_aft",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -3.3880000000000003,
+          -6.468000000000001
+        ],
+        "surfaceHit": [
+          0,
+          -4.045,
+          -6.468
+        ],
+        "gapY": 0.657
+      }
+    ],
+    "nozzleCount": 4,
+    "hasAfterburner": false,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_nacelle_l1",
+        "pos": [
+          -7.2,
+          -0.8156817100523861,
+          -3.1
+        ],
+        "radius": 0.35
+      },
+      {
+        "id": "nozzle_nacelle_l2",
+        "pos": [
+          -13.8,
+          -0.8156817100523861,
+          -6.4
+        ],
+        "radius": 0.35
+      },
+      {
+        "id": "nozzle_nacelle_r1",
+        "pos": [
+          7.2,
+          -0.8156817100523861,
+          -3.1
+        ],
+        "radius": 0.35
+      },
+      {
+        "id": "nozzle_nacelle_r2",
+        "pos": [
+          13.8,
+          -0.8156817100523861,
+          -6.4
+        ],
+        "radius": 0.35
+      }
+    ],
+    "namedNodes": []
+  },
+  "tu-160": {
+    "boundsMeters": {
+      "minX": -27.823,
+      "maxX": 27.823,
+      "minY": -6.373,
+      "maxY": 6.357,
+      "minZ": -26.45,
+      "maxZ": 26.45,
+      "span": 55.646,
+      "length": 52.9,
+      "height": 12.73
+    },
+    "hpCount": 2,
+    "hpAnalysis": [
+      {
+        "id": "hp_bay_fwd",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -1.45,
+          6.5
+        ],
+        "surfaceHit": [
+          0,
+          -3.13,
+          6.5
+        ],
+        "gapY": 1.68
+      },
+      {
+        "id": "hp_bay_aft",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -1.45,
+          -6.5
+        ],
+        "surfaceHit": [
+          0,
+          -3.185,
+          -6.5
+        ],
+        "gapY": 1.735
+      }
+    ],
+    "nozzleCount": 4,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l1",
+        "pos": [
+          -2.45,
+          0.7615832789994794,
+          -10.8
+        ],
+        "radius": 0.52
+      },
+      {
+        "id": "nozzle_l2",
+        "pos": [
+          -3.55,
+          0.7615832789994794,
+          -10.8
+        ],
+        "radius": 0.52
+      },
+      {
+        "id": "nozzle_r1",
+        "pos": [
+          2.45,
+          0.7615832789994794,
+          -10.8
+        ],
+        "radius": 0.52
+      },
+      {
+        "id": "nozzle_r2",
+        "pos": [
+          3.55,
+          0.7615832789994794,
+          -10.8
+        ],
+        "radius": 0.52
+      }
+    ],
+    "namedNodes": []
+  },
+  "tu-22": {
+    "boundsMeters": {
+      "minX": -17.07,
+      "maxX": 17.07,
+      "minY": -4.642,
+      "maxY": 4.647,
+      "minZ": -21.19,
+      "maxZ": 21.185,
+      "span": 34.139,
+      "length": 42.375,
+      "height": 9.289
+    },
+    "hpCount": 3,
+    "hpAnalysis": [
+      {
+        "id": "hp_bay_fwd",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -3.0940000000000003,
+          5.936
+        ],
+        "surfaceHit": null,
+        "gapY": null
+      },
+      {
+        "id": "hp_bay_mid",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -3.315,
+          0
+        ],
+        "surfaceHit": [
+          0,
+          -1.391,
+          0
+        ],
+        "gapY": -1.924
+      },
+      {
+        "id": "hp_bay_aft",
+        "mountType": "internal_bay",
+        "pos": [
+          0,
+          -3.0940000000000003,
+          -5.936
+        ],
+        "surfaceHit": [
+          0,
+          -0.573,
+          -5.936
+        ],
+        "gapY": -2.521
+      }
+    ],
+    "nozzleCount": 2,
+    "hasAfterburner": true,
+    "nzAnalysis": [
+      {
+        "id": "nozzle_l",
+        "pos": [
+          -1.15,
+          -0.7874168857914438,
+          -13.2
+        ],
+        "radius": 0.5
+      },
+      {
+        "id": "nozzle_r",
+        "pos": [
+          1.15,
+          -0.7874168857914438,
+          -13.2
+        ],
+        "radius": 0.5
+      }
+    ],
+    "namedNodes": []
+  },
+  "a-10": {
+    "error": "Failed to load model template"
+  }
+}

@@ -19,6 +19,7 @@ import { OrientationEditor } from './orientationEditor.js';
 export class ModelLab {
   constructor(container) {
     this.container = container;
+    this.modelLoader = modelLoader;
     this.scene = null;
     this.camera = null;
     this.renderer = null;

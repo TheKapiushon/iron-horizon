@@ -67,7 +67,8 @@ class CDPClient {
 }
 
 async function run() {
-  const chromeProcess = spawn(CHROME_PATH, [
+  console.log('--- PHASE 1: Vehicle Preview & Afterburner Proofs ---');
+  let chromeProcess = spawn(CHROME_PATH, [
     '--headless=new',
     `--remote-debugging-port=${DEBUG_PORT}`,
     '--enable-gpu',
@@ -96,12 +97,11 @@ async function run() {
 
   if (!client) {
     chromeProcess.kill();
-    throw new Error('Failed to connect to Chrome');
+    throw new Error('Failed to connect to Chrome on game route');
   }
 
-  console.log('Connected to Chrome!');
   for (let i = 0; i < 40; i++) {
-    await sleep(500);
+    await sleep(400);
     const ready = await client.evaluate(`Boolean(window.__ironHorizon && window.__ironHorizon.menuManager)`);
     if (ready) break;
   }
@@ -112,21 +112,24 @@ async function run() {
   await sleep(1000);
 
   const aircraftList = [
-    { id: 'f-35', faction: 'usa' },
-    { id: 'f-22', faction: 'usa' },
-    { id: 'f-15', faction: 'usa' },
-    { id: 'f-16', faction: 'usa' },
-    { id: 'f-18', faction: 'usa' },
-    { id: 'f-4', faction: 'usa' },
-    { id: 'f-5', faction: 'usa' },
-    { id: 'a-10', faction: 'usa' },
-    { id: 'b2', faction: 'usa' },
-    { id: 'b-52', faction: 'usa' },
-    { id: 'su-35', faction: 'russia' },
-    { id: 'su-57', faction: 'russia' },
-    { id: 'mig-29', faction: 'russia' },
-    { id: 'tu-95', faction: 'russia' },
-    { id: 'tu-160', faction: 'russia' }
+    { id: 'f-35', faction: 'usa', ab: true },
+    { id: 'f-22', faction: 'usa', ab: true },
+    { id: 'f-15', faction: 'usa', ab: true },
+    { id: 'f-18', faction: 'usa', ab: true },
+    { id: 'f-16', faction: 'usa', ab: true },
+    { id: 'f-4', faction: 'usa', ab: true },
+    { id: 'f-5', faction: 'usa', ab: true },
+    { id: 'a-10', faction: 'usa', ab: false },
+    { id: 'b2', faction: 'usa', ab: false },
+    { id: 'b-52', faction: 'usa', ab: false },
+    { id: 'su-27', faction: 'russia', ab: true },
+    { id: 'su-35', faction: 'russia', ab: true },
+    { id: 'su-57', faction: 'russia', ab: true },
+    { id: 'mig-29', faction: 'russia', ab: true },
+    { id: 'mig-23', faction: 'russia', ab: true },
+    { id: 'mig-21', faction: 'russia', ab: true },
+    { id: 'tu-95', faction: 'russia', ab: false },
+    { id: 'tu-160', faction: 'russia', ab: true }
   ];
 
   for (const plane of aircraftList) {
@@ -139,9 +142,9 @@ async function run() {
       if (vp.afterburnerActive) vp.toggleAfterburner();
       if (vp.bayDoorsOpen) vp.toggleBayDoors();
     `, true);
-    await sleep(800);
+    await sleep(700);
 
-    // 1. SIDE VIEW
+    // 1. SIDE VIEW (showing weapons touching pylons and fuselage)
     await client.evaluate(`
       const vp = window.__ironHorizon.menuManager.vehiclePreview;
       vp.orbitAzimuth = Math.PI * 0.5;
@@ -151,10 +154,10 @@ async function run() {
       vp.orbitDistance = vp.baseDistance * 1.05;
       vp.targetDistance = vp.baseDistance * 1.05;
     `, true);
-    await sleep(400);
+    await sleep(350);
     await client.captureScreenshot(path.join(ARTIFACTS_DIR, `wpn_${plane.id}_side.png`));
 
-    // 2. TOP VIEW
+    // 2. TOP VIEW (showing symmetric wing span and stations)
     await client.evaluate(`
       const vp = window.__ironHorizon.menuManager.vehiclePreview;
       vp.orbitAzimuth = 0;
@@ -164,12 +167,15 @@ async function run() {
       vp.orbitDistance = vp.baseDistance * 1.25;
       vp.targetDistance = vp.baseDistance * 1.25;
     `, true);
-    await sleep(400);
+    await sleep(350);
     await client.captureScreenshot(path.join(ARTIFACTS_DIR, `wpn_${plane.id}_top.png`));
 
-    // 3. REAR VIEW (Showing Exhaust Nozzles)
+    // 3. REAR VIEW WITH AFTERBURNER (if applicable)
     await client.evaluate(`
       const vp = window.__ironHorizon.menuManager.vehiclePreview;
+      if (${plane.ab} && !vp.afterburnerActive) {
+        vp.toggleAfterburner();
+      }
       vp.orbitAzimuth = Math.PI;
       vp.targetAzimuth = Math.PI;
       vp.orbitPitch = 0.12;
@@ -182,7 +188,7 @@ async function run() {
   }
 
   // SPECIAL FEATURE PROOFS:
-  // 1. B-2 Spirit with Bay Doors OPEN (showing internal Mk 84 2000lb bombs)
+  // B-2 Spirit with Bay Doors OPEN (showing internal Mk 84 2000lb bombs)
   console.log('Capturing B-2 Spirit with Bay Doors OPEN...');
   await client.evaluate(`
     const vp = window.__ironHorizon.menuManager.vehiclePreview;
@@ -199,7 +205,7 @@ async function run() {
   await sleep(700);
   await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'preview_b2_bay_doors_open_bombs.png'));
 
-  // 2. F-22 Raptor with Afterburners IGNITED (twin 2D stealth vectoring nozzles)
+  // F-22 Raptor with Afterburners IGNITED (twin 2D stealth vectoring nozzles)
   console.log('Capturing F-22 Raptor Afterburner Ignited...');
   await client.evaluate(`
     const vp = window.__ironHorizon.menuManager.vehiclePreview;
@@ -216,11 +222,11 @@ async function run() {
   await sleep(700);
   await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'preview_f22_twin_afterburner_ignited.png'));
 
-  // 3. F-15 Eagle Rear Nozzles with Afterburner IGNITED
-  console.log('Capturing F-15 Eagle Twin Afterburner Ignited...');
+  // F-16 Falcon Centerline Nozzle with Afterburner IGNITED
+  console.log('Capturing F-16 Falcon Afterburner Ignited...');
   await client.evaluate(`
     const vp = window.__ironHorizon.menuManager.vehiclePreview;
-    vp.setVehicle('f-15', 'usa');
+    vp.setVehicle('f-16', 'usa');
     vp.autoRotate = false;
     if (!vp.afterburnerActive) vp.toggleAfterburner();
     vp.orbitAzimuth = Math.PI;
@@ -231,9 +237,118 @@ async function run() {
     vp.targetDistance = vp.baseDistance * 0.85;
   `, true);
   await sleep(700);
-  await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'preview_f15_twin_afterburner_ignited.png'));
+  await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'preview_f16_afterburner_ignited.png'));
 
-  console.log('All aircraft proof screenshots captured successfully!');
+  // Su-35 Flanker-E Rear Twin Vectoring Nozzles with Afterburner IGNITED
+  console.log('Capturing Su-35 Flanker Twin Afterburner Ignited...');
+  await client.evaluate(`
+    const vp = window.__ironHorizon.menuManager.vehiclePreview;
+    vp.setVehicle('su-35', 'russia');
+    vp.autoRotate = false;
+    if (!vp.afterburnerActive) vp.toggleAfterburner();
+    vp.orbitAzimuth = Math.PI;
+    vp.targetAzimuth = Math.PI;
+    vp.orbitPitch = 0.14;
+    vp.targetPitch = 0.14;
+    vp.orbitDistance = vp.baseDistance * 0.85;
+    vp.targetDistance = vp.baseDistance * 0.85;
+  `, true);
+  await sleep(700);
+  await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'preview_su35_twin_afterburner_ignited.png'));
+
+  // IN-GAME SCREENSHOT: Launch combat round and capture third-person flight view
+  console.log('Capturing In-Game Combat Flight View with Afterburner...');
+  await client.evaluate(`
+    window.__ironHorizon.menuManager.hideVehicleSelect();
+    window.__ironHorizon.menuManager.startGame('industrial_airbase', 'team_deathmatch');
+  `, true);
+  await sleep(3500);
+
+  // In-game: throttle up to WEP / afterburner
+  await client.evaluate(`
+    const player = window.__ironHorizon.playerUnit;
+    if (player) {
+      player.throttle = 1.1; // WEP
+    }
+  `, true);
+  await sleep(1000);
+  await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'ingame_aircraft_weapons_and_afterburner.png'));
+
+  client.close();
+  chromeProcess.kill();
+
+  // --- PHASE 2: Model Lab Views with Markers & Ghost Previews ---
+  console.log('--- PHASE 2: Model Lab Views with Markers & Ghost Previews ---');
+  chromeProcess = spawn(CHROME_PATH, [
+    '--headless=new',
+    `--remote-debugging-port=${DEBUG_PORT}`,
+    '--enable-gpu',
+    '--use-gl=angle',
+    '--use-angle=d3d11',
+    '--no-sandbox',
+    '--window-size=1280,720',
+    `http://127.0.0.1:${PORT}/?lab=1`
+  ], { stdio: 'ignore' });
+
+  client = null;
+  for (let i = 0; i < 40; i++) {
+    await sleep(400);
+    try {
+      const resp = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`);
+      const tabs = await resp.json();
+      const tab = tabs.find(t => t.webSocketDebuggerUrl && (t.title?.includes('Iron Horizon') || t.url?.includes('5173')));
+      if (tab) {
+        const c = new CDPClient(tab.webSocketDebuggerUrl);
+        await c.connect();
+        client = c;
+        break;
+      }
+    } catch (_) {}
+  }
+
+  if (!client) {
+    chromeProcess.kill();
+    throw new Error('Failed to connect to Chrome on ?lab=1');
+  }
+
+  for (let i = 0; i < 50; i++) {
+    await sleep(300);
+    const ready = await client.evaluate(`Boolean(window.__ironHorizon && window.__ironHorizon.modelLab && window.__ironHorizon.modelLab.hardpointEditor)`);
+    if (ready) break;
+  }
+  await sleep(2000);
+
+  // 1. Model Lab: Focus F-16 and open Hardpoint Editor with Ghost Previews
+  console.log('Capturing Model Lab F-16 with Markers and Ghost Preview...');
+  await client.evaluate(`
+    const ml = window.__ironHorizon.modelLab;
+    ml.focusModel('f-16');
+    ml.hardpointEditor.open('f-16');
+  `, true);
+  await sleep(1200);
+  await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'lab_f16_markers_and_ghost_preview.png'));
+
+  // 2. Model Lab: Focus Su-35 with Twin Nozzles and Markers
+  console.log('Capturing Model Lab Su-35 with Markers and Ghost Preview...');
+  await client.evaluate(`
+    const ml = window.__ironHorizon.modelLab;
+    ml.focusModel('su-35');
+    ml.hardpointEditor.open('su-35');
+  `, true);
+  await sleep(1200);
+  await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'lab_su35_markers_and_ghost_preview.png'));
+
+  // 3. Model Lab: Focus B-52 Stratofortress Heavy Pylons & 8 Turbofans
+  console.log('Capturing Model Lab B-52 Stratofortress...');
+  await client.evaluate(`
+    const ml = window.__ironHorizon.modelLab;
+    ml.focusModel('b-52');
+    ml.hardpointEditor.open('b-52');
+  `, true);
+  await sleep(1200);
+  await client.captureScreenshot(path.join(ARTIFACTS_DIR, 'lab_b52_heavy_pylons_and_nozzles.png'));
+
+  console.log('🎉 ALL SCREENSHOTS CAPTURED CLEANLY!');
   client.close();
   chromeProcess.kill();
 }

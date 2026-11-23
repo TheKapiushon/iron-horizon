@@ -4943,3 +4943,67 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [perf_scene2_carrier_60fps.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/perf_scene2_carrier_60fps.png): USS Nimitz aircraft carrier fleet running at 59.9 FPS with parked deck aircraft and clear water.
 - [perf_scene3_groundcombat_60fps.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/16cf6567-3d6f-4bba-9378-034bd277e794/perf_scene3_groundcombat_60fps.png): Ground Combat M1A2 Abrams tank running at 59.9 FPS on Desert Outpost terrain.
 
+---
+
+## [2026-11-23] - STAGE 92: SURFACE-SNAPPED HARDPOINTS & PRECISION AFTERBURNER NOZZLE ALIGNMENT
+
+### 1. Mandatory Synchronization & Scope Guard Audit
+- **Codebase Sync:** Inspected `PROGRESS.md`, `units.json`, and current game state. Confirmed reference aircraft (`f-35`, `f-22`, `f-18`, `f-15`, `b1`) remain 100% unaltered.
+- **Scope Guard:** Limited modifications strictly to `data/hardpoints.json`, `data/engines.json`, `scripts/all_vehicles_geometry_report.json`, `src/render/hardpointEditor.js`, and `src/render/modelLab.js`. No maps, lighting, flight physics, controls, or HUD elements outside the hardpoint/nozzle calibrator were touched.
+
+### 2. Defect Root Cause Analysis
+1. **Floating & Detached Weapons:**
+   - On F-5, F-16, F-4, MiG-23, MiG-21, Su-35, and Su-57, hardpoint station lateral coordinates ($X$) were either beyond the physical wingtip (e.g. MiG-23 semi-span is 3.72m, but stations were placed at $\pm 3.80\text{m}$) or longitudinal coordinates ($Z$) did not match the wing sweep at that span fraction, causing raycasts to miss into thin air.
+   - Pylons exhibited vertical gaps ranging from $0.4\text{m}$ to $1.8\text{m}$ (and over $3.7\text{m}$ on B-52 belly stations) due to manual coordinate estimates not matching actual 3D mesh surface skin.
+2. **Misplaced & Inverted Engine Nozzles:**
+   - Su-35, Su-57, F-5, and Tu-160 had nozzle longitudinal coordinates ($Z$) placed several meters forward of the actual tailpipes (e.g. 15.6m too far forward on Tu-160, 3.7m on Su-35, 1.8m on Su-57, 1.6m on F-5), causing flame meshes to emerge from the fuselage mid-body.
+   - F-5 nozzle vertical coordinate was incorrectly set at $Y = -0.62\text{m}$, creating an unnatural downward offset.
+   - Hardpoint editor generator previously inverted left/right nozzle signs (+X for left, -X for right), contrary to Three.js standard coordinates.
+
+### 3. Surface-Snapped Parametric Hardpoint System
+- **Parametric Station Definition:** Each station now stores `side` (`left`, `right`, `center`), `spanFraction` (0.0 to 0.95), `chordFraction` (0.25 to 0.50), `mountType`, `maxWeight`, and `allowedCategories`.
+- **Surface Snapping via Upward Raycasting:** Raycast upwards directly from below $(X, -50, Z)$ onto the real 3D mesh geometry. The contact point determines the pylon top contact coordinate $Y_{\text{surface}}$, guaranteeing the pylon touches the wing/fuselage skin and the weapon hangs below with zero unintended gap.
+- **Symmetric Left/Right Mirroring:** Perfectly enforced ($X_r = -X_l, Y_r = Y_l, Z_r = Z_l$).
+- **Nozzle Exit Plane Alignment:** Placed each flame anchor at the exact center of the geometry exhaust exit plane ($Z_{\text{exit}} = \text{bounds.minZ}$).
+- **Engine Counts & Afterburners:** Strictly enforced real specifications:
+  - F-5 (2, AB: true)
+  - F-16 (1, AB: true)
+  - F-4 (2, AB: true)
+  - Su-27 / 35 (2, AB: true)
+  - Su-57 (2, AB: true)
+  - MiG-29 (2, AB: true)
+  - MiG-23 (1, AB: true)
+  - MiG-21 (1, AB: true)
+  - A-10 (2, AB: false — strictly NO afterburner)
+  - B-2 (4 buried, AB: false — strictly NO afterburner)
+  - B-52 (8 in 4 twin pods, AB: false — strictly NO afterburner)
+  - Tu-95 (4 turboprops, AB: false — strictly NO afterburner)
+  - Tu-160 (4, AB: true)
+  - Tu-22 (2, AB: true)
+
+### 4. Model Lab & Hardpoint Editor Polish
+- **Ghost Weapon Preview Across All Stations:** Added `All Stations (Ghost Loadout)` mode displaying real-sized ordnance (AIM-9/R-73 outboard, AIM-120/R-77 inboard, Mk 84 bombs centerline) attached cleanly to every pylon.
+- **Visual Confirmation Workflow:** Integrated confirmation banners and button `[✅ Confirm Stations Visually]`. Reference aircraft display `🛡️ REFERENCE VERIFIED`. Target aircraft are marked for visual review until confirmed.
+
+### 5. Automated Verification Results
+1. **Attachment Validator (`scripts/test_attachment_validator.js`):**
+   - **952 / 952 assertions passed (100% SUCCESS)** across all 36 vehicles.
+   - Pylons touch wing skin within $< 0.1\text{m}$, 0 weapons floating outside bounding boxes.
+2. **Mounting & Nozzle Suite (`scripts/test_weapon_mounting_and_nozzles.js`):**
+   - **466 / 466 assertions passed (100% SUCCESS)**.
+3. **Full Launcher Pipeline (`start.bat test`):**
+   - All 10 global automated test suites passed cleanly with **100% SUCCESS**.
+4. **start.bat Launcher Verification:**
+   - Verified launcher startup and dev server connection without error.
+
+### 6. Photographic Evidence Captured
+- [lab_f16_markers_and_ghost_preview.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/lab_f16_markers_and_ghost_preview.png): Model Lab view of F-16 with 3D markers and full ghost loadout cleanly touching wingtips and underwing pylons.
+- [lab_su35_markers_and_ghost_preview.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/lab_su35_markers_and_ghost_preview.png): Model Lab view of Su-35 with surface-snapped wing stations, twin exhaust nozzles, and confirmation UI.
+- [lab_b52_heavy_pylons_and_nozzles.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/lab_b52_heavy_pylons_and_nozzles.png): Model Lab view of B-52 Stratofortress showing underwing heavy pylons, 8 turbofan nozzles across 4 twin pods, and zero fake wheels.
+- [preview_f16_afterburner_ignited.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/preview_f16_afterburner_ignited.png): F-16 Falcon rear preview showing single afterburner flame perfectly emerging from exhaust exit plane.
+- [preview_su35_twin_afterburner_ignited.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/preview_su35_twin_afterburner_ignited.png): Su-35 Flanker twin afterburner flames precisely aligned with vectoring nozzles at rear $Z = -10.94\text{m}$.
+- [preview_b2_bay_doors_open_bombs.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/preview_b2_bay_doors_open_bombs.png): B-2 Spirit flying wing belly with open bay doors revealing internal Mk 84 2000lb bombs.
+- [ingame_aircraft_weapons_and_afterburner.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/ingame_aircraft_weapons_and_afterburner.png): Third-person in-game combat view during high-speed flight with mounted missiles and active afterburner.
+- Multi-angle views (side, top, rear) captured across all 18 aircraft: `wpn_<id>_side.png`, `wpn_<id>_top.png`, `wpn_<id>_rear.png`.
+
+

@@ -59,12 +59,12 @@
       "afterburnerThreshold": 0.85,
       "nozzles": [
         {
-          "id": "nozzle_l1",
-          "name": "Left Nacelle Inner",
+          "id": "nozzle_l2",
+          "name": "Outer Left NK-32 Nozzle",
           "position": {
-            "x": -2.45,
-            "y": 0.7615832789994794,
-            "z": -10.8
+            "x": -3.55,
+            "y": -1.03,
+            "z": -26.45
           },
           "radius": 0.52,
           "direction": [
@@ -75,12 +75,12 @@
           "shape": "circular"
         },
         {
-          "id": "nozzle_l2",
-          "name": "Left Nacelle Outer",
+          "id": "nozzle_l1",
+          "name": "Inner Left NK-32 Nozzle",
           "position": {
-            "x": -3.55,
-            "y": 0.7615832789994794,
-            "z": -10.8
+            "x": -2.45,
+            "y": -1.03,
+            "z": -26.45
           },
           "radius": 0.52,
           "direction": [
@@ -92,11 +92,11 @@
         },
         {
           "id": "nozzle_r1",
-          "name": "Right Nacelle Inner",
+          "name": "Inner Right NK-32 Nozzle",
           "position": {
             "x": 2.45,
-            "y": 0.7615832789994794,
-            "z": -10.8
+            "y": -1.03,
+            "z": -26.45
           },
           "radius": 0.52,
           "direction": [
@@ -108,11 +108,11 @@
         },
         {
           "id": "nozzle_r2",
-          "name": "Right Nacelle Outer",
+          "name": "Outer Right NK-32 Nozzle",
           "position": {
             "x": 3.55,
-            "y": 0.7615832789994794,
-            "z": -10.8
+            "y": -1.03,
+            "z": -26.45
           },
           "radius": 0.52,
           "direction": [
@@ -140,11 +140,11 @@
           "id": "nozzle_l",
           "name": "Left Engine Nozzle",
           "position": {
-            "x": -1.15,
-            "y": -0.7874168857914438,
-            "z": -13.2
+            "x": -2.22,
+            "y": -0.46,
+            "z": -21.19
           },
-          "radius": 0.5,
+          "radius": 1.39,
           "direction": [
             0,
             0,
@@ -156,11 +156,11 @@
           "id": "nozzle_r",
           "name": "Right Engine Nozzle",
           "position": {
-            "x": 1.15,
-            "y": -0.7874168857914438,
-            "z": -13.2
+            "x": 2.22,
+            "y": -0.46,
+            "z": -21.19
           },
-          "radius": 0.5,
+          "radius": 1.39,
           "direction": [
             0,
             0,
@@ -183,27 +183,11 @@
       "afterburnerThreshold": 1,
       "nozzles": [
         {
-          "id": "nozzle_nacelle_l1",
-          "name": "Inboard Left Nacelle Exhaust",
-          "position": {
-            "x": -7.2,
-            "y": -0.8156817100523861,
-            "z": -3.1
-          },
-          "radius": 0.35,
-          "direction": [
-            0,
-            0,
-            -1
-          ],
-          "shape": "circular"
-        },
-        {
           "id": "nozzle_nacelle_l2",
-          "name": "Outboard Left Nacelle Exhaust",
+          "name": "Outer Left Nacelle",
           "position": {
             "x": -13.8,
-            "y": -0.8156817100523861,
+            "y": -0.82,
             "z": -6.4
           },
           "radius": 0.35,
@@ -215,11 +199,27 @@
           "shape": "circular"
         },
         {
+          "id": "nozzle_nacelle_l1",
+          "name": "Inner Left Nacelle",
+          "position": {
+            "x": -7.2,
+            "y": -0.82,
+            "z": -3.1
+          },
+          "radius": 0.35,
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "shape": "circular"
+        },
+        {
           "id": "nozzle_nacelle_r1",
-          "name": "Inboard Right Nacelle Exhaust",
+          "name": "Inner Right Nacelle",
           "position": {
             "x": 7.2,
-            "y": -0.8156817100523861,
+            "y": -0.82,
             "z": -3.1
           },
           "radius": 0.35,
@@ -232,10 +232,10 @@
         },
         {
           "id": "nozzle_nacelle_r2",
-          "name": "Outboard Right Nacelle Exhaust",
+          "name": "Outer Right Nacelle",
           "position": {
             "x": 13.8,
-            "y": -0.8156817100523861,
+            "y": -0.82,
             "z": -6.4
           },
           "radius": 0.35,
@@ -262,13 +262,13 @@
       "nozzles": [
         {
           "id": "nozzle_c",
-          "name": "Centerline Nozzle",
+          "name": "Central Exhaust Nozzle",
           "position": {
             "x": 0,
-            "y": 0.6382586182807573,
-            "z": -6.9
+            "y": -0.08,
+            "z": -7.04
           },
-          "radius": 0.42,
+          "radius": 0.67,
           "direction": [
             0,
             0,
@@ -292,13 +292,13 @@
       "nozzles": [
         {
           "id": "nozzle_c",
-          "name": "Centerline Nozzle",
+          "name": "Central Exhaust Nozzle",
           "position": {
             "x": 0,
-            "y": -0.3250015889103939,
-            "z": -7.8
+            "y": -0.09,
+            "z": -8.35
           },
-          "radius": 0.48,
+          "radius": 0.77,
           "direction": [
             0,
             0,
@@ -324,11 +324,11 @@
           "id": "nozzle_l",
           "name": "Left Engine Nozzle",
           "position": {
-            "x": -1.05,
-            "y": 0.5957798039747783,
-            "z": -8.123126941702077
+            "x": -1,
+            "y": -0.24,
+            "z": -8.64
           },
-          "radius": 0.42,
+          "radius": 0.71,
           "direction": [
             0,
             0,
@@ -340,11 +340,11 @@
           "id": "nozzle_r",
           "name": "Right Engine Nozzle",
           "position": {
-            "x": 1.05,
-            "y": 0.5957798039747783,
-            "z": -8.123126941702077
+            "x": 1,
+            "y": -0.24,
+            "z": -8.64
           },
-          "radius": 0.42,
+          "radius": 0.71,
           "direction": [
             0,
             0,
@@ -370,11 +370,11 @@
           "id": "nozzle_l",
           "name": "Left Engine Nozzle",
           "position": {
-            "x": -1.25,
-            "y": -3.203024867761231,
-            "z": -10.35
+            "x": -1.24,
+            "y": -0.49,
+            "z": -10.94
           },
-          "radius": 0.45,
+          "radius": 1.47,
           "direction": [
             0,
             0,
@@ -386,11 +386,11 @@
           "id": "nozzle_r",
           "name": "Right Engine Nozzle",
           "position": {
-            "x": 1.25,
-            "y": -3.203024867761231,
-            "z": -10.35
+            "x": 1.24,
+            "y": -0.49,
+            "z": -10.94
           },
-          "radius": 0.45,
+          "radius": 1.47,
           "direction": [
             0,
             0,
@@ -414,13 +414,13 @@
       "nozzles": [
         {
           "id": "nozzle_l",
-          "name": "Left TVC Engine Nozzle",
+          "name": "Left Engine Nozzle",
           "position": {
-            "x": -1.25,
-            "y": -0.78,
-            "z": -7.2
+            "x": -1.33,
+            "y": -0.31,
+            "z": -10.94
           },
-          "radius": 0.46,
+          "radius": 0.92,
           "direction": [
             0,
             0,
@@ -430,13 +430,13 @@
         },
         {
           "id": "nozzle_r",
-          "name": "Right TVC Engine Nozzle",
+          "name": "Right Engine Nozzle",
           "position": {
-            "x": 1.25,
-            "y": -0.78,
-            "z": -7.2
+            "x": 1.33,
+            "y": -0.31,
+            "z": -10.94
           },
-          "radius": 0.46,
+          "radius": 0.92,
           "direction": [
             0,
             0,
@@ -460,13 +460,13 @@
       "nozzles": [
         {
           "id": "nozzle_l",
-          "name": "Left 3D TVC Nozzle",
+          "name": "Left Engine Nozzle",
           "position": {
-            "x": -1.35,
-            "y": 0.07,
-            "z": -8.2
+            "x": -1.31,
+            "y": -0.24,
+            "z": -10.04
           },
-          "radius": 0.46,
+          "radius": 0.7,
           "direction": [
             0,
             0,
@@ -476,13 +476,13 @@
         },
         {
           "id": "nozzle_r",
-          "name": "Right 3D TVC Nozzle",
+          "name": "Right Engine Nozzle",
           "position": {
-            "x": 1.35,
-            "y": 0.07,
-            "z": -8.2
+            "x": 1.31,
+            "y": -0.24,
+            "z": -10.04
           },
-          "radius": 0.46,
+          "radius": 0.7,
           "direction": [
             0,
             0,
@@ -810,10 +810,10 @@
       "nozzles": [
         {
           "id": "nozzle_pod2_l4",
-          "name": "Outer Left Pod Outboard",
+          "name": "Outer Left Pod - Outboard Nozzle",
           "position": {
             "x": -18.65,
-            "y": -1.4733797375640154,
+            "y": -1.47,
             "z": -6.8
           },
           "radius": 0.42,
@@ -826,10 +826,10 @@
         },
         {
           "id": "nozzle_pod2_l3",
-          "name": "Outer Left Pod Inboard",
+          "name": "Outer Left Pod - Inboard Nozzle",
           "position": {
             "x": -17.85,
-            "y": -1.4733797375640154,
+            "y": -1.47,
             "z": -6.8
           },
           "radius": 0.42,
@@ -842,10 +842,10 @@
         },
         {
           "id": "nozzle_pod1_l2",
-          "name": "Inner Left Pod Outboard",
+          "name": "Inner Left Pod - Outboard Nozzle",
           "position": {
             "x": -10.95,
-            "y": -1.4733797375640154,
+            "y": -1.47,
             "z": -4.2
           },
           "radius": 0.42,
@@ -858,10 +858,10 @@
         },
         {
           "id": "nozzle_pod1_l1",
-          "name": "Inner Left Pod Inboard",
+          "name": "Inner Left Pod - Inboard Nozzle",
           "position": {
             "x": -10.15,
-            "y": -1.4733797375640154,
+            "y": -1.47,
             "z": -4.2
           },
           "radius": 0.42,
@@ -874,10 +874,10 @@
         },
         {
           "id": "nozzle_pod1_r1",
-          "name": "Inner Right Pod Inboard",
+          "name": "Inner Right Pod - Inboard Nozzle",
           "position": {
             "x": 10.15,
-            "y": -1.4733797375640154,
+            "y": -1.47,
             "z": -4.2
           },
           "radius": 0.42,
@@ -890,10 +890,10 @@
         },
         {
           "id": "nozzle_pod1_r2",
-          "name": "Inner Right Pod Outboard",
+          "name": "Inner Right Pod - Outboard Nozzle",
           "position": {
             "x": 10.95,
-            "y": -1.4733797375640154,
+            "y": -1.47,
             "z": -4.2
           },
           "radius": 0.42,
@@ -906,10 +906,10 @@
         },
         {
           "id": "nozzle_pod2_r3",
-          "name": "Outer Right Pod Inboard",
+          "name": "Outer Right Pod - Inboard Nozzle",
           "position": {
             "x": 17.85,
-            "y": -1.4733797375640154,
+            "y": -1.47,
             "z": -6.8
           },
           "radius": 0.42,
@@ -922,10 +922,10 @@
         },
         {
           "id": "nozzle_pod2_r4",
-          "name": "Outer Right Pod Outboard",
+          "name": "Outer Right Pod - Outboard Nozzle",
           "position": {
             "x": 18.65,
-            "y": -1.4733797375640154,
+            "y": -1.47,
             "z": -6.8
           },
           "radius": 0.42,
@@ -1030,15 +1030,15 @@
       "nozzles": [
         {
           "id": "slot_exhaust_l2",
-          "name": "Left Outer Buried Stealth Exhaust",
+          "name": "Outer Left Slot Exhaust",
           "position": {
             "x": -4.35,
-            "y": 1.15,
-            "z": -9.2
+            "y": 2.13,
+            "z": -9.24
           },
           "radius": 0.35,
           "width": 1.2,
-          "height": 0.2,
+          "height": 0.25,
           "direction": [
             0,
             0,
@@ -1048,15 +1048,15 @@
         },
         {
           "id": "slot_exhaust_l1",
-          "name": "Left Inner Buried Stealth Exhaust",
+          "name": "Inner Left Slot Exhaust",
           "position": {
             "x": -2.95,
-            "y": 1.15,
-            "z": -9.2
+            "y": 2.13,
+            "z": -9.24
           },
           "radius": 0.35,
           "width": 1.2,
-          "height": 0.2,
+          "height": 0.25,
           "direction": [
             0,
             0,
@@ -1066,15 +1066,15 @@
         },
         {
           "id": "slot_exhaust_r1",
-          "name": "Right Inner Buried Stealth Exhaust",
+          "name": "Inner Right Slot Exhaust",
           "position": {
             "x": 2.95,
-            "y": 1.15,
-            "z": -9.2
+            "y": 2.13,
+            "z": -9.24
           },
           "radius": 0.35,
           "width": 1.2,
-          "height": 0.2,
+          "height": 0.25,
           "direction": [
             0,
             0,
@@ -1084,15 +1084,15 @@
         },
         {
           "id": "slot_exhaust_r2",
-          "name": "Right Outer Buried Stealth Exhaust",
+          "name": "Outer Right Slot Exhaust",
           "position": {
             "x": 4.35,
-            "y": 1.15,
-            "z": -9.2
+            "y": 2.13,
+            "z": -9.24
           },
           "radius": 0.35,
           "width": 1.2,
-          "height": 0.2,
+          "height": 0.25,
           "direction": [
             0,
             0,
@@ -1118,11 +1118,11 @@
           "id": "nozzle_l",
           "name": "Left Engine Nozzle",
           "position": {
-            "x": -0.85,
-            "y": 0.38676577021174124,
-            "z": -8.971215383885863
+            "x": -0.77,
+            "y": -0.28,
+            "z": -9.59
           },
-          "radius": 0.42,
+          "radius": 0.82,
           "direction": [
             0,
             0,
@@ -1134,11 +1134,11 @@
           "id": "nozzle_r",
           "name": "Right Engine Nozzle",
           "position": {
-            "x": 0.85,
-            "y": 0.38676577021174124,
-            "z": -8.971215383885863
+            "x": 0.77,
+            "y": -0.28,
+            "z": -9.59
           },
-          "radius": 0.42,
+          "radius": 0.82,
           "direction": [
             0,
             0,
@@ -1164,11 +1164,11 @@
           "id": "nozzle_l",
           "name": "Left Engine Nozzle",
           "position": {
-            "x": -0.52,
-            "y": -0.6224855069296079,
-            "z": -5.602208175426399
+            "x": -0.82,
+            "y": -0.19,
+            "z": -7.24
           },
-          "radius": 0.32,
+          "radius": 0.55,
           "direction": [
             0,
             0,
@@ -1180,11 +1180,11 @@
           "id": "nozzle_r",
           "name": "Right Engine Nozzle",
           "position": {
-            "x": 0.52,
-            "y": -0.6224855069296079,
-            "z": -5.602208175426399
+            "x": 0.82,
+            "y": -0.19,
+            "z": -7.24
           },
-          "radius": 0.32,
+          "radius": 0.55,
           "direction": [
             0,
             0,
@@ -1254,13 +1254,13 @@
       "nozzles": [
         {
           "id": "nozzle_c",
-          "name": "Main Centerline Exhaust Nozzle",
+          "name": "Central Exhaust Nozzle",
           "position": {
             "x": 0,
-            "y": 0.05,
-            "z": -7.45
+            "y": -0.09,
+            "z": -7.49
           },
-          "radius": 0.45,
+          "radius": 0.83,
           "direction": [
             0,
             0,
