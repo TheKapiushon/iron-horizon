@@ -5168,3 +5168,88 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [sam_patriot_traverse_launch.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/sam_patriot_traverse_launch.png): Patriot launcher in game with pedestal traversed toward target and canisters elevated at $38^\circ$, launching a missile along an authentic trajectory.
 - [sam_s400_slope_ground_contact.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/sam_s400_slope_ground_contact.png): S-400 8x8 heavy truck on a terrain slope, demonstrating pitch and roll alignment with terrain normal and 4-point ground contact with zero sinking and zero sliding.
 
+
+---
+
+## Stage 94: Universal Camera-Relative Movement & War Thunder Free-Look Scheme
+
+### 1. Root Cause Analysis & Reproduction
+1. **Mouse-Aim Steering Override on Aircraft:**
+   - *Problem:* In previous implementation, mouse movements moved an aim raycast direction that forced the aircraft nose, roll attitude, and turn rate to follow the mouse, preventing players from looking around freely without altering the flight trajectory.
+   - *Root Cause:* Lines 3274-3301 of `src/core/unit.js` projected `aimDirection` into the aircraft's local frame and computed `dPitch`, `dYaw`, and `desiredBank`, constantly steering the vehicle whenever the mouse was moved.
+2. **Camera Orbit Spring-Back:**
+   - *Problem:* Moving the camera around the vehicle would automatically snap back behind the vehicle after a short duration, fighting against free-look navigation.
+   - *Root Cause:* `ChaseCamera.update()` contained spring-back exponential decay code that pulled `this.yaw` back toward `unit.heading`.
+3. **Vehicle-Centric vs Camera-Centric WASD Navigation:**
+   - *Problem:* W/A/S/D inputs steered vehicles relative to their own local body headings rather than the player's camera view, making third-person situational awareness difficult.
+   - *Fix:* Aligned W/A/S/D inputs directly with camera azimuth angle `camYaw`, so W steers toward the camera's forward direction, A turns $90^\circ$ to the camera's left, D turns $90^\circ$ to the camera's right, and W+A/W+D head diagonally ($45^\circ$), with vehicles turning at their authentic physically limited rates.
+
+### 2. Technical Implementation
+1. **Universal Free-Look Orbit Camera:**
+   - In `src/render/chaseCamera.js`, mouse delta adjusts spherical angles `this.yaw` and `this.pitch` directly for all vehicle classes.
+   - Eradicated automatic heading spring-back; camera view direction remains exactly where the player points it.
+   - Added `recenter(targetHeading)` method that immediately aligns camera azimuth behind vehicle heading and resets elevation pitch to standard $0.20\text{ rad}$.
+2. **Camera-Relative WASD Steering & Throttle:**
+   - In `src/render/directInput.js`:
+     - Calculates `desiredHeading = normalizeAngle(camYaw + relativeAngle)` based on held WASD combinations:
+       - `W` alone: $\theta_{\text{des}} = \text{camYaw}$
+       - `A` alone: $\theta_{\text{des}} = \text{camYaw} - \frac{\pi}{2}$
+       - `D` alone: $\theta_{\text{des}} = \text{camYaw} + \frac{\pi}{2}$
+       - `W + A`: $\theta_{\text{des}} = \text{camYaw} - \frac{\pi}{4}$
+       - `W + D`: $\theta_{\text{des}} = \text{camYaw} + \frac{\pi}{4}$
+       - `S` alone: decelerates/brakes along current heading.
+     - Bound `KeyC` to `recenterCamera`.
+     - Preserved Arrow Keys dedicated direct aircraft pitch and roll attitude control intact.
+3. **Vehicle-Specific Heading Dynamics & 180° Anti-Flip Guard:**
+   - In `src/core/unit.js`:
+     - **Aircraft (`_updateFighterDirectPhysics`):**
+       - Coordinated bank-and-turn: calculates shortest heading error `diff = normalizeAngle(desiredHeading - heading)`.
+       - Roll rate banks aircraft into turn ($\phi_{\text{des}} = \text{clamp}(-\text{diff} \times 1.8, -1.15, 1.15)$); yaw turns toward target at $0.85 \times \text{maxYawRate}$.
+       - 180° anti-flip guard: when $|\text{diff}| \ge \pi - 0.05$, commits to a single turn direction (`this._aircraftTurnSign`) to prevent sign fluttering or upside-down roll inversions.
+       - Hands-off invariant: with no heading key pressed, wings auto-level and vehicle holds heading steadily.
+       - Throttle: W increases throttle to 100% and WEP (110%), lighting afterburners automatically past the speed threshold.
+     - **Tank (`_updateTankDirectPhysics`):**
+       - Rotates hull toward `desiredHeading` at `pivotRate` (stationary) or `movingRate` (moving).
+       - Turret continues tracking `aimInfo` (camera reticle) independently from hull heading.
+       - S decelerates to complete stop, then engages reverse after $0.45\text{s}$ delay (configurable).
+     - **Ship (`_updateShipDirectPhysics`):**
+       - Rudder angles smoothly toward `desiredHeading`, turning ship with hydrodynamic radius and heavy naval inertia.
+       - S steps down telegraph to STOP, then engages REV after $0.50\text{s}$ delay.
+     - **Wheeled SAM Chassis:**
+       - Ackermann steering kinematics turns wheels toward `desiredHeading`. Strict zero turn rate when stopped ($v=0$).
+4. **Documentation & UI Instrumentation:**
+   - Updated HUD controls hint bar in `src/ui/directControlHud.js` in English and Persian RTL:
+     - `[WASD: CAM-RELATIVE FLIGHT (W: THROTTLE/AB | A/D: BANK/TURN | S: BRAKE) | MOUSE: FREE-LOOK CAM | C: RECENTER CAM | ARROWS: ATTITUDE (ROLL/PITCH) | WHEEL: WPN | +/-: CAM DIST | LMB: CANNON | SPACE: AAM | G: GEAR | SHIFT: WPN CAM]`
+   - Updated Controls Help screen modal in `src/ui/menuManager.js` documenting camera-relative WASD navigation and KeyC recenter.
+
+### 3. Automated Verification Results
+1. **Dedicated Camera-Relative WASD Suite (`scripts/test_camera_relative_wasd.js`):**
+   - **19 / 19 assertions passed (100% SUCCESS)**:
+     - Suite 1: Mouse movement rotates camera yaw/pitch, leaves vehicle heading strictly unchanged across Fighter, Bomber, Tank, Ship, and SAM.
+     - Suite 2: DirectInput camera-relative heading mapping verified for rotated cameras ($+90^\circ$ East and $-90^\circ$ West).
+     - Suite 3: Coordinated bank-and-turn, tank pivot, ship rudder turning, and SAM stationary zero-pivot verified.
+     - Suite 4: Hands-off invariant verified across all 5 vehicle types.
+     - Suite 5: S-key braking and auto-reverse after delay verified.
+     - Suite 6: 180-degree heading reversal verified smooth and free of NaN or roll flipping.
+     - Suite 7: KeyC camera recentering verified.
+2. **Unified Launcher Pipeline (`scripts/launcher_prep.js test` & `start.bat test`):**
+   - **ALL 13 TEST SUITES PASSED (100% SUCCESS)**:
+     - 1. Stage 4 War Thunder Physics: [ PASS ]
+     - 2. Stage 5E Headless Balance Sim: [ PASS ]
+     - 3. Stage 75 Weapon Mounting & Nozzle Calibration: [ PASS ]
+     - 4. Stage 82 Movement Controls & Tab Map Suite: [ PASS ]
+     - 5. Stage 84 Speed & Unit Believability Suite: [ PASS ]
+     - 6. Stage 85 Aircraft Attachment & Clean Gear Suite: [ PASS ]
+     - 7. Stage 87 Mach 2 Flight Feel & Physics Suite: [ PASS ]
+     - 8. Stage 88 Ship Waterline & Carrier Optimization Suite: [ PASS ]
+     - 9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery: [ PASS ]
+     - 10. Stage 90 Natural Lighting & Physical Sky Pipeline: [ PASS ]
+     - 11. Stage 90 Carrier Real Model, Waterline & Tank Contact: [ PASS ]
+     - 12. Stage 93 SAM Launchers & Vehicle Movement Suite: [ PASS ]
+     - 13. Stage 94 Camera-Relative WASD & War Thunder Orbit Scheme: [ PASS ]
+
+### 4. Photographic Evidence Captured
+- [stage_controls_hud_camera_relative.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_controls_hud_camera_relative.png): In-game HUD showing updated flight telemetry and hint bar detailing camera-relative WASD flight, KeyC recenter, and dedicated attitude controls.
+- [stage_camera_side_orbit_look.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_camera_side_orbit_look.png): Free-look orbit camera rotated $90^\circ$ to the side looking East while the aircraft maintains straight flight toward North.
+- [stage_camera_wasd_turn_to_view.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_camera_wasd_turn_to_view.png): Aircraft executing a coordinated bank-and-turn to align heading with the side camera view upon pressing W.
+- [stage_tank_camera_relative_aim.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_tank_camera_relative_aim.png): Tank demonstrating independent turret traverse tracking the camera aiming crosshair while hull steers camera-relative.

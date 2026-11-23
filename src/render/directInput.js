@@ -29,6 +29,7 @@ export const DEFAULT_KEY_BINDINGS = {
   lockPodTarget: ['KeyT', 'KeyF'],
   tacticalMap: ['Tab'],
   freeLook: ['KeyC'],
+  recenterCamera: ['KeyC'],
   toggleGear: ['KeyG']
 };
 
@@ -391,8 +392,39 @@ export class DirectInputManager {
     return d;
   }
 
-  getCommand(aimInfo = null, isPodView = false, vehicleDomain = null) {
+  getCommand(aimInfo = null, isPodView = false, vehicleDomain = null, camYaw = 0) {
     const isAir = (vehicleDomain === 'air' || vehicleDomain === 'fighter' || vehicleDomain === 'bomber');
+
+    const keyW = this.keys.has('KeyW') || (!isAir && this.keys.has('ArrowUp'));
+    const keyS = this.keys.has('KeyS') || (!isAir && this.keys.has('ArrowDown'));
+    const keyA = this.keys.has('KeyA') || (!isAir && this.keys.has('ArrowLeft'));
+    const keyD = this.keys.has('KeyD') || (!isAir && this.keys.has('ArrowRight'));
+
+    // Camera-relative desired heading calculation (War Thunder style for ALL vehicles)
+    // W: camYaw (0)
+    // A: camYaw - 90 deg (-pi/2)
+    // D: camYaw + 90 deg (+pi/2)
+    // W+A: camYaw - 45 deg (-pi/4)
+    // W+D: camYaw + 45 deg (+pi/4)
+    // S: slow down / brake (maintains heading)
+    let dz = 0;
+    let dx = 0;
+    if (keyW) dz += 1;
+    if (keyD) dx += 1;
+    if (keyA) dx -= 1;
+
+    let hasHeadingCommand = false;
+    let desiredHeading = null;
+    let relativeAngle = null;
+
+    if (dz !== 0 || dx !== 0) {
+      hasHeadingCommand = true;
+      relativeAngle = Math.atan2(dx, dz);
+      let targetH = (camYaw + relativeAngle) % (2 * Math.PI);
+      if (targetH > Math.PI) targetH -= 2 * Math.PI;
+      if (targetH < -Math.PI) targetH += 2 * Math.PI;
+      desiredHeading = targetH;
+    }
 
     let throttle = 0;
     if (isAir) {
@@ -460,7 +492,8 @@ export class DirectInputManager {
     const cycleSecondary = this._isActionTapped('cycleSecondary') || this.tappedKeys.has('CycleSecondary');
     const fire = primaryFire; // Backwards compatibility
     const sightMode = this._isActionHeld('aimSight') || this.mouseButtons.has(2);
-    const freeLook = this._isActionHeld('freeLook') || this.keys.has('KeyC') || (this.mouseButtons.has(1) && !dropAirToGround);
+    const recenterCamera = this._isActionTapped('recenterCamera') || this.tappedKeys.has('KeyC');
+    const freeLook = true; // Mouse always acts as free-orbit / free-look across all vehicles
     const brake = (this.keys.has('KeyS') || this._isActionHeld('throttleDown')) && !(this.keys.has('KeyW') || this._isActionHeld('throttleUp'));
 
     this.tappedKeys.clear();
@@ -470,6 +503,15 @@ export class DirectInputManager {
       throttle,
       steer,
       brake,
+      keyW,
+      keyS,
+      keyA,
+      keyD,
+      hasHeadingCommand,
+      desiredHeading,
+      camYaw,
+      relativeAngle,
+      recenterCamera,
       arrowRoll,
       arrowPitch,
       fire,

@@ -1700,7 +1700,8 @@ export class MenuManager {
       { key: 'T / F', desc: 'Radar Lock & Target Designation (Air & Ground)', group: 'sensors' },
       { key: 'Tab', desc: 'Tactical Salvo Strike Map', group: 'tactical' },
       { key: 'Shift / U', desc: 'Weapon Tracking Camera', group: 'tactical' },
-      { key: 'C', desc: 'Free-Look Orbit Camera', group: 'tactical' },
+      { key: 'Mouse', desc: 'Free-Look Orbit Camera', group: 'tactical' },
+      { key: 'C', desc: 'Recenter Camera Behind Vehicle', group: 'tactical' },
       { key: 'Esc', desc: 'Pause Match & In-Game Menu', group: 'tactical' }
     ];
   }
@@ -1712,12 +1713,13 @@ export class MenuManager {
     const isFa = (i18n && i18n.lang === 'fa');
 
     const allControls = [
-      { key: 'W', desc: 'Forward / Accelerate (Aircraft: Throttle hold / WEP boost; Tank: Drive Ahead; Ship: Telegraph Ahead)', descFa: 'حرکت به جلو / شتاب (هواگرد: نگه‌داشتن برای افزایش تراتل و پس‌سوز WEP؛ تانک: حرکت جلو؛ ناو: افزایش تلگراف)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'W', desc: 'Move Forward / Accelerate relative to camera (Aircraft: Throttle & auto-WEP; Tank: Drive ahead; Ship: Telegraph ahead)', descFa: 'حرکت به جلو در راستای دید دوربین / شتاب (هواگرد: تراتل و پس‌سوز خودکار؛ تانک: حرکت جلو؛ ناو: افزایش تلگراف)', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: 'S', desc: 'Brake / Decelerate (Holding S after vehicle stops engages Reverse after delay: 0.45s tank, 0.5s ship)', descFa: 'ترمز / کاهش سرعت (نگه‌داشتن S پس از توقف، دنده عقب را فعال می‌کند: ۰٫۴۵ث تانک، ۰٫۵ث شناور)', tags: ['flight', 'armor', 'naval', 'sam'] },
-      { key: 'A / D', desc: 'Steer Left / Right (Aircraft: Coordinated Bank & Turn; Tank: Steer or Pivot; Ship: Rudder)', descFa: 'گردش چپ / راست (هواگرد: بنک و گردش هماهنگ پروازی؛ تانک: دور زدن یا پیوت درجا؛ ناو: سکان)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'A / D', desc: 'Turn Left / Right relative to camera (Aircraft: Coordinated Bank & Turn; Tank: Steer/Pivot; Ship: Rudder)', descFa: 'گردش چپ / راست نسبت به راستای دید دوربین (هواگرد: بنک و گردش هماهنگ؛ تانک: دور زدن یا پیوت درجا؛ ناو: سکان)', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: 'Arrow Left / Right', desc: 'Aircraft Roll Attitude (Roll around longitudinal axis without changing heading)', descFa: 'کنترل زاویه رول هواگرد (چرخش حول محور طولی بدون تغییر جهت پرواز یا هدینگ)', tags: ['flight'] },
       { key: 'Arrow Up / Down', desc: 'Aircraft Pitch Attitude (Pitch nose up/down; flight path follows aerodynamically)', descFa: 'کنترل زاویه پیچ هواگرد (بالا/پایین بردن دماغه؛ بردار سرعت با تأخیر آیرودینامیکی تعقیب می‌کند)', tags: ['flight'] },
-      { key: 'Mouse', desc: 'Mouse-Aim (Aircraft nose smoothly tracks aim reticle in War Thunder style; C / RMB: Free-Look)', descFa: 'هدایت موشکی ماوس‌اِیم (دماغه هواگرد نشانه‌گیر ماوس را تعقیب می‌کند؛ کلید C یا RMB: دید آزاد)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'Mouse', desc: 'Free-Look Orbit Camera (Rotates view around vehicle without moving or steering it; turrets aim at reticle)', descFa: 'چرخش آزاد دوربین حول وسیله نقلیه (بدون تغییر جهت حرکت یا فرمان‌دهی به بدنه؛ برجک‌ها به نشانه‌گیر شلیک می‌کنند)', tags: ['flight', 'armor', 'naval', 'sam'] },
+      { key: 'C', desc: 'Recenter Camera directly behind vehicle heading', descFa: 'بازنشانی فوری زاویه دید دوربین دقیقاً پشت سر وسیله نقلیه', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: '+ / -', desc: 'Adjust Chase Camera Distance for ALL vehicles (Saved to settings)', descFa: 'تنظیم فاصله دوربین دید سوم‌شخص برای تمامی وسایل نقلیه (ذخیره در تنظیمات)', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: 'Mouse Wheel', desc: 'Cycle Weapons / Shells Only (Fixed camera distance; zoom via Settings slider or +/- keys)', descFa: 'تنها تعویض سلاح و نوع گلوله‌ها (بدون زوم ناخواسته؛ تنظیم فاصله با کلیدهای +/- یا اسلایدر تنظیمات)', tags: ['flight', 'armor', 'naval', 'sam'] },
       { key: 'Shift / U', desc: 'Weapon Tracking Camera (Hold to follow missile, bomb, or shell in flight until explosion)', descFa: 'دوربین تعقیب سلاح (نگه‌داشتن Shift برای همراهی موشک، بمب یا گلوله تا لحظه اصابت)', tags: ['flight', 'naval', 'sam', 'armor'] },

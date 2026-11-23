@@ -317,6 +317,15 @@ export class ChaseCamera {
     this.freeLookActive = Boolean(active);
   }
 
+  recenter(targetHeading = null) {
+    if (targetHeading !== null && targetHeading !== undefined) {
+      this.yaw = normalizeAngle(targetHeading);
+    }
+    this.pitch = 0.20;
+    this.freeLookYaw = 0;
+    this.freeLookPitch = 0;
+  }
+
   reset() {
     this.yaw = 0;
     this.pitch = 0.2;
@@ -413,19 +422,15 @@ export class ChaseCamera {
     const sens = this.mouseSensitivity * (this.sensitivityScale || 1.0);
     const pitchDelta = (this.invertY ? dy : -dy) * sens;
 
-    const isAircraft = (this.currentUnitType === 'fighter' || this.currentUnitType === 'bomber' || this.currentUnitDomain === 'air');
-
-    if (isAircraft && this.freeLookActive) {
-      // In aircraft free-look: rotate camera free-look angles
+    if (this.freeLookActive) {
+      // Free-look mode: rotate freeLookYaw/Pitch
       this.freeLookYaw = normalizeAngle(this.freeLookYaw - dx * sens);
-
       this.freeLookPitch += pitchDelta;
       this.freeLookPitch = Math.max(this.minPitch, Math.min(this.maxPitch, this.freeLookPitch));
     } else {
+      // Normal free-orbit camera across all vehicles
       this.yaw = normalizeAngle(this.yaw - dx * sens);
-
-      this.pitch += pitchDelta;
-      this.pitch = Math.max(this.minPitch, Math.min(this.maxPitch, this.pitch));
+      this.pitch = Math.max(this.minPitch, Math.min(this.maxPitch, this.pitch + pitchDelta));
     }
   }
 
@@ -700,28 +705,14 @@ export class ChaseCamera {
 
     this.isSightMode = Boolean(sightModeActive);
 
-    // Free-look spring-back for aircraft (fighter & bomber) when key is released
-    const isAircraft = (unit.domain === 'air' || unit.baseClass === 'fighter' || unit.baseClass === 'bomber' || unit.type === 'fighter' || unit.type === 'bomber');
+    // Free-look spring-back for backwards compatibility if freeLookActive was used
     if (!this.freeLookActive) {
       const springSpeed = 8.0;
       this.freeLookYaw += (0 - this.freeLookYaw) * (1 - Math.exp(-springSpeed * dt));
       this.freeLookPitch += (0 - this.freeLookPitch) * (1 - Math.exp(-springSpeed * dt));
-
-      // In normal flight, if aircraft heading differs significantly from camera yaw (e.g. keyboard turns),
-      // smoothly bring camera yaw to follow aircraft heading
-      if (isAircraft) {
-        const diff = normalizeAngle((unit.heading || 0) - this.yaw);
-        if (Math.abs(diff) > Math.PI * 0.4) {
-          this.yaw = normalizeAngle(this.yaw + diff * (1 - Math.exp(-3.5 * dt)));
-        }
-      }
-    } else if (isAircraft) {
-      // While free-look is actively held, synchronize base yaw with aircraft heading
-      // so when free-look is released, it snaps back directly behind the nose!
-      this.yaw = unit.heading || 0;
     }
 
-    // Effective spherical angles (base yaw/pitch + free-look)
+    // Effective spherical angles (base yaw + free-look)
     const effYaw = this.yaw + this.freeLookYaw;
     const effPitch = Math.max(this.minPitch, Math.min(this.maxPitch, this.pitch + this.freeLookPitch));
 

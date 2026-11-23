@@ -594,9 +594,7 @@ function gameLoop(currentTime) {
       freezeBlackBox.setPhase('INPUT_PROCESS');
       // Process Vehicle Control Input before simulation step
       if (selectedUnit && selectedUnit.health > 0) {
-        // 1. Mouse delta for camera orbit (ignored while following missile/weapon)
-        const isFreeLookNow = directInput.keys.has('KeyC') || directInput.mouseButtons.has(1);
-        renderer.chaseCamera.setFreeLook(isFreeLookNow);
+        // 1. Mouse delta for camera orbit (free look for ALL vehicles; ignored while following missile/weapon)
         const { dx, dy } = directInput.consumeMouseDelta();
         renderer.chaseCamera.handleMouseDelta(dx, dy);
 
@@ -604,9 +602,14 @@ function gameLoop(currentTime) {
         const aimInfo = renderer.getAimInfo();
         const isPod = Boolean(renderer.chaseCamera && renderer.chaseCamera.isPodView);
         const vDomain = selectedUnit ? (selectedUnit.domain || selectedUnit.type || selectedUnit.baseClass) : null;
-        activeCommand = directInput.getCommand(aimInfo, isPod, vDomain);
+        const camYaw = renderer.chaseCamera ? renderer.chaseCamera.yaw : 0;
+        activeCommand = directInput.getCommand(aimInfo, isPod, vDomain, camYaw);
         renderer.sightModeActive = activeCommand.sightMode;
-        renderer.chaseCamera.setFreeLook(activeCommand.freeLook);
+
+        // Recenter camera behind vehicle (KeyC)
+        if (activeCommand.recenterCamera && renderer.chaseCamera) {
+          renderer.chaseCamera.recenter(selectedUnit.heading);
+        }
 
         // Targeting Pod & Weapon Camera Handling
         const isAirVehicle = selectedUnit && (selectedUnit.domain === 'air' || selectedUnit.baseClass === 'fighter' || selectedUnit.baseClass === 'bomber' || selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber');

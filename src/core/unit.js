@@ -2142,7 +2142,7 @@ export class Unit {
     if (!this.directCommand) return;
     const phys = this.getEffectivePhysics();
     const cfg = this.directControlConfig || {};
-    const { throttle = 0, steer = 0, brake = false } = this.directCommand;
+    const { throttle = 0, steer = 0, brake = false, hasHeadingCommand = false, desiredHeading = null, keyW = false, keyA = false, keyD = false, keyS = false } = this.directCommand;
     this.isBraking = Boolean(brake);
 
     // Subsystem condition modifiers (Stage 5D)
@@ -2151,33 +2151,72 @@ export class Unit {
     const engMult = engHealth <= 0 ? 0 : (engHealth <= 0.5 ? 0.45 : 1.0);
     const trkMult = trkHealth <= 0 ? 0.2 : (trkHealth <= 0.5 ? 0.55 : 1.0);
 
-    // 1. Steering & Pivot Turn (Tracked Tanks vs Wheeled SAM Trucks)
-    if (this.isSam) {
-      // Wheeled Ackermann kinematics for SAM vehicles (S-400 8x8, Patriot trailer/tractor, Pantsir 8x8)
-      // When stopped (speed == 0), neutral pivot turn is strictly ZERO (no sliding/spinning in place)
-      const wheelbase = (this.type === 's-400' || this.baseClass === 'sam_long') ? 6.8 : 5.8;
-      const maxSteerAngle = 0.524; // 30 degrees maximum steering angle
-      const steerAngle = steer * maxSteerAngle;
-      this.wheelSteerAngle = steerAngle;
-      this.wheelRotation = (this.wheelRotation || 0) + (this.speed * dt) / 0.45;
+    // 1. Steering & Pivot Turn (Camera-Relative WASD Scheme with Direct Steer Fallback)
+    if (hasHeadingCommand && desiredHeading !== null && desiredHeading !== undefined) {
+      let angleDiff = normalizeAngle(desiredHeading - this.heading);
 
-      const isMoving = Math.abs(this.speed) > 0.08;
-      if (isMoving && Math.abs(steer) > 0.01) {
-        // Turning radius R = wheelbase / tan(|steerAngle|) >= 11.0m
-        const omega = (this.speed / wheelbase) * Math.tan(steerAngle);
-        this.heading = normalizeAngle(this.heading - omega * dt);
+      // Handle 180-degree case without flipping back and forth
+      if (Math.abs(angleDiff) >= Math.PI - 0.05) {
+        if (!this._tankTurnSign) this._tankTurnSign = 1;
+        angleDiff = this._tankTurnSign * Math.PI;
+      } else {
+        this._tankTurnSign = Math.sign(angleDiff) || 1;
       }
-    } else {
-      const basePivot = phys.hullTurnRate || cfg.pivotTurnRate || 1.4;
-      const pivotRate = basePivot * trkMult;
-      const movingRate = (basePivot * 0.85) * trkMult;
-      const isMoving = Math.abs(this.speed) > 0.4;
-      const turnRate = isMoving ? movingRate : pivotRate;
 
-      if (Math.abs(steer) > 0.01) {
+      if (this.isSam) {
+        // Wheeled Ackermann kinematics for SAM vehicles (S-400 8x8, Patriot trailer/tractor, Pantsir 8x8)
+        // When stopped (speed == 0), neutral pivot turn is strictly ZERO (no sliding/spinning in place)
+        const wheelbase = (this.type === 's-400' || this.baseClass === 'sam_long') ? 6.8 : 5.8;
+        const maxSteerAngle = 0.524; // 30 degrees maximum steering angle
+        const steerAngle = Math.max(-maxSteerAngle, Math.min(maxSteerAngle, angleDiff));
+        this.wheelSteerAngle = steerAngle;
+        this.wheelRotation = (this.wheelRotation || 0) + (this.speed * dt) / 0.45;
+
+        const isMoving = Math.abs(this.speed) > 0.08;
+        if (isMoving && Math.abs(steerAngle) > 0.005) {
+          // Turning radius R = wheelbase / tan(|steerAngle|) >= 11.0m
+          const omega = (this.speed / wheelbase) * Math.tan(steerAngle);
+          this.heading = normalizeAngle(this.heading + omega * dt);
+        }
+      } else {
+        const basePivot = phys.hullTurnRate || cfg.pivotTurnRate || 1.4;
+        const pivotRate = basePivot * trkMult;
+        const movingRate = (basePivot * 0.85) * trkMult;
+        const isMoving = Math.abs(this.speed) > 0.4;
+        const turnRate = isMoving ? movingRate : pivotRate;
+
+        const turnStep = Math.sign(angleDiff) * Math.min(Math.abs(angleDiff), turnRate * dt);
+        this.heading = normalizeAngle(this.heading + turnStep);
+      }
+    } else if (Math.abs(steer) > 0.01) {
+      this._tankTurnSign = null;
+      if (this.isSam) {
+        const wheelbase = (this.type === 's-400' || this.baseClass === 'sam_long') ? 6.8 : 5.8;
+        const maxSteerAngle = 0.524;
+        const steerAngle = steer * maxSteerAngle;
+        this.wheelSteerAngle = steerAngle;
+        this.wheelRotation = (this.wheelRotation || 0) + (this.speed * dt) / 0.45;
+
+        const isMoving = Math.abs(this.speed) > 0.08;
+        if (isMoving) {
+          const omega = (this.speed / wheelbase) * Math.tan(steerAngle);
+          this.heading = normalizeAngle(this.heading - omega * dt);
+        }
+      } else {
+        const basePivot = phys.hullTurnRate || cfg.pivotTurnRate || 1.4;
+        const pivotRate = basePivot * trkMult;
+        const movingRate = (basePivot * 0.85) * trkMult;
+        const isMoving = Math.abs(this.speed) > 0.4;
+        const turnRate = isMoving ? movingRate : pivotRate;
         const steerDir = (this.speed < -0.4) ? -steer : steer;
         this.heading = normalizeAngle(this.heading - steerDir * turnRate * dt);
       }
+    } else {
+      this._tankTurnSign = null;
+      if (this.isSam) {
+        this.wheelSteerAngle = 0;
+      }
+      // With NO key pressed, maintain current heading
     }
 
     // 2. Terrain slope gradient calculation along forward direction
@@ -2213,8 +2252,9 @@ export class Unit {
     const reverseDelay = (cfg.reverseEngageDelay !== undefined) ? cfg.reverseEngageDelay : (phys.reverseEngageDelay !== undefined ? phys.reverseEngageDelay : 0.45);
     const autoReverseEnabled = (cfg.autoReverseOnS !== false && reverseDelay >= 0);
 
-    const sHeld = Boolean(this.directCommand && (this.directCommand.brake || this.directCommand.throttle < -0.05));
-    const wHeld = Boolean(this.directCommand && this.directCommand.throttle > 0.05);
+    const forwardIntent = Boolean(hasHeadingCommand || keyW || keyA || keyD || throttle > 0.05);
+    const sHeld = Boolean((this.directCommand.brake || keyS || throttle < -0.05) && !forwardIntent);
+    const wHeld = forwardIntent;
 
     if (wHeld) {
       this.reverseHoldTimer = 0;
@@ -2223,7 +2263,7 @@ export class Unit {
       const effectiveAccel = Math.max(0.6, (accel + slopeAccelMod) * startTorqueFactor);
       let effectiveMaxSpeed = (engMult === 0) ? 0 : Math.max(1.5 * engMult, maxFwdSpeed * (1 - Math.max(0, this.slopeGrade * 0.35)));
       if (this.relocateModeActive) effectiveMaxSpeed *= 1.5;
-      this.speed = Math.min(effectiveMaxSpeed, this.speed + effectiveAccel * throttle * dt);
+      this.speed = Math.min(effectiveMaxSpeed, this.speed + effectiveAccel * 1.0 * dt);
     } else if (sHeld) {
       if (this.speed > 0.08) {
         // Forward motion: S acts as brake to decelerate vehicle to complete stop
@@ -2529,7 +2569,7 @@ export class Unit {
     if (!this.directCommand) return;
     const phys = this.getEffectivePhysics();
     const cfg = this.directControlConfig || {};
-    const { steer = 0, telegraphDelta = 0, selectedShellIndex } = this.directCommand;
+    const { steer = 0, telegraphDelta = 0, selectedShellIndex, hasHeadingCommand = false, desiredHeading = null, keyW = false, keyA = false, keyD = false, keyS = false } = this.directCommand;
 
     // 1. Shell type selection (1: HE, 2: AP, 3: SAP)
     if (selectedShellIndex && this.shellTypes && this.shellTypes.length >= selectedShellIndex) {
@@ -2537,19 +2577,23 @@ export class Unit {
       this.selectedShellType = this.shellTypes[selectedShellIndex - 1].id;
     }
 
-    // 2. Telegraph Step Adjustment (Tapped W/S) & S-Hold Auto-Reverse
+    // 2. Telegraph Step Adjustment (Tapped W/S) & Camera-Relative Forward Intent
+    const forwardIntent = Boolean(hasHeadingCommand || keyW || keyA || keyD || telegraphDelta > 0);
     if (telegraphDelta !== 0 && this.telegraphSteps) {
       this.currentTelegraphIndex = Math.max(0, Math.min(this.telegraphSteps.length - 1, this.currentTelegraphIndex + telegraphDelta));
       const step = this.telegraphSteps[this.currentTelegraphIndex];
       this.currentTelegraph = step.name;
       this.shipReverseHoldTimer = 0;
+    } else if (forwardIntent && this.telegraphSteps && this.currentTelegraphIndex <= 1) {
+      this.currentTelegraphIndex = (this.currentTelegraphIndex === 0) ? 1 : 2;
+      this.currentTelegraph = this.telegraphSteps[this.currentTelegraphIndex].name;
     }
 
     // Configurable reverse delay for ship (default: 0.5s; disable via autoReverseOnS: false or reverseEngageDelay: -1)
     const shipRevDelay = (cfg.reverseEngageDelay !== undefined) ? cfg.reverseEngageDelay : 0.5;
     const autoRevShipEnabled = (cfg.autoReverseOnS !== false && shipRevDelay >= 0);
-    const sHeld = Boolean(this.directCommand && (this.directCommand.brake || this.directCommand.throttle < -0.05));
-    const wHeld = Boolean(this.directCommand && this.directCommand.throttle > 0.05);
+    const sHeld = Boolean((this.directCommand.brake || keyS || this.directCommand.throttle < -0.05) && !forwardIntent);
+    const wHeld = forwardIntent;
 
     if (sHeld && !wHeld) {
       if (this.currentTelegraphIndex === 1 && Math.abs(this.speed) <= 0.20 && this.telegraphSteps) {
@@ -2599,10 +2643,30 @@ export class Unit {
       this.speed = Math.max(this.targetSpeed, this.speed - decel * dt);
     }
 
-    // 4. Rudder steering & hydrodynamic turning radius (from data/physics.json)
+    // 4. Rudder steering & hydrodynamic turning radius (Camera-Relative WASD Scheme)
     const maxRudder = cfg.maxRudderAngle || 0.60;
     const rudderRate = (phys.rudderRate || cfg.rudderTurnRate || 0.45) * rudderFactor;
-    const targetRudder = steer * maxRudder;
+    let targetRudder = 0;
+
+    if (hasHeadingCommand && desiredHeading !== null && desiredHeading !== undefined) {
+      let angleDiff = normalizeAngle(desiredHeading - this.heading);
+
+      // Handle 180-degree case without flipping back and forth
+      if (Math.abs(angleDiff) >= Math.PI - 0.05) {
+        if (!this._shipTurnSign) this._shipTurnSign = 1;
+        angleDiff = this._shipTurnSign * Math.PI;
+      } else {
+        this._shipTurnSign = Math.sign(angleDiff) || 1;
+      }
+
+      targetRudder = Math.max(-maxRudder, Math.min(maxRudder, angleDiff * 1.5));
+    } else if (Math.abs(steer) > 0.01) {
+      this._shipTurnSign = null;
+      targetRudder = steer * maxRudder;
+    } else {
+      this._shipTurnSign = null;
+      targetRudder = 0; // Rudder centers when no heading key is pressed
+    }
 
     // Smooth rudder movement
     if (this.rudderAngle < targetRudder) {
@@ -2613,12 +2677,12 @@ export class Unit {
 
     // Hydrodynamic turning circle based on turningRadius (omega = speed / R)
     const turnRadius = phys.turningRadius || 55.0;
-    const speedRatio = Math.abs(this.speed) / Math.max(0.1, this.maxSpeed);
     const effectiveTurnRate = (Math.abs(this.speed) / Math.max(12.0, turnRadius)) * rudderFactor;
 
-    if (Math.abs(this.rudderAngle) > 0.01 && Math.abs(this.speed) > 0.05) {
+    if (Math.abs(this.rudderAngle) > 0.005 && Math.abs(this.speed) > 0.05) {
       const turnDir = (this.speed < -0.05) ? -Math.sign(this.rudderAngle) : Math.sign(this.rudderAngle);
-      this.heading = normalizeAngle(this.heading - turnDir * effectiveTurnRate * (Math.abs(this.rudderAngle) / maxRudder) * dt);
+      const sign = hasHeadingCommand ? 1 : -1;
+      this.heading = normalizeAngle(this.heading + sign * turnDir * effectiveTurnRate * (Math.abs(this.rudderAngle) / maxRudder) * dt);
     }
 
     // 5. Position integration & Sea-only restriction
@@ -3010,6 +3074,9 @@ export class Unit {
 
     // 1. Throttle adjustment (W/S)
     const throttleMode = this.directCommand.throttleMode || 'hold';
+    const isWActive = Boolean(this.directCommand.keyW || (this.directCommand.hasHeadingCommand && Math.abs(this.directCommand.relativeAngle || 0) <= Math.PI * 0.3) || throttle > 0);
+    const isSActive = Boolean(this.directCommand.keyS || this.directCommand.brake || throttle < 0);
+
     if (throttleMode === 'toggle') {
       if (this.directCommand.telegraphDelta > 0) {
         this.throttlePercent = Math.min(110, this.throttlePercent + 25);
@@ -3017,9 +3084,9 @@ export class Unit {
         this.throttlePercent = Math.max(0, this.throttlePercent - 25);
       }
     } else {
-      if (throttle > 0) {
+      if (isWActive) {
         this.throttlePercent = Math.min(110, this.throttlePercent + 35 * dt);
-      } else if (throttle < 0) {
+      } else if (isSActive) {
         this.throttlePercent = Math.max(0, this.throttlePercent - 35 * dt);
       } else if (this.throttlePercent > 100) {
         // WEP boost only while holding W; relaxes back to 100% on release
@@ -3240,63 +3307,50 @@ export class Unit {
       dPitch = (arrowPitch > 0 ? -1 : 1) * maxPitchRate * dt;
     }
 
-    // 2. Coordinated bank-and-turn via A / D keys
-    // KeyA (steer < 0): bank left, turn heading left
-    // KeyD (steer > 0): bank right, turn heading right
-    if (steer !== 0) {
-      dYaw = (steer > 0 ? 1 : -1) * maxYawRate * 0.85 * dt;
+    // 2. Camera-Relative Heading Navigation (W/A/S/D act relative to camera view)
+    const hasHeadingCommand = Boolean(this.directCommand.hasHeadingCommand && this.directCommand.desiredHeading !== null && this.directCommand.desiredHeading !== undefined);
+
+    if (hasHeadingCommand) {
+      const curHeading = Math.atan2(fwd.x, fwd.z);
+      let headingDiff = normalizeAngle(this.directCommand.desiredHeading - curHeading);
+
+      // Handle 180-degree case without flipping back and forth
+      if (Math.abs(headingDiff) >= Math.PI - 0.05) {
+        if (!this._aircraftTurnSign) this._aircraftTurnSign = 1;
+        headingDiff = this._aircraftTurnSign * Math.PI;
+      } else {
+        this._aircraftTurnSign = Math.sign(headingDiff) || 1;
+      }
+
+      // Coordinated bank-and-turn (War Thunder style with G and bank limits)
+      const desiredBank = Math.max(-1.15, Math.min(1.15, -Math.sign(headingDiff) * Math.min(Math.PI * 0.5, Math.abs(headingDiff)) * 1.5));
+      const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
+      const bankError = desiredBank - currentBank;
+
       if (!hasArrowRoll) {
-        const desiredBank = (steer > 0 ? -1.15 : 1.15);
-        const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
-        const bankError = desiredBank - currentBank;
         dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
       }
-    }
 
-    // 3. Mouse-Aim & Free-Look
-    if (isPodView) {
-      // In FLIR / Targeting Pod view, aircraft holds level flight, keyboard remains fully active
-      if (!hasArrowRoll && steer === 0) {
-        const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
-        dRoll = -Math.sign(currentBank) * Math.min(Math.abs(currentBank), maxRollRate * dt * 0.5);
-      }
-    } else if (isFreeLook) {
-      // Free-Look: camera rotates freely, do NOT steer aircraft towards the camera aimDirection
-      // Hands-off holds current attitude; keyboard (A/D, Arrows) remains responsive
-    } else if (flightMode === 'direct') {
-      if (!hasArrowPitch && aimDirection) {
-        const localY = aimDirection.x * up.x + aimDirection.y * up.y + aimDirection.z * up.z;
-        const localZ = aimDirection.x * fwd.x + aimDirection.y * fwd.y + aimDirection.z * fwd.z;
-        const pitchErr = Math.atan2(localY, Math.max(0.01, localZ));
-        dPitch = -Math.sign(pitchErr) * Math.min(Math.abs(pitchErr), maxPitchRate * dt);
+      dYaw = Math.sign(headingDiff) * Math.min(Math.abs(headingDiff), maxYawRate * 0.85 * dt);
+
+      if (!hasArrowPitch) {
+        const vertErr = -Math.asin(Math.max(-1, Math.min(1, fwd.y)));
+        const pitchAssist = Math.abs(Math.sin(currentBank)) * 0.20;
+        dPitch = Math.sign(vertErr) * Math.min(Math.abs(vertErr), maxPitchRate * dt * 0.5) - pitchAssist * dt;
       }
     } else {
-      // War Thunder style mouse-aim: project aim target into aircraft local frame
-      if (aimDirection && !hasArrowRoll && !hasArrowPitch && steer === 0) {
-        const tLen = Math.hypot(aimDirection.x, aimDirection.y, aimDirection.z) || 1;
-        const tX = aimDirection.x / tLen;
-        const tY = aimDirection.y / tLen;
-        const tZ = aimDirection.z / tLen;
+      // With NO heading key pressed, maintain current heading and auto-level attitude
+      this._aircraftTurnSign = null;
+      dYaw = 0;
 
-        const localX = tX * right.x + tY * right.y + tZ * right.z; // Right / Left error
-        const localY = tX * up.x + tY * up.y + tZ * up.z;          // Up / Down error
-        const localZ = tX * fwd.x + tY * fwd.y + tZ * fwd.z;       // Ahead / Behind
-
-        // Desired bank proportional to heading error
-        const desiredBank = Math.max(-1.25, Math.min(1.25, -localX * 2.2));
-
-        // Pitch towards target
-        const pitchAngle = Math.atan2(localY, Math.max(0.05, localZ));
-        dPitch = -Math.sign(pitchAngle) * Math.min(Math.abs(pitchAngle), maxPitchRate * dt);
-
-        // Yaw towards target (rudder assist)
-        const yawAngle = Math.atan2(localX, Math.max(0.05, localZ));
-        dYaw = Math.sign(yawAngle) * Math.min(Math.abs(yawAngle), maxYawRate * 0.45 * dt);
-
-        // Bank correction to align lift vector with turn
+      if (!hasArrowRoll) {
         const currentBank = Math.asin(Math.max(-1, Math.min(1, right.y)));
-        const bankError = desiredBank - currentBank;
-        dRoll = Math.sign(bankError) * Math.min(Math.abs(bankError), maxRollRate * dt);
+        dRoll = -Math.sign(currentBank) * Math.min(Math.abs(currentBank), maxRollRate * dt * 0.8);
+      }
+
+      if (!hasArrowPitch) {
+        const vertErr = -Math.asin(Math.max(-1, Math.min(1, fwd.y)));
+        dPitch = Math.sign(vertErr) * Math.min(Math.abs(vertErr), maxPitchRate * dt * 0.5);
       }
     }
 
