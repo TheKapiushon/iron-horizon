@@ -1364,7 +1364,8 @@ export class GameRenderer {
       });
       const bowMesh = new THREE.Mesh(bowGeo, bowMat);
       bowMesh.name = 'bowWaveMesh';
-      bowMesh.position.set(0, 0.05, shipLen * 0.48);
+      const wOff = -(unit.waterlineOffset || 0);
+      bowMesh.position.set(0, wOff + 0.05, shipLen * 0.48);
       wakeGroup.add(bowMesh);
 
       // Stern wake (expanding foam wake behind stern)
@@ -1381,12 +1382,13 @@ export class GameRenderer {
       });
       const sternMesh = new THREE.Mesh(sternGeo, sternMat);
       sternMesh.name = 'sternWakeMesh';
-      sternMesh.position.set(0, 0.02, -shipLen * 0.48);
+      sternMesh.position.set(0, wOff + 0.02, -shipLen * 0.48);
       wakeGroup.add(sternMesh);
 
       mesh.add(wakeGroup);
     }
 
+    const wOff = -(unit.waterlineOffset || 0);
     const speed = Math.abs(unit.speed || 0);
     const maxSpeed = (unit.maxSpeed || 9.5);
     const speedRatio = Math.min(1.5, speed / Math.max(1, maxSpeed));
@@ -1397,6 +1399,7 @@ export class GameRenderer {
     const bowWaveScale = unit.bowWaveScale || 1.0;
 
     if (bowMesh) {
+      bowMesh.position.y = wOff + 0.05;
       const bowIntensity = Math.max(0, (speedRatio - 0.1) * 1.1) * bowWaveScale;
       bowMesh.visible = bowIntensity > 0.02;
       bowMesh.scale.set(1.0 + bowIntensity * 1.3, 1.0, 1.0 + bowIntensity * 1.5);
@@ -1404,6 +1407,7 @@ export class GameRenderer {
     }
 
     if (sternMesh) {
+      sternMesh.position.y = wOff + 0.02;
       const sternIntensity = speedRatio * wakeScale;
       sternMesh.visible = sternIntensity > 0.02;
       sternMesh.scale.set(1.0 + sternIntensity * 1.2, 1.0, 1.0 + sternIntensity * 1.6);

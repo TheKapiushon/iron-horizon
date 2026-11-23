@@ -37,7 +37,7 @@
         -436.411,
         116.952
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 3.28,
       "waterlineOffset": 0,
       "targetLength": 13.5,
       "realDimensions": {
@@ -1728,7 +1728,7 @@
         679.942
       ],
       "groundOffset": 0,
-      "waterlineOffset": 14.5,
+      "waterlineOffset": 30.31,
       "targetLength": 261.5,
       "realDimensions": {
         "length": 261.5,
@@ -1887,7 +1887,7 @@
         1,
         1
       ],
-      "draftRatio": 0.28
+      "draftRatio": 0.12
     },
     "kirov-class_cruiser": {
       "id": "kirov-class_cruiser",
@@ -1912,7 +1912,7 @@
         0.152
       ],
       "groundOffset": 0,
-      "waterlineOffset": 13,
+      "waterlineOffset": 22.83,
       "targetLength": 252,
       "realDimensions": {
         "length": 252,
@@ -2071,7 +2071,7 @@
         1,
         1
       ],
-      "draftRatio": 0.2
+      "draftRatio": 0.15
     },
     "sovremenny-class_destroyer": {
       "id": "sovremenny-class_destroyer",
@@ -2096,7 +2096,7 @@
         0.152
       ],
       "groundOffset": 0,
-      "waterlineOffset": 2.55,
+      "waterlineOffset": 12.3,
       "targetLength": 156,
       "realDimensions": {
         "length": 156,
@@ -2255,7 +2255,7 @@
         1,
         1
       ],
-      "draftRatio": 0.18
+      "draftRatio": 0.17
     },
     "steregushchiy_class_corvette": {
       "id": "steregushchiy_class_corvette",
@@ -2280,7 +2280,7 @@
         -0.035
       ],
       "groundOffset": 0,
-      "waterlineOffset": 6.5,
+      "waterlineOffset": 12.3,
       "targetLength": 104.5,
       "realDimensions": {
         "length": 104.5,
@@ -2439,7 +2439,7 @@
         1,
         1
       ],
-      "draftRatio": 0.18
+      "draftRatio": 0.13
     },
     "russian_tank_kv-122_prototype": {
       "id": "russian_tank_kv-122_prototype",
@@ -2463,7 +2463,7 @@
         -34.063,
         -41.623
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 1.65,
       "waterlineOffset": 0,
       "targetLength": 6.75,
       "realDimensions": {
@@ -2586,7 +2586,7 @@
         -29.732,
         -4.512
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 1.35,
       "waterlineOffset": 0,
       "targetLength": 6.75,
       "realDimensions": {
@@ -2709,7 +2709,7 @@
         -30.302,
         -0.503
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 1.4,
       "waterlineOffset": 0,
       "targetLength": 6.75,
       "realDimensions": {
@@ -2832,7 +2832,7 @@
         -5.488,
         -0.002
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 2.48,
       "waterlineOffset": 0,
       "targetLength": 10,
       "realDimensions": {
@@ -4810,7 +4810,7 @@
         469.103
       ],
       "groundOffset": 0,
-      "waterlineOffset": 13.8,
+      "waterlineOffset": 24.34,
       "targetLength": 332.8,
       "realDimensions": {
         "length": 332.8,
@@ -4969,7 +4969,7 @@
         1,
         1
       ],
-      "draftRatio": 0.28
+      "draftRatio": 0.165
     },
     "brandenburg_class_frigate": {
       "id": "brandenburg_class_frigate",
@@ -4994,7 +4994,7 @@
         0.022
       ],
       "groundOffset": 0,
-      "waterlineOffset": 1.55,
+      "waterlineOffset": 13.19,
       "targetLength": 139,
       "realDimensions": {
         "length": 139,
@@ -5178,7 +5178,7 @@
         0
       ],
       "groundOffset": 0,
-      "waterlineOffset": 18,
+      "waterlineOffset": 26.98,
       "targetLength": 257,
       "realDimensions": {
         "length": 257,
@@ -5342,7 +5342,7 @@
         1,
         1
       ],
-      "draftRatio": 0.25
+      "draftRatio": 0.12
     },
     "roose-type-054a_class_frigate": {
       "id": "roose-type-054a_class_frigate",
@@ -5367,7 +5367,7 @@
         5.323
       ],
       "groundOffset": 0,
-      "waterlineOffset": 8.5,
+      "waterlineOffset": 11.87,
       "targetLength": 134,
       "realDimensions": {
         "length": 134,
@@ -5550,7 +5550,7 @@
         -83.734,
         0.019
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 2,
       "waterlineOffset": 0,
       "targetLength": 7.5,
       "realDimensions": {
@@ -5673,7 +5673,7 @@
         0,
         0
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 1.9,
       "waterlineOffset": 0,
       "targetLength": 7.4,
       "realDimensions": {
@@ -5796,7 +5796,7 @@
         0,
         0
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 2.25,
       "waterlineOffset": 0,
       "targetLength": 7.6,
       "realDimensions": {
@@ -6142,7 +6142,7 @@
         -0.817,
         -0.749
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 2.6,
       "waterlineOffset": 0,
       "targetLength": 9.7,
       "realDimensions": {

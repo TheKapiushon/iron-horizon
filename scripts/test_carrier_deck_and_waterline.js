@@ -39,11 +39,11 @@ async function runStage88Suite() {
   console.log('Suite 1: Ship Waterline & Hull Draft Calibration');
 
   const shipsToVerify = [
-    { id: 'brandenburg_class_frigate', expectedDraftRatio: 0.15, minOffset: 1.0, maxOffset: 3.0, targetDeckH: 3.05 },
-    { id: 'roose-type-054a_class_frigate', expectedDraftRatio: 0.15, minOffset: 7.0, maxOffset: 10.0, targetDeckH: 2.00 },
-    { id: 'uss_nimitz_cvn-68_aircraft_carrier', expectedDraftRatio: 0.28, minOffset: 12.0, maxOffset: 15.0, targetDeckH: 8.60 },
-    { id: 'sovremenny-class_destroyer', expectedDraftRatio: 0.18, minOffset: 2.0, maxOffset: 4.0, targetDeckH: 3.55 },
-    { id: 'kirov-class_cruiser', expectedDraftRatio: 0.20, minOffset: 11.0, maxOffset: 15.0, targetDeckH: 4.80 }
+    { id: 'brandenburg_class_frigate', expectedDraftRatio: 0.15, minOffset: 12.0, maxOffset: 14.5, targetDeckH: 3.05 },
+    { id: 'roose-type-054a_class_frigate', expectedDraftRatio: 0.15, minOffset: 10.5, maxOffset: 13.0, targetDeckH: 2.00 },
+    { id: 'uss_nimitz_cvn-68_aircraft_carrier', expectedDraftRatio: 0.165, minOffset: 23.0, maxOffset: 26.0, targetDeckH: 8.60 },
+    { id: 'sovremenny-class_destroyer', expectedDraftRatio: 0.17, minOffset: 11.0, maxOffset: 13.5, targetDeckH: 3.55 },
+    { id: 'kirov-class_cruiser', expectedDraftRatio: 0.15, minOffset: 21.5, maxOffset: 24.5, targetDeckH: 4.80 }
   ];
 
   for (const ship of shipsToVerify) {

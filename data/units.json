@@ -578,7 +578,7 @@
       "id": "tank",
       "name": "Battle Tank",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 2.6,
       "hp": 200,
       "speed": 9,
       "minSpeed": 0,
@@ -1945,7 +1945,8 @@
           ]
         }
       },
-      "modelId": "s-400"
+      "modelId": "s-400",
+      "groundOffset": 3.28
     },
     "sam_medium": {
       "id": "sam_medium",
@@ -2173,7 +2174,8 @@
           ]
         }
       },
-      "modelId": "patriot"
+      "modelId": "patriot",
+      "groundOffset": 2.48
     },
     "bomber": {
       "id": "bomber",
@@ -7892,7 +7894,7 @@
         "radar_silent",
         "relocation_convoy"
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 2.48,
       "waterlineOffset": 0,
       "targetLength": 10,
       "rcs": 14,
@@ -7959,7 +7961,7 @@
       "id": "t29_heavy_tank",
       "name": "T29 Heavy Tank",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 2.25,
       "hp": 390,
       "speed": 7.6,
       "minSpeed": 0,
@@ -8391,7 +8393,7 @@
       "id": "chieftain_mk-5",
       "name": "Chieftain Mk 5 (NATO)",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 2,
       "hp": 245,
       "speed": 7.8,
       "minSpeed": 0,
@@ -8824,7 +8826,7 @@
       "id": "is-7_heavy_tank",
       "name": "IS-7 Evaluator (Captured)",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 1.9,
       "hp": 420,
       "speed": 8.3,
       "minSpeed": 0,
@@ -9256,7 +9258,7 @@
       "id": "makin-island",
       "name": "USS Makin Island Escort",
       "domain": "sea",
-      "waterlineOffset": 18,
+      "waterlineOffset": 26.98,
       "hp": 820,
       "speed": 6.9,
       "minSpeed": 0,
@@ -9979,14 +9981,14 @@
       "length": 257,
       "width": 32,
       "height": 56,
-      "draftRatio": 0.25,
+      "draftRatio": 0.12,
       "selectionRadius": 141.4
     },
     "brandenburg_class_frigate": {
       "id": "brandenburg_class_frigate",
       "name": "Brandenburg Frigate (NATO)",
       "domain": "sea",
-      "waterlineOffset": 1.55,
+      "waterlineOffset": 13.19,
       "hp": 760,
       "speed": 7.3,
       "minSpeed": 0,
@@ -10716,7 +10718,7 @@
       "id": "roose-type-054a_class_frigate",
       "name": "Type 054A Evaluator",
       "domain": "sea",
-      "waterlineOffset": 8.5,
+      "waterlineOffset": 11.87,
       "hp": 740,
       "speed": 7,
       "minSpeed": 0,
@@ -11446,7 +11448,7 @@
       "id": "uss_nimitz_cvn-68_aircraft_carrier",
       "name": "USS Nimitz (CVN-68)",
       "domain": "sea",
-      "waterlineOffset": 13.8,
+      "waterlineOffset": 24.34,
       "hp": 1900,
       "speed": 7,
       "minSpeed": 0,
@@ -12169,7 +12171,7 @@
       "length": 332.8,
       "width": 76.8,
       "height": 73,
-      "draftRatio": 0.28,
+      "draftRatio": 0.165,
       "selectionRadius": 183
     },
     "su-57": {
@@ -16824,7 +16826,7 @@
         "radar_silent",
         "relocation_convoy"
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 3.28,
       "waterlineOffset": 0,
       "targetLength": 13.5,
       "rcs": 18,
@@ -16891,7 +16893,7 @@
       "id": "russian_tank_kv-122_prototype",
       "name": "KV-122 Prototype",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 1.65,
       "hp": 245,
       "speed": 8.8,
       "minSpeed": 0,
@@ -17323,7 +17325,7 @@
       "id": "russian_tank_kv-1s",
       "name": "KV-1S Heavy Tank",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 1.35,
       "hp": 330,
       "speed": 9,
       "minSpeed": 0,
@@ -17755,7 +17757,7 @@
       "id": "russian_tank_kv1_up-_armored",
       "name": "KV-1 Ekranami",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 1.4,
       "hp": 420,
       "speed": 7.6,
       "minSpeed": 0,
@@ -18187,7 +18189,7 @@
       "id": "kirov-class_cruiser",
       "name": "Kirov Battlecruiser",
       "domain": "sea",
-      "waterlineOffset": 13,
+      "waterlineOffset": 22.83,
       "hp": 1250,
       "speed": 7.1,
       "minSpeed": 0,
@@ -18912,14 +18914,14 @@
       "length": 252,
       "width": 28.5,
       "height": 59,
-      "draftRatio": 0.2,
+      "draftRatio": 0.15,
       "selectionRadius": 138.6
     },
     "sovremenny-class_destroyer": {
       "id": "sovremenny-class_destroyer",
       "name": "Sovremenny Destroyer",
       "domain": "sea",
-      "waterlineOffset": 2.55,
+      "waterlineOffset": 12.3,
       "hp": 880,
       "speed": 8.1,
       "minSpeed": 0,
@@ -19644,14 +19646,14 @@
       "length": 156,
       "width": 17.3,
       "height": 42,
-      "draftRatio": 0.18,
+      "draftRatio": 0.17,
       "selectionRadius": 85.8
     },
     "steregushchiy_class_corvette": {
       "id": "steregushchiy_class_corvette",
       "name": "Steregushchiy Corvette",
       "domain": "sea",
-      "waterlineOffset": 6.5,
+      "waterlineOffset": 12.3,
       "hp": 580,
       "speed": 8,
       "minSpeed": 0,
@@ -20376,14 +20378,14 @@
       "length": 104.5,
       "width": 13,
       "height": 25,
-      "draftRatio": 0.18,
+      "draftRatio": 0.13,
       "selectionRadius": 57.5
     },
     "charles_de_gaulle_aircraft_carrier": {
       "id": "charles_de_gaulle_aircraft_carrier",
       "name": "Fleet Carrier Flagship",
       "domain": "sea",
-      "waterlineOffset": 14.5,
+      "waterlineOffset": 30.31,
       "hp": 1800,
       "speed": 6.9,
       "minSpeed": 0,
@@ -21108,7 +21110,7 @@
       "length": 261.5,
       "width": 64.4,
       "height": 60,
-      "draftRatio": 0.28,
+      "draftRatio": 0.12,
       "selectionRadius": 143.8
     },
     "m1a2_abrams": {
@@ -21949,7 +21951,7 @@
       "id": "leopard_2a7v",
       "name": "Leopard 2A7V Main Battle Tank (Allied NATO)",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 2.6,
       "hp": 260,
       "speed": 9.7,
       "minSpeed": 0,

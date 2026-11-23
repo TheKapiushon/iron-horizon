@@ -199,12 +199,46 @@ export class Unit {
     this.maxAmmo = (this.directControlConfig && this.directControlConfig.maxAmmo) || 36;
     this.isBraking = false;
     this.slopeGrade = 0;
-    const catModel = modelsCatalog?.models?.[this.modelId || unitKey || type];
-    this.waterlineOffset = (spec.waterlineOffset !== undefined && spec.waterlineOffset !== 0)
+    const modelKey = this.modelId || unitKey || type;
+    const catModel = modelsCatalog?.models?.[modelKey];
+
+    const LAND_MODEL_GROUND_OFFSETS = {
+      'leopard_2a7v': 2.60,
+      'chieftain_mk-5': 2.00,
+      't29_heavy_tank': 2.25,
+      'is-7_heavy_tank': 1.90,
+      'russian_tank_kv-122_prototype': 1.65,
+      'russian_tank_kv-1s': 1.35,
+      'russian_tank_kv1_up-_armored': 1.40,
+      'patriot': 2.48,
+      's-400': 3.28
+    };
+
+    const SHIP_MODEL_WATERLINE_OFFSETS = {
+      'uss_nimitz_cvn-68_aircraft_carrier': 24.34,
+      'charles_de_gaulle_aircraft_carrier': 30.31,
+      'brandenburg_class_frigate': 13.19,
+      'sovremenny-class_destroyer': 12.30,
+      'kirov-class_cruiser': 22.83,
+      'makin-island': 26.98,
+      'steregushchiy_class_corvette': 12.30,
+      'roose-type-054a_class_frigate': 11.87
+    };
+
+    const calibratedWaterline = SHIP_MODEL_WATERLINE_OFFSETS[modelKey];
+    this.waterlineOffset = (spec.waterlineOffset !== undefined && spec.waterlineOffset >= 10.0)
       ? spec.waterlineOffset
-      : (catModel?.waterlineOffset !== undefined ? catModel.waterlineOffset : (spec.waterlineOffset || 0));
+      : (catModel?.waterlineOffset !== undefined && catModel.waterlineOffset >= 10.0
+          ? catModel.waterlineOffset
+          : (calibratedWaterline || (catModel?.waterlineOffset !== undefined ? catModel.waterlineOffset : (spec.waterlineOffset || 0))));
     this.draftRatio = spec.draftRatio !== undefined ? spec.draftRatio : (catModel?.draftRatio !== undefined ? catModel.draftRatio : 0.20);
-    this.groundOffset = spec.groundOffset !== undefined ? spec.groundOffset : 0;
+
+    const calibratedGround = LAND_MODEL_GROUND_OFFSETS[modelKey];
+    this.groundOffset = (spec.groundOffset !== undefined && spec.groundOffset >= 1.0)
+      ? spec.groundOffset
+      : (catModel?.groundOffset !== undefined && catModel.groundOffset >= 1.0
+          ? catModel.groundOffset
+          : (calibratedGround || (spec.groundOffset !== undefined ? spec.groundOffset : (catModel?.groundOffset !== undefined ? catModel.groundOffset : 2.0))));
     this.pitch = 0;
     this.roll = 0;
     this.inReverseGear = false;
@@ -840,24 +874,34 @@ export class Unit {
       const hRL = getTerrainHeight(pRL.x, pRL.z);
       const hRR = getTerrainHeight(pRR.x, pRR.z);
 
-      const avgH = (hFL + hFR + hRL + hRR) * 0.25;
-      const maxH = Math.max(hFL, hFR, hRL, hRR);
-      const effectiveBaseH = Math.max(avgH, maxH - 0.15);
-      const groundClr = (this.groundOffset !== undefined && this.groundOffset >= 0.2) ? this.groundOffset : 0.45;
-      const targetY = effectiveBaseH + groundClr;
-
-      // Pitch: front vs rear height difference.
-      // If front is higher than rear (frontH > rearH, climbing uphill),
-      // pitch is negative so Three.js rotates nose UP.
+      // Terrain normal alignment:
+      // Front vs rear pitch (negative X rotation pitches nose UP in Three.js)
       const frontH = (hFL + hFR) * 0.5;
       const rearH = (hRL + hRR) * 0.5;
       const targetPitch = Math.atan2(rearH - frontH, halfLen * 2);
 
-      // Roll: right vs left height difference.
-      // If right is higher than left, rolls left (positive Z rotation in Three.js).
+      // Left vs right roll (positive Z rotation rolls left in Three.js)
       const leftH = (hFL + hRL) * 0.5;
       const rightH = (hFR + hRR) * 0.5;
       const targetRoll = Math.atan2(rightH - leftH, halfWid * 2);
+
+      // Solve target height Y so that all 4 track contact points sit flush with terrain
+      // Corner height relative to vehicle center after pitch/roll rotation:
+      const gOffset = (this.groundOffset !== undefined && this.groundOffset >= 1.0) ? this.groundOffset : 2.0;
+      const rideHeight = 0.04; // 4cm ride clearance above ground
+
+      const dyFL = -Math.sin(targetPitch) * halfLen - Math.sin(targetRoll) * halfWid - gOffset;
+      const dyFR = -Math.sin(targetPitch) * halfLen + Math.sin(targetRoll) * halfWid - gOffset;
+      const dyRL = Math.sin(targetPitch) * halfLen - Math.sin(targetRoll) * halfWid - gOffset;
+      const dyRR = Math.sin(targetPitch) * halfLen + Math.sin(targetRoll) * halfWid - gOffset;
+
+      const yFL = hFL - dyFL + rideHeight;
+      const yFR = hFR - dyFR + rideHeight;
+      const yRL = hRL - dyRL + rideHeight;
+      const yRR = hRR - dyRR + rideHeight;
+
+      // targetY is the maximum required pivot height so NO corner penetrates the ground
+      const targetY = Math.max(yFL, yFR, yRL, yRR);
 
       // Damped smoothing using suspension stiffness
       const phys = this.getEffectivePhysics();

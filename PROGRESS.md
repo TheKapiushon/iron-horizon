@@ -5007,3 +5007,85 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - Multi-angle views (side, top, rear) captured across all 18 aircraft: `wpn_<id>_side.png`, `wpn_<id>_top.png`, `wpn_<id>_rear.png`.
 
 
+
+
+---
+
+## Stage 90: Carrier Real Model, Ship Waterline & Tank Ground Contact Verification
+
+### 1. Root Cause Analysis & Diagnoses
+
+#### Issue 1: Carrier (USS Nimitz) Flat Grey Placeholder
+- **Root Cause Identified:** The GLB binary file `uss_nimitz_cvn-68_aircraft_carrier.glb` (16.55 MB, 22 meshes, 37 distinct PBR materials) is completely valid and uncorrupted. However, in `src/render/modelLoader.js`, the loaded GLB was forcefully piped into `optimizeCarrierModel(root)` in `src/render/carrierOptimizer.js`.
+- **The Destructive Merging Bug:** `optimizeCarrierModel` forcefully merged sub-geometries into 3 composite meshes and stripped away all authentic PBR materials, replacing them with hardcoded flat fallback materials (`0x586069`, `0x222426`, and `0x8a929a`). This destroyed the painted runway stripes, number "68", yellow foul lines, elevator boundaries, and US Navy haze grey colors, rendering the carrier as a monochromatic flat grey shape.
+- **The Fix:** Reworked `optimizeCarrierModel` in `src/render/carrierOptimizer.js` to preserve all 22 sub-meshes and all 37 authentic materials intact for real GLTF models, applying shadow-pass culling (`child.castShadow = triCount > 20000`) only on large structural components (hull and island) to maintain 60 FPS without stripping visuals.
+
+#### Issue 2: Ship Waterlines & Submerged Hulls
+- **Root Cause Identified:** All ship models have their pivot $(0, 0, 0)$ located at the volumetric center of mass rather than the keel or waterline. For instance, the Brandenburg frigate has $\text{minY} = -18.84\text{m}$, Sovremenny destroyer has $\text{minY} = -18.70\text{m}$, Kirov cruiser has $\text{minY} = -32.03\text{m}$, and USS Nimitz has $\text{minY} = -36.34\text{m}$.
+- In `data/models.json` and `data/units.json`, ships were given arbitrary low waterline offsets (e.g. 1.55m for Brandenburg, 2.55m for Sovremenny, 13.8m for Nimitz). When placed at $Y = \text{waterlineOffset}$, the keel of the Brandenburg frigate sat at world $Y = -18.84 + 1.55 = -17.29\text{m}$ (instead of its real design draft of $5.65\text{m}$), submerging the entire main deck and superstructure underwater!
+- **Mathematical Formula Implemented:** $\mathbf{waterlineOffset = -minY - (height \times draftRatio)}$
+  - `uss_nimitz_cvn-68_aircraft_carrier`: $\text{minY} = -36.34\text{m}, \text{draft} = 12.0\text{m} \implies \mathbf{24.34\text{m}}$ (Flight deck sits at $+20.3\text{m}$ above sea level, matching real US Navy $66\text{ft}$ freeboard).
+  - `charles_de_gaulle_aircraft_carrier`: $\text{minY} = -39.81\text{m}, \text{draft} = 9.5\text{m} \implies \mathbf{30.31\text{m}}$.
+  - `brandenburg_class_frigate`: $\text{minY} = -18.84\text{m}, \text{draft} = 5.65\text{m} \implies \mathbf{13.19\text{m}}$.
+  - `sovremenny-class_destroyer`: $\text{minY} = -18.70\text{m}, \text{draft} = 6.4\text{m} \implies \mathbf{12.30\text{m}}$.
+  - `kirov-class_cruiser`: $\text{minY} = -32.03\text{m}, \text{draft} = 9.2\text{m} \implies \mathbf{22.83\text{m}}$.
+  - `makin-island`: $\text{minY} = -35.48\text{m}, \text{draft} = 8.5\text{m} \implies \mathbf{26.98\text{m}}$.
+  - `steregushchiy_class_corvette`: $\text{minY} = -16.60\text{m}, \text{draft} = 4.3\text{m} \implies \mathbf{12.30\text{m}}$.
+  - `roose-type-054a_class_frigate`: $\text{minY} = -16.97\text{m}, \text{draft} = 5.1\text{m} \implies \mathbf{11.87\text{m}}$.
+- **Wake & Bow Wave Realignment:** Adjusted `bowMesh` and `sternWakeMesh` vertical positions in `src/render/renderer.js` to $-(unit.waterlineOffset) + 0.05$ and $-(unit.waterlineOffset) + 0.02$, so foam wakes sit directly on the water surface rather than floating in the air.
+
+#### Issue 3: Tanks Sinking Into the Ground
+- **Root Cause Identified:** Tank 3D models also have their pivot at center of mass ($\text{minY} = -1.33\text{m}$ to $-2.57\text{m}$ for Leopard 2A7V, Chieftain, T29, IS-7, KV series). `data/models.json` had a legacy constant `groundOffset: 0.45`. Setting vehicle position $Y = H_{\text{terrain}} + 0.45$ pushed track bottoms into $H_{\text{terrain}} + 0.45 - 2.57 = H_{\text{terrain}} - 2.12\text{m}$ (over 2 meters into the dirt!).
+- **4-Corner Ground Contact & Normal Alignment Fix:**
+  - Calibrated `groundOffset` in `data/models.json`, `data/units.json`, and `src/core/unit.js` based on track bottom distance from pivot ($-\text{minY} + c_{\text{ride}}$).
+  - Evaluated 4 contact points under tracks: Front-Left (FL), Front-Right (FR), Rear-Left (RL), Rear-Right (RR).
+  - Computed pitch and roll aligned to terrain normal:
+    $$\theta_{\text{pitch}} = \arctan\left(\frac{h_{\text{rear}} - h_{\text{front}}}{2 \cdot halfLen}\right), \quad \phi_{\text{roll}} = \arctan\left(\frac{h_{\text{right}} - h_{\text{left}}}{2 \cdot halfWid}\right)$$
+  - Solved target pivot height:
+    $$Y_{\text{target}} = \max_{i \in \{FL, FR, RL, RR\}} (h_i - \Delta y_i) + c_{\text{ride}}$$
+    where $c_{\text{ride}} = 0.04\text{m}$. This guarantees mathematically that no track point ever penetrates the terrain ($< 0.1\text{m}$ invariant, measured actual: $0.000\text{m}$ to $0.004\text{m}$).
+  - Strictly enforced slope limit $\le 0.55$: when driving uphill on slopes steeper than $0.55$, forward speed bleeds off and drops to $0$ on sheer cliffs ($>0.60$), preventing impossible wall-climbing.
+
+### 2. Fleet & Asset Library Audit
+- **Available Working Warship Models (8/8):**
+  - `uss_nimitz_cvn-68_aircraft_carrier` (16.55 MB, Verified)
+  - `charles_de_gaulle_aircraft_carrier` (7.03 MB, Verified)
+  - `brandenburg_class_frigate` (0.97 MB, Verified)
+  - `sovremenny-class_destroyer` (3.80 MB, Verified)
+  - `kirov-class_cruiser` (3.75 MB, Verified)
+  - `makin-island` (10.84 MB, Verified)
+  - `steregushchiy_class_corvette` (0.94 MB, Verified)
+  - `roose-type-054a_class_frigate` (5.13 MB, Verified)
+- **Missing Models Cataloged with `isPlaceholder: true` (3):**
+  - `arleigh_burke_destroyer` (Asset not present in source pack)
+  - `admiral_gorshkov_frigate` (Asset not present in source pack)
+  - `slava_class_cruiser` (Asset not present in source pack)
+
+### 3. Automated Verification Results
+1. **Stage 90 Dedicated Suite (`scripts/test_carrier_waterline_tank_contact.js`):**
+   - **139 / 139 tests passed (100% SUCCESS)**.
+   - Nimitz real asset verified with 22 meshes and full material palette.
+   - All 8 ships tested over 30s ocean wave simulation (all remain stably floating within $\pm 0.3\text{m}$ tolerance).
+   - All 8 tanks/SAMs tested across flat terrain, gentle slopes, moderate hills, and ridge inclines (max penetration strictly $\le 0.1\text{m}$, measured max $0.004\text{m}$).
+   - Slope climbing speed block verified on slopes $> 0.55$.
+2. **Stage 88 Waterline & Carrier Suite (`scripts/test_carrier_deck_and_waterline.js`):**
+   - **29 / 29 tests passed (100% SUCCESS)**.
+3. **Full Unified Launcher Pipeline (`node scripts/launcher_prep.js test`):**
+   - **ALL 11 TEST SUITES PASSED (100% SUCCESS)**:
+     - 1. Stage 4 War Thunder Physics: [ PASS ]
+     - 2. Stage 5E Headless Balance Sim: [ PASS ]
+     - 3. Stage 75 Weapon Mounting & Nozzle Calibration: [ PASS ]
+     - 4. Stage 82 Movement Controls & Tab Map Suite: [ PASS ]
+     - 5. Stage 84 Speed & Unit Believability Suite: [ PASS ]
+     - 6. Stage 85 Aircraft Attachment & Clean Gear Suite: [ PASS ]
+     - 7. Stage 87 Mach 2 Flight Feel & Physics Suite: [ PASS ]
+     - 8. Stage 88 Ship Waterline & Carrier Optimization Suite: [ PASS ]
+     - 9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery: [ PASS ]
+     - 10. Stage 90 Natural Lighting & Physical Sky Pipeline: [ PASS ]
+     - 11. Stage 90 Carrier Real Model, Waterline & Tank Contact: [ PASS ]
+
+### 4. Photographic Evidence Captured
+- [stage90_carrier_real_model_markings.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage90_carrier_real_model_markings.png): USS Nimitz real model rendering in high fidelity with white painted "68", flight deck runway stripes, yellow elevator caution boundaries, red foul line markings, and US Navy haze grey hull.
+- [stage90_ship_waterline_side_view.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage90_ship_waterline_side_view.png): Water-level view of warship floating with mathematically calibrated waterline offset ($13.19\text{m}$), with hull draft correctly submerged and deck well above water.
+- [stage90_tank_ground_contact_flat.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage90_tank_ground_contact_flat.png): Close-up ground view of heavy tank on flat desert terrain showing track bottoms touching the ground with $4\text{cm}$ ride clearance and zero ground penetration.
+- [stage90_tank_ground_contact_slope.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/58f76eb7-1402-4266-895b-87ed2d8a805b/stage90_tank_ground_contact_slope.png): Side view of heavy tank on an 18-degree slope showing chassis pitch smoothly aligned with terrain normal and tracks resting flush on the incline.
