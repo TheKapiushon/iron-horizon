@@ -57,6 +57,7 @@ export class Projectile {
     boostDuration = 2.0,
     cruiseAltitude = 10.0,
     isCruiseMissile = false,
+    drag = 0,
     targetStructureId = null
   } = {}) {
     this.id = `proj_${nextProjectileId++}`;
@@ -72,6 +73,7 @@ export class Projectile {
     this.projectileType = projectileType;
     this.category = category || (projectileType === 'missile' ? 'missile' : projectileType);
     this.gravity = gravity;
+    this.drag = drag || (projectileType === 'bomb' ? 0.0008 : 0);
     if (velocity) {
       this.velocity = { ...velocity };
     } else if (startPosition && targetPosition) {
@@ -120,7 +122,7 @@ export class Projectile {
     this.impactUnitId = null;
     this.hitDetails = null;
     this.lifetime = 0;
-    this.maxLifetime = this.isCruiseMissile ? 16.0 : 7.0;
+    this.maxLifetime = (this.projectileType === 'bomb' || (this.category && this.category.includes('bomb'))) ? 45.0 : (this.isCruiseMissile ? 16.0 : 7.0);
     this.decoyedByFlareId = null;
     this.notchTimer = 0;
   }
@@ -548,6 +550,15 @@ export class Projectile {
             this.velocity.z += (desiredVz - this.velocity.z) * turnFactor;
           }
         }
+      }
+
+      // Ballistic aerodynamic drag
+      if (this.drag > 0) {
+        const curSpd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z);
+        const dragAcc = this.drag * curSpd * dt;
+        this.velocity.x -= this.velocity.x * dragAcc;
+        this.velocity.y -= this.velocity.y * dragAcc;
+        this.velocity.z -= this.velocity.z * dragAcc;
       }
 
       this.velocity.y -= this.gravity * dt;

@@ -354,7 +354,7 @@ export class BaseManager {
       targetZ += nz * lateral - fz * trailing;
       const terrainH = getTerrainHeight(targetX, targetZ) || 0;
       if (isBomber) {
-        const bomberCruise = spec.cruiseAltitude || 110.0;
+        const bomberCruise = spec.cruiseAltitude || 3000.0;
         targetY = Math.max(terrainH + 50.0, bomberCruise);
         initialSpeed = (spec.directControlConfig && spec.directControlConfig.cruiseSpeed) ? spec.directControlConfig.cruiseSpeed : ((spec.speed || 24.0) * worldSpeedScale);
       } else {

@@ -2691,45 +2691,190 @@ export class GameRenderer {
     };
   }
 
-  getFighterBombImpactPoint(fighterUnit, gameState) {
-    if (!fighterUnit || !gameState) return null;
-    const activeWeapon = fighterUnit.getActiveWeapon ? fighterUnit.getActiveWeapon() : null;
-    if (!activeWeapon || activeWeapon.type !== 'bomb') return null;
+  _ensureBombGroundMarker() {
+    if (this.bombGroundMarker) return this.bombGroundMarker;
+    const group = new THREE.Group();
+    group.name = 'bombGroundMarker';
 
-    const cosPitch = Math.cos(fighterUnit.pitch || 0);
-    const dirX = Math.sin(fighterUnit.heading) * cosPitch;
-    const dirY = Math.sin(fighterUnit.pitch || 0);
-    const dirZ = Math.cos(fighterUnit.heading) * cosPitch;
+    // Outer Reticle Ring
+    const ringGeo = new THREE.RingGeometry(0.85, 1.0, 32);
+    ringGeo.rotateX(-Math.PI * 0.5);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0xff3b30,
+      transparent: true,
+      opacity: 0.85,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    group.add(ringMesh);
 
-    let posX = fighterUnit.position.x + dirX * 0.2;
-    let posY = fighterUnit.position.y + dirY * -0.8 - 0.6;
-    let posZ = fighterUnit.position.z + dirZ * 0.2;
+    // Crosshairs
+    const chMat = new THREE.MeshBasicMaterial({
+      color: 0xff3b30,
+      transparent: true,
+      opacity: 0.85,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const chXGeo = new THREE.PlaneGeometry(2.0, 0.08);
+    chXGeo.rotateX(-Math.PI * 0.5);
+    const chX = new THREE.Mesh(chXGeo, chMat);
+    group.add(chX);
 
-    let vx = dirX * (fighterUnit.speed || 0);
-    let vy = dirY * (fighterUnit.speed || 0) - 2.0;
-    let vz = dirZ * (fighterUnit.speed || 0);
+    const chZGeo = new THREE.PlaneGeometry(0.08, 2.0);
+    chZGeo.rotateX(-Math.PI * 0.5);
+    const chZ = new THREE.Mesh(chZGeo, chMat);
+    group.add(chZ);
+
+    group.visible = false;
+    this.scene.add(group);
+    this.bombGroundMarker = group;
+    this.bombGroundMarkerRingMat = ringMat;
+    this.bombGroundMarkerChMat = chMat;
+    return group;
+  }
+
+  getFighterBombImpactPoint(aircraftUnit, gameState) {
+    if (!aircraftUnit || !gameState) {
+      if (this.bombGroundMarker) this.bombGroundMarker.visible = false;
+      return null;
+    }
+    const activeWeapon = aircraftUnit.getActiveWeapon ? aircraftUnit.getActiveWeapon() : null;
+    if (!activeWeapon) {
+      if (this.bombGroundMarker) this.bombGroundMarker.visible = false;
+      return null;
+    }
+    const isBomb = (activeWeapon.type === 'bomb' || activeWeapon.category?.includes('bomb'));
+    if (!isBomb) {
+      if (this.bombGroundMarker) this.bombGroundMarker.visible = false;
+      return null;
+    }
+
+    const marker = this._ensureBombGroundMarker();
+
+    // Guided Bomb: Compute and display glide footprint
+    const isGuidedBomb = (activeWeapon.category === 'guided bomb' || activeWeapon.guidance === 'laser' || activeWeapon.guidance === 'GPS' || activeWeapon.guidance === 'FLIR-TV');
+    if (isGuidedBomb) {
+      const surfaceUnder = Math.max(0, getTerrainHeight(aircraftUnit.position.x, aircraftUnit.position.z));
+      const altClearance = Math.max(10.0, aircraftUnit.position.y - surfaceUnder);
+      const acSpd = aircraftUnit.speed || 0;
+      const glideRatio = 3.8;
+      const footprintRadius = altClearance * glideRatio + acSpd * 12.0;
+
+      const head = aircraftUnit.heading || 0;
+      const leadDist = footprintRadius * 0.45;
+      const centerX = aircraftUnit.position.x + Math.sin(head) * leadDist;
+      const centerZ = aircraftUnit.position.z + Math.cos(head) * leadDist;
+      const centerY = Math.max(0, getTerrainHeight(centerX, centerZ));
+      const totalTime = (altClearance / 22.0) + (leadDist / Math.max(1.0, acSpd + 40.0));
+
+      if (marker) {
+        marker.visible = true;
+        marker.position.set(centerX, centerY + 0.20, centerZ);
+        marker.scale.set(footprintRadius, 1.0, footprintRadius);
+        this.bombGroundMarkerRingMat.color.setHex(0x00f0ff);
+        this.bombGroundMarkerChMat.color.setHex(0x00f0ff);
+        this.bombGroundMarkerChMat.opacity = 0.40;
+      }
+
+      const impactVec = new THREE.Vector3(centerX, centerY, centerZ);
+      const dist = Math.round(this.camera.position.distanceTo(impactVec));
+      impactVec.project(this.camera);
+
+      if (impactVec.z > 1.0) {
+        return { visible: false, isGuided: true, footprintRadius };
+      }
+
+      const screenX = ((impactVec.x + 1) * 0.5) * window.innerWidth;
+      const screenY = ((-impactVec.y + 1) * 0.5) * window.innerHeight;
+
+      return {
+        visible: true,
+        isGuided: true,
+        footprintRadius: Math.round(footprintRadius),
+        x: screenX,
+        y: screenY,
+        worldX: centerX,
+        worldY: centerY,
+        worldZ: centerZ,
+        distance: dist,
+        timeToImpact: totalTime.toFixed(1)
+      };
+    }
+
+    // Free-Fall Ballistic Bomb: CCIP Numerical Ballistic Fall Simulation
+    let dirX, dirY, dirZ;
+    if (aircraftUnit.quaternion) {
+      const q = aircraftUnit.quaternion;
+      const qx = q.x, qy = q.y, qz = q.z, qw = q.w;
+      dirX = 2 * (qx * qz + qw * qy);
+      dirY = 2 * (qy * qz - qw * qx);
+      dirZ = 1 - 2 * (qx * qx + qy * qy);
+    } else {
+      const cosPitch = Math.cos(aircraftUnit.pitch || 0);
+      dirX = Math.sin(aircraftUnit.heading || 0) * cosPitch;
+      dirY = Math.sin(aircraftUnit.pitch || 0);
+      dirZ = Math.cos(aircraftUnit.heading || 0) * cosPitch;
+    }
+
+    let posX = aircraftUnit.position.x;
+    let posY = aircraftUnit.position.y - 0.5;
+    let posZ = aircraftUnit.position.z;
+
+    let vx = dirX * (aircraftUnit.speed || 0);
+    let vy = dirY * (aircraftUnit.speed || 0) - 2.5; // Matches unit.js bomb separation impulse
+    let vz = dirZ * (aircraftUnit.speed || 0);
 
     const bombGravity = 14.0;
-    const dtStep = 0.05;
+    const bombDrag = 0.0008; // Matches projectile.js ballistic drag
+    const dtStep = 0.04;
+    const maxSteps = 750; // up to 30.0s fall time (covers > 4000m altitude)
     let impactFound = false;
     let totalTime = 0;
+    let prevX = posX, prevY = posY, prevZ = posZ;
 
-    for (let step = 0; step < 160; step++) {
+    for (let step = 0; step < maxSteps; step++) {
+      prevX = posX;
+      prevY = posY;
+      prevZ = posZ;
+
+      const curSpd = Math.hypot(vx, vy, vz);
+      const dragAcc = bombDrag * curSpd * dtStep;
+      vx -= vx * dragAcc;
+      vy -= (bombGravity * dtStep + vy * dragAcc);
+      vz -= vz * dragAcc;
+
       posX += vx * dtStep;
       posY += vy * dtStep;
       posZ += vz * dtStep;
-      vy -= bombGravity * dtStep;
       totalTime += dtStep;
 
       const surfaceH = Math.max(0, getTerrainHeight(posX, posZ));
       if (posY <= surfaceH) {
+        const ratio = (prevY !== posY) ? Math.max(0, Math.min(1, (prevY - surfaceH) / (prevY - posY))) : 1;
+        posX = prevX + (posX - prevX) * ratio;
         posY = surfaceH;
+        posZ = prevZ + (posZ - prevZ) * ratio;
+        totalTime -= dtStep * (1 - ratio);
         impactFound = true;
         break;
       }
     }
 
-    if (!impactFound) return null;
+    if (!impactFound) {
+      if (marker) marker.visible = false;
+      return null;
+    }
+
+    if (marker) {
+      marker.visible = true;
+      marker.position.set(posX, posY + 0.15, posZ);
+      marker.scale.set(4.0, 4.0, 4.0);
+      this.bombGroundMarkerRingMat.color.setHex(0xff3b30);
+      this.bombGroundMarkerChMat.color.setHex(0xff3b30);
+      this.bombGroundMarkerChMat.opacity = 0.85;
+    }
 
     const impactVec = new THREE.Vector3(posX, posY, posZ);
     const dist = Math.round(this.camera.position.distanceTo(impactVec));
@@ -2744,6 +2889,7 @@ export class GameRenderer {
 
     return {
       visible: true,
+      isGuided: false,
       x: screenX,
       y: screenY,
       worldX: posX,

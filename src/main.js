@@ -789,7 +789,8 @@ function gameLoop(currentTime) {
       const unitScreenPositions = renderer.getUnitScreenPositions(gameState);
       const leadInfo = (selectedUnit.type === 'fighter') ? renderer.getFighterLeadIndicator(selectedUnit, gameState) : null;
       const offScreenThreats = (selectedUnit.type === 'fighter') ? renderer.getOffScreenThreats(selectedUnit, gameState) : [];
-      const bombImpact = (selectedUnit.type === 'fighter') ? renderer.getFighterBombImpactPoint(selectedUnit, gameState) : null;
+      const isAirVehicle = (selectedUnit.domain === 'air' || selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber' || selectedUnit.baseClass === 'fighter' || selectedUnit.baseClass === 'bomber');
+      const bombImpact = isAirVehicle ? renderer.getFighterBombImpactPoint(selectedUnit, gameState) : null;
       const podInfo = renderer.getTargetingPodInfo();
       directControlHud.update(
         selectedUnit,

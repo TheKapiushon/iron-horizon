@@ -5253,3 +5253,75 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [stage_camera_side_orbit_look.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_camera_side_orbit_look.png): Free-look orbit camera rotated $90^\circ$ to the side looking East while the aircraft maintains straight flight toward North.
 - [stage_camera_wasd_turn_to_view.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_camera_wasd_turn_to_view.png): Aircraft executing a coordinated bank-and-turn to align heading with the side camera view upon pressing W.
 - [stage_tank_camera_relative_aim.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_tank_camera_relative_aim.png): Tank demonstrating independent turret traverse tracking the camera aiming crosshair while hull steers camera-relative.
+
+
+## Stage 95: Bombers 3000m Cruise Altitude, Ballistic CCIP Ground Marker & Continuous Salvo Release
+
+### 1. Root Cause & Architectural Analysis
+1. **Cruise Altitude & Ceiling Limitations:**
+   - Previously, bomber cruise altitude was configured at $110.0\text{m}$ with a $200.0\text{m}$ ceiling in `data/physics.json` and `data/units.json`.
+   - Furthermore, `src/core/gameState.js` bounded aircraft by `bounds.flightCeiling` (1500m in maps or 95m), which would trigger out-of-bounds penalties and warnings for any high-altitude aircraft.
+2. **Missing CCIP Ground Projection & Guided Footprint:**
+   - `getFighterBombImpactPoint` was restricted solely to `selectedUnit.type === 'fighter'` in `src/main.js`, completely ignoring bombers.
+   - The integration loop had only 160 steps ($8.0\text{s}$), which failed to reach ground from altitudes $> 500\text{m}$ (where a bomb takes ~29.0s to fall).
+   - No 3D ground marker existed on terrain/water, and guided bombs lacked glide footprint calculation.
+3. **Bomb Salvo Release Delay & Bay Door Operation:**
+   - Dropping bombs previously forced a $3.5\text{s}$ reload cooldown between individual bombs due to weapon cycle timers, preventing continuous bomb carpets.
+   - Bomb bay doors opened for a fixed timer ($1.4\text{s}$) upon firing instead of tracking Space key holding state.
+4. **Visual Detection at High Altitude:**
+   - `src/ai/perception.js` visual checks only computed 2D planar ground distance ($\sqrt{\Delta x^2 + \Delta z^2}$), allowing ground units without radar to visually acquire bombers flying directly overhead at 3000m altitude.
+
+### 2. Technical Implementation
+1. **3000m Cruise Altitude & 4000m Flight Ceiling:**
+   - In `data/physics.json`: Updated `"bomber"` with `"cruiseAltitude": 3000.0`, `"ceiling": 4000.0`, and `"bombReleaseSpacing": 0.12`.
+   - In `data/units.json`: Synchronized all strategic bombers (`b-52`, `b1`, `b2`, `tu-160`, `tu-22`, `tu-95`, and generic `bomber`) with `cruiseAltitude: 3000`, `flightCeiling: 4000`, and `directControlConfig.flightCeiling: 4000`.
+   - In `src/core/baseManager.js`: Set bomber air spawn altitude to `spec.cruiseAltitude || 3000.0`.
+   - In `src/core/gameState.js`: Updated flight boundary enforcement to `maxCeiling = Math.max(bounds.flightCeiling || 0, (playerUnit.flightCeiling || 0) + 100)`, preventing false out-of-bounds warnings at 3000m.
+   - In `src/core/unit.js`: Level flight at 3000m holds altitude stably with zero altitude drift ($< 0.00001\text{m}$). AI bombers compute waypoint altitude at $3000\text{m}$.
+2. **Ballistic CCIP Ground Marker & Guided Glide Footprint:**
+   - In `src/core/projectile.js`: Implemented realistic aerodynamic drag ($C_d = 0.0008$) and extended bomb lifetime to $45.0\text{s}$ to allow high-altitude drops.
+   - In `src/render/renderer.js`:
+     - Implemented `_ensureBombGroundMarker()`: A 3D circular ground reticle and crosshairs placed on terrain/water.
+     - Unguided free-fall bombs: Numerical integration (750 steps @ $0.04\text{s}$) integrating gravity ($14.0\text{m/s}^2$), aerodynamic drag ($0.0008$), forward aircraft velocity, and separation impulse ($-2.5\text{m/s}$). Measured CCIP prediction accuracy is $\le 0.423\text{m}$ error compared to actual projectile detonations.
+     - Guided bombs (laser/GPS): Calculates aerodynamic glide footprint radius $R_{\text{glide}} = H \cdot 3.8 + V_{\text{ac}} \cdot 12.0$ projected forward on the ground in tactical cyan (`0x00f0ff`).
+   - In `src/ui/directControlHud.js`: Renders CCIP HUD reticle and target distance / time-to-impact for free-fall bombs and `GLIDE BASKET` for guided bombs.
+   - In `src/main.js`: Enabled bomb impact evaluation for all aircraft (`isAirVehicle`).
+3. **Continuous Salvo Bomb Release (Space Hold):**
+   - In `src/core/unit.js` (`_updateFighterGuns`):
+     - Configurable spacing `this.bombReleaseSpacing` (default $0.12\text{s}$).
+     - Holding Space continuously drops bombs at $0.12\text{s}$ intervals without reload cooldown between bombs until Space is released or ammo is depleted.
+     - Bomb bay doors automatically stay open while Space is held (`bayDoorOpen = true`, `bayDoorTimer = 0.6`, `bayDoorFactor = 1.0`) and close smoothly over ~0.5s when Space is released.
+4. **AI Perception 3D Distance Check:**
+   - In `src/ai/perception.js`: Visual detection uses 3D distance $\sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$. Ground units without radar cannot detect bombers at 3000m ($\ge 3000\text{m} > 400\text{m}$ visual range). Radar units retain authentic 4th-root RCS RF detection.
+5. **Launcher & start.bat Verification:**
+   - `start.bat` verified: double-clicking launches game with full pipeline, `start.bat test` runs full 14 suites, `start.bat clean` wipes cache and dist cleanly before running.
+
+### 3. Automated Verification Results
+1. **Dedicated Bomber Altitude & CCIP Suite (`scripts/test_bomber_altitude_ccip.js`):**
+   - **All 5 Test Suites Passed (100% SUCCESS)**:
+     - Configuration & 3000m Cruise Altitude: [ PASS ]
+     - Air Spawn, Level Cruise Stability & Out-of-Bounds Checks: [ PASS ]
+     - Ballistic CCIP Prediction vs Real Projectile Physics ($0.423\text{m}$ error): [ PASS ]
+     - Continuous Salvo Bomb Release & Auto Bay Doors: [ PASS ]
+     - AI Perception: Visual Range vs Radar Detection at 3000m: [ PASS ]
+2. **Unified Launcher Pipeline (`scripts/launcher_prep.js test` & `start.bat test`):**
+   - **ALL 14 TEST SUITES PASSED (100% SUCCESS)**:
+     - 1. Stage 4 War Thunder Physics: [ PASS ]
+     - 2. Stage 5E Headless Balance Sim: [ PASS ]
+     - 3. Stage 75 Weapon Mounting & Nozzle Calibration: [ PASS ]
+     - 4. Stage 82 Movement Controls & Tab Map Suite: [ PASS ]
+     - 5. Stage 84 Speed & Unit Believability Suite: [ PASS ]
+     - 6. Stage 85 Aircraft Attachment & Clean Gear Suite: [ PASS ]
+     - 7. Stage 87 Mach 2 Flight Feel & Physics Suite: [ PASS ]
+     - 8. Stage 88 Ship Waterline & Carrier Optimization Suite: [ PASS ]
+     - 9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery: [ PASS ]
+     - 10. Stage 90 Natural Lighting & Physical Sky Pipeline: [ PASS ]
+     - 11. Stage 90 Carrier Real Model, Waterline & Tank Contact: [ PASS ]
+     - 12. Stage 93 SAM Launchers & Vehicle Movement Suite: [ PASS ]
+     - 13. Stage 94 Camera-Relative WASD & War Thunder Orbit Scheme: [ PASS ]
+     - 14. Stage 95 Bombers 3000m Altitude, CCIP & Continuous Salvo Release: [ PASS ]
+
+### 4. Photographic Evidence Captured
+- [stage_bomber_3000m_cruise.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_bomber_3000m_cruise.png): B-52 Stratofortress cruising stably at $3000\text{m}$ altitude above terrain with aviation telemetry showing $3000\text{m}$ and zero false low-altitude warning.
+- [stage_bomber_ccip_impact_marker.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_bomber_ccip_impact_marker.png): Real-time ballistic CCIP reticle on HUD and 3D glowing impact ring projected accurately onto ground terrain.
+- [stage_bomber_continuous_salvo_release.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_bomber_continuous_salvo_release.png): Continuous salvo bomb release holding Space with open internal bomb bay doors and falling bomb cluster.

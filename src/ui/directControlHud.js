@@ -3352,15 +3352,20 @@ export class DirectControlHud {
       this.leadMarkerEl.style.display = 'none';
     }
 
-    // 8b. CCIP Bomb Pipper (Light 500lb / Heavy 2000lb Bombs)
-    if (activeWpn && activeWpn.type === 'bomb' && bombImpact && bombImpact.visible) {
+    // 8b. CCIP Bomb Pipper & Guided Bomb Glide Footprint
+    const isBombWpn = activeWpn && (activeWpn.type === 'bomb' || activeWpn.category?.includes('bomb'));
+    if (isBombWpn && bombImpact && bombImpact.visible) {
       if (this.ccipMarkerEl) {
         this.ccipMarkerEl.style.display = 'block';
         this.ccipMarkerEl.style.left = `${bombImpact.x}px`;
         this.ccipMarkerEl.style.top = `${bombImpact.y}px`;
       }
       if (this.ccipTextEl) {
-        this.ccipTextEl.textContent = `CCIP • ${formatDistance(bombImpact.distance)} (${bombImpact.timeToImpact}s)`;
+        if (bombImpact.isGuided) {
+          this.ccipTextEl.textContent = `GLIDE BASKET • R:${formatDistance(bombImpact.footprintRadius || 0)} (${bombImpact.timeToImpact}s)`;
+        } else {
+          this.ccipTextEl.textContent = `CCIP • ${formatDistance(bombImpact.distance)} (${bombImpact.timeToImpact}s)`;
+        }
       }
     } else {
       if (this.ccipMarkerEl) {

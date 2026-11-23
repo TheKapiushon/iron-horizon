@@ -503,7 +503,7 @@ export class GameState {
   }
 
   _checkPlayableBounds(deltaTime) {
-    const activeMap = getActiveTerrainMap() || {};
+    const activeMap = this.activeMap || getActiveTerrainMap() || {};
     const bounds = activeMap.playableBounds;
     if (!bounds) {
       this.outOfBoundsState = { warning: false, out: false, timeLeft: 10.0 };
@@ -533,9 +533,10 @@ export class GameState {
               z < bounds.minZ || z > bounds.maxZ;
     }
 
-    if (playerUnit.domain === 'air' && bounds.flightCeiling) {
-      if (playerUnit.position.y > bounds.flightCeiling - 20) isWarning = true;
-      if (playerUnit.position.y > bounds.flightCeiling) isOut = true;
+    const maxCeiling = Math.max(bounds.flightCeiling || 0, (playerUnit.flightCeiling || 0) + 100);
+    if (playerUnit.domain === 'air' && maxCeiling > 0) {
+      if (playerUnit.position.y > maxCeiling - 20) isWarning = true;
+      if (playerUnit.position.y > maxCeiling) isOut = true;
     }
 
     if (isOut) {

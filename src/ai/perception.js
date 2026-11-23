@@ -96,9 +96,14 @@ export class PerceptionManager {
           }
         }
 
-        // 3. Visual check with terrain line-of-sight (visual horizon ~50-65m)
+        // 3. Visual check with 3D distance and terrain line-of-sight
+        const dist3D = Math.hypot(
+          target.position.x - friendly.position.x,
+          target.position.y - friendly.position.y,
+          target.position.z - friendly.position.z
+        );
         const visionRange = (this.visionRanges[friendly.domain] || 60) * visionMultiplier;
-        if (dist <= visionRange) {
+        if (dist3D <= visionRange) {
           const losClear = this.checkLineOfSight(friendly.position, target.position);
           if (losClear) {
             isVisible = true;

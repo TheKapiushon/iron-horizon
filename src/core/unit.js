@@ -330,8 +330,8 @@ export class Unit {
       this.maxAmmo = cfg.cannonRounds || (isBomber ? 0 : 400);
       this.selectedAamIndex = isBomber ? -1 : 1; // AIM-9 heat seeker (slot 2)
       this.selectedAgIndex = isBomber ? 0 : 5;  // 2000lb heavy bomb (slot 6)
-      this.airCruisingAltitude = spec.cruiseAltitude || phys.cruiseAltitude || (isBomber ? 120.0 : 55.0);
-      this.flightCeiling = spec.flightCeiling || phys.ceiling || (isBomber ? 220.0 : 120.0);
+      this.airCruisingAltitude = spec.cruiseAltitude || phys.cruiseAltitude || (isBomber ? 3000.0 : 55.0);
+      this.flightCeiling = spec.flightCeiling || phys.ceiling || (isBomber ? 4000.0 : 120.0);
       this.maxG = spec.maxG || phys.maxG || (isBomber ? 3.0 : 9.0);
       this.speed = (cfg.cruiseSpeed || (this.maxSpeed * 0.75) || (isBomber ? 24.0 : 32.0));
       this.flaresAllowed = spec.flaresAllowed !== undefined ? spec.flaresAllowed : (phys.flaresAllowed !== undefined ? phys.flaresAllowed : true);
@@ -867,7 +867,7 @@ export class Unit {
       const terrain = getTerrainAt(x, z);
       const surfaceH = terrain ? terrain.height : 0;
       const activeMap = getActiveTerrainMap() || {};
-      const ceiling = activeMap.playableBounds?.flightCeiling || (this.flightCeiling || 140.0);
+      const ceiling = Math.max(activeMap.playableBounds?.flightCeiling || 0, this.flightCeiling || 140.0);
 
       // If aircraft is on ground with landing gear down on runway
       if (this.gearState === 'DOWN' && this.isTakeoffPhase) {
@@ -876,7 +876,7 @@ export class Unit {
         return { y: this.isDirectControlled ? this.position.y : targetY, pitch: this.pitch || 0, roll: this.roll || 0 };
       }
 
-      const defaultCruise = (this.type === 'bomber' || this.baseClass === 'bomber') ? 120.0 : 55.0;
+      const defaultCruise = (this.type === 'bomber' || this.baseClass === 'bomber') ? (this.airCruisingAltitude || 3000.0) : 55.0;
       const targetAltitude = this.airCruisingAltitude || (surfaceH + defaultCruise);
       const minClearance = (this.type === 'bomber' || this.baseClass === 'bomber') ? 45.0 : 25.0;
       const cruiseY = Math.min(ceiling - 5.0, Math.max(surfaceH + minClearance, targetAltitude));
@@ -3192,8 +3192,9 @@ export class Unit {
     this.gearOverspeed = (this.speed > gearMaxSpd && gearDownRatio > 0.15);
 
     // Bomb bay door state machine
-    if (this.directCommand && (this.directCommand.dropAirToGround || (this.type === 'bomber' && (this.directCommand.fireSecondary || this.directCommand.primaryFire)))) {
-      this.bayDoorTimer = 1.4;
+    const isBomberAirframe = (this.baseClass === 'bomber' || this.type === 'bomber');
+    if (this.directCommand && (this.directCommand.dropAirToGround || (isBomberAirframe && (this.directCommand.secondaryFire || this.directCommand.fireSecondary || this.directCommand.primaryFire)))) {
+      this.bayDoorTimer = 0.6;
       this.bayDoorOpen = true;
     }
 
@@ -3417,8 +3418,7 @@ export class Unit {
     this.position.z += this.velocity.z * dt;
 
     // 7. Flight ceiling enforcement (from data/physics.json)
-    const activeMap = getActiveTerrainMap() || {};
-    const flightCeiling = this.flightCeiling || phys.ceiling || activeMap.playableBounds?.flightCeiling || 120.0;
+    const flightCeiling = this.flightCeiling || phys.ceiling || 120.0;
     if (this.position.y > flightCeiling) {
       this.position.y = flightCeiling;
       if (updatedFwd.y > 0) {
@@ -3633,14 +3633,38 @@ export class Unit {
     let secWeapon = null;
     let isSecTriggered = false;
 
-    if (this.type === 'bomber') {
+    const isBomberUnit = (this.baseClass === 'bomber' || this.type === 'bomber');
+    const phys = this.getEffectivePhysics();
+    this._bombSalvoTimer = Math.max(0, (this._bombSalvoTimer || 0) - dt);
+    const bombSpacing = (this.bombReleaseSpacing !== undefined) ? this.bombReleaseSpacing : (phys.bombReleaseSpacing || 0.12);
+
+    if (isBomberUnit) {
       const isBombTriggered = primaryFire || secondaryFire || dropAirToGround || fire;
       const bWeapon = this.getActiveWeapon();
-      if (isBombTriggered && bWeapon && bWeapon.isReady() && this.secondaryCooldownTimer <= 0) {
-        secWeapon = bWeapon;
-        isSecTriggered = true;
-        this.bayDoorTimer = 1.4;
+      if (isBombTriggered) {
+        // Space hold keeps bay doors open automatically
+        this.bayDoorTimer = 0.6;
         this.bayDoorOpen = true;
+        if (bWeapon && bWeapon.currentAmmo > 0 && this._bombSalvoTimer <= 0) {
+          secWeapon = bWeapon;
+          isSecTriggered = true;
+          this._bombSalvoTimer = bombSpacing;
+          // Continuous salvo release without reload pause between bombs
+          bWeapon.currentAmmo--;
+          if (bWeapon.currentAmmo <= 0) {
+            bWeapon.currentAmmo = 0;
+            bWeapon.state = (bWeapon.reserveAmmo > 0 || bWeapon.reserveAmmo === -1) ? 'RELOADING' : 'EMPTY';
+            bWeapon.reloadTimer = bWeapon.reloadTime;
+            bWeapon.cycleTimer = 0;
+          } else {
+            bWeapon.state = 'FIRING';
+            bWeapon.cycleTimer = bombSpacing;
+          }
+          this.ammo = bWeapon.currentAmmo;
+          this.secondaryCooldownTimer = 0;
+        }
+      } else {
+        this._bombSalvoTimer = 0;
       }
     } else if (dropAirToGround) {
       const agWpn = (this.getActiveWeapon && this.getActiveWeapon()) && (this.getActiveWeapon().type === 'bomb' || this.getActiveWeapon().type === 'rocket' || this.getActiveWeapon().category?.includes('bomb') || this.getActiveWeapon().category?.includes('rocket')) ? this.getActiveWeapon() : null;
@@ -3659,11 +3683,13 @@ export class Unit {
       isSecTriggered = true;
     }
 
-    const isSecReady = secWeapon ? secWeapon.isReady() : (this.secondaryCooldownTimer <= 0);
+    const isSecReady = secWeapon ? (isBomberUnit ? true : secWeapon.isReady()) : (this.secondaryCooldownTimer <= 0);
     if (isSecTriggered && secWeapon && isSecReady) {
-      secWeapon.discharge();
-      this.secondaryCooldownTimer = secWeapon.cycleTimer || (1.0 / (secWeapon.fireRate || 0.5));
-      if (this.selectedWeaponIndex > 0) this.ammo = secWeapon.currentAmmo;
+      if (!isBomberUnit) {
+        secWeapon.discharge();
+        this.secondaryCooldownTimer = secWeapon.cycleTimer || (1.0 / (secWeapon.fireRate || 0.5));
+        if (this.selectedWeaponIndex > 0) this.ammo = secWeapon.currentAmmo;
+      }
 
       let dirX, dirY, dirZ;
       if (this.quaternion) {
@@ -3763,6 +3789,7 @@ export class Unit {
           seekerCone: secWeapon.seekerCone || 50,
           isCruiseMissile: (secWeapon.category === 'land-attack cruise missile'),
           gravity: bGravity,
+          drag: (pType === 'bomb') ? 0.0008 : (secWeapon.drag || 0),
           velocity: velocity,
           blastRadius: blastRadius,
           guidance: guidance,
