@@ -1945,6 +1945,7 @@ export class DirectControlHud {
         <span class="dc-mode-pill">PILOT</span>
         <span id="dc-vehicle-title">VESSEL</span>
         <span class="dc-hint" id="dc-controls-hint">[W/S: TELEGRAPH | A/D: RUDDER | 1-3: SHELLS | RMB: SIGHT]</span>
+        <button id="dc-btn-map-toggle" title="Toggle Tactical Map [TAB]" style="pointer-events: auto; cursor: pointer; background: rgba(0, 255, 204, 0.15); border: 1px solid #00ffcc; color: #00ffcc; font-size: 11px; font-weight: 700; border-radius: 3px; padding: 2px 8px; margin-left: 8px;">🗺️ MAP [TAB]</button>
       </div>
 
       <!-- 2. Naval Compass Strip -->
@@ -2493,6 +2494,17 @@ export class DirectControlHud {
     // Cache elements
     this.vehicleTitleEl = this.wrapper.querySelector('#dc-vehicle-title');
     this.controlsHintEl = this.wrapper.querySelector('#dc-controls-hint');
+    this.btnMapToggle = this.wrapper.querySelector('#dc-btn-map-toggle');
+    if (this.btnMapToggle) {
+      this.btnMapToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (this.tacticalMap) {
+          this.tacticalMap.toggle(this.lastGameState, this.lastUnit);
+        } else if (typeof window !== 'undefined' && window.tacticalMap) {
+          window.tacticalMap.toggle(this.lastGameState, this.lastUnit);
+        }
+      });
+    }
     this.rangeEl = this.wrapper.querySelector('#dc-range-readout');
     this.hitMarkerEl = this.wrapper.querySelector('#dc-hit-marker');
     this.hitBannerEl = this.wrapper.querySelector('#dc-hit-banner');
@@ -2758,17 +2770,18 @@ export class DirectControlHud {
     }
     if (isSam) {
       return isFa
-        ? '[W: حرکت به جلو | S: ترمز/دنده عقب | A: فرمان چپ | D: فرمان راست (کنترل شاسی) | ماوس: چرخش ۳۶۰ درجه دوربین و هدایت پرتابگر | C: بازنشانی دوربین | چرخ ماوس: سلاح | کلیک/Space: شلیک سام | کلیک راست: رادار]'
-        : '[W: FORWARD | S: BRAKE/REV | A: STEER LEFT | D: STEER RIGHT (HULL-RELATIVE) | MOUSE: 360° ORBIT CAM & AIM LAUNCHER | C: RECENTER | WHEEL: WPN | LMB/SPACE: SAM | RMB: RADAR]';
+        ? '[W: حرکت به جلو | S: ترمز/دنده عقب | A: فرمان چپ | D: فرمان راست (کنترل شاسی) | ماوس: چرخش ۳۶۰ درجه دوربین و هدایت پرتابگر | C: بازنشانی دوربین | چرخ ماوس: سلاح | کلیک/Space: شلیک سام | کلیک راست: رادار | Tab: نقشه تاکتیکی]'
+        : '[W: FORWARD | S: BRAKE/REV | A: STEER LEFT | D: STEER RIGHT (HULL-RELATIVE) | MOUSE: 360° ORBIT CAM & AIM LAUNCHER | C: RECENTER | WHEEL: WPN | LMB/SPACE: SAM | RMB: RADAR | TAB: TAC MAP]';
     }
     return isFa
-      ? '[W: حرکت به جلو | S: ترمز/دنده عقب | A: گردش چپ | D: گردش راست (کنترل شاسی تانک) | ماوس: چرخش ۳۶۰ درجه دوربین و برجک تانک | C: بازنشانی دوربین | چرخ ماوس: تعویض گلوله | کلیک: توپ اصلی | کلیک راست: دید زوم]'
-      : '[W: DRIVE FORWARD | S: BRAKE/REV | A: STEER LEFT | D: STEER RIGHT (HULL-RELATIVE) | MOUSE: 360° ORBIT CAM & AIM TURRET | C: RECENTER | WHEEL: SHELL | LMB: GUN | RMB: SIGHT]';
+      ? '[W: حرکت به جلو | S: ترمز/دنده عقب | A: گردش چپ | D: گردش راست (کنترل شاسی تانک) | ماوس: چرخش ۳۶۰ درجه دوربین و برجک تانک | C: بازنشانی دوربین | چرخ ماوس: تعویض گلوله | کلیک: توپ اصلی | کلیک راست: دید زوم | Tab: نقشه تاکتیکی]'
+      : '[W: DRIVE FORWARD | S: BRAKE/REV | A: STEER LEFT | D: STEER RIGHT (HULL-RELATIVE) | MOUSE: 360° ORBIT CAM & AIM TURRET | C: RECENTER | WHEEL: SHELL | LMB: GUN | RMB: SIGHT | TAB: TAC MAP]';
   }
 
   update(unit, aimInfo, isSightMode, gunScreenPos = null, visibleUnitScreenPositions = [], latestImpactHit = null, leadInfo = null, offScreenThreats = [], gameState = null, bombImpact = null, podInfo = null) {
     if (!this.visible) return;
     this.lastGameState = gameState;
+    this.lastUnit = unit;
 
     // Match loop updates (Ticket bar, Wreck cam countdown, Respawn modal, End screen)
     if (gameState) {
@@ -3854,9 +3867,23 @@ export class DirectControlHud {
     if (this.samFirePromptEl) {
       const curDict = translations[i18n.lang] || translations.en;
       const hudDict = curDict.hud || {};
-      if (state === 'locked') {
+      if (unit.noTargetWarningTimer > 0) {
+        this.samFirePromptEl.className = 'dc-sam-fire-prompt dc-prompt-blind';
+        this.samFirePromptEl.textContent = (i18n.lang === 'fa') ? '⚠️ هدفی انتخاب نشده است (NO TARGET)' : '⚠️ NO TARGET (RADAR LOCK OR TAB REQUIRED)';
+        if (this.seekerStatusEl) {
+          this.seekerStatusEl.textContent = 'NO TARGET';
+          this.seekerStatusEl.style.color = '#ef4444';
+        }
+      } else if (state === 'locked') {
         this.samFirePromptEl.className = 'dc-sam-fire-prompt dc-prompt-locked';
-        this.samFirePromptEl.textContent = hudDict.fireSam || '[LMB] FIRE SAM MISSILE!';
+        this.samFirePromptEl.textContent = hudDict.fireSam || '[LMB / SPACE] FIRE SAM MISSILE!';
+      } else if (unit.designatedGroundPos || unit.designatedGroundTargetId) {
+        this.samFirePromptEl.className = 'dc-sam-fire-prompt dc-prompt-locked';
+        this.samFirePromptEl.textContent = (i18n.lang === 'fa') ? '🎯 شلیک به هدف سطحی [LMB / SPACE]' : '🎯 [LMB / SPACE] FIRE SURFACE STRIKE';
+        if (this.seekerStatusEl) {
+          this.seekerStatusEl.textContent = 'SURFACE TARGET DESIGNATED [SPACE / LMB]';
+          this.seekerStatusEl.style.color = '#00ffcc';
+        }
       } else if (state === 'locking') {
         this.samFirePromptEl.className = 'dc-sam-fire-prompt dc-prompt-searching';
         this.samFirePromptEl.textContent = hudDict.radarLocking || 'RADAR LOCKING TARGET...';

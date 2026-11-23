@@ -57,6 +57,7 @@ export class Projectile {
     boostDuration = 2.0,
     cruiseAltitude = 10.0,
     isCruiseMissile = false,
+    isSurfaceAttack = false,
     drag = 0,
     targetStructureId = null
   } = {}) {
@@ -98,7 +99,9 @@ export class Projectile {
 
     // Advanced Missile Mechanics
     this.fuseType = fuseType;
-    if (this.fuseType === 'proximity' && proximityRadius <= 0) {
+    if (this.fuseType === 'impact') {
+      this.proximityRadius = 0;
+    } else if (this.fuseType === 'proximity' && proximityRadius <= 0) {
       this.proximityRadius = (this.category === 'SAM') ? 9.5 : (this.category === 'CIWS' ? 3.0 : 4.0);
     } else {
       this.proximityRadius = (this.category === 'SAM') ? Math.max(9.0, proximityRadius) : proximityRadius;
@@ -112,6 +115,7 @@ export class Projectile {
 
     // Land-Attack Cruise Missile (Tomahawk)
     this.isCruiseMissile = isCruiseMissile || (this.category === 'land-attack cruise missile') || (this.projectileType === 'cruise_missile');
+    this.isSurfaceAttack = Boolean(isSurfaceAttack || (this.category === 'SAM' && this.targetPosition && !this.targetUnitId));
     this.cruiseAltitude = cruiseAltitude || 10.0;
     this.cruiseStage = this.isCruiseMissile ? 'climb' : 'none'; // 'climb' | 'cruise' | 'terminal_dive'
 
@@ -510,7 +514,7 @@ export class Projectile {
         }
 
         // 4. Ground Coordinate / Laser Spot / GPS Waypoint Tracking (Pod or Tactical Map)
-        const isGroundGuided = (gLower.includes('laser') || gLower.includes('gps') || gLower.includes('flir') || gLower.includes('tv') || gLower.includes('optical') || gLower.includes('inertial') || this.category === 'guided bomb');
+        const isGroundGuided = (gLower.includes('laser') || gLower.includes('gps') || gLower.includes('flir') || gLower.includes('tv') || gLower.includes('optical') || gLower.includes('inertial') || this.category === 'guided bomb' || this.isSurfaceAttack || Boolean(this.category === 'SAM' && this.targetPosition));
         if (!tPos && this.targetPosition && !this.lossOfLock && isGroundGuided) {
           const losX = this.targetPosition.x - this.position.x;
           const losY = this.targetPosition.y - this.position.y;

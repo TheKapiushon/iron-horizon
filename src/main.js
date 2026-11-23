@@ -70,6 +70,8 @@ const directControlHud = new DirectControlHud(uiContainer);
 const tuningPanel = new TuningPanel(uiContainer);
 const tacticalMap = new TacticalMap({ wrapper: uiContainer });
 const inputDebugOverlay = new InputDebugOverlay(uiContainer);
+directControlHud.tacticalMap = tacticalMap;
+window.tacticalMap = tacticalMap;
 
 // Simulation State
 let isSimulationPaused = true; // Paused while on Main Menu

@@ -107,10 +107,10 @@ const REPRESENTATIVE_UNITS = [
   { id: 'patriot', name: 'Patriot TEL', domain: 'land', baseClass: 'sam_medium', targetRange: [66, 70] },
   { id: 's-400', name: 'S-400 Triumf', domain: 'land', baseClass: 'sam_long', targetRange: [60, 64] },
 
-  { id: 'arleigh_burke_destroyer', name: 'Arleigh Burke Destroyer', domain: 'sea', baseClass: 'ship', targetRange: [58, 62] },
-  { id: 'sovremenny-class_destroyer', name: 'Sovremenny Destroyer', domain: 'sea', baseClass: 'ship', targetRange: [63, 67] },
-  { id: 'steregushchiy_class_corvette', name: 'Steregushchiy Corvette', domain: 'sea', baseClass: 'ship', targetRange: [62, 66] },
-  { id: 'kirov-class_cruiser', name: 'Kirov Cruiser', domain: 'sea', baseClass: 'ship', targetRange: [55, 60] }
+  { id: 'arleigh_burke_destroyer', name: 'Arleigh Burke Destroyer', domain: 'sea', baseClass: 'ship', targetRange: [80, 88] },
+  { id: 'sovremenny-class_destroyer', name: 'Sovremenny Destroyer', domain: 'sea', baseClass: 'ship', targetRange: [88, 96] },
+  { id: 'steregushchiy_class_corvette', name: 'Steregushchiy Corvette', domain: 'sea', baseClass: 'ship', targetRange: [86, 94] },
+  { id: 'kirov-class_cruiser', name: 'Kirov Cruiser', domain: 'sea', baseClass: 'ship', targetRange: [77, 85] }
 ];
 
 const simResults = [];
@@ -206,7 +206,7 @@ it('B-52 max speed is ~1000 km/h and strictly slower than F-22 (2250 km/h)', () 
   assert(b52.hudKmh < f22.hudKmh, `B-52 (${b52.hudKmh}) must be slower than F-22 (${f22.hudKmh})`);
 });
 
-it('Tanks cruise between 55 and 70 km/h, Ships between 55 and 65 km/h, SAMs between 60 and 80 km/h', () => {
+it('Tanks cruise between 55 and 70 km/h, Ships between 75 and 96 km/h (+40% boost), SAMs between 60 and 80 km/h', () => {
   const tanks = simResults.filter(r => r.baseClass === 'tank');
   const ships = simResults.filter(r => r.baseClass === 'ship');
   const sams = simResults.filter(r => r.baseClass.startsWith('sam'));
@@ -215,7 +215,7 @@ it('Tanks cruise between 55 and 70 km/h, Ships between 55 and 65 km/h, SAMs betw
     assert(t.hudKmh >= 55 && t.hudKmh <= 72, `Tank ${t.name} speed ${t.hudKmh} out of range [55, 72]`);
   }
   for (const s of ships) {
-    assert(s.hudKmh >= 54 && s.hudKmh <= 66, `Ship ${s.name} speed ${s.hudKmh} out of range [54, 66]`);
+    assert(s.hudKmh >= 75 && s.hudKmh <= 96, `Ship ${s.name} speed ${s.hudKmh} out of range [75, 96]`);
   }
   for (const sam of sams) {
     assert(sam.hudKmh >= 60 && sam.hudKmh <= 82, `SAM ${sam.name} speed ${sam.hudKmh} out of range [60, 82]`);

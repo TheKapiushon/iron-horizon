@@ -395,6 +395,7 @@ export class Unit {
     this.lockTimer = 0;
     this.lockState = this.isSam ? 'searching' : 'idle';
     this.radarTargetId = null;
+    this.noTargetWarningTimer = 0;
     this.incomingMissiles = [];
 
     // Combat Subsystems & Suppression (Stage 5D)
@@ -1172,6 +1173,9 @@ export class Unit {
     if (this.attackCooldownTimer > 0) {
       this.attackCooldownTimer = Math.max(0, this.attackCooldownTimer - dt);
     }
+    if (this.noTargetWarningTimer > 0) {
+      this.noTargetWarningTimer = Math.max(0, this.noTargetWarningTimer - dt);
+    }
     if (this.secondaryCooldownTimer > 0) {
       this.secondaryCooldownTimer = Math.max(0, this.secondaryCooldownTimer - dt);
     }
@@ -1789,8 +1793,8 @@ export class Unit {
 
   fireAt(target, gameState) {
     let weapon = this.getActiveWeapon();
-    if (weapon && (!weapon.canTargetDomain(target.domain) || !weapon.isReady())) {
-      const alt = this.weapons.find(w => w.canTargetDomain(target.domain) && w.isReady());
+    if (weapon && ((typeof weapon.canTargetDomain === 'function' && !weapon.canTargetDomain(target.domain)) || !weapon.isReady())) {
+      const alt = this.weapons.find(w => (typeof w.canTargetDomain === 'function' ? w.canTargetDomain(target.domain) : true) && w.isReady());
       if (alt) {
         this.selectWeapon(this.weapons.indexOf(alt));
         weapon = alt;
@@ -1909,8 +1913,9 @@ export class Unit {
         damage: damage,
         projectileType: pType,
         category: weapon ? weapon.category : '',
-        fuseType: weapon ? weapon.fuseType : (pType === 'missile' ? 'proximity' : 'impact'),
-        proximityRadius: (weapon && weapon.fuseType === 'proximity') ? (weapon.category === 'SAM' ? 6.0 : 4.0) : 0,
+        fuseType: (target.domain === 'air') ? (weapon ? weapon.fuseType : (pType === 'missile' ? 'proximity' : 'impact')) : 'impact',
+        proximityRadius: (target.domain === 'air' && weapon && weapon.fuseType === 'proximity') ? (weapon.category === 'SAM' ? 6.0 : 4.0) : 0,
+        isSurfaceAttack: Boolean(this.isSam && target.domain !== 'air'),
         seekerCone: weapon ? weapon.seekerCone : 60,
         isCruiseMissile: weapon ? (weapon.category === 'land-attack cruise missile') : false,
         blastRadius: blastRad,
@@ -2048,6 +2053,9 @@ export class Unit {
     if (this.attackCooldownTimer > 0) {
       this.attackCooldownTimer = Math.max(0, this.attackCooldownTimer - dt);
     }
+    if (this.noTargetWarningTimer > 0) {
+      this.noTargetWarningTimer = Math.max(0, this.noTargetWarningTimer - dt);
+    }
 
     const { fire = false, primaryFire = false, secondaryFire = false, aimDirection = null, aimPoint = null } = this.directCommand || {};
     const activeW = this.getActiveWeapon();
@@ -2126,13 +2134,51 @@ export class Unit {
           }
         } else {
           this.lockState = 'locking';
+          if (isFireTriggered) {
+            this.noTargetWarningTimer = 1.8;
+          }
         }
       }
     } else {
       this.radarTargetId = null;
       this.lockState = 'searching';
       this.samLockTimer = 0;
-      this.launcherElevation = Math.max(0, this.launcherElevation - 0.6 * dt);
+
+      // Check if player selected a ground/surface target with Tab
+      const gPos = this.designatedGroundPos;
+      const gId = this.designatedGroundTargetId;
+      let targetUnit = null;
+      if (gId && gameState && typeof gameState.getUnitById === 'function') {
+        const u = gameState.getUnitById(gId);
+        if (u && u.health > 0) targetUnit = u;
+      }
+      const targetPos = targetUnit ? targetUnit.position : gPos;
+
+      if (targetPos) {
+        // Elevate launcher tubes towards surface attack profile
+        this.launcherElevation = Math.min(1.0, this.launcherElevation + 1.4 * dt);
+        const tDx = targetPos.x - this.position.x;
+        const tDz = targetPos.z - this.position.z;
+        this.turretYaw = Math.atan2(tDx, tDz);
+
+        if (isFireTriggered) {
+          if (activeW && activeW.allowSurfaceAttack !== false && activeW.isReady() && this.attackCooldownTimer <= 0) {
+            const dummyTarget = targetUnit || {
+              id: gId || 'ground_strike_coord',
+              domain: 'land',
+              position: { ...targetPos }
+            };
+            this.fireAt(dummyTarget, gameState);
+            this.attackCooldownTimer = activeW.cycleTimer || (1.0 / (activeW.fireRate || 0.15));
+          }
+        }
+      } else {
+        this.launcherElevation = Math.max(0, this.launcherElevation - 0.6 * dt);
+        if (isFireTriggered) {
+          // No locked aircraft and no ground target selected with Tab -> show "NO TARGET" and reject fire
+          this.noTargetWarningTimer = 1.8;
+        }
+      }
     }
   }
 
@@ -3707,6 +3753,9 @@ export class Unit {
 
     if (this.attackCooldownTimer > 0) {
       this.attackCooldownTimer = Math.max(0, this.attackCooldownTimer - dt);
+    }
+    if (this.noTargetWarningTimer > 0) {
+      this.noTargetWarningTimer = Math.max(0, this.noTargetWarningTimer - dt);
     }
     if (this.secondaryCooldownTimer > 0) {
       this.secondaryCooldownTimer = Math.max(0, this.secondaryCooldownTimer - dt);

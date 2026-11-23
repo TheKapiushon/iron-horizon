@@ -67,6 +67,7 @@ export class DirectInputManager {
 
     this.isPointerLocked = false;
     this.isEnabled = false;
+    this.isMapOpen = false;
 
     this._onKeyDown = this._onKeyDown.bind(this);
     this._onKeyUp = this._onKeyUp.bind(this);
@@ -309,6 +310,11 @@ export class DirectInputManager {
           isMulti: Boolean(e.shiftKey || e.ctrlKey)
         };
       }
+      return;
+    }
+
+    // While tactical map is open, do not trap mouse into pointer lock
+    if (this.isMapOpen || (typeof document !== 'undefined' && document.getElementById('screen-tactical-map-modal') && !document.getElementById('screen-tactical-map-modal').classList.contains('hidden'))) {
       return;
     }
 
@@ -572,25 +578,32 @@ export class DirectInputManager {
     this.tappedKeys.clear();
     this.tappedMouseButtons.clear();
 
+    const effThrottle = this.isMapOpen ? 0 : throttle;
+    const effSteer = this.isMapOpen ? 0 : steer;
+    const effBrake = this.isMapOpen ? false : brake;
+    const effFire = this.isMapOpen ? false : fire;
+    const effPrimaryFire = this.isMapOpen ? false : primaryFire;
+    const effSecondaryFire = this.isMapOpen ? false : secondaryFire;
+
     return {
-      throttle,
-      steer,
-      brake,
-      keyW,
-      keyS,
-      keyA,
-      keyD,
-      hasHeadingCommand,
+      throttle: effThrottle,
+      steer: effSteer,
+      brake: effBrake,
+      keyW: this.isMapOpen ? false : keyW,
+      keyS: this.isMapOpen ? false : keyS,
+      keyA: this.isMapOpen ? false : keyA,
+      keyD: this.isMapOpen ? false : keyD,
+      hasHeadingCommand: this.isMapOpen ? false : hasHeadingCommand,
       desiredHeading,
       desiredDirection,
       camYaw,
       relativeAngle,
       recenterCamera,
-      arrowRoll,
-      arrowPitch,
-      fire,
-      primaryFire,
-      secondaryFire,
+      arrowRoll: this.isMapOpen ? 0 : arrowRoll,
+      arrowPitch: this.isMapOpen ? 0 : arrowPitch,
+      fire: effFire,
+      primaryFire: effPrimaryFire,
+      secondaryFire: effSecondaryFire,
       cycleSecondary,
       reload,
       switchAam,

@@ -866,6 +866,7 @@
       "displayName": "48N6E Long-Range SAM",
       "category": "SAM",
       "type": "missile",
+      "allowSurfaceAttack": true,
       "damage": 220,
       "blastRadius": 10,
       "speed": 150,
@@ -904,6 +905,7 @@
       "displayName": "MIM-104 Medium-Range SAM",
       "category": "SAM",
       "type": "missile",
+      "allowSurfaceAttack": true,
       "damage": 150,
       "blastRadius": 6.5,
       "speed": 135,
@@ -1060,6 +1062,7 @@
       "category": "SAM",
       "domain": "land",
       "type": "missile",
+      "allowSurfaceAttack": true,
       "targetDomains": [
         "air"
       ],

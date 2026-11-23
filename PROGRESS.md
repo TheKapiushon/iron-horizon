@@ -86,6 +86,7 @@
 | **Stage 96** | Fighter Radar Lock & FLIR Targeting System | **Done** | Fighter radar lock (1000m-500m window), Tab B&W FLIR targeting pod (white-hot/black-hot), autopilot level flight hold, mouse ground target picking, and guided bomb salvo release. |
 | **Stage 97** | Ship Tab Map & SAM Radar Lock with RWR | **Done** | Ship Tab 2D tactical map with multi-target selection, +/- missile counter, 180m cruise range, salvo launch; Ship SAM radar lock on aircraft with proximity fuse; Ship RWR radar threat detection with bearing and distance. CIWS preserved. |
 | **Stage 98** | Controls, Quaternion Orbit Camera, 3D Flight Physics & +40% Ship Speed | **Done** | Quaternion-based orbit camera with unlimited 360° rotation (no gimbal lock or pitch clamps) and terrain/water collision push-out; War Thunder 3D flight control (holding W climbs when looking up, dives when looking down, auto-afterburner); fixed nose-down bug by ensuring orientation quaternion is applied to all flyable aircraft and correcting inverted Euler pitch sign; strictly hull-relative controls for ground and naval vehicles; +40% ship speed boost (7.5 -> 10.5 m/s, 60.0 -> 84.0 km/h, 32.4 -> 45.4 kt) and acceleration (0.70 -> 0.98 m/s²). |
+| **Stage 99** | Tab Target Map, Multi-Vehicle Armament, Line-of-Sight & SAM Firing | **Done** | Tab 2D tactical map chain fix (pointer-events auto, pointer-lock click trap bypass, motion/fire neutralization); multi-vehicle armament support (Ship cruise/ASMs, Tank main gun/ATGM, SAM surface attack batteries); target designation with +/- missile counter; Tank line-of-sight terrain occlusion check (NO LOS / BLOCKED) and ballistic elevation arc; SAM surface attack mode behind `allowSurfaceAttack: true`; SAM direct control firing at radar air lock or Tab ground target with "NO TARGET" rejection banner; small HUD map toggle button (`#dc-btn-map-toggle`); verified `start.bat` launch; passed all 18 test suites (100%). |
 
 
 
@@ -5575,3 +5576,55 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 
 ### 6. Remaining Broken or Open Items
 - None. All requested items for Stage 98 are verified and passing across all 17 test suites.
+
+---
+
+## Stage 99: Tab Target Map, Multi-Vehicle Armament, Line-of-Sight & SAM Firing
+
+### 1. Technical Summary
+- **Detailed:**
+  - **Tab Chain Root Cause Resolution:** Diagnosed the complete 6-link event chain via live Chrome DevTools Protocol (CDP). Identified Link 5 (`#ui-container` global `pointer-events: none` blocking overlay clicks) and Link 6 (`directInput._onMouseDown` re-requesting pointer lock on window click, trapping mouse back into 3D canvas and hiding cursor) as the primary failure points. Injected explicit `pointer-events: auto !important;` on `.tactical-map-modal`, `.tactical-map-card`, and `#tactical-strike-canvas`; added `isMapOpen` state tracking in `DirectInputManager` to bypass `requestPointerLock()` and neutralize motion/firing inputs (throttle=0, steer=0, brake=false, fire=false) while the tactical map overlay is open.
+  - **Multi-Vehicle 2D Target Map:** Overhauled `TacticalMap` (`src/ui/tacticalMap.js`) to support all major vehicle classes:
+    - **Warships:** Detects cruise missiles (`ship_cruise_missile`, Tomahawk) and heavy ASMs. Validates naval targets and ground structures within range; launches vertical booster salvo (`velocity: {x: 0, y: 32, z: 0}`).
+    - **Tanks:** Detects main smoothbore gun / cannon (`tank_ammo_ap`, `tank_main_gun_120`, ATGM) with realistic range limits (90m coordinate units = 900m real range). Evaluates line-of-sight against terrain elevation grid (`midX, midZ` ray height vs terrain height); inhibits firing and displays `NO LOS / BLOCKED` if occluded. Calculates firing azimuth and ballistic elevation arc ($\theta = 0.5 \arcsin((g \cdot d)/v^2)$); slews turret to designated azimuth/elevation on Fire / Enter, applies recoil, and discharges cannon shell into game world.
+    - **SAM Batteries (Patriot & S-400):** Activates ground strike capability behind `"allowSurfaceAttack": true` flag in `data/weapons.json`. Displays enemy ground structures, vehicles, and naval units within missile range. Salvo launch elevates canister tubes (`launcherElevation = 0.85`), ignites vertical boosters (`velocity: {x: 0, y: 38, z: 0}`), and sets impact fuze (`proximityRadius = 0`).
+  - **SAM Direct Control Dual-Mode Firing:** Updated `_updateSamDirectControl` in `src/core/unit.js`. When player presses Space or LMB in direct control:
+    - If radar locked on an aerial target: fires surface-to-air interception missile with proximity fuze.
+    - If no air target, but ground target designated via Tab map: fires ballistic surface strike missile at designated ground position.
+    - If neither air target nor ground target exists: shows prominent `⚠️ NO TARGET (RADAR LOCK OR TAB REQUIRED)` warning banner on HUD, sets seeker status to `NO TARGET` in red, inhibits missile firing, and preserves ammunition.
+  - **HUD Integration & Controls Bar:** Added small interactive Map Toggle button (`#dc-btn-map-toggle` with `🗺️ MAP [TAB]`) to top vehicle tag bar; updated Controls HUD hint bar across all vehicle types to document `[TAB: TAC MAP]`.
+  - **start.bat Verification:** Verified that `start.bat` launches the game cleanly through `launcher_prep.js` and confirmed exit code 0 across all 18 automated test suites.
+- **Short:**
+  - Fixed 6-link Tab map chain by making modal pointer-events auto, bypassing pointer lock trap on click, and neutralizing control inputs while open; expanded 2D map to Ships (cruise/ASM), Tanks (LOS terrain check, ballistic slew & fire), and SAMs (surface attack mode behind `allowSurfaceAttack: true`); implemented SAM dual-mode firing with "NO TARGET" rejection banner; added HUD map toggle button (`🗺️ MAP [TAB]`); verified `start.bat`; all 18 test suites passing (100%).
+
+### 2. Tab Event Chain Diagnostic & Root Cause Report
+| Chain Link | Component / Event | Diagnostic Result | Root Cause & Resolution |
+| :--- | :--- | :--- | :--- |
+| **1. Window Keydown** | `window.addEventListener('keydown')` | **WORKING** | Keydown event was received properly by window capture listener. |
+| **2. preventDefault** | `directInput._onKeyDown` | **WORKING** | `e.preventDefault()` was called correctly, preventing browser default tab traversal. |
+| **3. Pointer Lock Exit** | `document.exitPointerLock()` | **WORKING** | Pointer lock was released immediately upon map open (`pointerLockElement: null`). |
+| **4. Overlay Mount & Visibility** | `.tactical-map-modal` | **WORKING** | Modal was found in DOM and displayed with `display: flex;`. |
+| **5. Mouse Events Reaching Overlay** | `pointer-events` & `z-index` | **BROKEN -> FIXED** | `#ui-container` has `pointer-events: none;`. The modal inherited this, preventing mouse clicks from reaching the canvas or buttons. Fixed by adding `pointer-events: auto !important;` to `.tactical-map-modal`, `.tactical-map-card`, and `#tactical-strike-canvas`. |
+| **6. Canvas Click & Pointer Lock Trap** | `directInput._onMouseDown` | **BROKEN -> FIXED** | Window-level mousedown listener in `DirectInputManager` unconditionally called `this.requestPointerLock()`, re-locking the cursor into the 3D canvas immediately on any click. Fixed by adding `this.isMapOpen` guard in `_onMouseDown` to bypass re-locking while the tactical map is open. |
+
+### 3. Automated Verification Suites
+- **Suite 18 (`scripts/test_stage99_tab_map_and_sam_firing.js`):**
+  - `[PASS] Tab key toggles map, sets isMapOpen, and neutralizes control inputs`
+  - `[PASS] Ship Tab Map validates naval targets and launches vertical booster cruise missiles`
+  - `[PASS] Tank Tab Map validates main gun range and line-of-sight before turret slew and fire`
+  - `[PASS] SAM battery Tab Map allows surface strike against ground/naval targets with ballistic booster launch`
+  - `[PASS] SAM Direct Control fires at air lock or Tab ground target, but shows NO TARGET and rejects fire if neither exists`
+  - **Results:** 5 / 5 tests passed (100% success).
+- **Unified Launcher Pipeline (`node scripts/launcher_prep.js test` & `start.bat test`):**
+  - Executed all 18 test suites consecutively.
+  - **Results:** 18 / 18 test suites passed with 100% success.
+
+### 4. Photographic Evidence Captured (Real Chrome CDP)
+- [stage_ship_tabmap_cruise_salvo.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_ship_tabmap_cruise_salvo.png): Ship Tab 2D tactical map opened via real Tab key press with pointer lock released, naval target designated, and Tomahawk cruise missile launched with vertical boost velocity.
+- [stage_tank_tabmap_turret_fire.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_tank_tabmap_turret_fire.png): M1A2 Abrams Tank Tab tactical map with line-of-sight clearance, designated target azimuth and ballistic elevation calculation, turret slew, and main gun fire discharge.
+- [stage_sam_tabmap_surface_strike.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_sam_tabmap_surface_strike.png): S-400 SAM battery 2D map surface attack designation on enemy ground bunker, elevated canisters (`launcherElevation = 0.85`), and ballistic booster missile launch.
+- [stage_sam_no_target_rejection.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_sam_no_target_rejection.png): SAM direct control in search mode without air lock or designated ground target; Space pressed, showing `⚠️ NO TARGET` warning banner and fire rejection.
+
+### 5. Remaining Broken or Open Items
+- None. All requirements for Stage 99 are verified, tested, and passing across all 18 test suites. `start.bat` confirmed fully operational.
+

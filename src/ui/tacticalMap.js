@@ -59,9 +59,11 @@ export class TacticalMap {
           user-select: none;
           font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
           color: #e0f2fe;
+          pointer-events: auto !important;
         }
         .tactical-map-modal.hidden {
           display: none !important;
+          pointer-events: none !important;
         }
         .tactical-map-card {
           width: 960px;
@@ -75,6 +77,7 @@ export class TacticalMap {
           display: flex;
           flex-direction: column;
           overflow: hidden;
+          pointer-events: auto !important;
         }
         .tactical-map-header {
           padding: 14px 22px;
@@ -144,6 +147,7 @@ export class TacticalMap {
           max-width: 100%;
           max-height: 100%;
           cursor: crosshair;
+          pointer-events: auto !important;
         }
         .tac-compass-n {
           position: absolute;
@@ -512,6 +516,7 @@ export class TacticalMap {
     this.gameState = gameState;
     this.playerUnit = playerUnit;
     if (directInput) this.directInput = directInput;
+    if (this.directInput) this.directInput.isMapOpen = true;
     this.visible = true;
     if (this.modalEl) {
       this.modalEl.classList.remove('hidden');
@@ -519,10 +524,15 @@ export class TacticalMap {
     if (this.directInput && typeof this.directInput.exitPointerLock === 'function') {
       this.directInput.exitPointerLock();
     }
+    if (typeof document !== 'undefined' && document.exitPointerLock) {
+      document.exitPointerLock();
+    }
 
     // Dynamic header titles based on vehicle and weapon capability
     const isShip = Boolean(this.playerUnit?.type === 'ship' || this.playerUnit?.baseClass === 'ship' || this.playerUnit?.domain === 'sea');
     const isBomber = Boolean(this.playerUnit?.type === 'bomber' || this.playerUnit?.baseClass === 'bomber');
+    const isTank = Boolean(this.playerUnit?.type === 'tank' || this.playerUnit?.baseClass === 'tank' || (this.playerUnit?.domain === 'land' && !this.playerUnit?.isSam));
+    const isSam = Boolean(this.playerUnit?.isSam || this.playerUnit?.baseClass === 'sam_long' || this.playerUnit?.baseClass === 'sam_medium' || this.playerUnit?.type?.includes('sam') || this.playerUnit?.type === 'patriot' || this.playerUnit?.type === 's-400');
     const titleEl = this.modalEl ? this.modalEl.querySelector('.tac-title') : null;
     const subEl = this.modalEl ? this.modalEl.querySelector('.tac-subtitle') : null;
 
@@ -533,14 +543,24 @@ export class TacticalMap {
           ? 'اهداف زمینی، زرهی، پدافندها و شناورهای دشمن را برای بمباران انتخاب کنید (Shift/Ctrl+کلیک برای چند هدف)'
           : 'Designate enemy ground armor, SAM batteries, structures, and naval vessels (Shift/Ctrl+Click for multiple)';
       } else if (isShip) {
-        titleEl.textContent = (i18n.lang === 'fa') ? 'هدایت و شلیک موشک‌های کروز تاماهاوک' : 'CRUISE MISSILE STRIKE COORDINATION';
+        titleEl.textContent = (i18n.lang === 'fa') ? 'هدایت و شلیک موشک‌های کروز و ضدکشتی' : 'NAVAL CRUISE & ANTI-SHIP MISSILE COMMAND';
         subEl.textContent = (i18n.lang === 'fa')
-          ? 'اهداف ساحلی، پایگاه‌ها و ناوهای دشمن را برای پرتاب موشک کروز انتخاب کنید (Shift/Ctrl+کلیک برای چند هدف)'
+          ? 'اهداف ساحلی، پایگاه‌ها و ناوهای دشمن را برای پرتاب موشک انتخاب کنید (Shift/Ctrl+کلیک برای چند هدف)'
           : 'Designate hostile naval vessels and coastal structures within range (Shift/Ctrl+Click for multiple)';
+      } else if (isTank) {
+        titleEl.textContent = (i18n.lang === 'fa') ? 'فرماندهی آتش مستقیم و توپخانه تانک' : 'TANK TARGETING & DIRECT FIRE COMMAND';
+        subEl.textContent = (i18n.lang === 'fa')
+          ? 'اهداف زرهی، سازه‌ها و شناورهای در خط دید را برای چرخش برجک و شلیک انتخاب کنید (Enter برای شلیک)'
+          : 'Designate armor, structures, or naval targets in line-of-sight for turret slew and gun strike (Enter to fire)';
+      } else if (isSam) {
+        titleEl.textContent = (i18n.lang === 'fa') ? 'شلیک سطحی و دالان حمله موشکی پدافند' : 'SAM SURFACE ATTACK & GROUND STRIKE COMMAND';
+        subEl.textContent = (i18n.lang === 'fa')
+          ? 'اهداف زمینی، پایگاه‌ها یا زرهی را برای پرتاب بالستیک موشک انتخاب کنید (Enter برای پرتاب)'
+          : 'Designate ground structures, bases, or vehicles for surface attack missile launch (Enter to launch)';
       } else {
         titleEl.textContent = (i18n.lang === 'fa') ? 'اشراف اطلاعاتی و شناسایی تاکتیکی' : 'THEATER TACTICAL RECONNAISSANCE';
         subEl.textContent = (i18n.lang === 'fa')
-          ? 'دید کلی تاکتیکی پایگاه‌ها و رادارها (شلیک سالوو برای ناوها و بمب‌افکن‌ها فعال است)'
+          ? 'دید کلی تاکتیکی پایگاه‌ها و رادارها'
           : 'Real-time theater intelligence overview of bases and contacts';
       }
     }
@@ -562,14 +582,17 @@ export class TacticalMap {
       cancelAnimationFrame(this.animationFrameId);
       this.animationFrameId = null;
     }
-    if (this.directInput && typeof this.directInput.requestPointerLock === 'function') {
-      this.directInput.requestPointerLock();
-      // Verify pointer lock was acquired; if browser blocks automatic re-lock, show resume prompt
-      setTimeout(() => {
-        if (typeof document !== 'undefined' && !document.pointerLockElement) {
-          this._showResumePrompt();
-        }
-      }, 120);
+    if (this.directInput) {
+      this.directInput.isMapOpen = false;
+      if (typeof this.directInput.requestPointerLock === 'function') {
+        this.directInput.requestPointerLock();
+        // Verify pointer lock was acquired; if browser blocks automatic re-lock, show resume prompt
+        setTimeout(() => {
+          if (typeof document !== 'undefined' && !document.pointerLockElement) {
+            this._showResumePrompt();
+          }
+        }, 120);
+      }
     }
   }
 
@@ -632,19 +655,60 @@ export class TacticalMap {
     }
   }
 
-  getCruiseMissileWeapon() {
+  getTacticalWeapon() {
     if (!this.playerUnit || !this.playerUnit.weapons) return null;
-    return this.playerUnit.weapons.find(w => w.id === 'ship_cruise_missile' || w.id === 'bomber_guided_heavy_bomb' || w.id === 'ship_heavy_asm' || w.id === 'tomahawk' || w.id === 'harpoon' || w.id === 'ship_anti_ship' || w.id === 'ship_land_attack') ||
-           this.playerUnit.weapons.find(w => w.category?.includes('cruise') || w.category?.includes('guided bomb') || w.category?.includes('anti_ship') || w.category?.includes('anti-ship')) ||
-           null;
+    const isShip = Boolean(this.playerUnit.type === 'ship' || this.playerUnit.baseClass === 'ship' || this.playerUnit.domain === 'sea');
+    const isBomber = Boolean(this.playerUnit.type === 'bomber' || this.playerUnit.baseClass === 'bomber');
+    const isTank = Boolean(this.playerUnit.type === 'tank' || this.playerUnit.baseClass === 'tank' || (this.playerUnit.domain === 'land' && !this.playerUnit.isSam));
+    const isSam = Boolean(this.playerUnit.isSam || this.playerUnit.baseClass === 'sam_long' || this.playerUnit.baseClass === 'sam_medium' || this.playerUnit.type?.includes('sam') || this.playerUnit.type === 'patriot' || this.playerUnit.type === 's-400');
+
+    if (isShip) {
+      // Primary: Cruise missile or Heavy ASM or anti-ship
+      return this.playerUnit.weapons.find(w => w.id === 'ship_cruise_missile' || w.id === 'tomahawk' || w.id === 'ship_heavy_asm' || w.id === 'ship_asm_missile' || w.id === 'harpoon' || w.id === 'ship_anti_ship' || w.id === 'ship_land_attack') ||
+             this.playerUnit.weapons.find(w => w.category?.includes('cruise') || w.category?.includes('anti_ship') || w.category?.includes('anti-ship')) ||
+             this.playerUnit.weapons.find(w => w.type === 'missile') ||
+             this.playerUnit.weapons[0] || null;
+    }
+
+    if (isBomber) {
+      return this.playerUnit.weapons.find(w => w.id === 'bomber_guided_heavy_bomb' || w.category?.includes('guided bomb') || w.type === 'bomb') ||
+             this.playerUnit.weapons[0] || null;
+    }
+
+    if (isTank) {
+      // Tank: Main cannon (AP, HEAT, HE) or ATGM
+      return this.playerUnit.weapons.find(w => w.id?.includes('tank_cannon') || w.category === 'cannon' || w.id?.includes('atgm') || w.type === 'shell') ||
+             this.playerUnit.weapons[0] || null;
+    }
+
+    if (isSam) {
+      // SAM: Surface-to-air missile battery capable of surface attack
+      return this.playerUnit.weapons.find(w => w.category === 'SAM' || w.id?.includes('sam_missile') || w.type === 'missile') ||
+             this.playerUnit.weapons[0] || null;
+    }
+
+    return this.playerUnit.getActiveWeapon ? this.playerUnit.getActiveWeapon() : (this.playerUnit.weapons[0] || null);
+  }
+
+  getCruiseMissileWeapon() {
+    return this.getTacticalWeapon();
   }
 
   isValidTargetForWeapon(target, wpn) {
     if (!target) return false;
-    const isShipWpn = wpn && (wpn.id === 'ship_cruise_missile' || wpn.id === 'ship_heavy_asm' || wpn.category?.includes('cruise') || wpn.category?.includes('anti_ship') || this.playerUnit?.type === 'ship' || this.playerUnit?.baseClass === 'ship');
-    const isBomberWpn = wpn && (wpn.id === 'bomber_guided_heavy_bomb' || wpn.category?.includes('bomb') || this.playerUnit?.type === 'bomber' || this.playerUnit?.baseClass === 'bomber');
+    const cat = (wpn?.category || '').toLowerCase();
+    const wId = (wpn?.id || '').toLowerCase();
+    const isCruiseOrAsm = cat.includes('cruise') || cat.includes('anti-ship') || cat.includes('anti_ship') || wId.includes('cruise') || wId.includes('asm');
+    const isBomb = cat.includes('bomb') || wId.includes('bomb');
+    const isGun = cat.includes('gun') || cat.includes('cannon') || cat.includes('shell') || wId.includes('gun');
+    const isSam = cat.includes('sam') || wId.includes('sam');
 
-    if (isShipWpn) {
+    const isShip = Boolean(this.playerUnit?.type === 'ship' || this.playerUnit?.baseClass === 'ship' || this.playerUnit?.domain === 'sea');
+    const isBomber = Boolean(this.playerUnit?.type === 'bomber' || this.playerUnit?.baseClass === 'bomber');
+    const isTank = Boolean(this.playerUnit?.type === 'tank' || this.playerUnit?.baseClass === 'tank' || (this.playerUnit?.domain === 'land' && !this.playerUnit?.isSam));
+    const isSamUnit = Boolean(this.playerUnit?.isSam || this.playerUnit?.baseClass === 'sam_long' || this.playerUnit?.baseClass === 'sam_medium' || this.playerUnit?.type?.includes('sam') || this.playerUnit?.type === 'patriot' || this.playerUnit?.type === 's-400');
+
+    if (isShip || (isCruiseOrAsm && !isBomber && !isTank && !isSamUnit)) {
       // Ship cruise missiles & ASMs target enemy naval vessels and coastal/ground structures
       if (target.type === 'structure') return true;
       if (target.type === 'unit') {
@@ -654,30 +718,49 @@ export class TacticalMap {
       return false;
     }
 
-    if (isBomberWpn) {
+    if (isBomber || (isBomb && !isShip && !isTank && !isSamUnit)) {
       // Guided bombs target ground structures, ground armor/vehicles/SAMs, and naval ships
       if (target.type === 'structure') return true;
       if (target.type === 'unit') {
         const d = target.domain || target.baseClass || target.unitType;
-        // Allowed: ground vehicles and naval ships. Fast airborne aircraft are excluded.
         return (d === 'land' || d === 'sea' || d === 'tank' || d === 'sam' || d === 'sam_long' || d === 'sam_medium' || d === 'ship');
       }
       return false;
     }
 
-    return true;
+    if (isTank || (isGun && !isShip && !isBomber && !isSamUnit)) {
+      // Tank main gun / ATGM targets enemy ground vehicles, structures, and naval ships
+      if (target.type === 'structure') return true;
+      if (target.type === 'unit') {
+        const d = target.domain || target.baseClass || target.unitType;
+        return (d === 'land' || d === 'sea' || d === 'tank' || d === 'sam' || d === 'sam_long' || d === 'sam_medium' || d === 'ship');
+      }
+      return false;
+    }
+
+    if (isSamUnit || isSam) {
+      // SAM surface attack mode targets enemy ground structures, ground vehicles/armor, and naval ships (or air)
+      if (target.type === 'structure') return true;
+      if (target.type === 'unit') {
+        const d = target.domain || target.baseClass || target.unitType;
+        return (d === 'land' || d === 'sea' || d === 'tank' || d === 'sam' || d === 'sam_long' || d === 'sam_medium' || d === 'ship' || d === 'air');
+      }
+      return false;
+    }
+
+    return target.type === 'structure' || (target.domain !== 'air');
   }
 
   updateWeaponStatus() {
-    const wpn = this.getCruiseMissileWeapon();
+    const wpn = this.getTacticalWeapon();
     const readyEl = this.modalEl ? this.modalEl.querySelector('#tac-ready-ammo') : null;
     const resEl = this.modalEl ? this.modalEl.querySelector('#tac-reserve-ammo') : null;
     const idEl = this.modalEl ? this.modalEl.querySelector('#tac-missile-id') : null;
 
     if (wpn) {
-      if (readyEl) readyEl.textContent = `${wpn.currentAmmo} / ${wpn.magazineSize || 4}`;
+      if (readyEl) readyEl.textContent = `${wpn.currentAmmo} / ${wpn.magazineSize || wpn.ammoCount || 4}`;
       if (resEl) resEl.textContent = `${wpn.reserveAmmo || 0}`;
-      if (idEl) idEl.textContent = wpn.displayName || 'BGM-109 Tomahawk';
+      if (idEl) idEl.textContent = wpn.displayName || wpn.name || 'Tactical Armament';
       this.maxCruiseRange = wpn.range || 180.0;
     } else {
       if (readyEl) readyEl.textContent = '0 / 0';
@@ -691,18 +774,40 @@ export class TacticalMap {
   updateTargetDistances() {
     if (!this.playerUnit) return;
     const pPos = this.playerUnit.position;
+    const isTank = Boolean(this.playerUnit.type === 'tank' || this.playerUnit.baseClass === 'tank' || (this.playerUnit.domain === 'land' && !this.playerUnit.isSam));
 
     for (const tgt of this.selectedTargets) {
       const dx = tgt.position.x - pPos.x;
       const dz = tgt.position.z - pPos.z;
       tgt.distance = Math.round(Math.hypot(dx, dz));
       tgt.inRange = (tgt.distance <= this.maxCruiseRange);
+
+      if (isTank) {
+        if (typeof this.checkLineOfSight === 'function') {
+          tgt.hasLineOfSight = this.checkLineOfSight(pPos, tgt.position);
+        } else if (this.gameState && typeof this.gameState.checkLineOfSight === 'function') {
+          tgt.hasLineOfSight = this.gameState.checkLineOfSight(pPos, tgt.position);
+        } else if (this.gameState && typeof this.gameState.getTerrainAt === 'function') {
+          const midX = (pPos.x + tgt.position.x) * 0.5;
+          const midZ = (pPos.z + tgt.position.z) * 0.5;
+          const ter = this.gameState.getTerrainAt(midX, midZ);
+          const rayH = ((pPos.y || 0) + (tgt.position.y || 0)) * 0.5 + 1.5;
+          tgt.hasLineOfSight = !ter || (rayH >= (ter.height || 0));
+        } else {
+          tgt.hasLineOfSight = true;
+        }
+      } else {
+        tgt.hasLineOfSight = true;
+      }
     }
   }
 
   selectTarget(target, isMulti = false) {
-    const wpn = this.getCruiseMissileWeapon();
+    const wpn = this.getTacticalWeapon();
     if (!this.isValidTargetForWeapon(target, wpn)) return;
+
+    const isTank = Boolean(this.playerUnit?.type === 'tank' || this.playerUnit?.baseClass === 'tank' || (this.playerUnit?.domain === 'land' && !this.playerUnit?.isSam));
+    const defaultCount = isTank ? 1 : 2;
 
     const idx = this.selectedTargets.findIndex(t => t.id === target.id);
     if (isMulti) {
@@ -713,7 +818,7 @@ export class TacticalMap {
       } else {
         const maxSalvo = (wpn && wpn.currentAmmo > 0) ? wpn.currentAmmo : 8;
         if (this.selectedTargets.length < maxSalvo) {
-          const tgtCopy = { ...target, missileCount: target.missileCount || 2 };
+          const tgtCopy = { ...target, missileCount: target.missileCount || defaultCount };
           this.selectedTargets.push(tgtCopy);
           soundManager.playRadarLock();
         }
@@ -724,7 +829,7 @@ export class TacticalMap {
         this.selectedTargets = [];
         soundManager.playClick();
       } else {
-        const tgtCopy = { ...target, missileCount: target.missileCount || 2 };
+        const tgtCopy = { ...target, missileCount: target.missileCount || defaultCount };
         this.selectedTargets = [tgtCopy];
         soundManager.playRadarLock();
       }
@@ -736,17 +841,19 @@ export class TacticalMap {
 
   adjustMissileCount(delta, targetId = null) {
     if (this.selectedTargets.length === 0) return;
+    const isTank = Boolean(this.playerUnit?.type === 'tank' || this.playerUnit?.baseClass === 'tank' || (this.playerUnit?.domain === 'land' && !this.playerUnit?.isSam));
+    const defaultCount = isTank ? 1 : 2;
     if (targetId) {
       const tgt = this.selectedTargets.find(t => t.id === targetId);
       if (tgt) {
-        tgt.missileCount = Math.max(1, (tgt.missileCount || 2) + delta);
+        tgt.missileCount = Math.max(1, (tgt.missileCount || defaultCount) + delta);
         soundManager.playClick();
       }
     } else {
       // Adjust last selected target
       const tgt = this.selectedTargets[this.selectedTargets.length - 1];
       if (tgt) {
-        tgt.missileCount = Math.max(1, (tgt.missileCount || 2) + delta);
+        tgt.missileCount = Math.max(1, (tgt.missileCount || defaultCount) + delta);
         soundManager.playClick();
       }
     }
@@ -775,7 +882,7 @@ export class TacticalMap {
   }
 
   _isSalvoValid() {
-    const wpn = this.getCruiseMissileWeapon();
+    const wpn = this.getTacticalWeapon();
     if (!wpn) return { isValid: false, reason: 'NO_WEAPON' };
     if (this.selectedTargets.length === 0) return { isValid: false, reason: 'NO_TARGETS' };
     if (wpn.currentAmmo <= 0) return { isValid: false, reason: 'NO_AMMO' };
@@ -783,28 +890,42 @@ export class TacticalMap {
       return { isValid: false, reason: 'RELOADING', reloadTime: wpn.reloadTimer || 0 };
     }
 
+    const isTank = Boolean(this.playerUnit?.type === 'tank' || this.playerUnit?.baseClass === 'tank' || (this.playerUnit?.domain === 'land' && !this.playerUnit?.isSam));
+
     const hasOutOfRange = this.selectedTargets.some(t => !t.inRange);
     if (hasOutOfRange) return { isValid: false, reason: 'OUT_OF_RANGE' };
 
-    const totalMissilesRequested = this.selectedTargets.reduce((sum, t) => sum + (t.missileCount || 2), 0);
-    if (totalMissilesRequested > wpn.currentAmmo) {
-      return { isValid: false, reason: 'NO_AMMO', required: totalMissilesRequested, available: wpn.currentAmmo };
+    if (isTank) {
+      const blockedLos = this.selectedTargets.find(t => t.hasLineOfSight === false);
+      if (blockedLos) {
+        return { isValid: false, reason: 'NO_LINE_OF_SIGHT', code: 'NO_LINE_OF_SIGHT', target: blockedLos };
+      }
     }
 
-    return { isValid: true, reason: 'READY', totalMissiles: totalMissilesRequested };
+    const defaultCount = isTank ? 1 : 2;
+    const totalRequested = this.selectedTargets.reduce((sum, t) => sum + (t.missileCount || defaultCount), 0);
+    if (totalRequested > wpn.currentAmmo) {
+      return { isValid: false, reason: 'NO_AMMO', required: totalRequested, available: wpn.currentAmmo };
+    }
+
+    return { isValid: true, reason: 'READY', totalMissiles: totalRequested };
   }
 
   updateValidity() {
     const check = this._isSalvoValid();
     const countEl = this.modalEl ? this.modalEl.querySelector('#tac-target-count') : null;
-    const totalMissiles = this.selectedTargets.reduce((sum, t) => sum + (t.missileCount || 2), 0);
-    if (countEl) countEl.textContent = `(${this.selectedTargets.length} tgts / ${totalMissiles} msls)`;
+    const isTank = Boolean(this.playerUnit?.type === 'tank' || this.playerUnit?.baseClass === 'tank' || (this.playerUnit?.domain === 'land' && !this.playerUnit?.isSam));
+    const isSam = Boolean(this.playerUnit?.isSam || this.playerUnit?.baseClass === 'sam_long' || this.playerUnit?.baseClass === 'sam_medium' || this.playerUnit?.type?.includes('sam') || this.playerUnit?.type === 'patriot' || this.playerUnit?.type === 's-400');
+    const defaultCount = isTank ? 1 : 2;
+    const totalMissiles = this.selectedTargets.reduce((sum, t) => sum + (t.missileCount || defaultCount), 0);
+    const unitTag = isTank ? 'shells' : 'msls';
+    if (countEl) countEl.textContent = `(${this.selectedTargets.length} tgts / ${totalMissiles} ${unitTag})`;
 
     if (!this.validityBadge || !this.btnLaunch) return;
 
     if (check.reason === 'NO_WEAPON') {
       this.validityBadge.className = 'tac-validity-box validity-select';
-      this.validityBadge.textContent = 'THEATER RECONNAISSANCE MODE (STRIKE AVAILABLE ON SHIPS & BOMBERS)';
+      this.validityBadge.textContent = 'OBSERVATION ONLY: NO COMPATIBLE WEAPON SYSTEM';
       this.btnLaunch.disabled = true;
     } else if (check.reason === 'NO_TARGETS') {
       this.validityBadge.className = 'tac-validity-box validity-select';
@@ -814,17 +935,30 @@ export class TacticalMap {
       this.validityBadge.className = 'tac-validity-box validity-out-range';
       this.validityBadge.textContent = `OUT_OF_RANGE (> ${this.maxCruiseRange}m)`;
       this.btnLaunch.disabled = true;
+    } else if (check.reason === 'NO_LINE_OF_SIGHT') {
+      this.validityBadge.className = 'tac-validity-box validity-out-range';
+      this.validityBadge.textContent = 'NO LINE OF SIGHT (BLOCKED BY TERRAIN)';
+      this.btnLaunch.disabled = true;
     } else if (check.reason === 'RELOADING') {
       this.validityBadge.className = 'tac-validity-box validity-reloading';
       this.validityBadge.textContent = `RELOADING... (${(check.reloadTime || 0).toFixed(1)}s)`;
       this.btnLaunch.disabled = true;
     } else if (check.reason === 'NO_AMMO') {
       this.validityBadge.className = 'tac-validity-box validity-no-ammo';
-      this.validityBadge.textContent = check.required ? `NO_AMMO (${check.required} REQUIRED, ${check.available} AVAILABLE)` : 'NO_AMMO: CANISTERS EMPTY';
+      this.validityBadge.textContent = check.required ? `NO_AMMO (${check.required} REQUIRED, ${check.available} AVAILABLE)` : 'NO_AMMO: AMMUNITION EMPTY';
       this.btnLaunch.disabled = true;
     } else if (check.isValid) {
       this.validityBadge.className = 'tac-validity-box validity-ready';
-      this.validityBadge.textContent = `STRIKE READY • PRESS ENTER / FIRE (${totalMissiles} MISSILES)`;
+      if (isTank) {
+        this.validityBadge.textContent = `READY TO FIRE • PRESS ENTER / FIRE (${check.totalMissiles} SHELL${check.totalMissiles > 1 ? 'S' : ''})`;
+        this.btnLaunch.textContent = 'FIRE MAIN GUN (ENTER / LMB)';
+      } else if (isSam) {
+        this.validityBadge.textContent = `READY TO LAUNCH • PRESS ENTER / FIRE (${check.totalMissiles} MISSILE${check.totalMissiles > 1 ? 'S' : ''})`;
+        this.btnLaunch.textContent = 'LAUNCH SURFACE STRIKE (ENTER / LMB)';
+      } else {
+        this.validityBadge.textContent = `STRIKE READY • PRESS ENTER / FIRE (${check.totalMissiles} MISSILES)`;
+        this.btnLaunch.textContent = 'LAUNCH SALVO (SPACE / ENTER / LMB)';
+      }
       this.btnLaunch.disabled = false;
     }
   }
@@ -836,19 +970,27 @@ export class TacticalMap {
     if (this.selectedTargets.length === 0) {
       this.targetsContainer.innerHTML = `
         <div style="color: #64748b; font-size: 12px; font-style: italic; text-align: center; padding: 20px 0;">
-          Click enemy bases, structures, or vessels on the map to assign cruise missile strike corridors.
+          Click enemy bases, structures, or vessels on the map to assign attack corridors.
         </div>
       `;
       return;
     }
 
+    const isTank = Boolean(this.playerUnit?.type === 'tank' || this.playerUnit?.baseClass === 'tank' || (this.playerUnit?.domain === 'land' && !this.playerUnit?.isSam));
+    const defaultCount = isTank ? 1 : 2;
+    const countIcon = isTank ? '🎯' : '🚀';
+
     this.selectedTargets.forEach((tgt, i) => {
       const card = document.createElement('div');
-      card.className = `tac-target-card ${tgt.inRange ? '' : 'out-of-range'}`;
+      const isCardOutOfRange = !tgt.inRange || (isTank && tgt.hasLineOfSight === false);
+      card.className = `tac-target-card ${isCardOutOfRange ? 'out-of-range' : ''}`;
 
       const locName = (i18n.lang === 'fa' && tgt.nameFa) ? tgt.nameFa : tgt.name;
-      const statusText = tgt.inRange ? `${tgt.distance}m [IN RANGE]` : `${tgt.distance}m [OUT OF RANGE]`;
-      const mCount = tgt.missileCount || 2;
+      let statusText = tgt.inRange ? `${tgt.distance}m [IN RANGE]` : `${tgt.distance}m [OUT OF RANGE]`;
+      if (isTank && tgt.hasLineOfSight === false) {
+        statusText = `${tgt.distance}m [NO LINE OF SIGHT]`;
+      }
+      const mCount = tgt.missileCount || defaultCount;
 
       card.innerHTML = `
         <span class="tac-tgt-num">[${i + 1}]</span>
@@ -857,9 +999,9 @@ export class TacticalMap {
           <span class="tac-tgt-dist">${statusText}</span>
         </div>
         <div class="tac-missile-counter">
-          <button class="tac-count-btn count-minus" title="Decrease missiles (-)">-</button>
-          <span class="tac-missile-count">${mCount}🚀</span>
-          <button class="tac-count-btn count-plus" title="Increase missiles (+)">+</button>
+          <button class="tac-count-btn count-minus" title="Decrease count (-)">-</button>
+          <span class="tac-missile-count">${mCount}${countIcon}</span>
+          <button class="tac-count-btn count-plus" title="Increase count (+)">+</button>
         </div>
         <span class="tac-tgt-del" title="Remove target">&times;</span>
       `;
@@ -885,21 +1027,132 @@ export class TacticalMap {
     const check = this._isSalvoValid();
     if (!check.isValid) return;
 
-    const wpn = this.getCruiseMissileWeapon();
+    const wpn = this.getTacticalWeapon();
     if (!wpn || !this.playerUnit || !this.gameState) return;
 
-    soundManager.playMissileLaunch();
     let firedCount = 0;
+    const isTank = Boolean(this.playerUnit?.type === 'tank' || this.playerUnit?.baseClass === 'tank' || (this.playerUnit?.domain === 'land' && !this.playerUnit?.isSam));
+    const isSam = Boolean(this.playerUnit?.isSam || this.playerUnit?.baseClass === 'sam_long' || this.playerUnit?.baseClass === 'sam_medium' || this.playerUnit?.type?.includes('sam') || this.playerUnit?.type === 'patriot' || this.playerUnit?.type === 's-400');
+    const isBomb = (wpn.type === 'bomb' || wpn.category?.includes('guided bomb') || wpn.category?.includes('bomb') || this.playerUnit.type === 'bomber');
 
-    for (const tgt of this.selectedTargets) {
-      const count = Math.max(1, tgt.missileCount || 2);
-      for (let m = 0; m < count; m++) {
+    if (isTank) {
+      if (typeof soundManager.playTankFire === 'function') soundManager.playTankFire();
+      else if (typeof soundManager.playRocketFire === 'function') soundManager.playRocketFire();
+      for (const tgt of this.selectedTargets) {
         if (wpn.currentAmmo <= 0) break;
         wpn.discharge();
         firedCount++;
 
-        // Launch position and physics for Bomb vs Cruise Missile
-        const isBomb = (wpn.type === 'bomb' || wpn.category?.includes('guided bomb') || wpn.category?.includes('bomb') || this.playerUnit.type === 'bomber');
+        this.playerUnit.designatedTargetPos = { ...tgt.position };
+        this.playerUnit.designatedTargetId = tgt.id;
+
+        const dx = tgt.position.x - this.playerUnit.position.x;
+        const dz = tgt.position.z - this.playerUnit.position.z;
+        const dy = (tgt.position.y || 0) - this.playerUnit.position.y;
+        const horizDist = Math.max(1.0, Math.hypot(dx, dz));
+        const targetAzimuth = Math.atan2(dx, dz);
+        const muzzleVel = wpn.speed || 850;
+        const ballisticArc = 0.5 * Math.asin(Math.min(0.9, (9.8 * horizDist) / (muzzleVel * muzzleVel)));
+        const targetElevation = Math.atan2(dy, horizDist) + ballisticArc;
+
+        this.playerUnit.turretYaw = targetAzimuth;
+        this.playerUnit.turretPitch = targetElevation;
+        this.playerUnit.barrelRecoil = 0.35;
+        this.playerUnit.hullRecoilPitch = -0.04;
+
+        const cosP = Math.cos(targetElevation);
+        const dir = {
+          x: Math.sin(targetAzimuth) * cosP,
+          y: Math.sin(targetElevation),
+          z: Math.cos(targetAzimuth) * cosP
+        };
+        const startPos = {
+          x: this.playerUnit.position.x + dir.x * 3.5,
+          y: this.playerUnit.position.y + 1.8 + dir.y * 3.5,
+          z: this.playerUnit.position.z + dir.z * 3.5
+        };
+
+        const proj = new Projectile({
+          sourceUnitId: this.playerUnit.id,
+          sourceType: this.playerUnit.type,
+          targetUnitId: (tgt.type === 'unit') ? tgt.id : null,
+          targetStructureId: (tgt.type === 'structure') ? tgt.id : null,
+          team: this.playerUnit.team,
+          startPosition: startPos,
+          targetPosition: { ...tgt.position },
+          speed: muzzleVel,
+          damage: wpn.damage || 220,
+          projectileType: 'shell',
+          category: 'tank_cannon',
+          gravity: 9.8,
+          velocity: {
+            x: dir.x * muzzleVel,
+            y: dir.y * muzzleVel,
+            z: dir.z * muzzleVel
+          },
+          blastRadius: wpn.blastRadius || 6.0,
+          fuseType: 'impact',
+          vfxKey: 'vfx_cannon_impact',
+          sfxKey: 'sfx_cannon_fire'
+        });
+        this.gameState.addProjectile(proj);
+      }
+    } else if (isSam) {
+      soundManager.playMissileLaunch();
+      for (const tgt of this.selectedTargets) {
+        this.playerUnit.designatedGroundPos = { ...tgt.position };
+        this.playerUnit.designatedGroundTargetId = tgt.id;
+        this.playerUnit.launcherElevation = 0.85;
+
+        const count = Math.max(1, tgt.missileCount || 2);
+        for (let m = 0; m < count; m++) {
+          if (wpn.currentAmmo <= 0) break;
+          wpn.discharge();
+          firedCount++;
+
+          const lPoints = this.playerUnit.launchPoints || [];
+          const activeLp = lPoints.length > 0 ? lPoints[firedCount % lPoints.length] : { offset: { x: 0, y: 3.2, z: -2.0 } };
+          const startPos = this.playerUnit.transformLocalOffsetToWorld ?
+            this.playerUnit.transformLocalOffsetToWorld(activeLp.offset) :
+            { x: this.playerUnit.position.x, y: this.playerUnit.position.y + 3.2, z: this.playerUnit.position.z };
+
+          const proj = new Projectile({
+            sourceUnitId: this.playerUnit.id,
+            sourceType: this.playerUnit.type,
+            targetUnitId: (tgt.type === 'unit') ? tgt.id : null,
+            targetStructureId: (tgt.type === 'structure') ? tgt.id : null,
+            team: this.playerUnit.team,
+            startPosition: startPos,
+            targetPosition: { ...tgt.position },
+            speed: wpn.speed || 95,
+            damage: wpn.damage || 350,
+            projectileType: 'missile',
+            category: 'SAM',
+            fuseType: 'impact',
+            proximityRadius: 0,
+            isSurfaceAttack: true,
+            guidance: 'inertial+terminal',
+            gravity: 0,
+            velocity: { x: 0, y: 38.0, z: 0 },
+            blastRadius: wpn.blastRadius || 18.0,
+            turnRate: 2.2,
+            vfxKey: 'vfx_missile_cruise',
+            sfxKey: 'sfx_missile_launch'
+          });
+          this.gameState.addProjectile(proj);
+        }
+      }
+    } else {
+      soundManager.playMissileLaunch();
+      for (const tgt of this.selectedTargets) {
+        const count = Math.max(1, tgt.missileCount || 2);
+        for (let m = 0; m < count; m++) {
+          if (wpn.currentAmmo <= 0) break;
+          wpn.discharge();
+          firedCount++;
+
+          // Launch position and physics for Bomb vs Cruise Missile
+          const isBomb = (wpn.type === 'bomb' || wpn.category?.includes('guided bomb') || wpn.category?.includes('bomb') || this.playerUnit.type === 'bomber');
         
         let startPos;
         let velocity;
@@ -971,6 +1224,7 @@ export class TacticalMap {
 
         this.gameState.addProjectile(proj);
       }
+    }
     }
 
     if (this.onLaunchSalvo) {

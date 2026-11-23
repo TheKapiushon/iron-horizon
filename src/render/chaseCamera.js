@@ -608,6 +608,11 @@ export class ChaseCamera {
     const pitchDelta = (this.invertY ? dy : -dy) * sens;
     const yawDelta = -dx * sens;
 
+    if (this.freeLookActive) {
+      this.freeLookYaw += yawDelta;
+      this.freeLookPitch += pitchDelta;
+    }
+
     // Quaternion-based orbit camera: 360-degree rotation in every direction with no pitch/yaw clamps
     const qPitch = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -pitchDelta);
     const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yawDelta);

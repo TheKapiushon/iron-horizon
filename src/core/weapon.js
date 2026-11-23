@@ -45,6 +45,7 @@ export class WeaponInstance {
     this.fuseType = spec.fuseType || 'impact';
     this.mountType = spec.mountType || 'turret'; // 'external pylon' | 'internal bay' | 'VLS' | 'turret'
     this.weight = spec.weight || 50;
+    this.allowSurfaceAttack = Boolean(spec.allowSurfaceAttack);
     this.targetDomains = Array.isArray(spec.targetDomains) ? [...spec.targetDomains] : ['air', 'land', 'sea'];
     
     // Effects keys
@@ -329,6 +330,9 @@ export class WeaponInstance {
    * @returns {boolean}
    */
   canTargetDomain(domain) {
+    if (this.allowSurfaceAttack && (domain === 'land' || domain === 'sea' || domain === 'structure')) {
+      return true;
+    }
     return this.targetDomains.includes(domain);
   }
 }
