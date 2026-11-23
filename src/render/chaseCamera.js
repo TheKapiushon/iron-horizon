@@ -94,6 +94,167 @@ export class ChaseCamera {
 
   // --- FLIR / TARGETING POD API ---
 
+  toggleFighterFlirPod(unit, directInput, gameState, tacticalMap = null) {
+    if (!unit) return this.isPodView;
+    const willOpen = !this.isPodView;
+
+    if (willOpen) {
+      // 1. Enter FLIR pod view
+      this.setPodView(true, unit);
+      this.podThermalMode = 'white_hot'; // Default to white-hot thermal
+      unit.isInPodView = true;
+      unit._podHoldHeading = unit.heading;
+      unit._podHoldAltitude = unit.position.y;
+      if (!unit.selectedGroundTargets) unit.selectedGroundTargets = [];
+      if (unit.designatedGroundTargetId && !unit.selectedGroundTargets.includes(unit.designatedGroundTargetId)) {
+        unit.selectedGroundTargets.push(unit.designatedGroundTargetId);
+      }
+
+      // 2. Release pointer lock so mouse cursor is visible for ground target clicking
+      if (directInput && typeof directInput.exitPointerLock === 'function') {
+        directInput.exitPointerLock();
+      } else if (typeof document !== 'undefined' && document.exitPointerLock) {
+        document.exitPointerLock();
+      }
+    } else {
+      // 1. Exit FLIR pod view and restore flight camera
+      this.setPodView(false, unit);
+      unit.isInPodView = false;
+      unit._hoveredPodTargetId = null;
+
+      // 2. Request pointer lock to resume flight control
+      if (directInput && typeof directInput.requestPointerLock === 'function') {
+        directInput.requestPointerLock();
+        setTimeout(() => {
+          if (typeof document !== 'undefined' && !document.pointerLockElement) {
+            if (tacticalMap && typeof tacticalMap._showResumePrompt === 'function') {
+              tacticalMap._showResumePrompt();
+            } else {
+              this._showResumePrompt(directInput);
+            }
+          }
+        }, 120);
+      }
+    }
+    return this.isPodView;
+  }
+
+  _showResumePrompt(directInput) {
+    if (typeof document === 'undefined') return;
+    let prompt = document.getElementById('tac-resume-prompt');
+    if (!prompt) {
+      prompt = document.createElement('div');
+      prompt.id = 'tac-resume-prompt';
+      prompt.style.cssText = `
+        position: fixed;
+        bottom: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(15, 23, 42, 0.94);
+        border: 2px solid #00f0ff;
+        border-radius: 6px;
+        color: #00f0ff;
+        font-family: 'Share Tech Mono', monospace, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        padding: 10px 24px;
+        z-index: 9999;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+        animation: pulse 1.5s infinite alternate;
+        user-select: none;
+      `;
+      document.body.appendChild(prompt);
+    }
+    prompt.textContent = '🖱️ CLICK ANYWHERE TO RESUME CONTROL';
+    prompt.style.display = 'block';
+
+    const onUserClick = () => {
+      prompt.style.display = 'none';
+      if (directInput && typeof directInput.requestPointerLock === 'function') {
+        directInput.requestPointerLock();
+      }
+      window.removeEventListener('click', onUserClick);
+    };
+    window.addEventListener('click', onUserClick, { once: true });
+
+    const onLockChange = () => {
+      if (document.pointerLockElement) {
+        prompt.style.display = 'none';
+        document.removeEventListener('pointerlockchange', onLockChange);
+      }
+    };
+    document.addEventListener('pointerlockchange', onLockChange);
+  }
+
+  findGroundTargetAtScreen(clientX, clientY, gameState, selectedUnit, maxPixelDist = 65) {
+    if (!this.camera || !gameState || !gameState.getUnits) return null;
+    let best = null;
+    let minD = maxPixelDist;
+    const w = (typeof window !== 'undefined') ? window.innerWidth : 1280;
+    const h = (typeof window !== 'undefined') ? window.innerHeight : 720;
+
+    for (const u of gameState.getUnits()) {
+      if (u.id === selectedUnit.id || u.team === selectedUnit.team || u.health <= 0) continue;
+      // Filter for surface units (ground armor, SAMs, structures, naval)
+      if (u.domain !== 'land' && u.domain !== 'sea' && !u.isSam && u.type !== 'tank') continue;
+
+      const p = new THREE.Vector3(u.position.x, u.position.y, u.position.z);
+      p.project(this.camera);
+
+      // Must be in front of near plane and within frustum depth
+      if (p.z >= -1 && p.z <= 1) {
+        const sx = (p.x * 0.5 + 0.5) * w;
+        const sy = (-p.y * 0.5 + 0.5) * h;
+        const d = Math.hypot(sx - clientX, sy - clientY);
+        if (d < minD) {
+          minD = d;
+          best = u;
+        }
+      }
+    }
+    return best;
+  }
+
+  updatePodHoverTarget(clientX, clientY, gameState, selectedUnit) {
+    if (!this.isPodView || !selectedUnit) return;
+    const tgt = this.findGroundTargetAtScreen(clientX, clientY, gameState, selectedUnit);
+    selectedUnit._hoveredPodTargetId = tgt ? tgt.id : null;
+  }
+
+  handlePodClick(clientX, clientY, isMulti, gameState, selectedUnit) {
+    if (!this.isPodView || !selectedUnit) return null;
+    const tgt = this.findGroundTargetAtScreen(clientX, clientY, gameState, selectedUnit);
+    if (!selectedUnit.selectedGroundTargets) selectedUnit.selectedGroundTargets = [];
+
+    if (tgt) {
+      const idx = selectedUnit.selectedGroundTargets.indexOf(tgt.id);
+      if (isMulti) {
+        // Multi-select with Shift or Ctrl
+        if (idx >= 0) {
+          selectedUnit.selectedGroundTargets.splice(idx, 1);
+        } else {
+          selectedUnit.selectedGroundTargets.push(tgt.id);
+        }
+      } else {
+        // Single-select: clicking an already selected sole target deselects it
+        if (idx >= 0 && selectedUnit.selectedGroundTargets.length === 1) {
+          selectedUnit.selectedGroundTargets = [];
+        } else {
+          selectedUnit.selectedGroundTargets = [tgt.id];
+        }
+      }
+      selectedUnit.designatedGroundTargetId = selectedUnit.selectedGroundTargets[0] || null;
+      this.podLockedTargetId = selectedUnit.designatedGroundTargetId;
+      if (tgt) {
+        this.podLockedPos = { ...tgt.position };
+      }
+      return tgt;
+    }
+    return null;
+  }
+
   togglePodView(unit = null) {
     this.setPodView(!this.isPodView, unit);
     return this.isPodView;
@@ -126,12 +287,16 @@ export class ChaseCamera {
   }
 
   togglePodThermal() {
-    if (this.podThermalMode === 'off') {
-      this.podThermalMode = 'white_hot';
-    } else if (this.podThermalMode === 'white_hot') {
-      this.podThermalMode = 'black_hot';
+    if (this.isPodView) {
+      this.podThermalMode = (this.podThermalMode === 'black_hot') ? 'white_hot' : 'black_hot';
     } else {
-      this.podThermalMode = 'off';
+      if (this.podThermalMode === 'off') {
+        this.podThermalMode = 'white_hot';
+      } else if (this.podThermalMode === 'white_hot') {
+        this.podThermalMode = 'black_hot';
+      } else {
+        this.podThermalMode = 'off';
+      }
     }
     return this.podThermalMode;
   }

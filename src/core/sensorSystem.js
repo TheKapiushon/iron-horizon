@@ -332,6 +332,11 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
 
   const tracks = unit.radarTracks || [];
   const reqLockTime = sensor.lockTime || 1.5;
+  const isFighter = (unit.baseClass === 'fighter' || unit.type === 'fighter' || (unit.domain === 'air' && sensor.lockRangeMax));
+  const lockRangeMaxMeters = sensor.lockRangeMax || 1000.0;
+  const lockRangeSolidMeters = sensor.lockRangeSolid || 500.0;
+  const lockMaxSim = lockRangeMaxMeters / 10.0;
+  const lockSolidSim = lockRangeSolidMeters / 10.0;
 
   // 1. Manual Lock Trigger / Target Cycle (Player pressed Lock Key)
   if (lockCommand) {
@@ -345,14 +350,26 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
       unit.lockTimer = 0;
       unit.lockProgress = 0;
     } else if (unit.lockState !== 'locking' && unit.lockState !== 'locked') {
-      // Find best track (closest or lowest bearing deviation)
+      // Find best track (closest or lowest bearing deviation within lock range if fighter)
       if (tracks.length > 0) {
-        const sorted = [...tracks].sort((a, b) => a.azDiffDeg - b.azDiffDeg || a.distance - b.distance);
+        const eligible = isFighter ? tracks.filter(t => t.distance <= lockMaxSim) : tracks;
+        const pool = eligible.length > 0 ? eligible : tracks;
+        const sorted = [...pool].sort((a, b) => a.azDiffDeg - b.azDiffDeg || a.distance - b.distance);
         unit.potentialTargetId = sorted[0].id;
         unit.lockState = 'locking';
         unit.lockTimer = 0;
         unit.lockProgress = 0;
       }
+    }
+  } else if (isFighter && unit.lockState !== 'locking' && unit.lockState !== 'locked') {
+    // Fighter radar automatic acquisition window: targets inside 1000m start acquiring
+    const inWindow = tracks.filter(t => t.distance <= lockMaxSim);
+    if (inWindow.length > 0) {
+      inWindow.sort((a, b) => a.azDiffDeg - b.azDiffDeg || a.distance - b.distance);
+      unit.potentialTargetId = inWindow[0].id;
+      unit.lockState = 'locking';
+      unit.lockTimer = 0;
+      unit.lockProgress = 0;
     }
   }
 
@@ -366,18 +383,40 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
       unit.potentialTargetId = null;
       unit.lockProgress = 0;
     } else {
-      unit.lockTimer = (unit.lockTimer || 0) + dt;
-      unit.lockProgress = Math.min(1.0, unit.lockTimer / reqLockTime);
+      const distSim = candidateTrack.distance;
+      const distMeters = distSim * 10.0;
 
-      if (unit.lockTimer >= reqLockTime) {
-        unit.lockState = 'locked';
-        unit.lockedTargetId = candidateTrack.id;
-        unit.radarTargetId = candidateTrack.id;
-        unit.justLocked = true; // One-shot trigger for lock tone sfx
-        if (sensor.canDesignateGround || unit.type === 'bomber' || candidateTrack.domain === 'land' || candidateTrack.domain === 'sea') {
-          const targetObj = gameState.getUnitById ? gameState.getUnitById(candidateTrack.id) : null;
-          if (targetObj) {
-            designateGroundTarget(unit, targetObj.id, targetObj.position);
+      if (isFighter && distMeters > lockRangeMaxMeters) {
+        // Target outside lock range window
+        unit.lockState = 'searching';
+        unit.lockTimer = 0;
+        unit.potentialTargetId = null;
+        unit.lockProgress = 0;
+      } else {
+        unit.lockTimer = (unit.lockTimer || 0) + dt;
+        let progress = 0;
+        if (isFighter) {
+          // Continuous progression across the 1000m -> 500m window
+          const distProgress = Math.max(0.0, Math.min(1.0, (lockRangeMaxMeters - distMeters) / (lockRangeMaxMeters - lockRangeSolidMeters)));
+          const timeProgress = Math.min(1.0, unit.lockTimer / reqLockTime);
+          progress = Math.max(distProgress, timeProgress);
+        } else {
+          progress = Math.min(1.0, unit.lockTimer / reqLockTime);
+        }
+        unit.lockProgress = progress;
+
+        // Solid lock by 500m or full progress
+        if ((isFighter && distMeters <= lockRangeSolidMeters) || unit.lockProgress >= 1.0) {
+          unit.lockState = 'locked';
+          unit.lockedTargetId = candidateTrack.id;
+          unit.radarTargetId = candidateTrack.id;
+          unit.lockProgress = 1.0;
+          unit.justLocked = true; // One-shot trigger for lock tone sfx
+          if (sensor.canDesignateGround || unit.type === 'bomber' || candidateTrack.domain === 'land' || candidateTrack.domain === 'sea') {
+            const targetObj = gameState.getUnitById ? gameState.getUnitById(candidateTrack.id) : null;
+            if (targetObj) {
+              designateGroundTarget(unit, targetObj.id, targetObj.position);
+            }
           }
         }
       }
@@ -414,7 +453,8 @@ export function updateLockStateMachine(unit, dt, gameState, lockCommand = false)
     }
 
     // BREAK CONDITION 2: Target distance exceeds effective range (+15% track margin)
-    const effectiveRange = computeEffectiveRange(sensor, targetRcs);
+    // Note: for fighters, lock window is 1000m to 500m; stays solid at closer ranges (< 500m) until broken by cone, chaff, terrain masking, or moving beyond 1000m
+    const effectiveRange = isFighter ? lockMaxSim : computeEffectiveRange(sensor, targetRcs);
     if (coneResult.dist > effectiveRange * 1.15) {
       breakRadarLock(unit, 'out_of_range');
       return;

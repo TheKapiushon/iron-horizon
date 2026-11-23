@@ -5325,3 +5325,82 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - [stage_bomber_3000m_cruise.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_bomber_3000m_cruise.png): B-52 Stratofortress cruising stably at $3000\text{m}$ altitude above terrain with aviation telemetry showing $3000\text{m}$ and zero false low-altitude warning.
 - [stage_bomber_ccip_impact_marker.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_bomber_ccip_impact_marker.png): Real-time ballistic CCIP reticle on HUD and 3D glowing impact ring projected accurately onto ground terrain.
 - [stage_bomber_continuous_salvo_release.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_bomber_continuous_salvo_release.png): Continuous salvo bomb release holding Space with open internal bomb bay doors and falling bomb cluster.
+
+
+---
+
+## Stage 96: Fighter Radar Lock (1000m-500m Window) & FLIR Targeting System with Guided Bombs
+
+### 1. Root Cause Analysis & Reproduction
+1. **Fighter Radar Lock Missing Explicit Distance Window & Progression:**
+   - In `data/sensors.json`, `sensor_fighter_aesa` and `sensor_fighter_pulse_doppler` lacked configured values for `lockRangeMax` and `lockRangeSolid`.
+   - In `src/core/sensorSystem.js`, `updateLockStateMachine` calculated `lockProgress` solely via elapsed time (`lockTimer / sensor.lockTime`), ignoring distance-based progression in the required $1000\text{m} \to 500\text{m}$ acquisition window. Targets inside $1000\text{m}$ did not start acquisition tone or progression automatically, and did not achieve solid lock at $500\text{m}$.
+   - Once locked, range break checks relied on raw 4th-root radar range ($> 4000\text{m}$) rather than the authentic fighter radar lock envelope, and closer range ($< 500\text{m}$) lacked explicit lock retention guarantees.
+2. **Tab Key Bound Exclusively to 2D Tactical Map:**
+   - In `src/main.js`, pressing Tab unconditionally invoked `tacticalMap.toggle(gameState, selectedUnit)`. For fighters, this improperly presented the naval/bomber 2D theater command map instead of the cockpit B&W FLIR targeting pod camera.
+   - Pointer lock remained active during pod view, preventing free mouse movement across canvas for ground target designation.
+3. **Lack of Autopilot Level Flight Hold in Pod View:**
+   - When viewing through the targeting pod, player control inputs and aerodynamic moments previously caused aircraft attitude to pitch, roll, or dive uncontrollably into the ground.
+4. **Guided Bomb Target Release Envelope & Multi-Target Salvo:**
+   - Fighter weapon systems had no check for aerodynamic glide release footprint ($R_{\text{glide}} = H \cdot 3.8 + V_{\text{ac}} \cdot 1.2$) versus target distance, lacking explicit `VALID: IN RANGE`, `INVALID: OUT OF RANGE`, and `INVALID: NO GUIDED BOMBS` feedback. Multi-target ground selection and salvo routing was absent.
+
+### 2. Technical Implementation
+1. **Fighter Radar Lock (1000m to 500m Window & Retention):**
+   - In `data/sensors.json`: Configured `lockRangeMax: 1000.0` and `lockRangeSolid: 500.0` for `sensor_fighter_aesa`, `sensor_fighter_pulse_doppler`, and `sensor_targeting_pod`.
+   - In `src/core/sensorSystem.js`:
+     - Directional cone check automatically acquires candidate targets within $1000\text{m}$ ($100.0$ sim units).
+     - Lock progress scales continuously from $0.0$ at $1000\text{m}$ to $1.0$ at $500\text{m}$ ($\text{progress} = \max(\frac{1000 - D}{500}, \frac{t}{t_{\text{req}}})$).
+     - At $D \le 500\text{m}$, lock becomes solid (`lockState = 'locked'`, `lockProgress = 1.0`).
+     - At closer range ($< 500\text{m}$ down to $0\text{m}$), lock remains solidly held until broken by scan cone exit ($> \text{maxAllowedAngle}$), chaff countermeasures, mountain terrain masking, or target destruction.
+   - In `src/ui/directControlHud.js`: Renders seeker indicator and real-time target distance and class: `RADAR LOCKED • 480m [T-90M]` (red lock ring) and `ACQUIRING: 65% • 680m [T-90M]` (amber ring + acquisition growl tone).
+2. **Tab Opens B&W FLIR Targeting Pod Camera:**
+   - In `src/main.js`: For fighters (`baseClass === 'fighter' || type === 'fighter'`), Tab calls `renderer.chaseCamera.toggleFighterFlirPod(selectedUnit, directInput, gameState, tacticalMap)`.
+   - In `src/render/chaseCamera.js`:
+     - Sets `isPodView = true`, defaults thermal mode to `white_hot`.
+     - Releases pointer lock via `directInput.exitPointerLock()` so mouse cursor is visible over canvas.
+     - On second Tab press: exits pod view, restores flight camera, requests pointer lock; if browser blocks re-lock, displays prompt `🖱️ CLICK ANYWHERE TO RESUME CONTROL` (`#tac-resume-prompt`).
+     - Thermal toggle (`KeyN` or UI) performs pure B&W toggle between `white_hot` and `black_hot`.
+     - Stepped optical zoom: $1\times, 4\times, 12\times, 24\times$ ($50^\circ, 14^\circ, 4.5^\circ, 2.2^\circ$ FOV).
+3. **Autopilot Level Flight Hold:**
+   - In `src/core/unit.js` (`_updateFighterDirectPhysics`): When `this.isInPodView` is active, saves `_podHoldHeading` and `_podHoldAltitude`. Aircraft holds heading, level altitude ($y = \text{holdAlt}$), zero pitch, and wings level ($\text{roll} = 0$, $\text{AoA} = 0$, $G = 1.0$) with zero drift while the player operates the targeting pod.
+4. **Mouse Ground Target Designation & Guided Bomb Release:**
+   - In `src/render/chaseCamera.js` & `src/render/directInput.js`:
+     - Mouse cursor raycasts to screen positions of hostile ground armor, SAMs, and ships.
+     - Left-click selects target (`selectedGroundTargets = [id]`). Shift/Ctrl+Click enables multi-target salvo designation (`selectedGroundTargets = [id1, id2, ...]`).
+     - Mouse wheel zooms the pod instead of weapon cycling.
+   - In `src/core/unit.js`:
+     - Computes glide release basket $R_{\text{glide}} = \max(R_{\text{wpn}}, H \cdot 3.8 + V_{\text{ac}} \cdot 1.2)$ in simulation units.
+     - Evaluates release states: `NO_GUIDED_BOMBS` (red), `OUT_OF_RANGE` (amber), and `VALID: IN RANGE` (cyan).
+     - On Fire (Space/LMB): releases laser/GPS guided bomb toward selected target. For multi-target designations, the salvo queue rotates so subsequent releases track consecutive designated targets.
+   - In `src/ui/directControlHud.js`: Renders pod status box with `IN RANGE [FIRE GUIDED BOMB]`, target distance, and interactive targeting brackets.
+
+### 3. Automated Verification Results
+1. **Dedicated Fighter Radar Lock & FLIR Suite (`scripts/test_fighter_radar_flir.js`):**
+   - **All 58 Assertions Across 5 Test Suites Passed (100% SUCCESS)**:
+     - 1. Configuration & sensors.json values ($1000\text{m}$ / $500\text{m}$): [ PASS ]
+     - 2. Radar Lock Window Progression ($1000\text{m} \to 500\text{m}$) & Close Range Retention ($< 500\text{m}$): [ PASS ]
+     - 3. Lock Break Invariants (Cone, Chaff, Terrain Masking, Out of Range, Destroyed): [ PASS ]
+     - 4. Tab Key FLIR Pod Toggle, Pointer Lock Release & Autopilot Level Hold: [ PASS ]
+     - 5. Target Picking, Glide Envelope & Guided Bomb Salvo Release: [ PASS ]
+2. **Unified Launcher Pipeline (`scripts/launcher_prep.js test` & `start.bat test`):**
+   - **ALL 15 TEST SUITES PASSED (100% SUCCESS)**:
+     - 1. Stage 4 War Thunder Physics: [ PASS ]
+     - 2. Stage 5E Headless Balance Sim: [ PASS ]
+     - 3. Stage 75 Weapon Mounting & Nozzle Calibration: [ PASS ]
+     - 4. Stage 82 Movement Controls & Tab Map Suite: [ PASS ]
+     - 5. Stage 84 Speed & Unit Believability Suite: [ PASS ]
+     - 6. Stage 85 Aircraft Attachment & Clean Gear Suite: [ PASS ]
+     - 7. Stage 87 Mach 2 Flight Feel & Physics Suite: [ PASS ]
+     - 8. Stage 88 Ship Waterline & Carrier Optimization Suite: [ PASS ]
+     - 9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery: [ PASS ]
+     - 10. Stage 90 Natural Lighting & Physical Sky Pipeline: [ PASS ]
+     - 11. Stage 90 Carrier Real Model, Waterline & Tank Contact: [ PASS ]
+     - 12. Stage 93 SAM Launchers & Vehicle Movement Suite: [ PASS ]
+     - 13. Stage 94 Camera-Relative WASD & War Thunder Orbit Scheme: [ PASS ]
+     - 14. Stage 95 Bombers 3000m Altitude, CCIP & Continuous Salvo Release: [ PASS ]
+     - 15. Stage 96 Fighter Radar Lock & FLIR Targeting Suite: [ PASS ]
+
+### 4. Photographic Evidence Captured
+- [stage_fighter_radar_lock.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_radar_lock.png): F-15 fighter locking enemy T-90M tank at 480m showing solid red radar lock indicator and range readout on HUD (`RADAR LOCKED • 480m [T-90M MAIN BATTLE TANK]`).
+- [stage_fighter_flir_white_hot.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_flir_white_hot.png): Cockpit B&W FLIR targeting pod in default White-Hot mode with visible mouse cursor, designated target at 480m, and guided bomb status `IN RANGE [FIRE GUIDED BOMB]`.
+- [stage_fighter_flir_black_hot.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage_fighter_flir_black_hot.png): Cockpit B&W FLIR targeting pod in Black-Hot inverted thermal mode showing designated target and telemetry.

@@ -208,7 +208,8 @@ async function runHeadlessTestSuites() {
     { name: '11. Stage 90 Carrier Real Model, Waterline & Tank Contact', script: 'scripts/test_carrier_waterline_tank_contact.js' },
     { name: '12. Stage 93 SAM Launchers & Vehicle Movement Suite', script: 'scripts/test_sam_launchers_and_movement.js' },
     { name: '13. Stage 94 Camera-Relative WASD & War Thunder Orbit Scheme', script: 'scripts/test_camera_relative_wasd.js' },
-    { name: '14. Stage 95 Bombers 3000m Altitude, CCIP & Continuous Salvo Release', script: 'scripts/test_bomber_altitude_ccip.js' }
+    { name: '14. Stage 95 Bombers 3000m Altitude, CCIP & Continuous Salvo Release', script: 'scripts/test_bomber_altitude_ccip.js' },
+    { name: '15. Stage 96 Fighter Radar Lock & FLIR Targeting Suite', script: 'scripts/test_fighter_radar_flir.js' }
   ];
 
   const results = [];

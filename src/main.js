@@ -115,8 +115,8 @@ const directInput = new DirectInputManager(renderer.renderer.domElement, {
     }
   },
   onPointerLockExit: () => {
-    if (tacticalMap.isOpen() || inputDebugOverlay.isOpen || (tuningPanel && tuningPanel.isOpen)) {
-      return; // Do not pause simulation when UI overlays/map take pointer focus
+    if (tacticalMap.isOpen() || inputDebugOverlay.isOpen || (tuningPanel && tuningPanel.isOpen) || (renderer.chaseCamera && renderer.chaseCamera.isPodView)) {
+      return; // Do not pause simulation when UI overlays/map/pod view take pointer focus
     }
     if (menuManager.currentScreen === 'GAME' && !menuManager.endScreenShown) {
       menuManager.togglePause(true);
@@ -630,7 +630,25 @@ function gameLoop(currentTime) {
           renderer.chaseCamera.lockPodTarget(selectedUnit, [renderer.activeTerrainObject || renderer.terrainMesh, renderer.sea.mesh, renderer.unitGroup]);
         }
         if (activeCommand.tacticalMap) {
-          tacticalMap.toggle(gameState, selectedUnit);
+          const isFighter = selectedUnit && (selectedUnit.baseClass === 'fighter' || selectedUnit.type === 'fighter');
+          if (isFighter) {
+            renderer.chaseCamera.toggleFighterFlirPod(selectedUnit, directInput, gameState, tacticalMap);
+          } else {
+            tacticalMap.toggle(gameState, selectedUnit);
+          }
+        }
+        if (renderer.chaseCamera && renderer.chaseCamera.isPodView) {
+          if (directInput.mouseClientX !== undefined && directInput.mouseClientY !== undefined) {
+            renderer.chaseCamera.updatePodHoverTarget(directInput.mouseClientX, directInput.mouseClientY, gameState, selectedUnit);
+          }
+          const clickInfo = directInput.consumePodClick();
+          if (clickInfo) {
+            renderer.chaseCamera.handlePodClick(clickInfo.clientX, clickInfo.clientY, clickInfo.isMulti, gameState, selectedUnit);
+          }
+          const zoomDelta = directInput.consumePodZoomDelta();
+          if (zoomDelta !== 0) {
+            renderer.chaseCamera.handleZoomDelta(zoomDelta, selectedUnit);
+          }
         }
         renderer.chaseCamera.setMissileCamHold(activeCommand.holdMissileCam, gameState, selectedUnit);
 

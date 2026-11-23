@@ -49,6 +49,11 @@ export class DirectInputManager {
     this.tappedMouseButtons = new Set();
     this.mouseDeltaX = 0;
     this.mouseDeltaY = 0;
+    this.mouseClientX = 0;
+    this.mouseClientY = 0;
+    this.lastPodClick = null;
+    this.podZoomDelta = 0;
+    this._isPodView = false;
     this.zoomDelta = 0;
     this.weaponCycleDelta = 0;
 
@@ -83,6 +88,11 @@ export class DirectInputManager {
     this.tappedMouseButtons.clear();
     this.mouseDeltaX = 0;
     this.mouseDeltaY = 0;
+    this.mouseClientX = 0;
+    this.mouseClientY = 0;
+    this.lastPodClick = null;
+    this.podZoomDelta = 0;
+    this._isPodView = false;
     if (navigator.keyboard && typeof navigator.keyboard.unlock === 'function') {
       try { navigator.keyboard.unlock(); } catch (e) {}
     }
@@ -290,6 +300,18 @@ export class DirectInputManager {
     this.mouseButtons.add(e.button);
     this.tappedMouseButtons.add(e.button);
 
+    // In targeting pod view: mouse click designates ground target(s)
+    if (this._isPodView) {
+      if (e.button === 0) {
+        this.lastPodClick = {
+          clientX: e.clientX,
+          clientY: e.clientY,
+          isMulti: Boolean(e.shiftKey || e.ctrlKey)
+        };
+      }
+      return;
+    }
+
     // If in direct control and clicked canvas, request pointer lock
     if (!this.isPointerLocked && (e.button === 0 || e.button === 2)) {
       this.requestPointerLock();
@@ -302,15 +324,23 @@ export class DirectInputManager {
   }
 
   _onMouseMove(e) {
-    if (!this.isEnabled || !this.isPointerLocked) return;
+    if (!this.isEnabled) return;
+    this.mouseClientX = e.clientX;
+    this.mouseClientY = e.clientY;
+    if (!this.isPointerLocked) return;
     this.mouseDeltaX += e.movementX || 0;
     this.mouseDeltaY += e.movementY || 0;
   }
 
   _onWheel(e) {
     if (!this.isEnabled) return;
-    // Phase 2 behavior: mouse wheel strictly cycles weapons; camera distance is fixed (Settings slider only)
     const delta = Math.sign(e.deltaY);
+    if (this._isPodView) {
+      // Mouse wheel in pod view strictly zooms targeting pod
+      this.podZoomDelta += delta;
+      return;
+    }
+    // Phase 2 behavior: mouse wheel strictly cycles weapons; camera distance is fixed (Settings slider only)
     this.weaponCycleDelta += delta;
   }
 
@@ -380,6 +410,18 @@ export class DirectInputManager {
     return { dx, dy };
   }
 
+  consumePodClick() {
+    const click = this.lastPodClick;
+    this.lastPodClick = null;
+    return click;
+  }
+
+  consumePodZoomDelta() {
+    const z = this.podZoomDelta || 0;
+    this.podZoomDelta = 0;
+    return z;
+  }
+
   consumeZoomDelta() {
     const z = this.zoomDelta;
     this.zoomDelta = 0;
@@ -393,6 +435,7 @@ export class DirectInputManager {
   }
 
   getCommand(aimInfo = null, isPodView = false, vehicleDomain = null, camYaw = 0) {
+    this._isPodView = Boolean(isPodView);
     const isAir = (vehicleDomain === 'air' || vehicleDomain === 'fighter' || vehicleDomain === 'bomber');
 
     const keyW = this.keys.has('KeyW') || (!isAir && this.keys.has('ArrowUp'));

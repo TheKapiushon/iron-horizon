@@ -2482,7 +2482,7 @@ export class DirectControlHud {
 
           <!-- Bottom Center Controls Hint -->
           <div style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #94a3b8; background: rgba(8, 16, 26, 0.88); border: 1px solid rgba(0, 255, 204, 0.25); padding: 4px 14px; border-radius: 4px; letter-spacing: 1px; white-space: nowrap;">
-            [V] EXIT POD &bull; [N] THERMAL &bull; [Z] ZOOM &bull; [F/SPACE] LOCK POINT &bull; [B/MMB] DROP GUIDED BOMB
+            [TAB] EXIT POD &bull; [CLICK] SELECT TARGET(S) &bull; [WHEEL/Z] ZOOM &bull; [N] B&W FLIR (W-HOT/B-HOT) &bull; [SPACE/LMB] FIRE GUIDED BOMB
           </div>
         </div>
       </div>
@@ -2768,6 +2768,7 @@ export class DirectControlHud {
 
   update(unit, aimInfo, isSightMode, gunScreenPos = null, visibleUnitScreenPositions = [], latestImpactHit = null, leadInfo = null, offScreenThreats = [], gameState = null, bombImpact = null, podInfo = null) {
     if (!this.visible) return;
+    this.lastGameState = gameState;
 
     // Match loop updates (Ticket bar, Wreck cam countdown, Respawn modal, End screen)
     if (gameState) {
@@ -3167,11 +3168,27 @@ export class DirectControlHud {
         this.podGimbalTagEl.textContent = `AZ: ${podInfo.gimbalYawDeg || 0}°  EL: ${podInfo.gimbalPitchDeg || 0}°`;
       }
 
+      const gStatus = (unit && typeof unit.getGuidedBombStatus === 'function')
+        ? unit.getGuidedBombStatus(this.lastGameState)
+        : null;
+
       if (this.podStatusBoxEl) {
         if (podInfo.gimbalLimit) {
           this.podStatusBoxEl.textContent = 'GIMBAL LIMIT';
           this.podStatusBoxEl.style.color = '#ef4444';
           this.podStatusBoxEl.style.borderColor = '#ef4444';
+        } else if (gStatus) {
+          this.podStatusBoxEl.textContent = gStatus.message;
+          if (gStatus.status === 'VALID') {
+            this.podStatusBoxEl.style.color = '#00ffcc';
+            this.podStatusBoxEl.style.borderColor = '#00ffcc';
+          } else if (gStatus.status === 'OUT_OF_RANGE') {
+            this.podStatusBoxEl.style.color = '#ffb300';
+            this.podStatusBoxEl.style.borderColor = '#ffb300';
+          } else {
+            this.podStatusBoxEl.style.color = '#ef4444';
+            this.podStatusBoxEl.style.borderColor = '#ef4444';
+          }
         } else if (podInfo.isLocked) {
           this.podStatusBoxEl.textContent = podInfo.lockedTargetId ? 'TRK POINT [LOCKED]' : 'TRK AREA [LOCKED]';
           this.podStatusBoxEl.style.color = '#00ffcc';
@@ -3184,7 +3201,13 @@ export class DirectControlHud {
       }
 
       if (this.podRangeTagEl) {
-        this.podRangeTagEl.textContent = podInfo.slantRange > 0 ? `RNG: ${podInfo.slantRange} m` : 'RNG: ---- m';
+        if (gStatus && gStatus.distMeters) {
+          this.podRangeTagEl.textContent = `RNG: ${gStatus.distMeters} m [TARGET]`;
+        } else if (podInfo.slantRange > 0) {
+          this.podRangeTagEl.textContent = `RNG: ${podInfo.slantRange} m`;
+        } else {
+          this.podRangeTagEl.textContent = 'RNG: ---- m';
+        }
       }
 
       if (this.podLaserStatusEl) {
@@ -3393,15 +3416,26 @@ export class DirectControlHud {
         const isBomber = (unit.type === 'bomber');
         const lockKeyLabel = 'T'; // Rebindable key prompt
 
+        let rangeLabel = '';
+        const tgtId = unit.lockedTargetId || unit.potentialTargetId;
+        if (tgtId && this.lastGameState && this.lastGameState.getUnitById) {
+          const tgtUnit = this.lastGameState.getUnitById(tgtId);
+          if (tgtUnit) {
+            const dMeters = Math.round(Math.hypot(tgtUnit.position.x - unit.position.x, tgtUnit.position.y - unit.position.y, tgtUnit.position.z - unit.position.z) * 10);
+            const tgtName = (tgtUnit.name || tgtUnit.displayName || tgtUnit.type || 'TARGET').toUpperCase();
+            rangeLabel = ` • ${dMeters}m [${tgtName}]`;
+          }
+        }
+
         if (unit.lockState === 'locked') {
           this.seekerCircleEl.classList.add('dc-seeker-locked');
           if (this.seekerStatusEl) {
             const tgtInfo = unit.lockedTargetId ? ` #${unit.lockedTargetId}` : '';
             if (isBomber || unit.designatedGroundTargetId) {
-              this.seekerStatusEl.textContent = `GROUND TGT${tgtInfo} DESIGNATED`;
+              this.seekerStatusEl.textContent = `GROUND TGT${tgtInfo} DESIGNATED${rangeLabel}`;
               this.seekerStatusEl.style.color = '#ff1744';
             } else {
-              this.seekerStatusEl.textContent = (activeWpn?.guidance === 'heat' ? `IR LOCKED${tgtInfo}` : `RADAR LOCKED${tgtInfo}`);
+              this.seekerStatusEl.textContent = (activeWpn?.guidance === 'heat' ? `IR LOCKED${tgtInfo}${rangeLabel}` : `RADAR LOCKED${tgtInfo}${rangeLabel}`);
               this.seekerStatusEl.style.color = '#ff1744';
             }
           }
@@ -3411,7 +3445,7 @@ export class DirectControlHud {
           this.seekerCircleEl.classList.remove('dc-seeker-locked');
           if (this.seekerStatusEl) {
             const pct = Math.round((unit.lockProgress || 0) * 100);
-            this.seekerStatusEl.textContent = `ACQUIRING: ${pct}% [${lockKeyLabel}]`;
+            this.seekerStatusEl.textContent = `ACQUIRING: ${pct}%${rangeLabel} [${lockKeyLabel}]`;
             this.seekerStatusEl.style.color = '#ffb300';
           }
           soundManager.startSeekerGrowl();

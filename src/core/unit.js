@@ -680,6 +680,68 @@ export class Unit {
     return (this.weapons && this.weapons[this.selectedWeaponIndex]) || null;
   }
 
+  getEquippedGuidedBomb() {
+    if (!this.weapons || this.weapons.length === 0) return null;
+    const active = this.getActiveWeapon();
+    if (active && (active.category === 'guided bomb' || active.guidance === 'laser' || active.guidance === 'gps' || active.guidance === 'GPS' || active.guidance === 'flir-tv')) {
+      return active;
+    }
+    return this.weapons.find(w => w.category === 'guided bomb' || w.guidance === 'laser' || w.guidance === 'gps' || w.guidance === 'GPS' || w.guidance === 'flir-tv') || null;
+  }
+
+  getGuidedBombStatus(gameState) {
+    const bomb = this.getEquippedGuidedBomb();
+    if (!bomb || bomb.currentAmmo <= 0) {
+      return { status: 'NO_GUIDED_BOMBS', isValid: false, message: 'INVALID: NO GUIDED BOMBS', bomb: null };
+    }
+
+    const targetIds = (this.selectedGroundTargets && this.selectedGroundTargets.length > 0)
+      ? this.selectedGroundTargets
+      : (this.designatedGroundTargetId ? [this.designatedGroundTargetId] : []);
+
+    if (targetIds.length === 0) {
+      return { status: 'NO_TARGET', isValid: false, message: 'SELECT GROUND TARGET [CLICK]', bomb, targetCount: 0 };
+    }
+
+    // Aerodynamic glide release envelope: R_glide = H * 3.8 + V_ac * 1.2 (in sim units)
+    const maxGlideSim = Math.max(bomb.range || 40.0, this.position.y * 3.8 + (this.speed || 0) * 1.2);
+    const maxGlideMeters = maxGlideSim * 10.0;
+    const inRangeTargets = [];
+
+    for (const tid of targetIds) {
+      const tgt = gameState?.getUnitById ? gameState.getUnitById(tid) : null;
+      if (tgt && tgt.health > 0) {
+        const dHoriz = Math.hypot(tgt.position.x - this.position.x, tgt.position.z - this.position.z);
+        if (dHoriz <= maxGlideSim) {
+          inRangeTargets.push({ id: tid, distSim: dHoriz, distMeters: Math.round(dHoriz * 10) });
+        }
+      }
+    }
+
+    if (inRangeTargets.length === 0) {
+      const firstTgt = gameState?.getUnitById ? gameState.getUnitById(targetIds[0]) : null;
+      const d = firstTgt ? Math.round(Math.hypot(firstTgt.position.x - this.position.x, firstTgt.position.z - this.position.z) * 10) : 0;
+      return {
+        status: 'OUT_OF_RANGE',
+        isValid: false,
+        message: `INVALID: OUT OF RANGE (${d}m > ${Math.round(maxGlideMeters)}m)`,
+        bomb,
+        targetCount: targetIds.length,
+        distMeters: d,
+        maxRangeMeters: Math.round(maxGlideMeters)
+      };
+    }
+
+    return {
+      status: 'VALID',
+      isValid: true,
+      message: `IN RANGE [FIRE GUIDED BOMB] (${inRangeTargets.length} TGT${inRangeTargets.length > 1 ? 'S' : ''})`,
+      bomb,
+      targetCount: targetIds.length,
+      inRangeTargets
+    };
+  }
+
   getWeapons() {
     return this.weapons || [];
   }
@@ -3072,6 +3134,29 @@ export class Unit {
       this.quaternion = { x: 0, y: Math.sin(initH), z: 0, w: Math.cos(initH) };
     }
 
+    // 0a. FLIR Targeting Pod Autopilot Level Flight Hold Invariant
+    if (this.isInPodView) {
+      const holdH = (this._podHoldHeading !== undefined) ? this._podHoldHeading : this.heading;
+      const holdAlt = (this._podHoldAltitude !== undefined) ? this._podHoldAltitude : this.position.y;
+      this.heading = holdH;
+      this.pitch = 0;
+      this.roll = 0;
+      this.aoa = 0;
+      this.aoaDeg = 0;
+      this.currentG = 1.0;
+      this.position.y = holdAlt;
+      this.quaternion = { x: 0, y: Math.sin(holdH * 0.5), z: 0, w: Math.cos(holdH * 0.5) };
+
+      // Maintain steady horizontal cruise forward
+      const vx = Math.sin(holdH) * this.speed;
+      const vz = Math.cos(holdH) * this.speed;
+      this.velocity = { x: vx, y: 0, z: vz };
+      this.position.x += vx * dt;
+      this.position.z += vz * dt;
+      this.isLevelFlightHolding = true;
+      return;
+    }
+
     // 1. Throttle adjustment (W/S)
     const throttleMode = this.directCommand.throttleMode || 'hold';
     const isWActive = Boolean(this.directCommand.keyW || (this.directCommand.hasHeadingCommand && Math.abs(this.directCommand.relativeAngle || 0) <= Math.PI * 0.3) || throttle > 0);
@@ -3550,7 +3635,7 @@ export class Unit {
     const cannonWpn = (this.weapons && this.weapons.length > 0)
       ? (this.weapons.find(w => w.id === 'fighter_cannon_20mm' || w.category === 'cannon') || null)
       : null;
-    const isCannonTriggered = cannonWpn && (primaryFire || (fire && this.selectedWeaponIndex === this.weapons.indexOf(cannonWpn)));
+    const isCannonTriggered = !this.isInPodView && cannonWpn && (primaryFire || (fire && this.selectedWeaponIndex === this.weapons.indexOf(cannonWpn)));
     const isCannonReady = cannonWpn ? cannonWpn.isReady() : (this.attackCooldownTimer <= 0 && this.ammo > 0);
 
     // Primary Fire: 20mm Internal Cannon (LMB) - Excluded for Bombers
@@ -3666,10 +3751,39 @@ export class Unit {
       } else {
         this._bombSalvoTimer = 0;
       }
+    } else if (this.isInPodView && (fire || primaryFire || secondaryFire || dropAirToGround)) {
+      // In FLIR targeting pod view: releasing guided bomb
+      const gStatus = this.getGuidedBombStatus(gameState);
+      if (gStatus.isValid && gStatus.bomb) {
+        secWeapon = gStatus.bomb;
+        isSecTriggered = true;
+        this.bayDoorTimer = 1.4;
+        this.bayDoorOpen = true;
+      } else {
+        this.guidedBombFeedback = gStatus.message;
+        isSecTriggered = false;
+      }
     } else if (dropAirToGround) {
-      const agWpn = (this.getActiveWeapon && this.getActiveWeapon()) && (this.getActiveWeapon().type === 'bomb' || this.getActiveWeapon().type === 'rocket' || this.getActiveWeapon().category?.includes('bomb') || this.getActiveWeapon().category?.includes('rocket')) ? this.getActiveWeapon() : null;
-      secWeapon = agWpn || (this.weapons && this.weapons[this.selectedAgIndex || 5]) || (this.getActiveWeapon && this.getActiveWeapon()) || null;
-      isSecTriggered = true;
+      const gBomb = this.getEquippedGuidedBomb();
+      if (gBomb && gBomb.currentAmmo > 0) {
+        const gStatus = this.getGuidedBombStatus(gameState);
+        if (gStatus.isValid) {
+          secWeapon = gBomb;
+          isSecTriggered = true;
+          this.bayDoorTimer = 1.4;
+          this.bayDoorOpen = true;
+        } else {
+          this.guidedBombFeedback = gStatus.message;
+          // Fallback to unguided if no valid guided designation
+          const agWpn = (this.getActiveWeapon && this.getActiveWeapon()) && (this.getActiveWeapon().type === 'bomb' || this.getActiveWeapon().type === 'rocket' || this.getActiveWeapon().category?.includes('bomb') || this.getActiveWeapon().category?.includes('rocket')) ? this.getActiveWeapon() : null;
+          secWeapon = agWpn || (this.weapons && this.weapons[this.selectedAgIndex || 5]) || (this.getActiveWeapon && this.getActiveWeapon()) || null;
+          isSecTriggered = true;
+        }
+      } else {
+        const agWpn = (this.getActiveWeapon && this.getActiveWeapon()) && (this.getActiveWeapon().type === 'bomb' || this.getActiveWeapon().type === 'rocket' || this.getActiveWeapon().category?.includes('bomb') || this.getActiveWeapon().category?.includes('rocket')) ? this.getActiveWeapon() : null;
+        secWeapon = agWpn || (this.weapons && this.weapons[this.selectedAgIndex || 5]) || (this.getActiveWeapon && this.getActiveWeapon()) || null;
+        isSecTriggered = true;
+      }
       if (secWeapon && (secWeapon.type === 'bomb' || secWeapon.category?.includes('bomb'))) {
         this.bayDoorTimer = 1.4;
         this.bayDoorOpen = true;
@@ -3762,7 +3876,18 @@ export class Unit {
 
       if (gameState && gameState.addProjectile) {
         let tgtPos = null;
-        const tgtId = secWeapon.lockedTargetId || this.designatedGroundTargetId || this.lockedTargetId || this.targetEnemyId || this.radarTargetId;
+        let tgtId = null;
+        if (this.selectedGroundTargets && this.selectedGroundTargets.length > 0) {
+          tgtId = this.selectedGroundTargets[0];
+          // Rotate target queue so subsequent releases track consecutive designated targets
+          if (this.selectedGroundTargets.length > 1) {
+            this.selectedGroundTargets.push(this.selectedGroundTargets.shift());
+            this.designatedGroundTargetId = this.selectedGroundTargets[0];
+          }
+        } else {
+          tgtId = secWeapon.lockedTargetId || this.designatedGroundTargetId || this.lockedTargetId || this.targetEnemyId || this.radarTargetId;
+        }
+
         if (tgtId && gameState.getUnitById) {
           const tgtUnit = gameState.getUnitById(tgtId);
           if (tgtUnit) tgtPos = { ...tgtUnit.position };
