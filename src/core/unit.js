@@ -3238,6 +3238,7 @@ export class Unit {
     if (this.isInPodView) {
       const holdH = (this._podHoldHeading !== undefined) ? this._podHoldHeading : this.heading;
       const holdAlt = (this._podHoldAltitude !== undefined) ? this._podHoldAltitude : this.position.y;
+      const holdSpeed = (this._podHoldSpeed !== undefined) ? this._podHoldSpeed : this.speed;
       this.heading = holdH;
       this.pitch = 0;
       this.roll = 0;
@@ -3245,6 +3246,7 @@ export class Unit {
       this.aoaDeg = 0;
       this.currentG = 1.0;
       this.position.y = holdAlt;
+      this.speed = holdSpeed;
       this.quaternion = { x: 0, y: Math.sin(holdH * 0.5), z: 0, w: Math.cos(holdH * 0.5) };
 
       // Maintain steady horizontal cruise forward

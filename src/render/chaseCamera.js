@@ -69,7 +69,8 @@ export class ChaseCamera {
     this.podGimbalYaw = 0; // Local azimuth in radians [-2.618, +2.618] (-150 to +150 deg)
     this.podGimbalPitch = -0.26; // Local elevation in radians [-1.571, +0.349] (-90 to +20 deg)
     this.podZoomStep = 0;
-    this.podFovLevels = [50, 14, 4.5, 2.2]; // 1x, 4x, 12x, 24x
+    this.podFovLevels = [50, 25, 12.5, 6.25]; // 1.0X, 2.0X, 4.0X, 8.0X
+    this.podZoomLabels = ['1.0X', '2.0X', '4.0X', '8.0X'];
     this.podThermalMode = 'off'; // 'off' | 'white_hot' | 'black_hot'
     this.podLockedPos = null; // { x, y, z } world coordinates
     this.podLockedTargetId = null;
@@ -95,7 +96,7 @@ export class ChaseCamera {
 
   // --- FLIR / TARGETING POD API ---
 
-  toggleFighterFlirPod(unit, directInput, gameState, tacticalMap = null) {
+  toggleAircraftFlirPod(unit, directInput, gameState, tacticalMap = null) {
     if (!unit) return this.isPodView;
     const willOpen = !this.isPodView;
 
@@ -106,6 +107,10 @@ export class ChaseCamera {
       unit.isInPodView = true;
       unit._podHoldHeading = unit.heading;
       unit._podHoldAltitude = unit.position.y;
+      unit._podHoldSpeed = unit.speed;
+      if (directInput && typeof directInput.setPodView === 'function') {
+        directInput.setPodView(true);
+      }
       if (!unit.selectedGroundTargets) unit.selectedGroundTargets = [];
       if (unit.designatedGroundTargetId && !unit.selectedGroundTargets.includes(unit.designatedGroundTargetId)) {
         unit.selectedGroundTargets.push(unit.designatedGroundTargetId);
@@ -122,6 +127,9 @@ export class ChaseCamera {
       this.setPodView(false, unit);
       unit.isInPodView = false;
       unit._hoveredPodTargetId = null;
+      if (directInput && typeof directInput.setPodView === 'function') {
+        directInput.setPodView(false);
+      }
 
       // 2. Request pointer lock to resume flight control
       if (directInput && typeof directInput.requestPointerLock === 'function') {
@@ -138,6 +146,10 @@ export class ChaseCamera {
       }
     }
     return this.isPodView;
+  }
+
+  toggleFighterFlirPod(unit, directInput, gameState, tacticalMap = null) {
+    return this.toggleAircraftFlirPod(unit, directInput, gameState, tacticalMap);
   }
 
   _showResumePrompt(directInput) {
@@ -626,8 +638,8 @@ export class ChaseCamera {
 
   handleZoomDelta(delta, unit) {
     if (this.isPodView) {
-      if (delta < 0) this.cyclePodZoom();
-      else this.setPodZoomStep(Math.max(0, this.podZoomStep - 1));
+      if (delta < 0) this.setPodZoomStep(Math.min(this.podFovLevels.length - 1, this.podZoomStep + 1));
+      else if (delta > 0) this.setPodZoomStep(Math.max(0, this.podZoomStep - 1));
       return;
     }
 

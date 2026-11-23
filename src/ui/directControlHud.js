@@ -1242,43 +1242,63 @@ export class DirectControlHud {
           font-family: monospace;
         }
 
-        /* 14b. CCIP Bomb Pipper (Stage 5B) */
+        /* 14b. CCIP Bomb Pipper & Cluster Spread Ring (Stage 100) */
+        @keyframes ccipPulse {
+          0% {
+            transform: translate(-50%, -50%) scale(1.0);
+            filter: drop-shadow(0 0 8px rgba(255, 61, 0, 0.8)) brightness(1.0);
+          }
+          50% {
+            transform: translate(-50%, -50%) scale(1.08);
+            filter: drop-shadow(0 0 20px rgba(255, 61, 0, 1.0)) brightness(1.3);
+          }
+          100% {
+            transform: translate(-50%, -50%) scale(1.0);
+            filter: drop-shadow(0 0 8px rgba(255, 61, 0, 0.8)) brightness(1.0);
+          }
+        }
+
         .dc-ccip-marker {
           position: absolute;
-          width: 32px;
-          height: 32px;
+          width: 68px;
+          height: 68px;
+          min-width: 68px;
+          min-height: 68px;
           transform: translate(-50%, -50%);
           display: none;
           pointer-events: none;
           z-index: 45;
+          animation: ccipPulse 1.2s infinite ease-in-out;
         }
 
         .dc-ccip-circle {
           width: 100%;
           height: 100%;
-          border: 2px solid #ff3d00;
+          border: 3px solid #ff3d00;
           border-radius: 50%;
-          box-shadow: 0 0 12px rgba(255, 61, 0, 0.7);
+          box-shadow: 0 0 16px rgba(255, 61, 0, 0.9), inset 0 0 8px rgba(255, 61, 0, 0.4);
           box-sizing: border-box;
         }
 
         .dc-ccip-cross-v {
           position: absolute;
           left: 50%;
-          top: -6px;
-          width: 2px;
-          height: 44px;
+          top: -12px;
+          width: 3px;
+          height: 92px;
           background: #ff3d00;
+          box-shadow: 0 0 8px #ff3d00;
           transform: translateX(-50%);
         }
 
         .dc-ccip-cross-h {
           position: absolute;
           top: 50%;
-          left: -6px;
-          width: 44px;
-          height: 2px;
+          left: -12px;
+          width: 92px;
+          height: 3px;
           background: #ff3d00;
+          box-shadow: 0 0 8px #ff3d00;
           transform: translateY(-50%);
         }
 
@@ -1286,24 +1306,42 @@ export class DirectControlHud {
           position: absolute;
           top: 50%;
           left: 50%;
-          width: 4px;
-          height: 4px;
-          background: #ff3d00;
+          width: 8px;
+          height: 8px;
+          background: #ffff00;
+          border-radius: 50%;
+          box-shadow: 0 0 10px #ffff00, 0 0 4px #ff3d00;
+          transform: translate(-50%, -50%);
+        }
+
+        .dc-ccip-spread-ring {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 124px;
+          height: 124px;
+          border: 2px dashed rgba(255, 170, 0, 0.75);
           border-radius: 50%;
           transform: translate(-50%, -50%);
+          box-shadow: 0 0 12px rgba(255, 170, 0, 0.4);
+          pointer-events: none;
         }
 
         .dc-ccip-text {
           position: absolute;
-          top: 36px;
+          top: 76px;
           left: 50%;
           transform: translateX(-50%);
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 800;
-          color: #ff3d00;
+          color: #ffaa00;
           font-family: monospace;
           white-space: nowrap;
-          text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+          text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 10px rgba(255, 61, 0, 0.8);
+          background: rgba(0, 0, 0, 0.7);
+          padding: 3px 10px;
+          border-radius: 4px;
+          border: 1px solid rgba(255, 61, 0, 0.5);
         }
 
         /* 14c. Missile Seeker FOV & Lock Ring (Stage 5B) */
@@ -2256,8 +2294,9 @@ export class DirectControlHud {
         <div class="dc-lead-text" id="dc-lead-text">LEAD • 240m</div>
       </div>
 
-      <!-- 14b. CCIP Bomb Pipper (Stage 5B) -->
+      <!-- 14b. CCIP Bomb Pipper & Cluster Spread Ring (Stage 100) -->
       <div class="dc-ccip-marker" id="dc-ccip-marker">
+        <div class="dc-ccip-spread-ring"></div>
         <div class="dc-ccip-cross-v"></div>
         <div class="dc-ccip-cross-h"></div>
         <div class="dc-ccip-circle"></div>
@@ -2438,52 +2477,63 @@ export class DirectControlHud {
         </div>
       </div>
 
-      <!-- FLIR / Targeting Pod Overlay -->
-      <div id="dc-pod-overlay" style="display: none; position: absolute; inset: 0; pointer-events: none; z-index: 45;">
-        <!-- Pod Framing Brackets & CRT Vignette -->
-        <div style="position: absolute; inset: 36px 54px; border: 2px solid rgba(0, 255, 204, 0.45); box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.75);">
-          <!-- Top Left Mode Readout -->
-          <div style="position: absolute; top: 14px; left: 18px; font-size: 13px; font-weight: 700; color: #00ffcc; text-shadow: 0 0 6px #00ffcc; letter-spacing: 1.5px;">
-            <div id="dc-pod-mode-tag">FLIR W-HOT [N]</div>
-            <div style="font-size: 11px; color: #94a3b8; font-weight: 600;">SENSOR: AN/AAQ-33 SNIPER ATP</div>
+      <!-- FLIR / Targeting Pod Overlay (Reference Tactical Frame) -->
+      <div id="dc-pod-overlay" style="display: none; position: absolute; inset: 0; pointer-events: none; z-index: 45; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.40) 75%, rgba(0,0,0,0.85) 100%);">
+        <!-- Subtle Scanline / Noise Texture -->
+        <div style="position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px); pointer-events: none;"></div>
+
+        <!-- Ground Target Silhouettes & TGT LOCK Brackets Layer -->
+        <div id="dc-pod-targets-container" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden;"></div>
+
+        <!-- Pod Framing Border & Corner Ticks -->
+        <div style="position: absolute; inset: 28px 42px; border: 1.5px solid rgba(255, 255, 255, 0.35); box-sizing: border-box;">
+          <!-- 1. Top Center: Zoom Label (1.0X, 2.0X, 4.0X, 8.0X) -->
+          <div id="dc-pod-zoom-center" style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); font-family: 'Share Tech Mono', monospace, sans-serif; font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255,255,255,0.9);">1.0X</div>
+
+          <!-- 2. Left: Altitude / Range Readout (28K style altitude or target slant range) -->
+          <div id="dc-pod-left-readout" style="position: absolute; top: 50%; left: 24px; transform: translateY(-50%); font-family: 'Share Tech Mono', monospace, sans-serif; color: #ffffff; line-height: 1.5; text-shadow: 0 0 8px rgba(0,0,0,0.9);">
+            <div id="dc-pod-alt-val" style="font-size: 26px; font-weight: 900; letter-spacing: 2px;">28K</div>
+            <div id="dc-pod-range-val" style="font-size: 14px; font-weight: 700; color: #cbd5e1; letter-spacing: 1px;">RNG: ----</div>
+            <div id="dc-pod-laser-status" style="font-size: 11px; font-weight: 700; color: #34d399; letter-spacing: 1px; margin-top: 4px;">LSR DESIG: ARMED</div>
           </div>
 
-          <!-- Top Right Gimbal Telemetry -->
-          <div style="position: absolute; top: 14px; right: 18px; font-size: 13px; font-weight: 700; color: #00ffcc; text-align: right; letter-spacing: 1.5px;">
-            <div id="dc-pod-fov-tag">ZOOM: 1x [Z]</div>
-            <div id="dc-pod-gimbal-tag" style="font-size: 11px; color: #94a3b8; font-weight: 600;">AZ: 0°  EL: -15°</div>
-          </div>
+          <!-- 3. Top Right: Small Compass / Heading Indicator -->
+          <div id="dc-pod-compass-tag" style="position: absolute; top: 16px; right: 24px; font-family: 'Share Tech Mono', monospace, sans-serif; font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: 1.5px; text-shadow: 0 0 8px rgba(255,255,255,0.8);">HDG: 000°</div>
 
-          <!-- Center Crosshair & Laser Reticle -->
-          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 140px; height: 140px;">
-            <!-- Outer Crosshairs -->
-            <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(0, 255, 204, 0.65);"></div>
-            <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0, 255, 204, 0.65);"></div>
-            <!-- Center Gap Circle -->
-            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 32px; height: 32px; border: 1.5px solid #00ffcc; border-radius: 50%; background: rgba(0,0,0,0.25);"></div>
-            <!-- Laser Aim Dot -->
-            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 4px; height: 4px; background: #ff3344; border-radius: 50%; box-shadow: 0 0 6px #ff3344;"></div>
-            <!-- Status Badge -->
-            <div id="dc-pod-status-box" style="position: absolute; top: 44px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 800; color: #00ffcc; background: rgba(0,0,0,0.65); border: 1px solid rgba(0,255,204,0.3); padding: 2px 8px; border-radius: 2px; white-space: nowrap; letter-spacing: 1px;">
-              STANDBY [F: LOCK]
+          <!-- 4. Center Crosshair with Gap and Square Corner Brackets Target Box -->
+          <div id="dc-pod-center-reticle" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 160px; height: 160px;">
+            <!-- Crosshair Arms leaving 56px central gap -->
+            <div style="position: absolute; top: 0; left: 50%; width: 1.5px; height: 52px; background: rgba(255, 255, 255, 0.85); transform: translateX(-50%);"></div>
+            <div style="position: absolute; bottom: 0; left: 50%; width: 1.5px; height: 52px; background: rgba(255, 255, 255, 0.85); transform: translateX(-50%);"></div>
+            <div style="position: absolute; left: 0; top: 50%; width: 52px; height: 1.5px; background: rgba(255, 255, 255, 0.85); transform: translateY(-50%);"></div>
+            <div style="position: absolute; right: 0; top: 50%; width: 52px; height: 1.5px; background: rgba(255, 255, 255, 0.85); transform: translateY(-50%);"></div>
+
+            <!-- Square Corner Brackets Target Box (52px x 52px centered) -->
+            <div style="position: absolute; top: 54px; left: 54px; width: 12px; height: 12px; border-top: 2px solid #ffffff; border-left: 2px solid #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.7);"></div>
+            <div style="position: absolute; top: 54px; right: 54px; width: 12px; height: 12px; border-top: 2px solid #ffffff; border-right: 2px solid #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.7);"></div>
+            <div style="position: absolute; bottom: 54px; left: 54px; width: 12px; height: 12px; border-bottom: 2px solid #ffffff; border-left: 2px solid #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.7);"></div>
+            <div style="position: absolute; bottom: 54px; right: 54px; width: 12px; height: 12px; border-bottom: 2px solid #ffffff; border-right: 2px solid #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.7);"></div>
+
+            <!-- Center Laser Dot -->
+            <div style="position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; background: #ff3344; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 6px #ff3344;"></div>
+
+            <!-- Status / Guidance Badge -->
+            <div id="dc-pod-status-box" style="position: absolute; top: 122px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 800; color: #ffffff; background: rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.5); padding: 3px 12px; border-radius: 3px; white-space: nowrap; letter-spacing: 1px; font-family: monospace;">
+              STANDBY [CLICK TARGET]
             </div>
           </div>
 
-          <!-- Bottom Left Range -->
-          <div style="position: absolute; bottom: 14px; left: 18px; font-size: 14px; font-weight: 800; color: #00ffcc; letter-spacing: 1.5px;">
-            <div id="dc-pod-range-tag">RNG: ---- m</div>
-            <div id="dc-pod-laser-status" style="font-size: 11px; color: #34d399; font-weight: 700;">LSR DESIG: ARMED</div>
-          </div>
+          <!-- 5. Bottom Center: Small Mode Letter (W / B / TV) -->
+          <div id="dc-pod-mode-letter" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-family: 'Share Tech Mono', monospace, sans-serif; font-size: 26px; font-weight: 900; color: #ffffff; letter-spacing: 4px; text-shadow: 0 0 12px rgba(255,255,255,0.95);">W</div>
 
-          <!-- Bottom Right Flight Telemetry Mini-Readout -->
-          <div style="position: absolute; bottom: 14px; right: 18px; font-size: 12px; font-weight: 700; color: #e0f2fe; text-align: right; font-family: monospace;">
+          <!-- Bottom Telemetry & Controls Hint -->
+          <div style="position: absolute; bottom: 18px; right: 24px; font-size: 12px; font-weight: 700; color: #e2e8f0; text-align: right; font-family: monospace;">
             <div id="dc-pod-telemetry-tag">IAS: 240 km/h | ALT: 850m</div>
-            <div style="color: #94a3b8; font-size: 11px;">FLIGHT CONTROLS ACTIVE</div>
+            <div id="dc-pod-gimbal-tag" style="color: #94a3b8; font-size: 11px;">AZ: 0°  EL: -15°</div>
           </div>
 
-          <!-- Bottom Center Controls Hint -->
-          <div style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #94a3b8; background: rgba(8, 16, 26, 0.88); border: 1px solid rgba(0, 255, 204, 0.25); padding: 4px 14px; border-radius: 4px; letter-spacing: 1px; white-space: nowrap;">
-            [TAB] EXIT POD &bull; [CLICK] SELECT TARGET(S) &bull; [WHEEL/Z] ZOOM &bull; [N] B&W FLIR (W-HOT/B-HOT) &bull; [SPACE/LMB] FIRE GUIDED BOMB
+          <div style="position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #cbd5e1; background: rgba(8, 16, 26, 0.92); border: 1px solid rgba(255, 255, 255, 0.3); padding: 4px 18px; border-radius: 4px; letter-spacing: 1px; white-space: nowrap;">
+            [TAB] EXIT POD &bull; [CLICK] DESIGNATE TARGET &bull; [W/B] WHITE/BLACK-HOT &bull; [WHEEL / +/-] ZOOM &bull; [SPACE] GUIDED BOMB SALVO
           </div>
         </div>
       </div>
@@ -2554,15 +2604,22 @@ export class DirectControlHud {
     this.samRadarStateEl = this.wrapper.querySelector('#dc-sam-radar-state');
     this.samLockTimeEl = this.wrapper.querySelector('#dc-sam-lock-time');
 
-    // FLIR / Targeting Pod Overlay Elements
+    // FLIR / Targeting Pod Overlay Elements (Stage 100 Reference Tactical Frame)
     this.podOverlayEl = this.wrapper.querySelector('#dc-pod-overlay');
-    this.podModeTagEl = this.wrapper.querySelector('#dc-pod-mode-tag');
-    this.podFovTagEl = this.wrapper.querySelector('#dc-pod-fov-tag');
-    this.podGimbalTagEl = this.wrapper.querySelector('#dc-pod-gimbal-tag');
+    this.podZoomCenterEl = this.wrapper.querySelector('#dc-pod-zoom-center');
+    this.podAltValEl = this.wrapper.querySelector('#dc-pod-alt-val');
+    this.podRangeValEl = this.wrapper.querySelector('#dc-pod-range-val');
+    this.podCompassTagEl = this.wrapper.querySelector('#dc-pod-compass-tag');
+    this.podModeLetterEl = this.wrapper.querySelector('#dc-pod-mode-letter');
+    this.podTargetsContainerEl = this.wrapper.querySelector('#dc-pod-targets-container');
     this.podStatusBoxEl = this.wrapper.querySelector('#dc-pod-status-box');
-    this.podRangeTagEl = this.wrapper.querySelector('#dc-pod-range-tag');
     this.podLaserStatusEl = this.wrapper.querySelector('#dc-pod-laser-status');
     this.podTelemetryTagEl = this.wrapper.querySelector('#dc-pod-telemetry-tag');
+    this.podGimbalTagEl = this.wrapper.querySelector('#dc-pod-gimbal-tag');
+    // Fallback aliases for existing test suites
+    this.podModeTagEl = this.podModeLetterEl;
+    this.podFovTagEl = this.podZoomCenterEl;
+    this.podRangeTagEl = this.podRangeValEl;
     this.samBlindZoneEl = this.wrapper.querySelector('#dc-sam-blind-zone');
     this.samElevValEl = this.wrapper.querySelector('#dc-sam-elev-val');
     this.samFirePromptEl = this.wrapper.querySelector('#dc-sam-fire-prompt');
@@ -3049,8 +3106,8 @@ export class DirectControlHud {
     // 10. Sensor Diagnostics Overlay (Stage 8)
     this._updateSensorDebugOverlay(unit, gameState);
 
-    // 11. FLIR / Targeting Pod Overlay Update
-    this._updatePodHud(unit, podInfo);
+    // 11. FLIR / Targeting Pod Overlay Update (Stage 100)
+    this._updatePodHud(unit, podInfo, visibleUnitScreenPositions, gameState);
   }
 
   _updateSensorDebugOverlay(unit, gameState) {
@@ -3157,30 +3214,61 @@ export class DirectControlHud {
     }
   }
 
-  _updatePodHud(unit, podInfo) {
+  _updatePodHud(unit, podInfo, visibleUnitScreenPositions = [], gameState = null) {
     if (!this.podOverlayEl) return;
 
     if (podInfo && podInfo.isPodView) {
       this.podOverlayEl.style.display = 'block';
 
-      if (this.podModeTagEl) {
-        const modeText = podInfo.thermalMode === 'white_hot' ? 'FLIR W-HOT [N]' :
-                         (podInfo.thermalMode === 'black_hot' ? 'FLIR B-HOT [N]' : 'EO TV [N]');
-        this.podModeTagEl.textContent = modeText;
+      // 1. Top Center: Zoom Readout (1.0X, 2.0X, 4.0X, 8.0X)
+      const zoomText = podInfo.zoomLevel ? String(podInfo.zoomLevel) : '1.0X';
+      const formattedZoom = zoomText.toUpperCase().includes('X') ? zoomText.toUpperCase() : `${zoomText}X`;
+      if (this.podZoomCenterEl) {
+        this.podZoomCenterEl.textContent = formattedZoom;
+      } else if (this.podFovTagEl) {
+        this.podFovTagEl.textContent = formattedZoom;
       }
 
-      if (this.podFovTagEl) {
-        this.podFovTagEl.textContent = `ZOOM: ${podInfo.zoomLevel || 1}x [Z]`;
-      }
-
-      if (this.podGimbalTagEl) {
-        this.podGimbalTagEl.textContent = `AZ: ${podInfo.gimbalYawDeg || 0}°  EL: ${podInfo.gimbalPitchDeg || 0}°`;
+      // 2. Left: Altitude (28K style) & Range Readout
+      const altM = unit ? getAltitudeM(unit.position.y) : 0;
+      const altK = Math.round(altM / 100);
+      const altStr = `${altK < 10 ? '0' + altK : altK}K`;
+      if (this.podAltValEl) {
+        this.podAltValEl.textContent = altStr;
       }
 
       const gStatus = (unit && typeof unit.getGuidedBombStatus === 'function')
-        ? unit.getGuidedBombStatus(this.lastGameState)
+        ? unit.getGuidedBombStatus(gameState || this.lastGameState)
         : null;
 
+      let rangeText = 'RNG: ----';
+      if (gStatus && gStatus.distMeters) {
+        rangeText = `RNG: ${gStatus.distMeters}m`;
+      } else if (podInfo.slantRange > 0) {
+        rangeText = `RNG: ${podInfo.slantRange}m`;
+      }
+      if (this.podRangeValEl) {
+        this.podRangeValEl.textContent = rangeText;
+      } else if (this.podRangeTagEl) {
+        this.podRangeTagEl.textContent = rangeText;
+      }
+
+      // 3. Top Right: Heading Indicator
+      const hdgDeg = unit ? Math.round(((unit.heading * 180 / Math.PI) % 360 + 360) % 360) : 0;
+      if (this.podCompassTagEl) {
+        this.podCompassTagEl.textContent = `HDG: ${String(hdgDeg).padStart(3, '0')}°`;
+      }
+
+      // 4. Bottom Center: Thermal Mode Letter (W / B / TV)
+      const modeLetter = podInfo.thermalMode === 'black_hot' ? 'B' : (podInfo.thermalMode === 'white_hot' ? 'W' : 'TV');
+      if (this.podModeLetterEl) {
+        this.podModeLetterEl.textContent = modeLetter;
+      }
+      if (this.podModeTagEl && this.podModeTagEl !== this.podModeLetterEl) {
+        this.podModeTagEl.textContent = `FLIR ${modeLetter}-HOT`;
+      }
+
+      // Status Badge
       if (this.podStatusBoxEl) {
         if (podInfo.gimbalLimit) {
           this.podStatusBoxEl.textContent = 'GIMBAL LIMIT';
@@ -3189,8 +3277,8 @@ export class DirectControlHud {
         } else if (gStatus) {
           this.podStatusBoxEl.textContent = gStatus.message;
           if (gStatus.status === 'VALID') {
-            this.podStatusBoxEl.style.color = '#00ffcc';
-            this.podStatusBoxEl.style.borderColor = '#00ffcc';
+            this.podStatusBoxEl.style.color = '#34d399';
+            this.podStatusBoxEl.style.borderColor = '#34d399';
           } else if (gStatus.status === 'OUT_OF_RANGE') {
             this.podStatusBoxEl.style.color = '#ffb300';
             this.podStatusBoxEl.style.borderColor = '#ffb300';
@@ -3200,22 +3288,12 @@ export class DirectControlHud {
           }
         } else if (podInfo.isLocked) {
           this.podStatusBoxEl.textContent = podInfo.lockedTargetId ? 'TRK POINT [LOCKED]' : 'TRK AREA [LOCKED]';
-          this.podStatusBoxEl.style.color = '#00ffcc';
-          this.podStatusBoxEl.style.borderColor = '#00ffcc';
+          this.podStatusBoxEl.style.color = '#34d399';
+          this.podStatusBoxEl.style.borderColor = '#34d399';
         } else {
-          this.podStatusBoxEl.textContent = 'STANDBY [F: LOCK]';
-          this.podStatusBoxEl.style.color = '#94a3b8';
-          this.podStatusBoxEl.style.borderColor = 'rgba(0, 255, 204, 0.3)';
-        }
-      }
-
-      if (this.podRangeTagEl) {
-        if (gStatus && gStatus.distMeters) {
-          this.podRangeTagEl.textContent = `RNG: ${gStatus.distMeters} m [TARGET]`;
-        } else if (podInfo.slantRange > 0) {
-          this.podRangeTagEl.textContent = `RNG: ${podInfo.slantRange} m`;
-        } else {
-          this.podRangeTagEl.textContent = 'RNG: ---- m';
+          this.podStatusBoxEl.textContent = 'STANDBY [CLICK TARGET]';
+          this.podStatusBoxEl.style.color = '#cbd5e1';
+          this.podStatusBoxEl.style.borderColor = 'rgba(255, 255, 255, 0.4)';
         }
       }
 
@@ -3230,8 +3308,65 @@ export class DirectControlHud {
         const alt = getAltitudeM(unit.position.y);
         this.podTelemetryTagEl.textContent = `IAS: ${ias} km/h | ALT: ${alt}m`;
       }
+
+      if (this.podGimbalTagEl) {
+        this.podGimbalTagEl.textContent = `AZ: ${podInfo.gimbalYawDeg || 0}°  EL: ${podInfo.gimbalPitchDeg || 0}°`;
+      }
+
+      // 5. Ground Targets (Units, Vehicles, Ships, Structures) Silhouette & TGT LOCK Brackets
+      if (this.podTargetsContainerEl) {
+        let html = '';
+        const targets = visibleUnitScreenPositions || [];
+        const selectedTargets = (unit && unit.selectedGroundTargets) ? unit.selectedGroundTargets : [];
+        const hoveredId = unit ? unit._hoveredPodTargetId : null;
+        const lockedId = podInfo.lockedTargetId || (unit ? unit.designatedGroundTargetId : null);
+
+        const winW = (typeof window !== 'undefined') ? window.innerWidth : 1280;
+        const winH = (typeof window !== 'undefined') ? window.innerHeight : 720;
+
+        for (const t of targets) {
+          if (unit && t.id === unit.id) continue;
+          if (unit && t.team === unit.team) continue;
+          if (t.type === 'fighter' || t.type === 'bomber') continue;
+
+          const sx = t.screenX;
+          const sy = t.screenY;
+          if (sx < -40 || sx > winW + 40 || sy < -40 || sy > winH + 40) continue;
+
+          const isSelected = selectedTargets.includes(t.id) || (lockedId === t.id);
+          const isHovered = (hoveredId === t.id);
+
+          if (isSelected) {
+            html += `
+              <div style="position: absolute; left: ${sx}px; top: ${sy}px; transform: translate(-50%, -50%); width: 44px; height: 44px; pointer-events: none;">
+                <div style="position: absolute; top: 0; left: 0; width: 10px; height: 10px; border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;"></div>
+                <div style="position: absolute; top: 0; right: 0; width: 10px; height: 10px; border-top: 2px solid #ffffff; border-right: 2px solid #ffffff;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 10px; height: 10px; border-bottom: 2px solid #ffffff; border-left: 2px solid #ffffff;"></div>
+                <div style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-bottom: 2px solid #ffffff; border-right: 2px solid #ffffff;"></div>
+                <div style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-family: monospace; font-size: 10px; font-weight: 800; color: #ffffff; background: rgba(0,0,0,0.7); padding: 1px 4px; border-radius: 2px; white-space: nowrap;">TGT LOCK</div>
+                <div style="position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); font-family: monospace; font-size: 10px; font-weight: 700; color: #cbd5e1; white-space: nowrap;">${t.distance || ''}m</div>
+              </div>
+            `;
+          } else if (isHovered) {
+            html += `
+              <div style="position: absolute; left: ${sx}px; top: ${sy}px; transform: translate(-50%, -50%); width: 36px; height: 36px; border: 1.5px solid #ffffff; background: rgba(255,255,255,0.18); box-shadow: 0 0 8px rgba(255,255,255,0.6); pointer-events: none;">
+                <div style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-family: monospace; font-size: 9px; font-weight: 700; color: #ffffff; background: rgba(0,0,0,0.65); padding: 1px 3px; white-space: nowrap;">TARGET</div>
+              </div>
+            `;
+          } else {
+            html += `
+              <div style="position: absolute; left: ${sx}px; top: ${sy}px; transform: translate(-50%, -50%); width: 16px; height: 16px; border: 1px solid rgba(255,255,255,0.65); background: rgba(255,255,255,0.12); pointer-events: none;">
+              </div>
+            `;
+          }
+        }
+        this.podTargetsContainerEl.innerHTML = html;
+      }
     } else {
       this.podOverlayEl.style.display = 'none';
+      if (this.podTargetsContainerEl) {
+        this.podTargetsContainerEl.innerHTML = '';
+      }
     }
   }
 

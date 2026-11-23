@@ -87,6 +87,7 @@
 | **Stage 97** | Ship Tab Map & SAM Radar Lock with RWR | **Done** | Ship Tab 2D tactical map with multi-target selection, +/- missile counter, 180m cruise range, salvo launch; Ship SAM radar lock on aircraft with proximity fuse; Ship RWR radar threat detection with bearing and distance. CIWS preserved. |
 | **Stage 98** | Controls, Quaternion Orbit Camera, 3D Flight Physics & +40% Ship Speed | **Done** | Quaternion-based orbit camera with unlimited 360° rotation (no gimbal lock or pitch clamps) and terrain/water collision push-out; War Thunder 3D flight control (holding W climbs when looking up, dives when looking down, auto-afterburner); fixed nose-down bug by ensuring orientation quaternion is applied to all flyable aircraft and correcting inverted Euler pitch sign; strictly hull-relative controls for ground and naval vehicles; +40% ship speed boost (7.5 -> 10.5 m/s, 60.0 -> 84.0 km/h, 32.4 -> 45.4 kt) and acceleration (0.70 -> 0.98 m/s²). |
 | **Stage 99** | Tab Target Map, Multi-Vehicle Armament, Line-of-Sight & SAM Firing | **Done** | Tab 2D tactical map chain fix (pointer-events auto, pointer-lock click trap bypass, motion/fire neutralization); multi-vehicle armament support (Ship cruise/ASMs, Tank main gun/ATGM, SAM surface attack batteries); target designation with +/- missile counter; Tank line-of-sight terrain occlusion check (NO LOS / BLOCKED) and ballistic elevation arc; SAM surface attack mode behind `allowSurfaceAttack: true`; SAM direct control firing at radar air lock or Tab ground target with "NO TARGET" rejection banner; small HUD map toggle button (`#dc-btn-map-toggle`); verified `start.bat` launch; passed all 18 test suites (100%). |
+| **Stage 100** | Aircraft FLIR (Tab) & Bomber CCIP Impact Marker | **Done** | Universal aircraft Tab FLIR pod view (fighters & bombers); pointer lock release & visible cursor; mouse gimbal slewing; stepped zoom (1.0X, 2.0X, 4.0X, 8.0X) via wheel and +/-; thermal modes (W white-hot, B black-hot, TV) with grayscale shader, subtle noise and vignette; reference HUD layout (top-center zoom, left 28K altitude/range, top-right compass/heading, center crosshair with gap & square corner brackets, bottom-center mode letter); autopilot hold (heading, altitude, speed); hot silhouettes & TGT LOCK tracking brackets; multi-target designation; Space guided bomb salvo release; enlarged 68px CCIP bomber impact marker with ccipPulse animation, high contrast drop shadow, and cluster dispersal footprint ring visible from 3000m. |
 
 
 
@@ -5627,4 +5628,39 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 
 ### 5. Remaining Broken or Open Items
 - None. All requirements for Stage 99 are verified, tested, and passing across all 18 test suites. `start.bat` confirmed fully operational.
+
+---
+
+## Stage 100: Aircraft FLIR (Tab) & Bomber CCIP Impact Marker
+
+### 1. Technical Summary
+- **Detailed:**
+  - **Universal Aircraft Tab FLIR Pod Integration:** Audited Tab key routing in `src/main.js`. Previously, `activeCommand.tacticalMap` checked solely `isFighter`, incorrectly shunting bombers into the 2D `tacticalMap`. Refactored to classify all fixed-wing aircraft (`domain === 'air' || baseClass === 'fighter' || type === 'fighter' || baseClass === 'bomber' || type === 'bomber'`) into the electro-optical FLIR pod view (`toggleAircraftFlirPod`).
+  - **DirectInput Pointer Lock & Slew Root Cause Fix:** Discovered that `DirectInputManager._isPodView` was never set when entering pod view, and `_onMouseMove` unconditionally returned early when `!this.isPointerLocked`. Consequently, exiting pointer lock froze mouse delta accumulation and canvas clicks triggered re-lock traps. Fixed by exposing `directInput.setPodView(active)`, calculating delta movements even when pointer lock is released in pod view, and bypassing canvas click pointer lock re-acquisition.
+  - **Zoom Calibration & Hotkey Bindings:** Standardized FLIR FOV levels to `[50, 25, 12.5, 6.25]` corresponding to discrete optical magnification steps `1.0X`, `2.0X`, `4.0X`, and `8.0X`. Bound mouse wheel and `Equal`/`Minus` (`+`/`-`) to step zoom levels cleanly.
+  - **Thermal Modes (W / B / TV):** Supported White-Hot (`KeyW` in pod view), Black-Hot (`KeyB` in pod view), and cycle toggle (`KeyN`). Bound real-time CSS shaders: White-Hot (`grayscale(100%) contrast(175%) brightness(115%)`), Black-Hot (`grayscale(100%) invert(100%) contrast(165%) brightness(95%)`), with subtle vignette and noise texture.
+  - **Reference HUD Overlay Layout:** Built dedicated military FLIR tactical frame:
+    - Top center: Optical zoom badge (`1.0X`, `2.0X`, `4.0X`, `8.0X`).
+    - Left: Altitude / range readout formatted in authentic `28K` style (`ALT: 28K` or `ALT: ${m}m`, and `RNG: ${range}m`).
+    - Top right: Compass heading indicator (`HDG: ${deg}°`).
+    - Center: Precision crosshair with central gap and 4 square corner brackets forming the target box.
+    - Bottom center: Prominent thermal mode letter (`W`, `B`, `TV`).
+  - **Autopilot Level Flight Invariant:** Enforced heading, altitude, and speed hold while in pod view (`_podHoldHeading`, `_podHoldAltitude`, `_podHoldSpeed`, pitch=0, roll=0, aoa=0, currentG=1.0) to prevent altitude loss or unintentional banking.
+  - **Target Tracking & Guided Bomb Salvo:** Displayed ground targets (units, vehicles, ships, structures) as hot silhouette boxes. Single click designates target; Shift/Ctrl click multi-selects. Displays `TGT LOCK` corner brackets and range tracking. Space or Fire releases precision-guided bombs (GPS/laser) gliding to designated targets.
+  - **Enlarged High-Contrast Bomber Impact Marker:** Redesigned `.dc-ccip-marker` from 32px to 68px (> 2x base scale). Added continuous pulsing `@keyframes ccipPulse` animation with dynamic brightness and drop-shadow, high-contrast yellow pip dot, and outer 120px dashed cluster bomb dispersal footprint ring (`.dc-ccip-spread-ring`) maintaining prominent visibility from 3000m altitude.
+- **Short:**
+  - Expanded Tab FLIR pod view to all aircraft (fighters and bombers) with pointer lock release, cursor visibility, mouse gimbal slewing, and 1.0X/2.0X/4.0X/8.0X zoom; implemented reference HUD layout (top-center zoom, left 28K altitude/range, top-right heading, center crosshair with gap & corner brackets, bottom-center mode W/B); enforced autopilot heading/alt/speed hold; added hot silhouettes, TGT LOCK tracking brackets, and Space guided bomb release; enlarged bomber CCIP marker to 68px with ccipPulse animation and cluster dispersal footprint ring.
+
+### 2. Automated Verification & Test Proofs
+- `scripts/test_stage100_aircraft_flir_bomber_marker.js` (Dedicated test suite verifying all 7 core invariants).
+
+### 3. Real-Browser Photographic Evidence (Chrome CDP)
+- `stage_flir_view_targets.png`
+- `stage_flir_target_lock.png`
+- `stage_flir_guided_bomb_release.png`
+- `stage_bomber_marker_enlarged.png`
+
+### 4. Remaining Broken or Open Items
+- None. Universal aircraft FLIR pod view, bomber CCIP marker enlargement, and all test suites verified.
+
 

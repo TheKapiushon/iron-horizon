@@ -212,7 +212,8 @@ async function runHeadlessTestSuites() {
     { name: '15. Stage 96 Fighter Radar Lock & FLIR Targeting Suite', script: 'scripts/test_fighter_radar_flir.js' },
     { name: '16. Stage 97 Ship Tab Map & SAM Radar Lock Suite', script: 'scripts/test_ship_tabmap_sam.js' },
     { name: '17. Stage 98 Controls, Orbit Camera & Flight Physics Suite', script: 'scripts/test_controls_camera_flight.js' },
-    { name: '18. Stage 99 Tab Target Map, Line-of-Sight & SAM Firing Suite', script: 'scripts/test_stage99_tab_map_and_sam_firing.js' }
+    { name: '18. Stage 99 Tab Target Map, Line-of-Sight & SAM Firing Suite', script: 'scripts/test_stage99_tab_map_and_sam_firing.js' },
+    { name: '19. Stage 100 Aircraft FLIR (Tab) & Bomber CCIP Marker Suite', script: 'scripts/test_stage100_aircraft_flir_bomber_marker.js' }
   ];
 
   const results = [];

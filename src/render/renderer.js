@@ -2567,7 +2567,7 @@ export class GameRenderer {
       isPodView: cam.isPodView,
       thermalMode: cam.podThermalMode,
       zoomStep: cam.podZoomStep,
-      zoomLevel: [1, 4, 12, 24][cam.podZoomStep] || 1,
+      zoomLevel: (cam.podZoomLabels && cam.podZoomLabels[cam.podZoomStep]) || ['1.0X', '2.0X', '4.0X', '8.0X'][cam.podZoomStep] || '1.0X',
       gimbalYawDeg: Math.round(((cam.podGimbalYaw || 0) * 180) / Math.PI),
       gimbalPitchDeg: Math.round(((cam.podGimbalPitch || 0) * 180) / Math.PI),
       isLocked: Boolean(cam.podLockedPos),

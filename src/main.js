@@ -622,6 +622,9 @@ function gameLoop(currentTime) {
         if (activeCommand.togglePod && (selectedUnit.type === 'fighter' || selectedUnit.type === 'bomber' || selectedUnit.baseClass === 'fighter' || selectedUnit.baseClass === 'bomber')) {
           renderer.chaseCamera.togglePodView(selectedUnit);
         }
+        if (activeCommand.setThermalMode) {
+          renderer.chaseCamera.setPodThermalMode(activeCommand.setThermalMode);
+        }
         if (activeCommand.toggleThermal) {
           renderer.chaseCamera.togglePodThermal();
         }
@@ -632,9 +635,15 @@ function gameLoop(currentTime) {
           renderer.chaseCamera.lockPodTarget(selectedUnit, [renderer.activeTerrainObject || renderer.terrainMesh, renderer.sea.mesh, renderer.unitGroup]);
         }
         if (activeCommand.tacticalMap) {
-          const isFighter = selectedUnit && (selectedUnit.baseClass === 'fighter' || selectedUnit.type === 'fighter');
-          if (isFighter) {
-            renderer.chaseCamera.toggleFighterFlirPod(selectedUnit, directInput, gameState, tacticalMap);
+          const isAircraft = selectedUnit && (
+            selectedUnit.domain === 'air' ||
+            selectedUnit.baseClass === 'fighter' ||
+            selectedUnit.type === 'fighter' ||
+            selectedUnit.baseClass === 'bomber' ||
+            selectedUnit.type === 'bomber'
+          );
+          if (isAircraft) {
+            renderer.chaseCamera.toggleAircraftFlirPod(selectedUnit, directInput, gameState, tacticalMap);
           } else {
             tacticalMap.toggle(gameState, selectedUnit);
           }

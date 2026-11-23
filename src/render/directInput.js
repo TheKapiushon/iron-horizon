@@ -240,10 +240,22 @@ export class DirectInputManager {
       }
     }
 
-    if (e.code === 'Equal' || e.code === 'NumpadAdd') {
-      if (this.callbacks.onCameraDistanceDelta) this.callbacks.onCameraDistanceDelta(+1);
-    } else if (e.code === 'Minus' || e.code === 'NumpadSubtract') {
-      if (this.callbacks.onCameraDistanceDelta) this.callbacks.onCameraDistanceDelta(-1);
+    if (this._isPodView) {
+      if (e.code === 'Equal' || e.code === 'NumpadAdd') {
+        this.podZoomDelta -= 1;
+      } else if (e.code === 'Minus' || e.code === 'NumpadSubtract') {
+        this.podZoomDelta += 1;
+      } else if (e.code === 'KeyW') {
+        this.setThermalMode = 'white_hot';
+      } else if (e.code === 'KeyB') {
+        this.setThermalMode = 'black_hot';
+      }
+    } else {
+      if (e.code === 'Equal' || e.code === 'NumpadAdd') {
+        if (this.callbacks.onCameraDistanceDelta) this.callbacks.onCameraDistanceDelta(+1);
+      } else if (e.code === 'Minus' || e.code === 'NumpadSubtract') {
+        if (this.callbacks.onCameraDistanceDelta) this.callbacks.onCameraDistanceDelta(-1);
+      }
     }
 
     if (this.onKeyEvent) {
@@ -333,6 +345,26 @@ export class DirectInputManager {
     if (!this.isEnabled) return;
     this.mouseClientX = e.clientX;
     this.mouseClientY = e.clientY;
+
+    if (this._isPodView) {
+      // In FLIR targeting pod view: pointer lock is released for ground cursor interaction,
+      // but mouse movements slew the pod gimbal smoothly over the terrain
+      const movX = (e.movementX !== undefined && e.movementX !== 0)
+        ? e.movementX
+        : (this._lastClientX !== undefined ? (e.clientX - this._lastClientX) : 0);
+      const movY = (e.movementY !== undefined && e.movementY !== 0)
+        ? e.movementY
+        : (this._lastClientY !== undefined ? (e.clientY - this._lastClientY) : 0);
+      this._lastClientX = e.clientX;
+      this._lastClientY = e.clientY;
+      this.mouseDeltaX += movX;
+      this.mouseDeltaY += movY;
+      return;
+    }
+
+    this._lastClientX = e.clientX;
+    this._lastClientY = e.clientY;
+
     if (!this.isPointerLocked) return;
     this.mouseDeltaX += e.movementX || 0;
     this.mouseDeltaY += e.movementY || 0;
@@ -426,6 +458,16 @@ export class DirectInputManager {
     const z = this.podZoomDelta || 0;
     this.podZoomDelta = 0;
     return z;
+  }
+
+  setPodView(active) {
+    this._isPodView = Boolean(active);
+  }
+
+  consumeSetThermalMode() {
+    const mode = this.setThermalMode;
+    this.setThermalMode = null;
+    return mode;
   }
 
   consumeZoomDelta() {
@@ -560,6 +602,7 @@ export class DirectInputManager {
     const toggleGear = this._isActionTapped('toggleGear') || this.tappedKeys.has('KeyG');
     const togglePod = this._isActionTapped('togglePod') || this.tappedKeys.has('KeyV');
     const toggleThermal = this._isActionTapped('toggleThermal') || this.tappedKeys.has('KeyN');
+    const setThermalMode = this.consumeSetThermalMode();
     const cyclePodZoom = this._isActionTapped('cyclePodZoom');
     const lockPodTarget = this._isActionTapped('lockPodTarget') || this.tappedKeys.has('KeyT') || this.tappedKeys.has('KeyF');
     const tacticalMap = this._isActionTapped('tacticalMap') || this.tappedKeys.has('Tab');
@@ -615,6 +658,7 @@ export class DirectInputManager {
       toggleGear,
       togglePod,
       toggleThermal,
+      setThermalMode,
       cyclePodZoom,
       lockPodTarget,
       tacticalMap,
