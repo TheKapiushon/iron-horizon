@@ -5221,12 +5221,10 @@
         "dz": 257
       },
       "nodeMap": {
-        "landingGear": [
-          "BSD005_Icarus_1941_midfront_Icarus_cm040_steering_wheel_642_0"
-        ],
+        "landingGear": [],
         "bayDoors": [],
         "turret": null,
-        "gunBarrel": "BSD005_Icarus_1941_midfront_Icarus_bm604_voice_tube_657_0",
+        "gunBarrel": null,
         "radar": "BSD005_Icarus_1941_midfront_Icarus_bm675_antenna_mf_df_237_0",
         "rotors": [
           "BSD005_Icarus_1941_midfront_Icarus_cm001_propeller_988_0",
@@ -5596,8 +5594,8 @@
       "nodeMap": {
         "landingGear": [],
         "bayDoors": [],
-        "turret": "Object_2",
-        "gunBarrel": "Object_5",
+        "turret": null,
+        "gunBarrel": null,
         "radar": null,
         "rotors": [],
         "missiles": []
@@ -6183,7 +6181,7 @@
       "nodeMap": {
         "landingGear": [],
         "bayDoors": [],
-        "turret": "turretGroup",
+        "turret": null,
         "gunBarrel": null,
         "radar": null,
         "rotors": [],

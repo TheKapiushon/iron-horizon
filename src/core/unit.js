@@ -809,6 +809,10 @@ export class Unit {
    */
   toggleGear() {
     if (this.domain !== 'air' && this.type !== 'fighter' && this.type !== 'bomber') return false;
+    if (this.hasGearModel === false) {
+      this.noGearNoticeTimer = 2.5;
+      return false;
+    }
     this.isTakeoffPhase = false;
     if (this.gearState === 'DOWN' || this.gearState === 'EXTENDING') {
       this.gearState = 'RETRACTING';
@@ -1049,9 +1053,10 @@ export class Unit {
       // Tunable clamping from data/physics.json: gentle wave pitch and roll based on ship displacement
       const phys = this.getEffectivePhysics();
       const waveResp = phys.waveResponse || {};
-      const isMassiveShip = (this.length > 200 || this.type === 'uss_nimitz_cvn-68_aircraft_carrier' || this.baseClass === 'carrier');
-      const maxPitch = (isMassiveShip ? 1.8 : (waveResp.pitchClampDeg !== undefined ? waveResp.pitchClampDeg : 6.0)) * Math.PI / 180;
-      const maxRoll = (isMassiveShip ? 3.5 : (waveResp.rollClampDeg !== undefined ? waveResp.rollClampDeg : 12.0)) * Math.PI / 180;
+      const isMassiveShip = (this.length > 200 || this.type === 'uss_nimitz_cvn-68_aircraft_carrier' || this.baseClass === 'carrier' || this.type === 'charles_de_gaulle_aircraft_carrier');
+      // Realistic naval pitch and roll limits: max 5.0 deg pitch, 10.0 deg roll for frigates/destroyers; 1.5 deg pitch, 3.0 deg roll for carrier
+      const maxPitch = (isMassiveShip ? 1.5 : (waveResp.pitchClampDeg !== undefined ? Math.min(5.0, waveResp.pitchClampDeg) : 5.0)) * Math.PI / 180;
+      const maxRoll = (isMassiveShip ? 3.0 : (waveResp.rollClampDeg !== undefined ? Math.min(10.0, waveResp.rollClampDeg) : 10.0)) * Math.PI / 180;
       const targetPitch = Math.max(-maxPitch, Math.min(maxPitch, rawPitch));
       const targetRoll = Math.max(-maxRoll, Math.min(maxRoll, rawRoll));
 
@@ -2429,7 +2434,7 @@ export class Unit {
       if (this.isSam) {
         const wheelbase = (this.type === 's-400' || this.baseClass === 'sam_long') ? 6.8 : 5.8;
         const maxSteerAngle = 0.524;
-        const steerAngle = -steer * maxSteerAngle;
+        const steerAngle = steer * maxSteerAngle;
         this.wheelSteerAngle = steerAngle;
         this.wheelRotation = (this.wheelRotation || 0) + (this.speed * dt) / 0.45;
 
@@ -2444,7 +2449,7 @@ export class Unit {
         const movingRate = (basePivot * 0.85) * trkMult;
         const isMoving = Math.abs(this.speed) > 0.4;
         const turnRate = isMoving ? movingRate : pivotRate;
-        const steerDir = (this.speed < -0.4) ? steer : -steer;
+        const steerDir = (this.speed < -0.4) ? -steer : steer;
         this.heading = normalizeAngle(this.heading + steerDir * turnRate * dt);
       }
     } else {
@@ -2917,7 +2922,7 @@ export class Unit {
       targetRudder = Math.max(-maxRudder, Math.min(maxRudder, angleDiff * 1.5));
     } else if (Math.abs(steer) > 0.01) {
       this._shipTurnSign = null;
-      targetRudder = -steer * maxRudder;
+      targetRudder = steer * maxRudder;
     } else {
       this._shipTurnSign = null;
       targetRudder = 0; // Rudder centers when no heading key is pressed
@@ -3017,20 +3022,21 @@ export class Unit {
     const att = this._calculateHeightAndAttitude(this.position.x, this.position.z, simTime, dt);
     this.position.y = att.y;
 
-    // Pitch and Roll clamping from data/physics.json waveResponse
+    // Pitch and Roll clamping from data/physics.json waveResponse (Strict realistic naval limits: 5.0 deg pitch, 10.0 deg roll; 1.5 deg pitch, 3.0 deg roll for carrier)
     const waveResp = phys.waveResponse || {};
-    const maxPitch = (waveResp.pitchClampDeg !== undefined ? waveResp.pitchClampDeg : 6.0) * Math.PI / 180;
+    const isMassiveShip = (this.length > 200 || this.type === 'uss_nimitz_cvn-68_aircraft_carrier' || this.baseClass === 'carrier' || this.type === 'charles_de_gaulle_aircraft_carrier');
+    const maxPitch = (isMassiveShip ? 1.5 : (waveResp.pitchClampDeg !== undefined ? Math.min(5.0, waveResp.pitchClampDeg) : 5.0)) * Math.PI / 180;
     this.pitch = Math.max(-maxPitch, Math.min(maxPitch, att.pitch));
 
     // Hydrodynamic hull roll (heel) into turns
     const heelSpeedRatio = Math.abs(this.speed) / Math.max(0.1, this.maxSpeed);
     const rudderNorm = (this.rudderAngle || 0) / (cfg.maxRudderAngle || 0.60);
-    const heelFactor = waveResp.heelFactor !== undefined ? waveResp.heelFactor : (this.shipHeelFactor || 0.15);
+    const heelFactor = waveResp.heelFactor !== undefined ? waveResp.heelFactor : (this.shipHeelFactor || 0.12);
     const heelDamping = waveResp.heelDamping !== undefined ? waveResp.heelDamping : (this.shipHeelDamping || 2.5);
     const heelTarget = -rudderNorm * heelSpeedRatio * heelFactor;
     this.rollDynamic += (heelTarget - this.rollDynamic) * (1 - Math.exp(-heelDamping * dt));
     const combinedRoll = att.roll + this.rollDynamic;
-    const maxRoll = (waveResp.rollClampDeg !== undefined ? waveResp.rollClampDeg : 12.0) * Math.PI / 180;
+    const maxRoll = (isMassiveShip ? 3.0 : (waveResp.rollClampDeg !== undefined ? Math.min(10.0, waveResp.rollClampDeg) : 10.0)) * Math.PI / 180;
     this.roll = Math.max(-maxRoll, Math.min(maxRoll, combinedRoll));
   }
 
@@ -3751,7 +3757,8 @@ export class Unit {
 
         if (!hasArrowPitch) {
           const vertErr = -Math.asin(Math.max(-1, Math.min(1, fwd.y)));
-          dPitch = Math.sign(vertErr) * Math.min(Math.abs(vertErr), maxPitchRate * dt * 0.5);
+          const pitchAssist = Math.abs(Math.sin(currentBank)) * 0.45;
+          dPitch = Math.sign(vertErr) * Math.min(Math.abs(vertErr), maxPitchRate * dt * 0.5) - pitchAssist * dt;
         }
       }
     } else {

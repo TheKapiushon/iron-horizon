@@ -44,113 +44,32 @@ export class ModelAnimationManager {
       if (n) bayDoorNodes.push(n);
     });
 
-    // Only real separable gear nodes from the original 3D model are animated.
-    // If the original model has no separable gear nodes, no fake procedural wheels are created.
-    let proceduralGear = null;
+    // Only real separable gear and bay door nodes from the original downloaded 3D model are animated.
+    // If the model has no door nodes in nodeMap.bayDoors, no fake procedural door geometry is created:
+    // ordnance releases directly from the internal bay position.
     const isAirCategory = (modelConfig.category === 'fighter' || modelConfig.category === 'bomber' || modelConfig.force === 'air');
 
-    // Procedural bomb bay doors fallback for bombers and internal bays lacking separate door nodes
-    let proceduralBay = null;
-    if (isAirCategory && bayDoorNodes.length === 0) {
-      const bayGroup = new THREE.Group();
-      bayGroup.name = 'proceduralBayDoors';
-      const scaleRef = (modelConfig.category === 'bomber' ? 2.8 : 1.0);
-
-      // Locate bay hardpoint position
-      const bayHp = (modelConfig.hardpoints || []).find(h =>
-        h.type === 'bay' || h.mountType === 'internal_bay' || (h.id && (h.id.includes('bay') || h.id.includes('fuselage')))
-      );
-      if (bayHp) {
-        const ox = (bayHp.localPosition ? bayHp.localPosition.x : (bayHp.offset ? bayHp.offset.x : 0));
-        const oy = (bayHp.localPosition ? bayHp.localPosition.y : (bayHp.offset ? bayHp.offset.y : 0));
-        const oz = (bayHp.localPosition ? bayHp.localPosition.z : (bayHp.offset ? bayHp.offset.z : 0));
-        bayGroup.position.set(
-          metersToLocal(ox, modelConfig.scale),
-          metersToLocal(oy, modelConfig.scale),
-          metersToLocal(oz, modelConfig.scale)
-        );
-      }
-
-      const doorMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide });
-      const cavityMat = new THREE.MeshBasicMaterial({ color: 0x070b10, side: THREE.DoubleSide });
-
-      // Dark interior cavity indicator
-      const cavity = new THREE.Mesh(new THREE.PlaneGeometry(0.7 * scaleRef, 2.0 * scaleRef), cavityMat);
-      cavity.rotateX(-Math.PI * 0.5);
-      cavity.position.set(0, -0.05 * scaleRef, 0);
-      bayGroup.add(cavity);
-
-      // Left door (hinged along -X edge)
-      const doorGeoL = new THREE.PlaneGeometry(0.35 * scaleRef, 2.0 * scaleRef);
-      doorGeoL.rotateX(-Math.PI * 0.5);
-      doorGeoL.translate(-0.175 * scaleRef, 0, 0);
-      const doorL = new THREE.Mesh(doorGeoL, doorMat);
-      doorL.position.set(-0.175 * scaleRef, -0.06 * scaleRef, 0);
-      bayGroup.add(doorL);
-
-      // Right door (hinged along +X edge)
-      const doorGeoR = new THREE.PlaneGeometry(0.35 * scaleRef, 2.0 * scaleRef);
-      doorGeoR.rotateX(-Math.PI * 0.5);
-      doorGeoR.translate(0.175 * scaleRef, 0, 0);
-      const doorR = new THREE.Mesh(doorGeoR, doorMat);
-      doorR.position.set(0.175 * scaleRef, -0.06 * scaleRef, 0);
-      bayGroup.add(doorR);
-
-      bayGroup.visible = false;
-      proceduralBay = { group: bayGroup, doorL, doorR };
-      innerModel.add(bayGroup);
-    }
-
-    // 2. Turret and Barrel Nodes
+    // 2. Turret and Barrel Nodes (Strict Whitelist from data/models.json nodeMap)
     let turretNode = null;
     if (nodeMap.turret) {
-      turretNode = innerModel.getObjectByName(nodeMap.turret);
-    }
-    if (!turretNode) {
-      // Do not assign Object_2 on Patriot as turret (Object_2 is trailer chassis)
-      const isPatriot = (modelConfig.id === 'patriot' || modelConfig.name?.includes('Patriot'));
-      if (isPatriot) {
-        turretNode = innerModel.getObjectByName('Object_4');
-      } else {
-        turretNode = innerModel.getObjectByName('turretGroup') ||
-                     innerModel.getObjectByName('Turret_995');
-      }
+      turretNode = innerModel.getObjectByName(nodeMap.turret) || null;
     }
 
     let barrelNode = null;
     if (nodeMap.gunBarrel) {
-      barrelNode = innerModel.getObjectByName(nodeMap.gunBarrel);
-    }
-    if (!barrelNode) {
-      barrelNode = innerModel.getObjectByName('barrelMesh') ||
-                   innerModel.getObjectByName('Cannon_128') ||
-                   innerModel.getObjectByName('Object_5');
+      barrelNode = innerModel.getObjectByName(nodeMap.gunBarrel) || null;
     }
 
-    // 3. Radar Node
+    // 3. Radar Node (Strict Whitelist from data/models.json nodeMap)
     let radarNode = null;
     if (nodeMap.radar) {
-      radarNode = innerModel.getObjectByName(nodeMap.radar);
-    }
-    if (!radarNode) {
-      // Search for radar/antenna named node
-      innerModel.traverse(child => {
-        if (!radarNode && child.name && /(radar|antenna|dish|ant_)/i.test(child.name)) {
-          radarNode = child;
-        }
-      });
+      radarNode = innerModel.getObjectByName(nodeMap.radar) || null;
     }
 
-    // 4. Missile Canister Nodes
+    // 4. Missile Canister Nodes (Strict Whitelist from data/models.json nodeMap)
     const missileNodes = [];
-    (nodeMap.missiles || []).forEach(name => {
-      const n = innerModel.getObjectByName(name);
-      if (n) missileNodes.push(n);
-    });
-    if (missileNodes.length === 0) {
-      const s400Tubes = innerModel.getObjectByName('SM_S400_VarA_01_01_Rockets_4_1');
-      if (s400Tubes) missileNodes.push(s400Tubes);
-      ['Object_5', 'Object_6', 'Object_7'].forEach(name => {
+    if (nodeMap.missiles && Array.isArray(nodeMap.missiles)) {
+      nodeMap.missiles.forEach(name => {
         const n = innerModel.getObjectByName(name);
         if (n) missileNodes.push(n);
       });
@@ -183,7 +102,6 @@ export class ModelAnimationManager {
         doors: bayDoorNodes,
         stowedDoors: stowedDoorNodes,
         hasNodes: gearNodes.length > 0,
-        proceduralGear,
         doorInitialRot: bayDoorNodes.map(d => ({ x: d.rotation.x, y: d.rotation.y, z: d.rotation.z }))
       },
       // Bomb Bay state
@@ -192,8 +110,7 @@ export class ModelAnimationManager {
         openFactor: 0.0, // 0.0 = closed, 1.0 = open
         timer: 0.0,
         doors: bayDoorNodes,
-        hasNodes: bayDoorNodes.length > 0,
-        proceduralBay
+        hasNodes: bayDoorNodes.length > 0
       },
       // Turret and Barrel
       artillery: {
@@ -376,16 +293,6 @@ export class ModelAnimationManager {
         bay.doors.forEach(door => {
           door.rotation.x = bay.openFactor * 1.2; // Swing door open
         });
-      } else if (bay.proceduralBay) {
-        // Procedural bay: swing left and right doors open downwards along hinges
-        const openFactor = (unit.bayDoorFactor !== undefined) ? unit.bayDoorFactor : bay.openFactor;
-        bay.proceduralBay.group.visible = (openFactor > 0.01);
-        if (bay.proceduralBay.doorL) {
-          bay.proceduralBay.doorL.rotation.z = openFactor * 1.35;
-        }
-        if (bay.proceduralBay.doorR) {
-          bay.proceduralBay.doorR.rotation.z = -openFactor * 1.35;
-        }
       }
 
       // Sync internal bay weapon visibility: weapons concealed inside fuselage until doors open
