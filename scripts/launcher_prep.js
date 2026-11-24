@@ -214,7 +214,8 @@ async function runHeadlessTestSuites() {
     { name: '17. Stage 98 Controls, Orbit Camera & Flight Physics Suite', script: 'scripts/test_controls_camera_flight.js' },
     { name: '18. Stage 99 Tab Target Map, Line-of-Sight & SAM Firing Suite', script: 'scripts/test_stage99_tab_map_and_sam_firing.js' },
     { name: '19. Stage 100 Aircraft FLIR (Tab) & Bomber CCIP Marker Suite', script: 'scripts/test_stage100_aircraft_flir_bomber_marker.js' },
-    { name: '20. Stage 101 Carrier Grounding & Tank Penetration Suite', script: 'scripts/test_ship_grounding_and_tank_penetration.js' }
+    { name: '20. Stage 101 Carrier Grounding & Tank Penetration Suite', script: 'scripts/test_ship_grounding_and_tank_penetration.js' },
+    { name: '21. Stage 102 F-5 & F-16 Orientation, Hardpoint & Engine Calibration', script: 'scripts/test_f5_f16_orientation_and_weapons.js' }
   ];
 
   const results = [];

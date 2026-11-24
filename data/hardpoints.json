@@ -2567,13 +2567,11 @@
           "name": "Internal Cannon",
           "type": "gun",
           "mountType": "turret",
-          "side": "left",
-          "spanFraction": 0.135,
-          "chordFraction": 0.25,
+          "side": "center",
           "localPosition": {
-            "x": -0.85,
-            "y": 0.36175549479418345,
-            "z": 3.62
+            "x": 0,
+            "y": 0.45,
+            "z": 3.8
           },
           "localOrientation": [
             0,
@@ -2587,17 +2585,15 @@
         },
         {
           "id": "hp_wing_l_out",
-          "name": "Station 1: Left Wing Outboard",
+          "name": "Left Wing Outboard Rail",
           "type": "pylon",
           "mountType": "external_pylon",
-          "pylonHeight": 0.06,
+          "pylonHeight": 0.05,
           "side": "left",
-          "spanFraction": 0.73,
-          "chordFraction": 0.4,
           "localPosition": {
-            "x": -4.59,
-            "y": -0.18551967373001044,
-            "z": -1.45
+            "x": -3.85,
+            "y": 0.08,
+            "z": -0.85
           },
           "localOrientation": [
             0,
@@ -2611,17 +2607,15 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Station End: Right Wing Outboard",
+          "name": "Right Wing Outboard Rail",
           "type": "pylon",
           "mountType": "external_pylon",
-          "pylonHeight": 0.06,
+          "pylonHeight": 0.05,
           "side": "right",
-          "spanFraction": 0.73,
-          "chordFraction": 0.4,
           "localPosition": {
-            "x": 4.59,
-            "y": -0.18551967373001044,
-            "z": -1.45
+            "x": 3.85,
+            "y": 0.08,
+            "z": -0.85
           },
           "localOrientation": [
             0,
@@ -2635,17 +2629,15 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station Inboard: Left Wing",
+          "name": "Left Wing Inboard Pylon",
           "type": "pylon",
           "mountType": "external_pylon",
           "pylonHeight": 0.12,
           "side": "left",
-          "spanFraction": 0.45,
-          "chordFraction": 0.48,
           "localPosition": {
-            "x": -2.83,
-            "y": -0.792,
-            "z": -2.9
+            "x": -2.15,
+            "y": -0.075,
+            "z": -0.45
           },
           "localOrientation": [
             0,
@@ -2661,17 +2653,15 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station Inboard: Right Wing",
+          "name": "Right Wing Inboard Pylon",
           "type": "pylon",
           "mountType": "external_pylon",
           "pylonHeight": 0.12,
           "side": "right",
-          "spanFraction": 0.45,
-          "chordFraction": 0.48,
           "localPosition": {
-            "x": 2.83,
-            "y": -0.792,
-            "z": -2.9
+            "x": 2.15,
+            "y": -0.075,
+            "z": -0.45
           },
           "localOrientation": [
             0,
@@ -2687,17 +2677,15 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Station Centerline Pylon",
+          "name": "Centerline Station Pylon",
           "type": "pylon",
           "mountType": "external_pylon",
           "pylonHeight": 0.18,
           "side": "center",
-          "spanFraction": 0,
-          "chordFraction": 0.5,
           "localPosition": {
             "x": 0,
-            "y": -1.364,
-            "z": 0.3
+            "y": -0.65,
+            "z": 0.25
           },
           "localOrientation": [
             0,
@@ -2869,12 +2857,10 @@
           "type": "gun",
           "mountType": "turret",
           "side": "left",
-          "spanFraction": 0.178,
-          "chordFraction": 0.25,
           "localPosition": {
             "x": -0.85,
-            "y": -1.138,
-            "z": 3.75
+            "y": 0.45,
+            "z": 2.65
           },
           "localOrientation": [
             0,
@@ -2891,14 +2877,12 @@
           "name": "Station 1: Left Wing Outboard",
           "type": "pylon",
           "mountType": "external_pylon",
-          "pylonHeight": 0.06,
+          "pylonHeight": 0.05,
           "side": "left",
-          "spanFraction": 0.929,
-          "chordFraction": 0.4,
           "localPosition": {
-            "x": -4.45,
-            "y": -1.01,
-            "z": 2.68
+            "x": -4.78,
+            "y": -0.35,
+            "z": -0.95
           },
           "localOrientation": [
             0,
@@ -2912,17 +2896,15 @@
         },
         {
           "id": "hp_wing_r_out",
-          "name": "Station End: Right Wing Outboard",
+          "name": "Station 9: Right Wing Outboard",
           "type": "pylon",
           "mountType": "external_pylon",
-          "pylonHeight": 0.06,
+          "pylonHeight": 0.05,
           "side": "right",
-          "spanFraction": 0.929,
-          "chordFraction": 0.4,
           "localPosition": {
-            "x": 4.45,
-            "y": -1.01,
-            "z": 2.68
+            "x": 4.78,
+            "y": -0.35,
+            "z": -0.95
           },
           "localOrientation": [
             0,
@@ -2936,17 +2918,15 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station Inboard: Left Wing",
+          "name": "Station 3: Left Wing Inboard",
           "type": "pylon",
           "mountType": "external_pylon",
           "pylonHeight": 0.12,
           "side": "left",
-          "spanFraction": 0.45,
-          "chordFraction": 0.48,
           "localPosition": {
-            "x": -2.15,
-            "y": -1.01,
-            "z": 3.57
+            "x": -2.35,
+            "y": -1.025,
+            "z": -0.55
           },
           "localOrientation": [
             0,
@@ -2962,17 +2942,15 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station Inboard: Right Wing",
+          "name": "Station 7: Right Wing Inboard",
           "type": "pylon",
           "mountType": "external_pylon",
           "pylonHeight": 0.12,
           "side": "right",
-          "spanFraction": 0.45,
-          "chordFraction": 0.48,
           "localPosition": {
-            "x": 2.15,
-            "y": -1.01,
-            "z": 3.57
+            "x": 2.35,
+            "y": -1.025,
+            "z": -0.55
           },
           "localOrientation": [
             0,
@@ -2988,17 +2966,15 @@
         },
         {
           "id": "hp_fuselage_c",
-          "name": "Station Centerline Pylon",
+          "name": "Station 5: Centerline Station",
           "type": "pylon",
           "mountType": "external_pylon",
           "pylonHeight": 0.18,
           "side": "center",
-          "spanFraction": 0,
-          "chordFraction": 0.5,
           "localPosition": {
             "x": 0,
-            "y": -1.962,
-            "z": 0.3
+            "y": -1.938,
+            "z": 0.35
           },
           "localOrientation": [
             0,

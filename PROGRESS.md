@@ -5744,3 +5744,75 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 - None. Carrier asset loading, ship-land collision mechanics, and ground vehicle penetration elimination are fully implemented, verified, and passing across all automated tests and real-browser visual evidence.
 
 
+
+
+---
+
+## STAGE 102: F-5 Tiger II & F-16 Fighting Falcon Complete Alignment, Weapon Hardpoint Snapping & Engine Nozzle Calibration
+
+### 1. Architectural Overview & Scope Guard
+- **Strict Scope Boundaries:** Work executed exclusively on **F-5 Tiger II** and **F-16 Fighting Falcon**. Reference aircraft (**F-35, F-22, F/A-18, F-15, B-1**) and all core game engines (flight physics, lighting, maps, controls, HUD, ships, tanks, SAMs) remained strictly untouched.
+- **Orientation Normalization:** Calibrated airframe orientations to conform to the game engine hierarchy invariant (Nose $+Z$, Tail $-Z$, Wings $\pm X$, Dorsal $+Y$).
+- **Geometry Surface-Snapping:** Extracted Draco-decompressed vertex coordinates via Three.js raycasting to seat pylons, wingtip rails, and engine nozzles flush against fuselage and wing surfaces.
+
+### 2. Root Cause Analysis
+| Vehicle / Bug | Initial Symptom | Root Cause | Resolution |
+| :--- | :--- | :--- | :--- |
+| **F-5 Tiger II Orientation & Weapon Float** | Airframe loaded sideways ($90^\circ$ yaw) in Model Lab, Preview, and Game; afterburner flame floated on wing; missiles hovered detached | Raw geometry was already oriented with nose at $+Z$, but `data/model_overrides.json` and `data/models.json` contained an erroneous $90^\circ$ rotation: `[0, 1.570796, 0]`. | Set rotation to strictly `[0, 0, 0]`. Calibrated scale to $0.44318$ ($14.5\text{m} / 32.72\text{m}$), centered pivot at `[0, -2.86, -7.08]`. Twin J85 nozzles positioned at tail exhaust ($Z = -7.25\text{m}, X = \pm 0.42\text{m}$). Hardpoints snapped to underside wings ($X = \pm 3.85\text{m}, \pm 2.15\text{m}$) and centerline. |
+| **F-16 Fighting Falcon Orientation & Tail-First Flight** | Airframe loaded backwards ($180^\circ$ yaw); flew tail-first in game; afterburner flame emitted from nose radome; weapons pointed into exhaust | Raw GLB geometry was modeled facing $-Z$ (nose at $-Z$, tail exhaust at $+Z$), but `data/model_overrides.json` and `data/models.json` had `rotation: [0, 0, 0]`, leaving it reversed. Hardpoint coordinates were also recorded with reversed $Z$ offsets. | Set rotation to strictly `[0, 3.141592653589793, 0]` ($180^\circ$ yaw). Calibrated scale to $1.641034$ ($15.0\text{m} / 9.14\text{m}$), centered pivot at `[0, -10.828, 0.806]`. Central F100/F110 nozzle positioned at rear exhaust ($Z = -7.45\text{m}, X = 0$). Hardpoints snapped to forward strake (M61 gun at $Z = +2.65\text{m}$), wingtips ($X = \pm 4.78\text{m}, Z = -0.95\text{m}$), inboard pylons ($X = \pm 2.35\text{m}, Z = -0.55\text{m}$), and centerline ($Z = +0.35\text{m}$). |
+
+### 3. Automated Verification Suites
+- **Suite 21 (`scripts/test_f5_f16_orientation_and_weapons.js`):**
+  - F-5 Orientation Invariant (Rotation strictly `[0, 0, 0]`, Scale $0.44318$, Length $14.5\text{m}$): **PASSED**
+  - F-5 Twin J85 Nozzles (Exhaust at $Z = -7.25\text{m}$, Lateral $X = \pm 0.42\text{m}$, Vector $[0, 0, -1]$): **PASSED**
+  - F-5 5-Station Hardpoints (Gun, Wingtip Rails, Inboard Pylons, Centerline drop tank): **PASSED**
+  - F-16 Orientation Invariant (Rotation strictly `[0, \pi, 0]`, Scale $1.641034$, Length $15.0\text{m}$): **PASSED**
+  - F-16 Centerline Nozzle (Exhaust at $Z = -7.45\text{m}$, Lateral $X = 0$, Vector $[0, 0, -1]$): **PASSED**
+  - F-16 5-Station Hardpoints (M61 Gun, Station 1/9 Rails, Station 3/7 Pylons, Station 5 Centerline): **PASSED**
+  - Reference Aircraft Integrity (F-35, F-22, F/A-18, F-15, B-1 verified 100% unchanged): **PASSED**
+- **Unified Launcher Pipeline (`node scripts/launcher_prep.js test` & `start.bat test`):**
+  - Executed all 21 test suites consecutively:
+    1. Stage 4 War Thunder Physics: `[ PASS ]`
+    2. Stage 5E Headless Balance Sim: `[ PASS ]`
+    3. Stage 75 Weapon Mounting & Nozzle Calibration: `[ PASS ]`
+    4. Stage 82 Movement Controls & Tab Map Suite: `[ PASS ]`
+    5. Stage 84 Speed & Unit Believability Suite: `[ PASS ]`
+    6. Stage 85 Aircraft Attachment & Clean Gear Suite: `[ PASS ]`
+    7. Stage 87 Mach 2 Flight Feel & Physics Suite: `[ PASS ]`
+    8. Stage 88 Ship Waterline & Carrier Optimization Suite: `[ PASS ]`
+    9. Stage 89 Clean Chunked Map Pipeline & Single Map Delivery: `[ PASS ]`
+    10. Stage 90 Natural Lighting & Physical Sky Pipeline: `[ PASS ]`
+    11. Stage 90 Carrier Real Model, Waterline & Tank Contact: `[ PASS ]`
+    12. Stage 93 SAM Launchers & Vehicle Movement Suite: `[ PASS ]`
+    13. Stage 94 Camera-Relative WASD & War Thunder Orbit Scheme: `[ PASS ]`
+    14. Stage 95 Bombers 3000m Altitude, CCIP & Continuous Salvo Release: `[ PASS ]`
+    15. Stage 96 Fighter Radar Lock & FLIR Targeting Suite: `[ PASS ]`
+    16. Stage 97 Ship Tab Map & SAM Radar Lock Suite: `[ PASS ]`
+    17. Stage 98 Controls, Orbit Camera & Flight Physics Suite: `[ PASS ]`
+    18. Stage 99 Tab Target Map, Line-of-Sight & SAM Firing Suite: `[ PASS ]`
+    19. Stage 100 Aircraft FLIR (Tab) & Bomber CCIP Marker Suite: `[ PASS ]`
+    20. Stage 101 Carrier Grounding & Tank Penetration Suite: `[ PASS ]`
+    21. Stage 102 F-5 & F-16 Orientation, Hardpoint & Engine Calibration: `[ PASS ]`
+  - **Results:** 21 / 21 test suites passed with 100% success.
+
+### 4. Photographic Evidence Captured (Real Chrome CDP)
+#### F-5 Tiger II
+- [before_lab_f5.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/before_lab_f5.png): BEFORE - F-5 in Model Lab sitting 90° sideways with detached floating weapon markers.
+- [after_lab_f5.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/after_lab_f5.png): AFTER - F-5 in Model Lab oriented forward (+Z), twin J85 nozzles at tail (-Z), hardpoints surface-attached.
+- [before_preview_f5.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/before_preview_f5.png): BEFORE - F-5 in Vehicle Select preview sideways, flame floating through wing body.
+- [after_preview_f5.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/after_preview_f5.png): AFTER - F-5 in Vehicle Select preview with afterburner ON, dual exhaust plumes firing straight backward from twin nozzles.
+- [before_game_f5.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/before_game_f5.png): BEFORE - F-5 flying in real game facing sideways.
+- [after_game_f5.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/after_game_f5.png): AFTER - F-5 flying in real game nose forward (+Z), weapons mounted beneath wings, twin afterburners firing backward.
+- [after_game_f5_top.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/after_game_f5_top.png): AFTER - F-5 top planform view in real game showing symmetric wingtip and pylon attachments.
+
+#### F-16 Fighting Falcon
+- [before_lab_f16.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/before_lab_f16.png): BEFORE - F-16 in Model Lab backwards (facing -Z), weapon markers misaligned.
+- [after_lab_f16.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/after_lab_f16.png): AFTER - F-16 in Model Lab oriented forward (+Z), single central nozzle at tail (-Z), hardpoints surface-attached.
+- [before_preview_f16.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/before_preview_f16.png): BEFORE - F-16 in Vehicle Select preview backwards, flame jet firing out of the nose radome.
+- [after_preview_f16.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/after_preview_f16.png): AFTER - F-16 in Vehicle Select preview with afterburner ON, single exhaust plume firing straight backward from central exhaust.
+- [before_game_f16.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/before_game_f16.png): BEFORE - F-16 flying in real game backwards (tail-first).
+- [after_game_f16.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/after_game_f16.png): AFTER - F-16 flying in real game nose forward (+Z), weapons mounted beneath wings and wingtips, afterburner plume firing backward.
+- [after_game_f16_top.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/758a5e6f-e4ad-4c93-8aac-0b6435c482ce/after_game_f16_top.png): AFTER - F-16 top planform view in real game showing symmetric wing sweep and missile rails.
+
+### 5. Remaining Broken or Open Items
+- None for F-5 and F-16. Orientation, hardpoints, and engine nozzles are 100% verified and operational. Per strict user instructions, all other aircraft remain untouched awaiting user approval.

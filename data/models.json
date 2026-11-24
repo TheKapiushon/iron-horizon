@@ -3707,16 +3707,16 @@
       "triangles": 15067,
       "fileSizeOriginal": 1337452,
       "fileSizeCompressed": 524152,
-      "scale": 0.388034,
+      "scale": 0.44318,
       "rotation": [
         0,
-        1.5707963267948966,
+        0,
         0
       ],
       "pivot": [
-        -0.004,
-        -4.719,
-        -2.967
+        0,
+        -2.86,
+        -7.08
       ],
       "groundOffset": 0.15,
       "waterlineOffset": 0,
@@ -3748,9 +3748,9 @@
           "id": "nozzle_l",
           "name": "Left Engine Nozzle",
           "offset": [
-            -0.52,
-            -0.6224855069296079,
-            -5.602208175426399
+            -0.42,
+            0.08,
+            -7.25
           ],
           "radius": 0.32,
           "diameter": 0.64,
@@ -3760,9 +3760,9 @@
           "id": "nozzle_r",
           "name": "Right Engine Nozzle",
           "offset": [
-            0.52,
-            -0.6224855069296079,
-            -5.602208175426399
+            0.42,
+            0.08,
+            -7.25
           ],
           "radius": 0.32,
           "diameter": 0.64,
@@ -3776,9 +3776,9 @@
           "type": "gun",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 0.25,
-            "y": 0.3,
-            "z": 4.2
+            "x": 0,
+            "y": 0.45,
+            "z": 3.8
           },
           "rotation": [
             0,
@@ -3792,9 +3792,9 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": -3.95,
+            "x": -3.85,
             "y": 0.08,
-            "z": -1.45
+            "z": -0.85
           },
           "rotation": [
             0,
@@ -3808,9 +3808,9 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": 3.95,
+            "x": 3.85,
             "y": 0.08,
-            "z": -1.45
+            "z": -0.85
           },
           "rotation": [
             0,
@@ -3824,9 +3824,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -1.65,
-            "y": -0.12,
-            "z": -0.75
+            "x": -2.15,
+            "y": -0.075,
+            "z": -0.45
           },
           "rotation": [
             0,
@@ -3840,9 +3840,9 @@
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 1.65,
-            "y": -0.12,
-            "z": -0.75
+            "x": 2.15,
+            "y": -0.075,
+            "z": -0.45
           },
           "rotation": [
             0,
@@ -3857,8 +3857,8 @@
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.42,
-            "z": 0.3
+            "y": -0.65,
+            "z": 0.25
           },
           "rotation": [
             0,
@@ -4076,11 +4076,11 @@
       "scale": 1.641034,
       "rotation": [
         0,
-        0,
+        3.141592653589793,
         0
       ],
       "pivot": [
-        0.003,
+        0,
         -10.828,
         0.806
       ],
@@ -4115,11 +4115,11 @@
           "name": "Main Centerline Exhaust Nozzle",
           "offset": [
             0,
-            0.05,
+            0.08,
             -7.45
           ],
-          "radius": 0.45,
-          "diameter": 0.9,
+          "radius": 0.48,
+          "diameter": 0.96,
           "shape": "circular"
         }
       ],
@@ -4131,8 +4131,8 @@
           "pylonHeight": 0.12,
           "offset": {
             "x": -0.85,
-            "y": 0.35,
-            "z": 2.4
+            "y": 0.45,
+            "z": 2.65
           },
           "rotation": [
             0,
@@ -4146,9 +4146,9 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": -4.75,
-            "y": 0,
-            "z": -0.5
+            "x": -4.78,
+            "y": -0.35,
+            "z": -0.95
           },
           "rotation": [
             0,
@@ -4162,9 +4162,9 @@
           "type": "pylon",
           "pylonHeight": 0.05,
           "offset": {
-            "x": 4.75,
-            "y": 0,
-            "z": -0.5
+            "x": 4.78,
+            "y": -0.35,
+            "z": -0.95
           },
           "rotation": [
             0,
@@ -4174,13 +4174,13 @@
         },
         {
           "id": "hp_wing_l_in",
-          "name": "Station 3: Left Inboard (AIM-120)",
+          "name": "Station 3: Left Inboard Pylon",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": -2.4,
-            "y": -0.2,
-            "z": 0
+            "x": -2.35,
+            "y": -1.025,
+            "z": -0.55
           },
           "rotation": [
             0,
@@ -4190,13 +4190,13 @@
         },
         {
           "id": "hp_wing_r_in",
-          "name": "Station 7: Right Inboard (AIM-120)",
+          "name": "Station 7: Right Inboard Pylon",
           "type": "pylon",
           "pylonHeight": 0.12,
           "offset": {
-            "x": 2.4,
-            "y": -0.2,
-            "z": 0
+            "x": 2.35,
+            "y": -1.025,
+            "z": -0.55
           },
           "rotation": [
             0,
@@ -4211,8 +4211,8 @@
           "pylonHeight": 0.18,
           "offset": {
             "x": 0,
-            "y": -0.5,
-            "z": 0.5
+            "y": -1.938,
+            "z": 0.35
           },
           "rotation": [
             0,
