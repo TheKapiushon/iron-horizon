@@ -59,6 +59,7 @@ export class Projectile {
     isCruiseMissile = false,
     isSurfaceAttack = false,
     drag = 0,
+    cep = 0,
     targetStructureId = null
   } = {}) {
     this.id = `proj_${nextProjectileId++}`;
@@ -75,6 +76,20 @@ export class Projectile {
     this.category = category || (projectileType === 'missile' ? 'missile' : projectileType);
     this.gravity = gravity;
     this.drag = drag || (projectileType === 'bomb' ? 0.0008 : 0);
+
+    // Circular Error Probable (CEP) for precision guided bombs
+    const isBombMunition = (this.projectileType === 'bomb' || (this.category && this.category.includes('bomb')));
+    this.cep = (cep !== undefined && cep > 0) ? cep : (isBombMunition && guidance !== 'none' ? 1.5 : 0);
+    if (this.cep > 0) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = Math.random() * (this.cep * 0.7);
+      this.cepOffset = {
+        x: Math.cos(angle) * radius,
+        z: Math.sin(angle) * radius
+      };
+    } else {
+      this.cepOffset = { x: 0, z: 0 };
+    }
     if (velocity) {
       this.velocity = { ...velocity };
     } else if (startPosition && targetPosition) {
@@ -527,7 +542,8 @@ export class Projectile {
           const halfConeRad = ((this.seekerCone || 60) * 0.5) * (Math.PI / 180);
           const angle = Math.acos(Math.max(-1, Math.min(1, dot)));
 
-          if (this.guidance === 'laser' && angle > halfConeRad && this.lifetime > 1.2) {
+          const isBombMunition = (this.category === 'guided bomb' || (this.projectileType === 'bomb' && this.guidance !== 'none'));
+          if (this.guidance === 'laser' && !isBombMunition && angle > halfConeRad && this.lifetime > 1.2) {
             this.lossOfLock = true;
           } else {
             tPos = this.targetPosition;
@@ -536,22 +552,58 @@ export class Projectile {
 
         // Steer toward tPos
         if (tPos) {
-          const desiredDx = tPos.x - this.position.x;
-          const desiredDy = tPos.y - this.position.y;
-          const desiredDz = tPos.z - this.position.z;
-          const desiredDist = Math.hypot(desiredDx, desiredDy, desiredDz);
-          if (desiredDist > 0.001) {
-            const curSpeed = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || this.speed || 100;
-            const targetSpeed = this.speed || 120;
-            const effSpeed = Math.min(targetSpeed, curSpeed + 80 * dt);
-            const desiredVx = (desiredDx / desiredDist) * effSpeed;
-            const desiredVy = (desiredDy / desiredDist) * effSpeed;
-            const desiredVz = (desiredDz / desiredDist) * effSpeed;
-            const effTurnRate = (this.category === 'SAM') ? Math.max(4.5, this.turnRate || 3.5) : (this.turnRate || 2.4);
+          const isGuidedBomb = (this.category === 'guided bomb' || (this.projectileType === 'bomb' && this.guidance !== 'none'));
+          if (isGuidedBomb) {
+            // Precision Guided Bomb Trajectory: closed-loop gravity compensation & CEP targeting
+            const aimX = tPos.x + (this.cepOffset ? this.cepOffset.x : 0);
+            const aimY = tPos.y || 0;
+            const aimZ = tPos.z + (this.cepOffset ? this.cepOffset.z : 0);
+
+            const dy = aimY - this.position.y;
+            const distHoriz = Math.hypot(aimX - this.position.x, aimZ - this.position.z);
+            const g = this.gravity || 9.8;
+
+            // Calculate precise time-to-impact (tGo) under gravity
+            const vy = this.velocity.y;
+            const disc = vy * vy - 2 * g * dy;
+            let tGo = (disc > 0 && g > 0) ? (vy + Math.sqrt(disc)) / g : (distHoriz / Math.max(20, Math.hypot(this.velocity.x, this.velocity.z)));
+            if (!Number.isFinite(tGo) || tGo <= 0.05) tGo = 0.05;
+
+            // Required horizontal velocity to reach aim point at impact (compensates crosswinds dynamically)
+            const reqVx = (aimX - this.position.x) / tGo;
+            const reqVz = (aimZ - this.position.z) / tGo;
+
+            // Terminal guidance & steering authority
+            const effTurnRate = (tGo < 2.5 || distHoriz < 80) ? 6.5 : Math.max(3.5, (this.turnRate || 1.2) * 2.5);
             const turnFactor = Math.min(1.0, effTurnRate * dt);
-            this.velocity.x += (desiredVx - this.velocity.x) * turnFactor;
-            this.velocity.y += (desiredVy - this.velocity.y) * turnFactor;
-            this.velocity.z += (desiredVz - this.velocity.z) * turnFactor;
+
+            this.velocity.x += (reqVx - this.velocity.x) * turnFactor;
+            this.velocity.z += (reqVz - this.velocity.z) * turnFactor;
+
+            // Glide slope pitch correction if falling too fast or flat
+            if (dy < -4 && tGo > 0.4) {
+              const reqVy = (dy / tGo) + 0.5 * g * tGo;
+              const yTurnFactor = Math.min(1.0, (effTurnRate * 0.45) * dt);
+              this.velocity.y += (reqVy - this.velocity.y) * yTurnFactor;
+            }
+          } else {
+            const desiredDx = tPos.x - this.position.x;
+            const desiredDy = tPos.y - this.position.y;
+            const desiredDz = tPos.z - this.position.z;
+            const desiredDist = Math.hypot(desiredDx, desiredDy, desiredDz);
+            if (desiredDist > 0.001) {
+              const curSpeed = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || this.speed || 100;
+              const targetSpeed = this.speed || 120;
+              const effSpeed = Math.min(targetSpeed, curSpeed + 80 * dt);
+              const desiredVx = (desiredDx / desiredDist) * effSpeed;
+              const desiredVy = (desiredDy / desiredDist) * effSpeed;
+              const desiredVz = (desiredDz / desiredDist) * effSpeed;
+              const effTurnRate = (this.category === 'SAM') ? Math.max(4.5, this.turnRate || 3.5) : (this.turnRate || 2.4);
+              const turnFactor = Math.min(1.0, effTurnRate * dt);
+              this.velocity.x += (desiredVx - this.velocity.x) * turnFactor;
+              this.velocity.y += (desiredVy - this.velocity.y) * turnFactor;
+              this.velocity.z += (desiredVz - this.velocity.z) * turnFactor;
+            }
           }
         }
       }

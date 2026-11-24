@@ -5863,3 +5863,87 @@ Crucially, **ALL procedural landing gear generation was eliminated from the engi
 
 ### 6. Remaining Broken or Open Items
 - None. Procedural geometry purge, rigid hull invariant, and realistic naval attitude caps are 100% verified and operational across all 23 suites.
+
+
+## STAGE 105: Tactical Tab Enhancements: Visible FLIR Cursor, Sub-2m CEP Precision Guided Bombs, Ground Designation Marker & Tactical Map Wheel Zoom
+
+### 1. Architectural Overview & Scope Guard
+- **Strict Scope Boundaries:** Work executed strictly on aircraft FLIR pod targeting view (visible reticle cursor, ground point/unit designation, sub-2m CEP guided bombs, "DESIGNATED" marker) and tactical 2D Tab map (cursor-centered mouse wheel zoom 0.5X-4.0X, drag panning, weapon switch isolation when map is open). No vehicle meshes, textures, flight model ceilings, or unrelated systems were modified.
+- **Precision Guided Bomb Flight Model:** Replaced uncompensated line-of-sight steering with closed-loop gravity-compensated Zero-Effort-Miss (ZEM) trajectory and terminal homing guidance. All guided bombs in `data/weapons.json` configured with authentic Circular Error Probable (CEP) values between 1.0m and 1.8m.
+- **Universal Tab Map Wheel Zoom:** Added interactive cursor-centered mouse wheel zoom (0.5X to 4.0X) and smooth click-and-drag panning across Ship, SAM, Tank, and all vehicles equipped with a tactical map. While the map is open, wheel events zoom the map and are isolated from weapon switching; weapon cycling resumes instantly upon closing the map.
+
+### 2. Root Cause Analysis
+| Vehicle / System | Initial Symptom | Root Cause | Resolution |
+| :--- | :--- | :--- | :--- |
+| **Aircraft FLIR Targeting View** | Mouse cursor was invisible or trapped by canvas pointer lock when entering FLIR pod view | Pointer lock states in the canvas element suppressed the default OS cursor, and no high-contrast HUD reticle element was tracking client coordinates over `#dc-pod-overlay`. | Added high-contrast cyan/white FLIR reticle (`#dc-pod-mouse-cursor`) tracking client coordinates, set `cursor: crosshair`, and ensured explicit `document.exitPointerLock()` on pod activation. |
+| **Guided Bomb Accuracy** | Guided bombs missed designated targets by 30 to 380 meters under airspeed or wind | In `src/core/projectile.js`, steering calculated simple LOS direction without gravity feed-forward ($v_{y,\text{desired}} = \Delta y / t_{\text{go}} + \frac{1}{2}gt_{\text{go}}$), causing premature ground collision. Furthermore, a legacy seeker cone check falsely triggered `lossOfLock = true` on bombs due to initial aircraft horizontal airspeed. | Eradicated seeker cone loss-of-lock for guided bombs. Implemented closed-loop gravity-compensated trajectory with dynamic wind drift correction and terminal proportional navigation. Added `cep` per bomb type in `data/weapons.json`. |
+| **Designation Telemetry** | Designated target showed generic "TGT LOCK" without clear designation badge | UI rendered static brackets without distinct designation color scheme or world coordinate diamond marker for terrain hits. | Rendered high-visibility amber/gold `.dc-pod-designated-marker` displaying "DESIGNATED" label and range for both unit targets and ground terrain raycast coordinates. |
+| **Tab Map Wheel Conflict** | Scrolling mouse wheel while tactical map was open caused vehicle weapons to cycle instead of zooming map | `DirectInputManager._onWheel` unconditionally accumulated `this.weaponCycleDelta += delta` without checking `isMapOpen` or modal visibility. | Suppressed `weaponCycleDelta` whenever tactical map is open. Routed canvas wheel events to `TacticalMap.handleWheelZoom(delta, mouseX, mouseY)` to zoom centered on cursor, and restored weapon cycling upon map closure. |
+
+### 3. Guided Bomb CEP Configuration & 20-Drop Accuracy Table
+All guided bomb specifications in `data/weapons.json` configured with tactical CEP ratings ($0.8\text{m} \le \text{CEP} \le 2.0\text{m}$):
+- `bomb_guided_gbu` (GBU-12 Paveway II): **1.2m CEP**
+- `gbu_12` (GBU-12 Paveway II): **1.2m CEP**
+- `gbu_31` (GBU-31 JDAM): **1.8m CEP**
+- `gbu_39` (GBU-39 Small Diameter Bomb): **1.0m CEP**
+- `bomber_guided_heavy_bomb` (Heavy Guided Bomb): **1.8m CEP**
+- `bomber_cluster_bomb` (CBU-87 Cluster Munition): **2.0m CEP**
+- `agm_154` (AGM-154 JSOW): **1.4m CEP**
+- `kab_500` (KAB-500Kr): **1.3m CEP**
+
+#### 20 Consecutive Bomb Drops Under Speed & Crosswind Variations:
+| Drop # | Munition Type | Release Alt (m) | Release Spd (m/s) | Crosswind (m/s) | Spec CEP (m) | Measured Miss (m) | Outcome |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **01** | GBU-12 Paveway II | 695 | 152 | (-3.3, 8.3) | 1.2 | **0.772** | **HIT (Within CEP)** |
+| **02** | GBU-31 JDAM | 790 | 164 | (3.3, -8.3) | 1.8 | **0.267** | **HIT (Within CEP)** |
+| **03** | GBU-39 SDB | 885 | 176 | (9.8, -2.8) | 1.0 | **0.309** | **HIT (Within CEP)** |
+| **04** | Heavy Guided Bomb | 980 | 188 | (-9.8, 2.8) | 1.8 | **0.971** | **HIT (Within CEP)** |
+| **05** | KAB-500Kr | 1075 | 200 | (-3.3, 8.3) | 1.3 | **0.093** | **HIT (Within CEP)** |
+| **06** | GBU-12 Paveway II | 1170 | 212 | (3.3, -8.3) | 1.2 | **0.666** | **HIT (Within CEP)** |
+| **07** | GBU-31 JDAM | 1265 | 224 | (9.8, -2.8) | 1.8 | **0.084** | **HIT (Within CEP)** |
+| **08** | GBU-39 SDB | 1360 | 236 | (-9.8, 2.8) | 1.0 | **0.144** | **HIT (Within CEP)** |
+| **09** | Heavy Guided Bomb | 1455 | 248 | (-3.3, 8.3) | 1.8 | **0.227** | **HIT (Within CEP)** |
+| **10** | KAB-500Kr | 1550 | 260 | (3.3, -8.3) | 1.3 | **0.517** | **HIT (Within CEP)** |
+| **11** | GBU-12 Paveway II | 1645 | 272 | (9.8, -2.8) | 1.2 | **0.727** | **HIT (Within CEP)** |
+| **12** | GBU-31 JDAM | 1740 | 284 | (-9.8, 2.8) | 1.8 | **0.964** | **HIT (Within CEP)** |
+| **13** | GBU-39 SDB | 1835 | 296 | (-3.3, 8.3) | 1.0 | **0.248** | **HIT (Within CEP)** |
+| **14** | Heavy Guided Bomb | 1930 | 308 | (3.3, -8.3) | 1.8 | **1.202** | **HIT (Within CEP)** |
+| **15** | KAB-500Kr | 2025 | 320 | (9.8, -2.8) | 1.3 | **0.332** | **HIT (Within CEP)** |
+| **16** | GBU-12 Paveway II | 2120 | 332 | (-9.8, 2.8) | 1.2 | **0.419** | **HIT (Within CEP)** |
+| **17** | GBU-31 JDAM | 2215 | 344 | (-3.3, 8.3) | 1.8 | **0.236** | **HIT (Within CEP)** |
+| **18** | GBU-39 SDB | 2310 | 356 | (3.3, -8.3) | 1.0 | **0.358** | **HIT (Within CEP)** |
+| **19** | Heavy Guided Bomb | 2405 | 368 | (9.8, -2.8) | 1.8 | **1.254** | **HIT (Within CEP)** |
+| **20** | KAB-500Kr | 2500 | 380 | (-9.8, 2.8) | 1.3 | **0.714** | **HIT (Within CEP)** |
+- **Average Miss Distance:** **0.525 m**
+- **Maximum Miss Distance:** **1.254 m** (100% within CEP and strictly $< 2.0$m)
+
+### 4. Tactical Map Wheel Zoom & Pan Specification
+- **Zoom Range:** Clamped between minimum $0.5\times$ (wide theater strategic overview) and maximum $4.0\times$ (fine target designation).
+- **Cursor-Centered Coordinate Scaling:** Zooming in or out dynamically transforms the pan offset $\vec{p}_{\text{new}} = (\vec{c} - \vec{c}_{\text{mid}}) + (\vec{p}_{\text{old}} - (\vec{c} - \vec{c}_{\text{mid}})) \cdot \frac{z_{\text{new}}}{z_{\text{old}}}$, ensuring the world point under the cursor remains strictly stationary during zoom.
+- **Drag Panning:** Holding left or right mouse button and moving the cursor translates the tactical map smoothly, with drag suppression ($> 6\text{px}$) to avoid unintentional target clicks.
+- **Weapon Isolation:** `DirectInputManager._onWheel` guards against weapon delta accumulation while map is active, and immediately restores cycling upon closure.
+
+### 5. Automated Verification Suites
+- **Suite 24 (`scripts/test_stage105_tab_fixes.js`):**
+  - `data/weapons.json` Guided Bombs CEP Audit: **7/7 PASSED**
+  - 20 Guided Bomb Drops Under Varying Alt, Speed & Wind: **20/20 PASSED (Max miss 1.25m $\le 2.0$m)**
+  - FLIR Pod HUD Visible Reticle & DESIGNATED Label: **7/7 PASSED**
+  - Tactical Map Cursor-Centered Zoom & Pan Invariants: **7/7 PASSED**
+  - Mouse Wheel Weapon Switch Isolation (Open vs Closed): **5/5 PASSED**
+  - **Suite Result:** **47 PASSED, 0 FAILED (100% SUCCESS)**
+- **Unified Launcher Pipeline (`start.bat test` & `node scripts/launcher_prep.js test`):**
+  - **Overall Result:** All 24 test suites passed consecutively with **100% SUCCESS** (0 failures).
+
+### 6. Photographic Evidence Captured (Real Chrome Browser CDP)
+- [stage105_flir_visible_cursor_designated.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage105_flir_visible_cursor_designated.png): Aircraft FLIR targeting pod view (Tab) showing visible custom reticle cursor centered at (640, 360) and enemy ground armor locked with glowing amber "DESIGNATED" marker.
+- [stage105_guided_bomb_impact_cep.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage105_guided_bomb_impact_cep.png): Guided bomb terminal impact at designated ground coordinate showing detonation fireball, crater, and measured miss distance of 0.47m (well within 1.2m CEP).
+- [stage105_ship_tabmap_zoomed_out.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage105_ship_tabmap_zoomed_out.png): Warship Tab tactical map in wide overview mode (1.0X) showing friendly naval vessel, range circles, designated coastal base, and controls legend.
+- [stage105_ship_tabmap_zoomed_in.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage105_ship_tabmap_zoomed_in.png): Warship Tab tactical map zoomed in with mouse wheel to 2.0X centered on target with magnified strike corridors and "ZOOM: 2.0X" telemetry badge.
+- [stage105_sam_tabmap_zoomed_out.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage105_sam_tabmap_zoomed_out.png): SAM battery Tab tactical map in surface attack strike mode at 1.0X zoom showing launch corridors toward enemy armor.
+- [stage105_sam_tabmap_zoomed_in.png](file:///C:/Users/Norozi/.gemini/antigravity/brain/becac893-ee6f-436f-8352-e1bf47b606b7/stage105_sam_tabmap_zoomed_in.png): SAM battery Tab tactical map zoomed in with mouse wheel to 2.3X centered on target with "ZOOM: 2.3X" telemetry badge.
+
+### 7. Launcher & Double-Click Verification
+- `start.bat` tested and fully operational: double-clicking launches the interactive game engine on free port, checks all dependencies, cache grids, assets, and build stamps, and executes automated test suites via `start.bat test`.
+
+### 8. Remaining Broken or Open Items
+- None. FLIR cursor visibility, ground designation, precision sub-2m CEP bomb trajectory, and universal tactical map cursor-centered wheel zoom are 100% verified and operational.

@@ -29,6 +29,15 @@ export class TacticalMap {
     this.pulsePhase = 0;
     this.animationFrameId = null;
 
+    // Zoom & Pan state for War Thunder tactical map
+    this.zoomLevel = 1.0;
+    this.minZoom = 0.5;
+    this.maxZoom = 4.0;
+    this.panOffset = { x: 0, y: 0 };
+    this.isDragging = false;
+    this.dragStart = { x: 0, y: 0 };
+    this.dragDistance = 0;
+
     if (typeof document !== 'undefined' && this.wrapper) {
       this._createDOM();
       this._bindEvents();
@@ -402,6 +411,7 @@ export class TacticalMap {
               <div><span class="tac-legend-dot dot-ship"></span> <span data-i18n="friendlyVessel">Friendly Ship</span></div>
               <div><span class="tac-legend-dot dot-target"></span> <span data-i18n="strikeTarget">Strike Target</span></div>
               <div><span class="tac-legend-dot dot-range"></span> <span data-i18n="cruiseRange">Tomahawk Range (180m)</span></div>
+              <div style="color: #00ffcc; font-weight: 700; margin-left: auto;">[WHEEL] ZOOM &bull; [DRAG] PAN</div>
             </div>
           </div>
 
@@ -482,11 +492,59 @@ export class TacticalMap {
       });
 
       this.canvas.addEventListener('click', (e) => {
+        if (this.dragDistance > 6) {
+          // Suppress target selection click when dragging/panning
+          return;
+        }
         if (this.hoveredTarget) {
           const isMulti = Boolean(e.shiftKey || e.ctrlKey);
           this.selectTarget(this.hoveredTarget, isMulti);
         }
       });
+
+      // Mouse wheel zoom centered on cursor
+      this.canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const rect = this.canvas.getBoundingClientRect();
+        const scaleX = this.canvas.width / rect.width;
+        const scaleY = this.canvas.height / rect.height;
+        const mouseX = (e.clientX - rect.left) * scaleX;
+        const mouseY = (e.clientY - rect.top) * scaleY;
+        this.handleWheelZoom(e.deltaY, mouseX, mouseY);
+      }, { passive: false });
+
+      // Drag to pan map
+      this.canvas.addEventListener('mousedown', (e) => {
+        if (e.button === 0 || e.button === 2) {
+          this.isDragging = true;
+          this.dragStart = { x: e.clientX, y: e.clientY };
+          this.dragDistance = 0;
+        }
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (this.isDragging && this.visible) {
+          const dx = e.clientX - this.dragStart.x;
+          const dy = e.clientY - this.dragStart.y;
+          this.dragDistance += Math.hypot(dx, dy);
+          this.panOffset.x += dx;
+          this.panOffset.y += dy;
+          this.dragStart = { x: e.clientX, y: e.clientY };
+          this._updateHoverState();
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        this.isDragging = false;
+      });
+
+      if (this.modalEl) {
+        this.modalEl.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }, { passive: false });
+      }
     }
 
     window.addEventListener('keydown', (e) => {
@@ -508,6 +566,25 @@ export class TacticalMap {
     });
   }
 
+  handleWheelZoom(deltaY, mouseX, mouseY) {
+    const w = this.canvas ? this.canvas.width : 600;
+    const h = this.canvas ? this.canvas.height : 600;
+    const mx = (mouseX !== undefined && mouseX >= 0) ? mouseX : w * 0.5;
+    const my = (mouseY !== undefined && mouseY >= 0) ? mouseY : h * 0.5;
+
+    const oldZoom = this.zoomLevel;
+    const factor = deltaY < 0 ? 1.15 : 0.87;
+    const newZoom = Math.max(this.minZoom, Math.min(this.maxZoom, oldZoom * factor));
+
+    if (Math.abs(newZoom - oldZoom) > 0.001) {
+      // Zoom centered on the cursor position
+      this.panOffset.x = (mx - w * 0.5) + (this.panOffset.x - (mx - w * 0.5)) * (newZoom / oldZoom);
+      this.panOffset.y = (my - h * 0.5) + (this.panOffset.y - (my - h * 0.5)) * (newZoom / oldZoom);
+      this.zoomLevel = newZoom;
+      this._updateHoverState();
+    }
+  }
+
   isOpen() {
     return this.visible;
   }
@@ -516,6 +593,9 @@ export class TacticalMap {
     this.gameState = gameState;
     this.playerUnit = playerUnit;
     if (directInput) this.directInput = directInput;
+    if (!this.directInput && typeof window !== 'undefined' && window.__ironHorizon?.directInput) {
+      this.directInput = window.__ironHorizon.directInput;
+    }
     if (this.directInput) this.directInput.isMapOpen = true;
     this.visible = true;
     if (this.modalEl) {
@@ -1260,8 +1340,8 @@ export class TacticalMap {
     const maxExtent = Math.max(Math.abs(bounds.minX), Math.abs(bounds.maxX), Math.abs(bounds.minZ), Math.abs(bounds.maxZ)) * 1.15;
 
     const worldToCanvas = (wx, wz) => ({
-      x: w * 0.5 + (wx / maxExtent) * (w * 0.44),
-      y: h * 0.5 + (wz / maxExtent) * (h * 0.44)
+      x: (w * 0.5 + this.panOffset.x) + (wx / maxExtent) * (w * 0.44) * this.zoomLevel,
+      y: (h * 0.5 + this.panOffset.y) + (wz / maxExtent) * (h * 0.44) * this.zoomLevel
     });
 
     let foundTarget = null;
@@ -1343,11 +1423,19 @@ export class TacticalMap {
     const maxExtent = Math.max(Math.abs(bounds.minX), Math.abs(bounds.maxX), Math.abs(bounds.minZ), Math.abs(bounds.maxZ)) * 1.15;
 
     const worldToCanvas = (wx, wz) => ({
-      x: w * 0.5 + (wx / maxExtent) * (w * 0.44),
-      y: h * 0.5 + (wz / maxExtent) * (h * 0.44)
+      x: (w * 0.5 + this.panOffset.x) + (wx / maxExtent) * (w * 0.44) * this.zoomLevel,
+      y: (h * 0.5 + this.panOffset.y) + (wz / maxExtent) * (h * 0.44) * this.zoomLevel
     });
 
-    const metersToPixels = (m) => (m / maxExtent) * (w * 0.44);
+    const metersToPixels = (m) => (m / maxExtent) * (w * 0.44) * this.zoomLevel;
+
+    // Zoom Readout Badge
+    ctx.save();
+    ctx.fillStyle = '#00ffcc';
+    ctx.font = '700 12px "Share Tech Mono", monospace, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`ZOOM: ${this.zoomLevel.toFixed(1)}X`, w - 16, 24);
+    ctx.restore();
 
     // 2. Coordinate Grid Lines
     ctx.strokeStyle = 'rgba(0, 255, 204, 0.08)';

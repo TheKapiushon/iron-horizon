@@ -262,8 +262,33 @@ export class ChaseCamera {
       this.podLockedTargetId = selectedUnit.designatedGroundTargetId;
       if (tgt) {
         this.podLockedPos = { ...tgt.position };
+        selectedUnit.designatedGroundPos = { ...tgt.position };
       }
       return tgt;
+    }
+
+    // Direct ground point designation via camera raycast when clicking ground terrain
+    if (this.camera) {
+      const w = (typeof window !== 'undefined') ? window.innerWidth : 1280;
+      const h = (typeof window !== 'undefined') ? window.innerHeight : 720;
+      const ndcX = (clientX / w) * 2 - 1;
+      const ndcY = -(clientY / h) * 2 + 1;
+      const raycaster = new THREE.Raycaster();
+      raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);
+      const ray = raycaster.ray;
+      if (ray.direction.y < -0.001) {
+        const t = -ray.origin.y / ray.direction.y;
+        if (t > 0 && t < 25000) {
+          const hitX = ray.origin.x + ray.direction.x * t;
+          const hitZ = ray.origin.z + ray.direction.z * t;
+          selectedUnit.designatedGroundPos = { x: hitX, y: 0, z: hitZ };
+          selectedUnit.designatedGroundTargetId = null;
+          selectedUnit.selectedGroundTargets = [];
+          this.podLockedPos = { ...selectedUnit.designatedGroundPos };
+          this.podLockedTargetId = null;
+          return { id: null, type: 'ground', position: selectedUnit.designatedGroundPos };
+        }
+      }
     }
     return null;
   }

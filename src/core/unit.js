@@ -4259,6 +4259,7 @@ export class Unit {
           blastRadius: blastRadius,
           guidance: guidance,
           turnRate: turnRate,
+          cep: secWeapon.cep !== undefined ? secWeapon.cep : (pType === 'bomb' && guidance !== 'none' ? 1.5 : 0),
           vfxKey: vfxKey,
           sfxKey: sfxKey
         });

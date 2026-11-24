@@ -2502,12 +2502,22 @@ export class DirectControlHud {
       </div>
 
       <!-- FLIR / Targeting Pod Overlay (Reference Tactical Frame) -->
-      <div id="dc-pod-overlay" style="display: none; position: absolute; inset: 0; pointer-events: none; z-index: 45; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.40) 75%, rgba(0,0,0,0.85) 100%);">
+      <div id="dc-pod-overlay" style="display: none; position: absolute; inset: 0; pointer-events: none; z-index: 45; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.40) 75%, rgba(0,0,0,0.85) 100%); cursor: crosshair;">
         <!-- Subtle Scanline / Noise Texture -->
         <div style="position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px); pointer-events: none;"></div>
 
         <!-- Ground Target Silhouettes & TGT LOCK Brackets Layer -->
         <div id="dc-pod-targets-container" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden;"></div>
+
+        <!-- High-Visibility Custom FLIR Mouse Cursor / Reticle -->
+        <div id="dc-pod-mouse-cursor" style="position: absolute; left: -100px; top: -100px; transform: translate(-50%, -50%); width: 34px; height: 34px; pointer-events: none; z-index: 100;">
+          <div style="position: absolute; inset: 0; border: 1.5px solid #00ffcc; border-radius: 50%; box-shadow: 0 0 8px rgba(0, 255, 204, 0.7);"></div>
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 4px; height: 4px; background: #ffffff; border-radius: 50%; box-shadow: 0 0 6px #ffffff;"></div>
+          <div style="position: absolute; top: -5px; left: 50%; transform: translateX(-50%); width: 1.5px; height: 6px; background: #00ffcc;"></div>
+          <div style="position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 1.5px; height: 6px; background: #00ffcc;"></div>
+          <div style="position: absolute; left: -5px; top: 50%; transform: translateY(-50%); width: 6px; height: 1.5px; background: #00ffcc;"></div>
+          <div style="position: absolute; right: -5px; top: 50%; transform: translateY(-50%); width: 6px; height: 1.5px; background: #00ffcc;"></div>
+        </div>
 
         <!-- Pod Framing Border & Corner Ticks -->
         <div style="position: absolute; inset: 28px 42px; border: 1.5px solid rgba(255, 255, 255, 0.35); box-sizing: border-box;">
@@ -2637,6 +2647,7 @@ export class DirectControlHud {
     this.podCompassTagEl = this.wrapper.querySelector('#dc-pod-compass-tag');
     this.podModeLetterEl = this.wrapper.querySelector('#dc-pod-mode-letter');
     this.podTargetsContainerEl = this.wrapper.querySelector('#dc-pod-targets-container');
+    this.podMouseCursorEl = this.wrapper.querySelector('#dc-pod-mouse-cursor');
     this.podStatusBoxEl = this.wrapper.querySelector('#dc-pod-status-box');
     this.podLaserStatusEl = this.wrapper.querySelector('#dc-pod-laser-status');
     this.podTelemetryTagEl = this.wrapper.querySelector('#dc-pod-telemetry-tag');
@@ -3363,13 +3374,13 @@ export class DirectControlHud {
 
           if (isSelected) {
             html += `
-              <div style="position: absolute; left: ${sx}px; top: ${sy}px; transform: translate(-50%, -50%); width: 44px; height: 44px; pointer-events: none;">
-                <div style="position: absolute; top: 0; left: 0; width: 10px; height: 10px; border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;"></div>
-                <div style="position: absolute; top: 0; right: 0; width: 10px; height: 10px; border-top: 2px solid #ffffff; border-right: 2px solid #ffffff;"></div>
-                <div style="position: absolute; bottom: 0; left: 0; width: 10px; height: 10px; border-bottom: 2px solid #ffffff; border-left: 2px solid #ffffff;"></div>
-                <div style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-bottom: 2px solid #ffffff; border-right: 2px solid #ffffff;"></div>
-                <div style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-family: monospace; font-size: 10px; font-weight: 800; color: #ffffff; background: rgba(0,0,0,0.7); padding: 1px 4px; border-radius: 2px; white-space: nowrap;">TGT LOCK</div>
-                <div style="position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); font-family: monospace; font-size: 10px; font-weight: 700; color: #cbd5e1; white-space: nowrap;">${t.distance || ''}m</div>
+              <div style="position: absolute; left: ${sx}px; top: ${sy}px; transform: translate(-50%, -50%); width: 46px; height: 46px; pointer-events: none;">
+                <div style="position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-top: 2.5px solid #fbbf24; border-left: 2.5px solid #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);"></div>
+                <div style="position: absolute; top: 0; right: 0; width: 12px; height: 12px; border-top: 2.5px solid #fbbf24; border-right: 2.5px solid #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 12px; height: 12px; border-bottom: 2.5px solid #fbbf24; border-left: 2.5px solid #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);"></div>
+                <div style="position: absolute; bottom: 0; right: 0; width: 12px; height: 12px; border-bottom: 2.5px solid #fbbf24; border-right: 2.5px solid #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);"></div>
+                <div class="dc-pod-designated-marker" style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-family: 'Share Tech Mono', monospace, sans-serif; font-size: 10px; font-weight: 800; color: #021a14; background: #fbbf24; padding: 1px 6px; border-radius: 2px; white-space: nowrap; letter-spacing: 1px; box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);">DESIGNATED</div>
+                <div style="position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-family: monospace; font-size: 10px; font-weight: 700; color: #fbbf24; white-space: nowrap;">${t.distance || ''}m</div>
               </div>
             `;
           } else if (isHovered) {
@@ -3385,7 +3396,39 @@ export class DirectControlHud {
             `;
           }
         }
+        // Projected DESIGNATED ground coordinate marker (if designated ground coordinates exist)
+        if (unit && unit.designatedGroundPos && !lockedId) {
+          const cam = (typeof window !== 'undefined' && window.__ironHorizon?.renderer?.camera) ? window.__ironHorizon.renderer.camera : null;
+          if (cam && typeof THREE !== 'undefined') {
+            const v = new THREE.Vector3(unit.designatedGroundPos.x, unit.designatedGroundPos.y, unit.designatedGroundPos.z);
+            v.project(cam);
+            if (v.z >= -1 && v.z <= 1) {
+              const gx = (v.x * 0.5 + 0.5) * winW;
+              const gy = (-v.y * 0.5 + 0.5) * winH;
+              const dM = Math.round(Math.hypot(unit.designatedGroundPos.x - unit.position.x, unit.designatedGroundPos.z - unit.position.z));
+              html += `
+                <div class="dc-pod-designated-marker" style="position: absolute; left: ${gx}px; top: ${gy}px; transform: translate(-50%, -50%); pointer-events: none;">
+                  <div style="width: 22px; height: 22px; border: 2px solid #fbbf24; transform: rotate(45deg); box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);"></div>
+                  <div style="position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-family: 'Share Tech Mono', monospace, sans-serif; font-size: 10px; font-weight: 800; color: #021a14; background: #fbbf24; padding: 1px 6px; border-radius: 2px; white-space: nowrap; letter-spacing: 1px;">DESIGNATED</div>
+                  <div style="position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-family: monospace; font-size: 10px; font-weight: 700; color: #fbbf24; white-space: nowrap;">${dM}m</div>
+                </div>
+              `;
+            }
+          }
+        }
         this.podTargetsContainerEl.innerHTML = html;
+      }
+
+      // Update High-Visibility Custom Mouse Cursor Reticle Position
+      if (this.podMouseCursorEl) {
+        const mx = (typeof window !== 'undefined' && window.__ironHorizon?.directInput?.mouseClientX !== undefined)
+          ? window.__ironHorizon.directInput.mouseClientX
+          : (this._lastMouseScreenX !== undefined ? this._lastMouseScreenX : (winW * 0.5));
+        const my = (typeof window !== 'undefined' && window.__ironHorizon?.directInput?.mouseClientY !== undefined)
+          ? window.__ironHorizon.directInput.mouseClientY
+          : (this._lastMouseScreenY !== undefined ? this._lastMouseScreenY : (winH * 0.5));
+        this.podMouseCursorEl.style.left = `${mx}px`;
+        this.podMouseCursorEl.style.top = `${my}px`;
       }
     } else {
       this.podOverlayEl.style.display = 'none';

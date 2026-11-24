@@ -152,7 +152,8 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 2,
       "reserve": 2,
-      "fuse": "delayed"
+      "fuse": "delayed",
+      "cep": 1.2
     },
     "bomb_500lb": {
       "id": "bomb_500lb",
@@ -1014,7 +1015,8 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 4,
       "reserve": 8,
-      "fuse": "delayed"
+      "fuse": "delayed",
+      "cep": 1.8
     },
     "bomber_cluster_bomb": {
       "id": "bomber_cluster_bomb",
@@ -1053,7 +1055,8 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 6,
       "reserve": 12,
-      "fuse": "airburst"
+      "fuse": "airburst",
+      "cep": 2
     },
     "sam_missile_short": {
       "id": "sam_missile_short",
@@ -1492,7 +1495,8 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1.2
     },
     "gbu_31": {
       "id": "gbu_31",
@@ -1531,7 +1535,8 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1.8
     },
     "gbu_39": {
       "id": "gbu_39",
@@ -1570,7 +1575,8 @@
         "impactVfx": "vfx_explosion_medium"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1
     },
     "agm_88": {
       "id": "agm_88",
@@ -1804,7 +1810,8 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1.4
     },
     "tomahawk": {
       "id": "tomahawk",
@@ -2229,7 +2236,8 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1.3
     },
     "fab_500": {
       "id": "fab_500",

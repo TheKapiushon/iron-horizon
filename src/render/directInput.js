@@ -378,6 +378,10 @@ export class DirectInputManager {
       this.podZoomDelta += delta;
       return;
     }
+    // While tactical map is open, mouse wheel zooms map and does NOT switch weapons
+    if (this.isMapOpen || (typeof document !== 'undefined' && document.getElementById('screen-tactical-map-modal') && !document.getElementById('screen-tactical-map-modal').classList.contains('hidden'))) {
+      return;
+    }
     // Phase 2 behavior: mouse wheel strictly cycles weapons; camera distance is fixed (Settings slider only)
     this.weaponCycleDelta += delta;
   }

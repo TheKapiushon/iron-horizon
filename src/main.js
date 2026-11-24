@@ -649,7 +649,7 @@ function gameLoop(currentTime) {
           if (isAircraft) {
             renderer.chaseCamera.toggleAircraftFlirPod(selectedUnit, directInput, gameState, tacticalMap);
           } else {
-            tacticalMap.toggle(gameState, selectedUnit);
+            tacticalMap.toggle(gameState, selectedUnit, directInput);
           }
         }
         if (renderer.chaseCamera && renderer.chaseCamera.isPodView) {
