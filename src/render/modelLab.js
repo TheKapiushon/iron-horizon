@@ -509,6 +509,16 @@ export class ModelLab {
     boxHelper.visible = this.showBoundingBoxes;
     group.add(boxHelper);
 
+    // For aircraft lacking separable gear nodes (F-15, F-16, F-18, etc.), highlight the integrated belly/wheel-well area
+    const isAirCategory = (cat === 'fighter' || cat === 'bomber');
+    const hasSepGear = Boolean(config.nodeMap?.landingGear && config.nodeMap.landingGear.length > 0);
+    if (isAirCategory && !hasSepGear && modelInstance && status === 'LOADED') {
+      const bellyHighlight = new THREE.BoxHelper(modelInstance, 0xf59e0b);
+      bellyHighlight.name = `gearBellyHighlight_${id}`;
+      bellyHighlight.visible = true;
+      group.add(bellyHighlight);
+    }
+
     // Floating Info Card Billboard
     const infoSprite = this.createModelInfoSprite(id, config, status, size, triCount);
     infoSprite.position.set(0, box.max.y + 2.8, 0);

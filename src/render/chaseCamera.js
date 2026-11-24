@@ -512,7 +512,7 @@ export class ChaseCamera {
   }
 
   getRightDirection() {
-    return new THREE.Vector3(1, 0, 0).applyQuaternion(this.orbitQuat).normalize();
+    return new THREE.Vector3(-1, 0, 0).applyQuaternion(this.orbitQuat).normalize();
   }
 
   getUpDirection() {
@@ -625,15 +625,16 @@ export class ChaseCamera {
       this.freeLookPitch += pitchDelta;
     }
 
-    // Quaternion-based orbit camera: 360-degree rotation in every direction with no pitch/yaw clamps
-    const qPitch = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -pitchDelta);
-    const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yawDelta);
-    this.orbitQuat.multiply(qYaw).multiply(qPitch).normalize();
+    // Task 1: Store yaw and pitch as scalar angles, rebuild camera orientation each frame from them
+    // with the world-up vector (0, 1, 0) and STRICTLY ZERO roll across all vehicles.
+    // Allows looking in every direction (full 360-degree yaw, pitch up to straight up and straight down with smooth handling at the poles).
+    this.yaw = normalizeAngle(this.yaw + yawDelta);
+    const maxPitch = (Math.PI * 0.5) - 0.002; // ~89.88 degrees (smooth handling at poles avoiding singularity)
+    this.pitch = Math.max(-maxPitch, Math.min(maxPitch, this.pitch + pitchDelta));
 
-    // Derived spherical angles for HUD and diagnostics
-    const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(this.orbitQuat);
-    this.yaw = Math.atan2(fwd.x, fwd.z);
-    this.pitch = Math.asin(Math.max(-1, Math.min(1, fwd.y)));
+    const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw);
+    const qPitch = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -this.pitch);
+    this.orbitQuat.copy(qYaw).multiply(qPitch).normalize();
   }
 
   handleZoomDelta(delta, unit) {
@@ -963,18 +964,10 @@ export class ChaseCamera {
     this.focusPoint.lerp(targetFocus, 1 - Math.exp(-focusLagSmoothing * dt));
 
     // 4. Calculate camera orthonormal vectors from quaternion orbit orientation
+    // Rebuilt with World-Up vector (0, 1, 0) and STRICTLY ZERO roll across all vehicles
     const fwdVec = new THREE.Vector3(0, 0, 1).applyQuaternion(this.orbitQuat).normalize();
-    let camUp = new THREE.Vector3(0, 1, 0).applyQuaternion(this.orbitQuat).normalize();
-    let camRight = new THREE.Vector3(1, 0, 0).applyQuaternion(this.orbitQuat).normalize();
-
-    // Dynamic camera up vector: banking for fighter, strictly upright for ground & naval
-    if (unit.type === 'fighter' && unit.roll !== undefined && !this.freeLookActive) {
-      const rollTilt = -(unit.roll || 0) * 0.25;
-      camUp = new THREE.Vector3()
-        .addScaledVector(camUp, Math.cos(rollTilt))
-        .addScaledVector(camRight, Math.sin(rollTilt))
-        .normalize();
-    }
+    const camUp = new THREE.Vector3(0, 1, 0).applyQuaternion(this.orbitQuat).normalize();
+    const camRight = new THREE.Vector3(1, 0, 0).applyQuaternion(this.orbitQuat).normalize();
 
     // Screen Anchor Y: anchors the vehicle vertically (0.64 = 64% from top of screen for fighter)
     const phys = getPhysicsConfig('aircraft') || {};

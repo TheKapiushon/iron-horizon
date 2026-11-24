@@ -25,7 +25,17 @@ export class ModelAnimationManager {
     const gearNodes = [];
     (nodeMap.landingGear || []).forEach(name => {
       const n = innerModel.getObjectByName(name);
-      if (n) gearNodes.push(n);
+      if (n) {
+        n._initialPos = n.position.clone();
+        n._initialScale = n.scale.clone();
+        gearNodes.push(n);
+      }
+    });
+
+    const stowedDoorNodes = [];
+    (nodeMap.gearDoorsStowed || []).forEach(name => {
+      const n = innerModel.getObjectByName(name);
+      if (n) stowedDoorNodes.push(n);
     });
 
     const bayDoorNodes = [];
@@ -171,6 +181,7 @@ export class ModelAnimationManager {
         progress: 0.0, // 0.0 = fully extended, 1.0 = fully stowed
         nodes: gearNodes,
         doors: bayDoorNodes,
+        stowedDoors: stowedDoorNodes,
         hasNodes: gearNodes.length > 0,
         proceduralGear,
         doorInitialRot: bayDoorNodes.map(d => ({ x: d.rotation.x, y: d.rotation.y, z: d.rotation.z }))
@@ -308,14 +319,23 @@ export class ModelAnimationManager {
 
       // Apply to physical 3D scene-graph nodes if present
       if (gear.hasNodes) {
+        const isUp = (gear.progress >= 0.98);
         const scaleVal = Math.max(0.001, 1.0 - gear.progress * 0.999);
         const yOffset = -gear.progress * 0.85;
 
         gear.nodes.forEach(node => {
-          node.scale.setScalar(scaleVal);
-          node.position.y = yOffset;
-          node.visible = (gear.progress < 0.98);
+          if (!node._initialPos) node._initialPos = node.position.clone();
+          if (!node._initialScale) node._initialScale = node.scale.clone();
+          node.scale.copy(node._initialScale).multiplyScalar(scaleVal);
+          node.position.y = node._initialPos.y + yOffset;
+          node.visible = !isUp;
         });
+
+        if (gear.stowedDoors && gear.stowedDoors.length > 0) {
+          gear.stowedDoors.forEach(door => {
+            door.visible = isUp;
+          });
+        }
 
         // Gear doors: open midway during extension/retraction, flush when UP or DOWN
         const doorOpenAmount = Math.sin(gear.progress * Math.PI);

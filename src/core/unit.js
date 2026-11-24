@@ -809,10 +809,6 @@ export class Unit {
    */
   toggleGear() {
     if (this.domain !== 'air' && this.type !== 'fighter' && this.type !== 'bomber') return false;
-    if (this.hasGearModel === false) {
-      this.noGearNoticeTimer = 2.5;
-      return false;
-    }
     this.isTakeoffPhase = false;
     if (this.gearState === 'DOWN' || this.gearState === 'EXTENDING') {
       this.gearState = 'RETRACTING';
@@ -2433,7 +2429,7 @@ export class Unit {
       if (this.isSam) {
         const wheelbase = (this.type === 's-400' || this.baseClass === 'sam_long') ? 6.8 : 5.8;
         const maxSteerAngle = 0.524;
-        const steerAngle = steer * maxSteerAngle;
+        const steerAngle = -steer * maxSteerAngle;
         this.wheelSteerAngle = steerAngle;
         this.wheelRotation = (this.wheelRotation || 0) + (this.speed * dt) / 0.45;
 
@@ -2448,7 +2444,7 @@ export class Unit {
         const movingRate = (basePivot * 0.85) * trkMult;
         const isMoving = Math.abs(this.speed) > 0.4;
         const turnRate = isMoving ? movingRate : pivotRate;
-        const steerDir = (this.speed < -0.4) ? -steer : steer;
+        const steerDir = (this.speed < -0.4) ? steer : -steer;
         this.heading = normalizeAngle(this.heading + steerDir * turnRate * dt);
       }
     } else {
@@ -2921,7 +2917,7 @@ export class Unit {
       targetRudder = Math.max(-maxRudder, Math.min(maxRudder, angleDiff * 1.5));
     } else if (Math.abs(steer) > 0.01) {
       this._shipTurnSign = null;
-      targetRudder = steer * maxRudder;
+      targetRudder = -steer * maxRudder;
     } else {
       this._shipTurnSign = null;
       targetRudder = 0; // Rudder centers when no heading key is pressed
@@ -3466,7 +3462,7 @@ export class Unit {
 
     // 1. Throttle adjustment (W/S)
     const throttleMode = this.directCommand.throttleMode || 'hold';
-    const isWActive = Boolean(this.directCommand.keyW || (this.directCommand.hasHeadingCommand && Math.abs(this.directCommand.relativeAngle || 0) <= Math.PI * 0.3) || throttle > 0);
+    const isWActive = Boolean(this.directCommand.keyW || throttle > 0 || (this.directCommand.hasHeadingCommand && this.directCommand.relativeAngle !== null && Math.abs(this.directCommand.relativeAngle) < Math.PI * 0.55));
     const isSActive = Boolean(this.directCommand.keyS || this.directCommand.brake || throttle < 0);
 
     if (throttleMode === 'toggle') {
@@ -3498,13 +3494,13 @@ export class Unit {
     const transonicSpeedThreshold = cfg.transonicSpeedThreshold || (maxSpeed * 0.85);
 
     // Automatic Afterburner activation
-    // Lights only after passing speed threshold (~Mach 0.95 or WEP > 100% while accelerating)
+    // Lights only after passing speed threshold (~Mach 0.95 or WEP > 100% while accelerating or holding W)
     // Non-afterburning aircraft (A-10, B-2, B-52, bombers without AB) NEVER light one (hasAfterburner: false)
     if (this.hasAfterburner) {
       const isAccelerating = (this.prevSpeed !== undefined && this.speed >= this.prevSpeed - 0.05);
       const isAboveSpeed = (this.speed >= afterburnerSpeedThreshold);
-      const isWepAccelerating = (this.throttlePercent > 100 && this.speed >= cruiseSpeed && isAccelerating);
-      this.afterburnerActive = Boolean(isAboveSpeed || isWepAccelerating || this.afterburnerBoostActive);
+      const isWepAccelerating = (this.throttlePercent > 100 && this.speed >= cruiseSpeed && (isAccelerating || isWActive));
+      this.afterburnerActive = Boolean(isAboveSpeed || isWepAccelerating || this.afterburnerBoostActive || (isWActive && this.throttlePercent > 100));
     } else {
       this.afterburnerActive = false;
       this.afterburnerBoostActive = false;
@@ -3790,11 +3786,12 @@ export class Unit {
     this.currentG = Math.min(maxG, computedG);
 
     // Energy bleed: induced drag grows with (G - 1)^1.45 + sin^2(AoA)
+    // Holding forward drive (W active) delivers full thrust countering turn drag, preventing speed loss while turning!
     const excessG = Math.max(0.0, this.currentG - 1.0);
     const inducedFactor = phys.inducedDragFactor || (isBomberUnit ? 0.52 : 0.38);
     const sinAoA = Math.sin(this.aoa || 0);
     const energyBleedRate = (Math.pow(excessG, 1.45) * inducedFactor * 14.5) + (sinAoA * sinAoA * 42.0);
-    if (this.speed > minSpd && excessG > 0.15) {
+    if (!isWActive && this.speed > minSpd && excessG > 0.15) {
       this.speed = Math.max(minSpd, this.speed - energyBleedRate * dt);
     }
 

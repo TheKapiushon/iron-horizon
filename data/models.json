@@ -971,13 +971,19 @@
         "dz": 17.3
       },
       "nodeMap": {
-        "landingGear": [],
+        "landingGear": [
+          "MiG-29-landingOn_6",
+          "MiG-29-landingOnLight_7"
+        ],
         "bayDoors": [],
         "turret": null,
         "gunBarrel": null,
         "radar": null,
         "rotors": [],
-        "missiles": []
+        "missiles": [],
+        "gearDoorsStowed": [
+          "MiG-29-landingOff_5"
+        ]
       },
       "hasSeparableParts": false,
       "proceduralFallback": false,
@@ -1358,13 +1364,19 @@
         "dz": 21.9
       },
       "nodeMap": {
-        "landingGear": [],
+        "landingGear": [
+          "SU-35-landingOn_6",
+          "SU-35-landingOnLight_7"
+        ],
         "bayDoors": [],
         "turret": null,
         "gunBarrel": null,
         "radar": null,
         "rotors": [],
-        "missiles": []
+        "missiles": [],
+        "gearDoorsStowed": [
+          "SU-35-landingOff_5"
+        ]
       },
       "hasSeparableParts": false,
       "proceduralFallback": false,
@@ -1541,13 +1553,19 @@
         "dz": 20.1
       },
       "nodeMap": {
-        "landingGear": [],
+        "landingGear": [
+          "SU57-landingOn_6",
+          "SU57-landingOnLight_7"
+        ],
         "bayDoors": [],
         "turret": null,
         "gunBarrel": null,
         "radar": null,
         "rotors": [],
-        "missiles": []
+        "missiles": [],
+        "gearDoorsStowed": [
+          "SU57-landingOff_5"
+        ]
       },
       "hasSeparableParts": false,
       "proceduralFallback": false,
@@ -3388,13 +3406,18 @@
         "dz": 21.53
       },
       "nodeMap": {
-        "landingGear": [],
+        "landingGear": [
+          "B_2LandingOn_6"
+        ],
         "bayDoors": [],
         "turret": null,
         "gunBarrel": null,
         "radar": null,
         "rotors": [],
-        "missiles": []
+        "missiles": [],
+        "gearDoorsStowed": [
+          "B_2_landingOff_2"
+        ]
       },
       "hasSeparableParts": false,
       "proceduralFallback": false,
@@ -3547,7 +3570,10 @@
         "dz": 19.2
       },
       "nodeMap": {
-        "landingGear": [],
+        "landingGear": [
+          "F4-landingOn_6",
+          "F4-landingOnLight_7"
+        ],
         "bayDoors": [],
         "turret": null,
         "gunBarrel": null,
@@ -3555,6 +3581,9 @@
         "rotors": [],
         "missiles": [
           "F4-missile-rail_8"
+        ],
+        "gearDoorsStowed": [
+          "F4-landingOff_5"
         ]
       },
       "hasSeparableParts": true,

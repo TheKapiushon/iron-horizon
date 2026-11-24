@@ -32,7 +32,11 @@ const baseDefaults = {
     castShadow: true,
     receiveShadow: true,
     healthBarY: 2.2,
-    selectionRadius: 2.6
+    selectionRadius: 2.6,
+    nodeMap: cat['f-35']?.nodeMap || {
+      landingGear: ['noseGear_45', 'leftGear_51', 'rightGear_57'],
+      bayDoors: ['leftNoseDoor_21', 'rightNoseDoor_22', 'leftDoor_25', 'rightDoor_26', 'topLiftDoor_29']
+    }
   },
   tank: {
     path: '/models/Tank.glb',
