@@ -807,21 +807,25 @@ export class MenuManager {
     this.wrapper.querySelector('#btn-open-settings').addEventListener('click', () => {
       soundManager.playClick();
       this.modalSettings.classList.remove('hidden');
+      this._syncModalState();
     });
 
     this.wrapper.querySelector('#btn-close-settings').addEventListener('click', () => {
       soundManager.playClick();
       this.modalSettings.classList.add('hidden');
+      this._syncModalState();
     });
 
     this.wrapper.querySelector('#btn-open-about').addEventListener('click', () => {
       soundManager.playClick();
       this.modalAbout.classList.remove('hidden');
+      this._syncModalState();
     });
 
     this.wrapper.querySelector('#btn-close-about').addEventListener('click', () => {
       soundManager.playClick();
       this.modalAbout.classList.add('hidden');
+      this._syncModalState();
     });
 
     // 2. Match Setup Navigation
@@ -1009,6 +1013,7 @@ export class MenuManager {
     this.btnCloseControls.addEventListener('click', () => {
       soundManager.playClick();
       this.modalControls.classList.add('hidden');
+      this._syncModalState();
     });
 
     this.controlsTabBar.querySelectorAll('.controls-tab-btn').forEach(btn => {
@@ -1036,6 +1041,7 @@ export class MenuManager {
     this.wrapper.querySelector('#btn-pause-settings').addEventListener('click', () => {
       soundManager.playClick();
       this.modalSettings.classList.remove('hidden');
+      this._syncModalState();
     });
 
     this.wrapper.querySelector('#btn-pause-restart').addEventListener('click', () => {
@@ -1195,12 +1201,14 @@ export class MenuManager {
         this.switchToHostTab();
       }
       this.modalMultiplayer.classList.remove('hidden');
+      this._syncModalState();
     });
 
     this.wrapper.querySelector('#btn-close-multiplayer').addEventListener('click', () => {
       soundManager.playClick();
       this.modalMultiplayer.classList.add('hidden');
       this.networkManager.destroy();
+      this._syncModalState();
     });
 
     this.tabBtnHost.addEventListener('click', () => {
@@ -1673,6 +1681,7 @@ export class MenuManager {
 
   showControlsHelp() {
     this.modalControls.classList.remove('hidden');
+    this._syncModalState();
     this.renderControlsContent('all');
   }
 
@@ -1810,6 +1819,7 @@ export class MenuManager {
     if (this.modalPause) this.modalPause.classList.add('hidden');
     if (this.modalEnd) this.modalEnd.classList.add('hidden');
     if (this.spawnSelector) this.spawnSelector.hide();
+    this._syncModalState();
 
     // Resolve environment (weighted random per match unless forced by hook or selection)
     const env = rollMatchEnvironment({
@@ -1850,6 +1860,7 @@ export class MenuManager {
     if (this.modalControls) this.modalControls.classList.add('hidden');
     if (this.modalDestroyed) this.modalDestroyed.classList.add('hidden');
     if (this.modalSettings) this.modalSettings.classList.add('hidden');
+    this._syncModalState();
 
     // Re-roll environment on match restart if set to auto/random
     const env = rollMatchEnvironment({
@@ -1887,6 +1898,7 @@ export class MenuManager {
     if (this.modalControls) this.modalControls.classList.add('hidden');
     if (this.modalDestroyed) this.modalDestroyed.classList.add('hidden');
     if (this.modalSettings) this.modalSettings.classList.add('hidden');
+    this._syncModalState();
 
     if (this.callbacks.onQuitToMenu) {
       this.callbacks.onQuitToMenu();
@@ -1902,6 +1914,7 @@ export class MenuManager {
       this.modalPause.classList.remove('hidden');
       soundManager.startMenuAmbience();
       if (document.exitPointerLock) document.exitPointerLock();
+      this._syncModalState();
     } else {
       this.currentScreen = 'GAME';
       this.modalPause.classList.add('hidden');
@@ -1909,6 +1922,7 @@ export class MenuManager {
       if (this.modalSettings) this.modalSettings.classList.add('hidden');
       if (this.modalConfirm) this.modalConfirm.classList.add('hidden');
       soundManager.stopMenuAmbience();
+      this._syncModalState();
     }
 
     if (this.callbacks.onPauseToggle) {
@@ -1977,6 +1991,7 @@ export class MenuManager {
 
     this.modalEnd.classList.remove('hidden');
     soundManager.startMenuAmbience();
+    this._syncModalState();
   }
 
   showVehicleDestroyed(data = {}, onRespawn = null) {
@@ -1990,11 +2005,13 @@ export class MenuManager {
     }
     this.modalDestroyed.classList.remove('hidden');
     if (document.exitPointerLock) document.exitPointerLock();
+    this._syncModalState();
   }
 
   hideVehicleDestroyed() {
     if (this.modalDestroyed) {
       this.modalDestroyed.classList.add('hidden');
+      this._syncModalState();
     }
   }
 
@@ -2011,6 +2028,7 @@ export class MenuManager {
       soundManager.playClick();
       this.modalConfirm.classList.add('hidden');
       this.btnConfirmYes.removeEventListener('click', handleYes);
+      this._syncModalState();
       if (onConfirm) onConfirm();
     };
 
@@ -2019,11 +2037,13 @@ export class MenuManager {
       this.modalConfirm.classList.add('hidden');
       this.btnConfirmYes.removeEventListener('click', handleYes);
       this.btnConfirmCancel.removeEventListener('click', handleCancel);
+      this._syncModalState();
     };
 
     this.btnConfirmYes.addEventListener('click', handleYes);
     this.btnConfirmCancel.addEventListener('click', handleCancel);
     this.modalConfirm.classList.remove('hidden');
+    this._syncModalState();
   }
 
   _highlightChips(selector, activeVal) {
@@ -2150,12 +2170,27 @@ export class MenuManager {
   isAnyModalOpen() {
     return Boolean(
       (this.modalPause && !this.modalPause.classList.contains('hidden')) ||
+      (this.modalConfirm && !this.modalConfirm.classList.contains('hidden')) ||
+      (this.modalEnd && !this.modalEnd.classList.contains('hidden')) ||
+      (this.modalDestroyed && !this.modalDestroyed.classList.contains('hidden')) ||
       (this.modalSettings && !this.modalSettings.classList.contains('hidden')) ||
       (this.modalControls && !this.modalControls.classList.contains('hidden')) ||
-      (this.modalConfirm && !this.modalConfirm.classList.contains('hidden')) ||
-      (this.modalDestroyed && !this.modalDestroyed.classList.contains('hidden')) ||
-      (this.modalEnd && !this.modalEnd.classList.contains('hidden'))
+      (this.modalAbout && !this.modalAbout.classList.contains('hidden')) ||
+      (this.modalMultiplayer && !this.modalMultiplayer.classList.contains('hidden'))
     );
+  }
+
+  _syncModalState() {
+    const isOpen = this.isAnyModalOpen();
+    if (this.wrapper) {
+      this.wrapper.classList.toggle('has-modal-open', isOpen);
+    }
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.toggle('modal-dialog-open', isOpen);
+    }
+    if (typeof this.onModalStateChange === 'function') {
+      this.onModalStateChange(isOpen);
+    }
   }
 
   destroy() {

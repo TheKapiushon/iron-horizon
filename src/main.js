@@ -381,6 +381,12 @@ const menuManager = new MenuManager(uiContainer, {
   }
 });
 
+menuManager.onModalStateChange = (isOpen) => {
+  if (directControlHud && typeof directControlHud.setModalOpen === 'function') {
+    directControlHud.setModalOpen(isOpen);
+  }
+};
+
 // Start with Main Menu visible, HUD hidden, and dark dusk military atmosphere
 uiOverlay.setVisible(false);
 renderer.setAtmosphereMode('dusk');

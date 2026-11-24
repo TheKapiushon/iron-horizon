@@ -157,6 +157,13 @@ html[dir="rtl"], body.rtl-layout {
   z-index: 30;
 }
 
+/* Elevated Stacking Context when any modal dialog is active */
+.menu-system-container.has-modal-open,
+.menu-system-container:has(.modal-dialog:not(.hidden)) {
+  z-index: 10000;
+  pointer-events: auto;
+}
+
 .screen-view {
   position: absolute;
   top: 0;
@@ -383,13 +390,75 @@ body.rtl-layout .action-btn-cancel {
   inset: 0;
   width: 100%;
   height: 100%;
-  background: rgba(4, 6, 8, 0.78);
+  background: rgba(4, 6, 8, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 50;
+  z-index: 10005;
   pointer-events: auto;
   animation: menuFadeIn 0.18s ease-out;
+}
+
+/* Modal Stacking Hierarchy */
+#screen-pause-modal {
+  z-index: 10010;
+}
+
+#screen-end-modal {
+  z-index: 10010;
+}
+
+#screen-vehicle-destroyed-modal {
+  z-index: 10010;
+}
+
+#screen-settings-modal,
+#screen-controls-modal,
+#screen-about-modal,
+#multiplayer-modal {
+  z-index: 10015;
+}
+
+#screen-confirm-modal {
+  z-index: 10020;
+}
+
+/* ==========================================================================
+   7b. Modal Open State: HUD Layering Dimming & Reticle / Label Suppression
+   ========================================================================== */
+body.modal-dialog-open #direct-control-hud,
+body.modal-dialog-open #hud-wrapper,
+.has-modal-open ~ #direct-control-hud,
+.has-modal-open ~ #hud-wrapper {
+  opacity: 0.22 !important;
+  filter: blur(1.5px) !important;
+  pointer-events: none !important;
+  transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+body.modal-dialog-open #direct-control-hud .dc-floating-tags-container,
+body.modal-dialog-open #direct-control-hud .dc-unit-tag,
+body.modal-dialog-open #direct-control-hud .dc-reticle-circle,
+body.modal-dialog-open #direct-control-hud .dc-bore-crosshair,
+body.modal-dialog-open #direct-control-hud .dc-seeker-circle,
+body.modal-dialog-open #direct-control-hud .dc-lead-indicator,
+body.modal-dialog-open #direct-control-hud .dc-ccip-marker,
+body.modal-dialog-open #direct-control-hud .dc-threats-container,
+body.modal-dialog-open #direct-control-hud .dc-ground-target-marker,
+.has-modal-open ~ #direct-control-hud .dc-floating-tags-container,
+.has-modal-open ~ #direct-control-hud .dc-unit-tag,
+.has-modal-open ~ #direct-control-hud .dc-reticle-circle,
+.has-modal-open ~ #direct-control-hud .dc-bore-crosshair,
+.has-modal-open ~ #direct-control-hud .dc-seeker-circle,
+.has-modal-open ~ #direct-control-hud .dc-lead-indicator,
+.has-modal-open ~ #direct-control-hud .dc-ccip-marker,
+.has-modal-open ~ #direct-control-hud .dc-threats-container,
+.has-modal-open ~ #direct-control-hud .dc-ground-target-marker {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .modal-box {

@@ -2860,6 +2860,10 @@ export class DirectControlHud {
     }
   }
 
+  setModalOpen(isOpen) {
+    this.isModalOpen = Boolean(isOpen);
+  }
+
   _getControlsHintText(unit, isFa) {
     if (!unit) return '';
     const isBomber = (unit.baseClass === 'bomber' || unit.type === 'bomber');
