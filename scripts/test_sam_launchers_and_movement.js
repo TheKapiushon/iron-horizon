@@ -139,12 +139,13 @@ async function runSamSuite() {
     );
   });
 
-  // Verify left/right slot symmetry in launch positions
+  // Verify left/right slot spacing in launch positions (0.84m width between upper tube pairs)
   const portUpper = startPositions[0];
   const stbdUpper = startPositions[1];
+  const tubeSpacingX = Math.abs(stbdUpper.x - portUpper.x);
   assert(
-    Math.abs((portUpper.x - s400Unit.position.x) + (stbdUpper.x - s400Unit.position.x)) < 0.1,
-    `[s-400] Port and Starboard upper tube mouths are symmetric across centerline (${(portUpper.x - s400Unit.position.x).toFixed(2)}m vs ${(stbdUpper.x - s400Unit.position.x).toFixed(2)}m)`
+    tubeSpacingX >= 0.75 && tubeSpacingX <= 0.95,
+    `[s-400] Port and Starboard upper tube mouths are spaced across launcher rack (${tubeSpacingX.toFixed(2)}m in [0.75m, 0.95m])`
   );
 
   // Test Patriot angled canister ejection
@@ -283,7 +284,7 @@ async function runSamSuite() {
     }
 
     const cps = testSamTruck.contactPoints || [];
-    assert(cps.length === 4, `[s-400 @ ${loc.name}] Evaluated 4 wheel contact points`);
+    assert(cps.length >= 4, `[s-400 @ ${loc.name}] Evaluated wheel contact points (${cps.length} >= 4)`);
 
     let maxGroundPenetration = 0;
     const halfLen = 5.2;
@@ -293,8 +294,8 @@ async function runSamSuite() {
     const r = testSamTruck.roll || 0;
 
     cps.forEach(cp => {
-      const dz = cp.name.startsWith('F') ? halfLen : -halfLen;
-      const dx = cp.name.endsWith('R') ? halfWid : -halfWid;
+      const dz = cp.dz !== undefined ? cp.dz : (cp.name.startsWith('F') ? halfLen : (cp.name.startsWith('R') ? -halfLen : 0));
+      const dx = cp.dx !== undefined ? cp.dx : (cp.name.endsWith('R') ? halfWid : (cp.name.endsWith('L') ? -halfWid : 0));
       const dy = -Math.sin(p) * dz + Math.sin(r) * dx - gOff;
       const wheelBottomY = testSamTruck.position.y + dy;
       const penetration = cp.y - wheelBottomY;

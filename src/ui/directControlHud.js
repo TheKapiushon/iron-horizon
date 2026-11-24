@@ -1187,6 +1187,27 @@ export class DirectControlHud {
           z-index: 50;
         }
 
+        /* 13e. Ship Grounded / Collision Warning Banner */
+        .dc-grounded-banner {
+          position: absolute;
+          top: 190px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: rgba(185, 28, 28, 0.95);
+          color: #ffffff;
+          border: 2px solid #f87171;
+          box-shadow: 0 0 30px rgba(239, 68, 68, 0.9);
+          padding: 10px 28px;
+          border-radius: 4px;
+          font-size: 14px;
+          font-weight: 800;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          display: none;
+          animation: pulse-stall 0.35s infinite alternate;
+          z-index: 55;
+        }
+
         @keyframes pulse-stall {
           0% { transform: translateX(-50%) scale(0.98); opacity: 0.8; }
           100% { transform: translateX(-50%) scale(1.02); opacity: 1; }
@@ -2287,6 +2308,9 @@ export class DirectControlHud {
       <!-- 13c. Low Altitude Terrain Warning Banner -->
       <div class="dc-terrain-warning-banner" id="dc-terrain-warning">⚠️ LOW ALTITUDE - PULL UP</div>
 
+      <!-- 13e. Ship Grounded Warning Banner -->
+      <div class="dc-grounded-banner" id="dc-grounded-banner">⚠️ GROUNDED! HULL IMPACT DAMAGE: -25 HP</div>
+
       <!-- 14. Lead Indicator Reticle -->
       <div class="dc-lead-marker" id="dc-lead-marker">
         <div class="dc-lead-circle"></div>
@@ -2582,6 +2606,7 @@ export class DirectControlHud {
     this.gearOverspeedBannerEl = this.wrapper.querySelector('#dc-gear-overspeed-banner');
     this.noGearBannerEl = this.wrapper.querySelector('#dc-no-gear-banner');
     this.terrainWarningEl = this.wrapper.querySelector('#dc-terrain-warning');
+    this.groundedBannerEl = this.wrapper.querySelector('#dc-grounded-banner');
     this.leadMarkerEl = this.wrapper.querySelector('#dc-lead-marker');
     this.leadTextEl = this.wrapper.querySelector('#dc-lead-text');
     this.ccipMarkerEl = this.wrapper.querySelector('#dc-ccip-marker');
@@ -3488,6 +3513,22 @@ export class DirectControlHud {
         this.terrainWarningEl.textContent = (i18n.lang === 'fa')
           ? '⚠️ اخطار: ارتفاع بسیار کم • صعود کنید'
           : '⚠️ LOW ALTITUDE - PULL UP';
+      }
+    }
+
+    // 4f. Ship Grounded / Collision Warning Banner
+    if (this.groundedBannerEl) {
+      if (unit.groundedTimer > 0) {
+        this.groundedBannerEl.style.display = 'block';
+        if (i18n.lang === 'fa') {
+          this.groundedBannerEl.textContent = unit.groundedMessage
+            ? unit.groundedMessage.replace('GROUNDED! HULL IMPACT DAMAGE:', 'به گل نشستید! خسارت بدنه:')
+            : '⚠️ به گل نشستید! دنده عقب [S] برای رهایی شناور';
+        } else {
+          this.groundedBannerEl.textContent = unit.groundedMessage || '⚠️ GROUNDED! REVERSE ENGINE [S] TO FREE SHIP';
+        }
+      } else {
+        this.groundedBannerEl.style.display = 'none';
       }
     }
 

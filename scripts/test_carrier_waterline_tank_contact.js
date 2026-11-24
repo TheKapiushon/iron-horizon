@@ -43,7 +43,7 @@ async function runStage90Suite() {
   const glbPath = 'public' + nimitzCfg.runtimePath;
   assert(fs.existsSync(glbPath), 'Nimitz GLB file exists in public runtime path', glbPath);
   const glbStats = fs.statSync(glbPath);
-  assert(glbStats.size > 15 * 1024 * 1024, `Nimitz GLB is full real asset (${(glbStats.size / (1024 * 1024)).toFixed(2)} MB > 15 MB)`);
+  assert(glbStats.size > 10 * 1024 * 1024 && glbStats.size < 17 * 1024 * 1024, `Nimitz GLB is optimized runtime asset (${(glbStats.size / (1024 * 1024)).toFixed(2)} MB in [10, 17] MB)`);
 
   // -------------------------------------------------------------------------
   // SUITE 2: Naval Models Audit & Missing Models Reporting
@@ -180,9 +180,9 @@ async function runStage90Suite() {
         tank.update(dt, step * dt, null);
       }
 
-      // Check all 4 contact corners
+      // Check contact points
       const cps = tank.contactPoints || [];
-      assert(cps.length === 4, `[${tid} @ ${loc.name}] 4 ground contact points generated`);
+      assert(cps.length >= 4, `[${tid} @ ${loc.name}] Ground contact points generated (${cps.length} >= 4)`);
 
       const halfLen = tank.isSam ? 5.2 : 3.8;
       const halfWid = tank.isSam ? 1.5 : 1.7;
@@ -190,11 +190,8 @@ async function runStage90Suite() {
 
       let maxPenetration = 0;
       for (const cp of cps) {
-        const isFront = cp.name.includes('F');
-        const isRight = cp.name.includes('R', 1);
-
-        const dz = isFront ? halfLen : -halfLen;
-        const dx = isRight ? halfWid : -halfWid;
+        const dz = cp.dz !== undefined ? cp.dz : (cp.name.includes('F') ? halfLen : (cp.name.includes('R') ? -halfLen : 0));
+        const dx = cp.dx !== undefined ? cp.dx : (cp.name.includes('L') ? -halfWid : (cp.name.includes('R') ? halfWid : 0));
 
         // Compute corner height in world space
         const dy = -Math.sin(tank.pitch || 0) * dz + Math.sin(tank.roll || 0) * dx - gOff;

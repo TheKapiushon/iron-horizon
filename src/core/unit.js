@@ -83,7 +83,14 @@ export class Unit {
    * @param {number} [options.slotId]
    * @param {string} [options.id]
    */
-  constructor({ type, team = 'player', x = 0, y = undefined, z = 0, heading = 0, customSpec = null, slotId = 1, id = null, spawnOnGround = false, faction = null, variant = null, loadout = null } = {}) {
+  constructor({ type, team = 'player', x = undefined, y = undefined, z = undefined, position = null, heading = 0, customSpec = null, slotId = 1, id = null, spawnOnGround = false, faction = null, variant = null, loadout = null } = {}) {
+    const finalX = x !== undefined ? x : (position && position.x !== undefined ? position.x : 0);
+    const finalY = y !== undefined ? y : (position && position.y !== undefined ? position.y : undefined);
+    const finalZ = z !== undefined ? z : (position && position.z !== undefined ? position.z : 0);
+    x = finalX;
+    y = finalY;
+    z = finalZ;
+
     const unitKey = variant || type;
     let spec = customSpec || (Unit.config && Unit.config.units && (Unit.config.units[unitKey] || Unit.config.units[type])) || unitsConfig.units[unitKey] || unitsConfig.units[type];
     if (!spec) {
@@ -427,8 +434,11 @@ export class Unit {
     }
 
     if (!this.position) {
-      const initialY = y !== undefined ? y : this._calculateHeight(x, z);
+      const att = this._calculateHeightAndAttitude(x, z);
+      const initialY = y !== undefined ? y : att.y;
       this.position = { x, y: initialY, z };
+      this.pitch = att.pitch || 0;
+      this.roll = att.roll || 0;
     }
 
     // Avionics & Sensor BIT warmup countdown at match start (Requirement 2 & 3)
@@ -919,10 +929,75 @@ export class Unit {
       return terrain.isDrivable;
     }
     if (this.domain === 'sea') {
-      return terrain.isNavigable;
+      return this.isShipFootprintValid(x, z, this.heading);
     }
 
     return false;
+  }
+
+  /**
+   * Validate full hull perimeter footprint against coastline and water depth.
+   * Ships sample 9 points along their real hull geometry (Bow, Shoulders, Mid, Quarters, Stern, Center).
+   * A ship can NEVER enter land or water shallower than its draft margin.
+   */
+  isShipFootprintValid(candX, candZ, candHeading = this.heading) {
+    if (this.domain !== 'sea') return true;
+
+    const activeMap = getActiveTerrainMap() || {};
+    const bounds = activeMap.playableBounds;
+    if (bounds) {
+      if (bounds.type === 'circle') {
+        const dist = Math.hypot(candX, candZ);
+        if (dist > bounds.radius) return false;
+      } else {
+        if (candX < bounds.minX || candX > bounds.maxX || candZ < bounds.minZ || candZ > bounds.maxZ) {
+          return false;
+        }
+      }
+    } else {
+      const bound = HALF_MAP - 3;
+      if (Math.abs(candX) > bound || Math.abs(candZ) > bound) {
+        return false;
+      }
+    }
+
+    const shipLen = this.length || (this.spec && this.spec.length) || 155.0;
+    const shipWid = this.width || (this.spec && this.spec.width) || 20.0;
+    const sinH = Math.sin(candHeading);
+    const cosH = Math.cos(candHeading);
+
+    const halfLen = shipLen * 0.48;
+    const halfWid = shipWid * 0.48;
+    const qLen = shipLen * 0.35;
+    const qWid = shipWid * 0.40;
+
+    const footprintOffsets = [
+      { name: 'Bow', dx: 0, dz: halfLen },
+      { name: 'BowPort', dx: -qWid, dz: qLen },
+      { name: 'BowStarboard', dx: qWid, dz: qLen },
+      { name: 'MidPort', dx: -halfWid, dz: 0 },
+      { name: 'MidStarboard', dx: halfWid, dz: 0 },
+      { name: 'SternPort', dx: -qWid, dz: -qLen },
+      { name: 'SternStarboard', dx: qWid, dz: -qLen },
+      { name: 'Stern', dx: 0, dz: -halfLen },
+      { name: 'Center', dx: 0, dz: 0 }
+    ];
+
+    const hasWater = activeMap.hasWater !== false && activeMap.seaLevel !== null && activeMap.seaLevel !== undefined;
+    const seaLevel = hasWater ? activeMap.seaLevel : 0.0;
+
+    for (let i = 0; i < footprintOffsets.length; i++) {
+      const pt = footprintOffsets[i];
+      const wx = candX + sinH * pt.dz + cosH * pt.dx;
+      const wz = candZ + cosH * pt.dz - sinH * pt.dx;
+
+      const terr = getTerrainAt(wx, wz);
+      if (!terr || terr.type === 'land' || terr.rawHeight >= (seaLevel - 0.25) || !terr.isNavigable) {
+        return false;
+      }
+    }
+
+    return true;
   }
 
   _calculateHeightAndAttitude(x, z, time = 0, dt = 0.016) {
@@ -1010,7 +1085,7 @@ export class Unit {
     }
 
     if (this.domain === 'land') {
-      // 4 points under tracks/wheels (front-left, front-right, rear-left, rear-right)
+      // 7 points under tracks/wheels (front-left, front-right, mid-left, mid-right, rear-left, rear-right, center)
       const sinH = Math.sin(this.heading);
       const cosH = Math.cos(this.heading);
       const halfLen = this.isSam ? 5.2 : 3.8;
@@ -1023,13 +1098,19 @@ export class Unit {
 
       const pFL = { x: x + fwdX - rgtX, z: z + fwdZ - rgtZ };
       const pFR = { x: x + fwdX + rgtX, z: z + fwdZ + rgtZ };
+      const pML = { x: x - rgtX, z: z - rgtZ };
+      const pMR = { x: x + rgtX, z: z + rgtZ };
       const pRL = { x: x - fwdX - rgtX, z: z - fwdZ - rgtZ };
       const pRR = { x: x - fwdX + rgtX, z: z - fwdZ + rgtZ };
+      const pCenter = { x, z };
 
       const hFL = getTerrainHeight(pFL.x, pFL.z);
       const hFR = getTerrainHeight(pFR.x, pFR.z);
+      const hML = getTerrainHeight(pML.x, pML.z);
+      const hMR = getTerrainHeight(pMR.x, pMR.z);
       const hRL = getTerrainHeight(pRL.x, pRL.z);
       const hRR = getTerrainHeight(pRR.x, pRR.z);
+      const hCenter = getTerrainHeight(pCenter.x, pCenter.z);
 
       // Terrain normal alignment:
       // Front vs rear pitch (negative X rotation pitches nose UP in Three.js)
@@ -1038,27 +1119,47 @@ export class Unit {
       const targetPitch = Math.atan2(rearH - frontH, halfLen * 2);
 
       // Left vs right roll (positive Z rotation rolls left in Three.js)
-      const leftH = (hFL + hRL) * 0.5;
-      const rightH = (hFR + hRR) * 0.5;
+      const leftH = (hFL + hML + hRL) / 3.0;
+      const rightH = (hFR + hMR + hRR) / 3.0;
       const targetRoll = Math.atan2(rightH - leftH, halfWid * 2);
 
-      // Solve target height Y so that all 4 track contact points sit flush with terrain
+      // Solve target height Y so that all 7 contact points sit flush with terrain
       // Corner height relative to vehicle center after pitch/roll rotation:
       const gOffset = (this.groundOffset !== undefined && this.groundOffset >= 1.0) ? this.groundOffset : 2.0;
       const rideHeight = 0.04; // 4cm ride clearance above ground
 
       const dyFL = -Math.sin(targetPitch) * halfLen - Math.sin(targetRoll) * halfWid - gOffset;
       const dyFR = -Math.sin(targetPitch) * halfLen + Math.sin(targetRoll) * halfWid - gOffset;
+      const dyML = -Math.sin(targetRoll) * halfWid - gOffset;
+      const dyMR = Math.sin(targetRoll) * halfWid - gOffset;
       const dyRL = Math.sin(targetPitch) * halfLen - Math.sin(targetRoll) * halfWid - gOffset;
       const dyRR = Math.sin(targetPitch) * halfLen + Math.sin(targetRoll) * halfWid - gOffset;
+      const dyCenter = -gOffset;
 
       const yFL = hFL - dyFL + rideHeight;
       const yFR = hFR - dyFR + rideHeight;
+      const yML = hML - dyML + rideHeight;
+      const yMR = hMR - dyMR + rideHeight;
       const yRL = hRL - dyRL + rideHeight;
       const yRR = hRR - dyRR + rideHeight;
+      const yCenter = hCenter - dyCenter + rideHeight;
 
-      // targetY is the maximum required pivot height so NO corner penetrates the ground
-      const targetY = Math.max(yFL, yFR, yRL, yRR);
+      // targetY is the maximum required pivot height so NO point penetrates the ground, even over ridges
+      const targetY = Math.max(yFL, yFR, yML, yMR, yRL, yRR, yCenter);
+
+      if (!this.hasSnappedGround) {
+        this.hasSnappedGround = true;
+        this.contactPoints = [
+          { name: 'FL', x: pFL.x, y: hFL, z: pFL.z, dx: -halfWid, dz: halfLen },
+          { name: 'FR', x: pFR.x, y: hFR, z: pFR.z, dx: halfWid, dz: halfLen },
+          { name: 'ML', x: pML.x, y: hML, z: pML.z, dx: -halfWid, dz: 0 },
+          { name: 'MR', x: pMR.x, y: hMR, z: pMR.z, dx: halfWid, dz: 0 },
+          { name: 'RL', x: pRL.x, y: hRL, z: pRL.z, dx: -halfWid, dz: -halfLen },
+          { name: 'RR', x: pRR.x, y: hRR, z: pRR.z, dx: halfWid, dz: -halfLen },
+          { name: 'Center', x: pCenter.x, y: hCenter, z: pCenter.z, dx: 0, dz: 0 }
+        ];
+        return { y: targetY, pitch: targetPitch, roll: targetRoll };
+      }
 
       // Damped smoothing using suspension stiffness
       const phys = this.getEffectivePhysics();
@@ -1066,15 +1167,17 @@ export class Unit {
       const damp = Math.min(1, dt * (stiff * 0.38));
       const currentY = (this.position && this.hasSnappedGround) ? this.position.y : targetY;
       const y = currentY + (targetY - currentY) * damp;
-      this.hasSnappedGround = true;
       const pitch = (this.pitch || 0) + (targetPitch - (this.pitch || 0)) * damp;
       const roll = (this.roll || 0) + (targetRoll - (this.roll || 0)) * damp;
 
       this.contactPoints = [
-        { name: 'FL', x: pFL.x, y: hFL, z: pFL.z },
-        { name: 'FR', x: pFR.x, y: hFR, z: pFR.z },
-        { name: 'RL', x: pRL.x, y: hRL, z: pRL.z },
-        { name: 'RR', x: pRR.x, y: hRR, z: pRR.z }
+        { name: 'FL', x: pFL.x, y: hFL, z: pFL.z, dx: -halfWid, dz: halfLen },
+        { name: 'FR', x: pFR.x, y: hFR, z: pFR.z, dx: halfWid, dz: halfLen },
+        { name: 'ML', x: pML.x, y: hML, z: pML.z, dx: -halfWid, dz: 0 },
+        { name: 'MR', x: pMR.x, y: hMR, z: pMR.z, dx: halfWid, dz: 0 },
+        { name: 'RL', x: pRL.x, y: hRL, z: pRL.z, dx: -halfWid, dz: -halfLen },
+        { name: 'RR', x: pRR.x, y: hRR, z: pRR.z, dx: halfWid, dz: -halfLen },
+        { name: 'Center', x: pCenter.x, y: hCenter, z: pCenter.z, dx: 0, dz: 0 }
       ];
 
       return { y, pitch, roll };
@@ -1387,6 +1490,16 @@ export class Unit {
         this.position.z = nextZ;
       } else {
         // Forbidden zone hit: attempt sliding along borders
+        if (this.domain === 'sea') {
+          const impactSpeed = Math.abs(this.speed);
+          if (impactSpeed > 0.35) {
+            const dmg = Math.max(5, Math.round(impactSpeed * 20.0));
+            this.takeDamage(dmg);
+            this.groundedTimer = 2.5;
+            this.groundedMessage = `⚠️ GROUNDED! HULL IMPACT DAMAGE: -${dmg} HP`;
+          }
+        }
+
         let slid = false;
         const curX = this.position.x;
         const curZ = this.position.z;
@@ -1460,7 +1573,7 @@ export class Unit {
     const simTime = (gameState && gameState.time !== undefined) ? gameState.time : 0;
     const att = this._calculateHeightAndAttitude(this.position.x, this.position.z, simTime, dt);
 
-    if (this.type === 'tank' || this.baseClass === 'tank') {
+    if (this.type === 'tank' || this.baseClass === 'tank' || this.domain === 'land') {
       // Dynamic hull pitch on acceleration & braking (Squat & Dive <= 1.5 deg)
       const currentAccel = (this.speed - (this.prevSpeed !== undefined ? this.prevSpeed : this.speed)) / Math.max(0.0001, dt);
       this.prevSpeed = this.speed;
@@ -1486,6 +1599,25 @@ export class Unit {
       this.position.y = att.y + this.suspensionBounce;
       this.pitch = att.pitch + this.pitchDynamic;
       this.roll = att.roll;
+
+      // Post-attitude Safety Floor Invariant:
+      // Guarantee that neither suspension bounce nor dynamic pitch squat can ever force any contact point underground
+      const gOff = (this.groundOffset !== undefined && this.groundOffset >= 1.0) ? this.groundOffset : 2.0;
+      const rideHeight = 0.04;
+      let maxPen = 0;
+      if (this.contactPoints) {
+        for (const pt of this.contactPoints) {
+          const dy = -Math.sin(this.pitch) * pt.dz + Math.sin(this.roll) * pt.dx - gOff;
+          const ptWorldY = this.position.y + dy;
+          const clr = ptWorldY - pt.y;
+          const pen = -clr;
+          if (pen > maxPen) maxPen = pen;
+          if (clr < rideHeight) {
+            this.position.y += (rideHeight - clr);
+          }
+        }
+      }
+      this.currentPenetration = Math.max(0, maxPen);
 
     } else if (this.domain === 'air' || this.type === 'fighter' || this.type === 'bomber' || this.baseClass === 'fighter' || this.baseClass === 'bomber') {
       // Banking proportional to turn rate
@@ -2476,6 +2608,25 @@ export class Unit {
     this.pitch = att.pitch + this.pitchDynamic;
     this.roll = att.roll;
 
+    // Post-attitude Safety Floor Invariant:
+    // Guarantee that neither suspension bounce nor dynamic pitch squat can ever force any contact point underground
+    const gOff = (this.groundOffset !== undefined && this.groundOffset >= 1.0) ? this.groundOffset : 2.0;
+    const rideHeight = 0.04;
+    let maxPen = 0;
+    if (this.contactPoints) {
+      for (const pt of this.contactPoints) {
+        const dy = -Math.sin(this.pitch) * pt.dz + Math.sin(this.roll) * pt.dx - gOff;
+        const ptWorldY = this.position.y + dy;
+        const clr = ptWorldY - pt.y;
+        const pen = -clr;
+        if (pen > maxPen) maxPen = pen;
+        if (clr < rideHeight) {
+          this.position.y += (rideHeight - clr);
+        }
+      }
+    }
+    this.currentPenetration = Math.max(0, maxPen);
+
     // 5. Gear & RPM
     this._updateGearAndRpm(throttle);
   }
@@ -2805,11 +2956,65 @@ export class Unit {
         this.position.x = nextX;
         this.position.z = nextZ;
       } else {
-        // Coastline or boundary collision: stop ship
-        this.speed = 0;
-        this.currentTelegraphIndex = 1; // STOP
-        this.currentTelegraph = 'STOP';
+        // Coastline or boundary collision: evaluate impact speed
+        const impactSpeed = Math.abs(this.speed);
+        if (impactSpeed > 0.35) {
+          const dmg = Math.max(6, Math.round(impactSpeed * 22.0));
+          this.takeDamage(dmg);
+          this.groundedTimer = 3.5;
+          this.groundedMessage = `⚠️ GROUNDED! HULL IMPACT DAMAGE: -${dmg} HP (REVERSE [S] TO FREE)`;
+          if (typeof window !== 'undefined' && window.__ironHorizon && window.__ironHorizon.renderer) {
+            const cam = window.__ironHorizon.renderer.chaseCamera;
+            if (cam && typeof cam.applyShake === 'function') cam.applyShake(0.45);
+          }
+        } else {
+          this.groundedTimer = 2.0;
+          this.groundedMessage = '⚠️ SHALLOW WATER / SHORELINE BLOCKED (REVERSE [S])';
+        }
+
+        // Coastal sliding: attempt sliding along X or Z if valid
+        let slid = false;
+        const curX = this.position.x;
+        const curZ = this.position.z;
+        if (this.canTraverse(nextX, curZ)) {
+          this.position.x = nextX;
+          this.speed *= 0.5;
+          slid = true;
+        } else if (this.canTraverse(curX, nextZ)) {
+          this.position.z = nextZ;
+          this.speed *= 0.5;
+          slid = true;
+        }
+
+        // If direct sliding failed, try small tangential deflections (+-15, +-30 deg)
+        if (!slid) {
+          const deflections = [0.26, -0.26, 0.52, -0.52];
+          for (const da of deflections) {
+            const defH = this.heading + da;
+            const defX = curX + Math.sin(defH) * (this.speed * 0.4) * dt;
+            const defZ = curZ + Math.cos(defH) * (this.speed * 0.4) * dt;
+            if (this.canTraverse(defX, defZ)) {
+              this.position.x = defX;
+              this.position.z = defZ;
+              this.speed *= 0.4;
+              this.heading = normalizeAngle(this.heading + da * dt * 2.0);
+              slid = true;
+              break;
+            }
+          }
+        }
+
+        if (!slid) {
+          // Fully blocked by coastline: stop ship
+          this.speed = 0;
+          this.currentTelegraphIndex = 1; // STOP
+          this.currentTelegraph = 'STOP';
+        }
       }
+    }
+
+    if (this.groundedTimer > 0) {
+      this.groundedTimer = Math.max(0, this.groundedTimer - dt);
     }
 
     const simTime = (gameState && gameState.time !== undefined) ? gameState.time : 0;

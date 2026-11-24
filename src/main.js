@@ -12,6 +12,7 @@ import { DirectControlHud } from './ui/directControlHud.js';
 import { TuningPanel } from './ui/tuningPanel.js';
 import { TacticalMap } from './ui/tacticalMap.js';
 import { InputDebugOverlay } from './ui/inputDebugOverlay.js';
+import { GroundDebugOverlay } from './render/groundDebugOverlay.js';
 import { navGrid } from './ai/navGrid.js';
 import { freezeBlackBox } from './core/freezeBlackBox.js';
 import { modelLoader } from './render/modelLoader.js';
@@ -70,6 +71,7 @@ const directControlHud = new DirectControlHud(uiContainer);
 const tuningPanel = new TuningPanel(uiContainer);
 const tacticalMap = new TacticalMap({ wrapper: uiContainer });
 const inputDebugOverlay = new InputDebugOverlay(uiContainer);
+const groundDebugOverlay = new GroundDebugOverlay(uiContainer, renderer.scene);
 directControlHud.tacticalMap = tacticalMap;
 window.tacticalMap = tacticalMap;
 
@@ -459,6 +461,8 @@ window.__ironHorizon = {
   directControlHud,
   tuningPanel,
   inputDebugOverlay,
+  groundDebugOverlay,
+  toggleGroundDebug: () => groundDebugOverlay.toggle(),
   modelLoader,
   modelAnimationManager: ModelAnimationManager,
   modelConfig: MODEL_CONFIG,
@@ -858,6 +862,16 @@ function gameLoop(currentTime) {
     }
   } catch (inputDebugErr) {
     logSystemError('INPUT_DEBUG_SYSTEM', inputDebugErr);
+  }
+
+  // 7b. GROUND CONTACT DEBUG OVERLAY (F8 diagnostic)
+  try {
+    freezeBlackBox.setPhase('GROUND_DEBUG_UPDATE');
+    if (groundDebugOverlay) {
+      groundDebugOverlay.update(gameState);
+    }
+  } catch (groundDebugErr) {
+    logSystemError('GROUND_DEBUG_SYSTEM', groundDebugErr);
   }
 
   // Telemetry & Watchdog
