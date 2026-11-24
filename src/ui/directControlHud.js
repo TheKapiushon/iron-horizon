@@ -1335,6 +1335,25 @@ export class DirectControlHud {
           transform: translate(-50%, -50%);
         }
 
+        .dc-ccip-arrow {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          border-left: 18px solid #ff3d00;
+          border-top: 10px solid transparent;
+          border-bottom: 10px solid transparent;
+          transform-origin: 0 0;
+          filter: drop-shadow(0 0 8px #ff3d00);
+          display: none;
+        }
+
+        .dc-ccip-marker.dc-ccip-clamped .dc-ccip-circle {
+          border-color: #ffaa00;
+          box-shadow: 0 0 16px rgba(255, 170, 0, 0.9), inset 0 0 8px rgba(255, 170, 0, 0.5);
+        }
+
         .dc-ccip-spread-ring {
           position: absolute;
           top: 50%;
@@ -2320,6 +2339,7 @@ export class DirectControlHud {
 
       <!-- 14b. CCIP Bomb Pipper & Cluster Spread Ring (Stage 100) -->
       <div class="dc-ccip-marker" id="dc-ccip-marker">
+        <div class="dc-ccip-arrow" id="dc-ccip-arrow"></div>
         <div class="dc-ccip-spread-ring"></div>
         <div class="dc-ccip-cross-v"></div>
         <div class="dc-ccip-cross-h"></div>
@@ -2621,6 +2641,7 @@ export class DirectControlHud {
     this.leadTextEl = this.wrapper.querySelector('#dc-lead-text');
     this.ccipMarkerEl = this.wrapper.querySelector('#dc-ccip-marker');
     this.ccipTextEl = this.wrapper.querySelector('#dc-ccip-text');
+    this.ccipArrowEl = this.wrapper.querySelector('#dc-ccip-arrow');
     this.seekerCircleEl = this.wrapper.querySelector('#dc-seeker-circle');
     this.seekerStatusEl = this.wrapper.querySelector('#dc-seeker-status');
     this.threatsContainer = this.wrapper.querySelector('#dc-threats-container');
@@ -3610,10 +3631,25 @@ export class DirectControlHud {
         this.ccipMarkerEl.style.display = 'block';
         this.ccipMarkerEl.style.left = `${bombImpact.x}px`;
         this.ccipMarkerEl.style.top = `${bombImpact.y}px`;
+
+        if (bombImpact.isClamped) {
+          this.ccipMarkerEl.classList.add('dc-ccip-clamped');
+          if (this.ccipArrowEl) {
+            this.ccipArrowEl.style.display = 'block';
+            this.ccipArrowEl.style.transform = `translate(-50%, -50%) rotate(${bombImpact.clampAngle}deg)`;
+          }
+        } else {
+          this.ccipMarkerEl.classList.remove('dc-ccip-clamped');
+          if (this.ccipArrowEl) {
+            this.ccipArrowEl.style.display = 'none';
+          }
+        }
       }
       if (this.ccipTextEl) {
         if (bombImpact.isGuided) {
           this.ccipTextEl.textContent = `GLIDE BASKET • R:${formatDistance(bombImpact.footprintRadius || 0)} (${bombImpact.timeToImpact}s)`;
+        } else if (bombImpact.isClamped) {
+          this.ccipTextEl.textContent = `CCIP • ${formatDistance(bombImpact.distance)} [OFF-SCREEN]`;
         } else {
           this.ccipTextEl.textContent = `CCIP • ${formatDistance(bombImpact.distance)} (${bombImpact.timeToImpact}s)`;
         }

@@ -1148,6 +1148,8 @@ export class GameRenderer {
         surface: surfaceType,
         isBomb,
         blastRadius: hitDetails ? (hitDetails.blastRadius || 0) : 0,
+        warheadWeight: hitDetails ? (hitDetails.warheadWeight || 0) : 0,
+        weaponId: hitDetails ? hitDetails.weaponId : null,
         hitUnitId: hitDetails ? hitDetails.hitUnitId : null
       });
       return;
@@ -2819,18 +2821,29 @@ export class GameRenderer {
       dirZ = Math.cos(aircraftUnit.heading || 0) * cosPitch;
     }
 
-    let posX = aircraftUnit.position.x;
-    let posY = aircraftUnit.position.y - 0.5;
-    let posZ = aircraftUnit.position.z;
+    // Exact release position from active bomb hardpoint / bay
+    const activeHpId = aircraftUnit.activeHardpointId;
+    const activeHp = (aircraftUnit.hardpoints && aircraftUnit.hardpoints.find(h => h.id === activeHpId)) ||
+                     (aircraftUnit.hardpoints && aircraftUnit.hardpoints.find(h => h.mountType !== 'turret')) ||
+                     { offset: { x: 0, y: -0.22, z: -0.35 } };
+    const hpOffset = activeHp.localPosition || activeHp.offset || { x: 0, y: -0.22, z: -0.35 };
+    const startPos = aircraftUnit.transformLocalOffsetToWorld ?
+      aircraftUnit.transformLocalOffsetToWorld(hpOffset) :
+      { x: aircraftUnit.position.x, y: aircraftUnit.position.y - 0.22, z: aircraftUnit.position.z };
 
+    let posX = startPos.x;
+    let posY = startPos.y;
+    let posZ = startPos.z;
+
+    // Aircraft velocity inheritance + downward separation impulse (-2.5 m/s)
     let vx = dirX * (aircraftUnit.speed || 0);
-    let vy = dirY * (aircraftUnit.speed || 0) - 2.5; // Matches unit.js bomb separation impulse
+    let vy = dirY * (aircraftUnit.speed || 0) - 2.5;
     let vz = dirZ * (aircraftUnit.speed || 0);
 
     const bombGravity = 14.0;
-    const bombDrag = 0.0008; // Matches projectile.js ballistic drag
-    const dtStep = 0.04;
-    const maxSteps = 750; // up to 30.0s fall time (covers > 4000m altitude)
+    const bombDrag = 0.0008; // Exact matches projectile.js ballistic drag
+    const dtStep = 1 / 60; // Identical 60Hz physics timestep
+    const maxSteps = 2400; // up to 40.0s fall time (covers up to 4000m altitude)
     let impactFound = false;
     let totalTime = 0;
     let prevX = posX, prevY = posY, prevZ = posZ;
@@ -2877,22 +2890,73 @@ export class GameRenderer {
       this.bombGroundMarkerChMat.opacity = 0.85;
     }
 
+    const width = window.innerWidth || 1920;
+    const height = window.innerHeight || 1080;
+    const centerX = width * 0.5;
+    const centerY = height * 0.5;
+
     const impactVec = new THREE.Vector3(posX, posY, posZ);
     const dist = Math.round(this.camera.position.distanceTo(impactVec));
     impactVec.project(this.camera);
 
-    if (impactVec.z > 1.0) {
-      return { visible: false }; // behind camera
+    const isBehind = (impactVec.z > 1.0);
+    let rawScreenX = ((impactVec.x + 1) * 0.5) * width;
+    let rawScreenY = ((-impactVec.y + 1) * 0.5) * height;
+
+    if (isBehind) {
+      rawScreenX = centerX - (rawScreenX - centerX);
+      rawScreenY = centerY - (rawScreenY - centerY);
     }
 
-    const screenX = ((impactVec.x + 1) * 0.5) * window.innerWidth;
-    const screenY = ((-impactVec.y + 1) * 0.5) * window.innerHeight;
+    // Screen boundary margins & protected HUD element exclusions
+    const marginX = 64;
+    const marginY = 64;
+    const isOffScreen = isBehind || rawScreenX < marginX || rawScreenX > width - marginX || rawScreenY < marginY || rawScreenY > height - marginY;
+
+    let finalScreenX = rawScreenX;
+    let finalScreenY = rawScreenY;
+    let clampAngle = 0;
+    let isClamped = false;
+
+    if (isOffScreen) {
+      isClamped = true;
+      let dx = rawScreenX - centerX;
+      let dy = rawScreenY - centerY;
+      if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) dy = 1;
+      clampAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+      const maxDistX = centerX - marginX;
+      const maxDistY = centerY - marginY;
+      const scale = Math.min(Math.abs(maxDistX / (dx || 0.0001)), Math.abs(maxDistY / (dy || 0.0001)));
+
+      finalScreenX = centerX + dx * scale;
+      finalScreenY = centerY + dy * scale;
+
+      // Protected margins: keep clear of top-left telemetry panel (x < 320, y < 240)
+      if (finalScreenX < 320 && finalScreenY < 240) {
+        if (finalScreenX < finalScreenY * (320 / 240)) {
+          finalScreenX = 330;
+        } else {
+          finalScreenY = 250;
+        }
+      }
+      // Protected margins: keep clear of bottom-right radar minimap (x > width - 240, y > height - 240)
+      if (finalScreenX > width - 240 && finalScreenY > height - 240) {
+        if (width - finalScreenX < height - finalScreenY) {
+          finalScreenX = width - 250;
+        } else {
+          finalScreenY = height - 250;
+        }
+      }
+    }
 
     return {
       visible: true,
       isGuided: false,
-      x: screenX,
-      y: screenY,
+      isClamped,
+      clampAngle,
+      x: finalScreenX,
+      y: finalScreenY,
       worldX: posX,
       worldY: posY,
       worldZ: posZ,

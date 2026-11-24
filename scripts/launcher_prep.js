@@ -218,7 +218,8 @@ async function runHeadlessTestSuites() {
     { name: '21. Stage 102 F-5 & F-16 Orientation, Hardpoint & Engine Calibration', script: 'scripts/test_f5_f16_orientation_and_weapons.js' },
     { name: '22. Stage 103 Camera Tilt, A/D Signs, W+A/D & Gear Suite', script: 'scripts/test_stage103_camera_tilt_ad_w_gear.js' },
     { name: '23. Stage 104 Geometry Purge, Rigid Hulls & Ship Pitch Suite', script: 'scripts/test_stage104_geometry_cleanup_and_rigid_bodies.js' },
-    { name: '24. Stage 105 Tab Fixes (FLIR Cursor, CEP Bombs, Map Zoom) Suite', script: 'scripts/test_stage105_tab_fixes.js' }
+    { name: '24. Stage 105 Tab Fixes (FLIR Cursor, CEP Bombs, Map Zoom) Suite', script: 'scripts/test_stage105_tab_fixes.js' },
+    { name: '25. Stage 106 Weapon Accuracy, Range, SAM Artillery & CCIP Suite', script: 'scripts/test_stage106_weapon_accuracy_range_sam.js' }
   ];
 
   const results = [];

@@ -268,76 +268,22 @@ export class ExplosionSystem {
   /**
    * Weapon Class Parameters
    */
-  _getParamsForType(type, isBomb = false, blastRadius = 0) {
-    if (isBomb || type === 'bomb') {
-      return {
-        key: 'bomb',
-        flashRadius: 8.5,
-        flashLife: 0.28,
-        fireballRadius: 11.5,
-        fireballLife: 0.70,
-        smokeCount: this.quality === 'low' ? 6 : (this.quality === 'medium' ? 14 : 24),
-        smokeLife: 6.0,
-        sparkCount: this.quality === 'low' ? 8 : 28,
-        debrisCount: this.quality === 'low' ? 4 : 14,
-        shockwaveRadius: 18.0,
-        shockwaveLife: 0.52,
-        craterRadius: Math.max(4.5, blastRadius * 0.45),
-        trauma: 1.15,
-        soundType: 'bomb'
-      };
-    }
-    if (type === 'cruise_missile' || (blastRadius && blastRadius >= 18)) {
-      return {
-        key: 'cruise_missile',
-        flashRadius: 14.0,
-        flashLife: 0.38,
-        fireballRadius: 18.0,
-        fireballLife: 0.95,
-        smokeCount: this.quality === 'low' ? 8 : (this.quality === 'medium' ? 20 : 36),
-        smokeLife: 8.5,
-        sparkCount: this.quality === 'low' ? 12 : 44,
-        debrisCount: this.quality === 'low' ? 6 : 22,
-        shockwaveRadius: 32.0,
-        shockwaveLife: 0.72,
-        craterRadius: Math.max(7.5, blastRadius * 0.5),
-        trauma: 1.85,
-        soundType: 'cruise_missile'
-      };
-    }
-    if (type === 'missile' || type === 'rocket' || (type && type.startsWith('sam'))) {
-      return {
-        key: 'missile',
-        flashRadius: 3.8,
-        flashLife: 0.18,
-        fireballRadius: 4.8,
-        fireballLife: 0.45,
-        smokeCount: this.quality === 'low' ? 4 : (this.quality === 'medium' ? 8 : 14),
-        smokeLife: 4.0,
-        sparkCount: this.quality === 'low' ? 6 : 18,
-        debrisCount: this.quality === 'low' ? 2 : 6,
-        shockwaveRadius: 8.5,
-        shockwaveLife: 0.38,
-        craterRadius: 2.8,
-        trauma: 0.65,
-        soundType: 'missile'
-      };
-    }
+  _getParamsForType(type, isBomb = false, blastRadius = 0, warheadWeight = 0) {
     if (type === 'vehicle_death') {
       return {
         key: 'vehicle_death',
-        flashRadius: 5.5,
+        flashRadius: 6.5,
         flashLife: 0.25,
-        fireballRadius: 7.0,
+        fireballRadius: 8.5,
         fireballLife: 0.60,
-        smokeCount: this.quality === 'low' ? 6 : (this.quality === 'medium' ? 12 : 18),
+        smokeCount: this.quality === 'low' ? 6 : (this.quality === 'medium' ? 12 : 20),
         smokeLife: 5.5,
-        sparkCount: this.quality === 'low' ? 8 : 22,
-        debrisCount: this.quality === 'low' ? 4 : 10,
-        shockwaveRadius: 12.0,
+        sparkCount: this.quality === 'low' ? 8 : 24,
+        debrisCount: this.quality === 'low' ? 4 : 12,
+        shockwaveRadius: 14.0,
         shockwaveLife: 0.45,
-        craterRadius: 3.8,
-        trauma: 0.90,
+        craterRadius: 4.5,
+        trauma: 0.95,
         soundType: 'vehicle_death'
       };
     }
@@ -359,7 +305,29 @@ export class ExplosionSystem {
         soundType: 'ammo_cook_off'
       };
     }
-    if (type === 'bullet') {
+
+    // Determine effective warhead weight (kg)
+    let W = warheadWeight;
+    if (!W || W <= 0) {
+      if (blastRadius && blastRadius > 0) {
+        W = Math.pow(blastRadius / 3.6, 3);
+      } else if (type === 'bullet') {
+        W = 0.12;
+      } else if (type === 'shell') {
+        W = 8.5;
+      } else if (type === 'missile' || type === 'rocket' || (type && type.startsWith('sam'))) {
+        W = 25.0;
+      } else if (isBomb || type === 'bomb') {
+        W = 430.0;
+      } else if (type === 'cruise_missile') {
+        W = 450.0;
+      } else {
+        W = 10.0;
+      }
+    }
+
+    // Small cannon bullets / MG tracers
+    if (W <= 0.5) {
       return {
         key: 'bullet',
         flashRadius: 0.6,
@@ -377,35 +345,63 @@ export class ExplosionSystem {
         soundType: 'bullet'
       };
     }
-    // Default: shell
+
+    // Hopkinson-Cranz cube root scaling from warhead weight
+    const sw = Math.cbrt(W / 100.0);
+    const qMult = (this.quality === 'low') ? 0.45 : (this.quality === 'medium' ? 0.75 : 1.0);
+
+    const flashRadius = Math.max(1.2, 7.5 * sw);
+    const flashLife = Math.min(0.45, Math.max(0.12, 0.22 * Math.sqrt(sw)));
+    const fireballRadius = Math.max(1.5, 11.5 * sw);
+    const fireballLife = Math.min(1.1, Math.max(0.25, 0.60 * Math.sqrt(sw)));
+    const shockwaveRadius = (W < 2.0) ? 0 : Math.max(3.5, 18.0 * sw);
+    const shockwaveLife = (W < 2.0) ? 0 : Math.min(0.85, Math.max(0.22, 0.45 * Math.sqrt(sw)));
+
+    const baseSmoke = Math.round(Math.min(38, Math.max(3, 16 * sw)));
+    const smokeCount = Math.max(2, Math.round(baseSmoke * qMult));
+    const smokeLife = Math.min(10.0, Math.max(2.0, 4.8 * sw));
+
+    const baseSparks = Math.round(Math.min(46, Math.max(4, 20 * sw)));
+    const sparkCount = Math.max(3, Math.round(baseSparks * qMult));
+
+    const baseDebris = (W < 2.0) ? 0 : Math.round(Math.min(24, Math.max(2, 10 * sw)));
+    const debrisCount = Math.round(baseDebris * qMult);
+
+    const craterRadius = Math.min(12.0, Math.max(0.8, Math.cbrt(W) * 1.5));
+    const trauma = Math.min(2.2, Math.max(0.12, 1.15 * sw));
+
+    let soundType = 'shell';
+    if (isBomb || type === 'bomb' || (type && type.includes('bomb'))) soundType = 'bomb';
+    else if (type === 'cruise_missile' || W >= 300) soundType = 'cruise_missile';
+    else if (W >= 15 && (type === 'missile' || type === 'rocket' || (type && type.startsWith('sam')))) soundType = 'missile';
+    else if (W >= 4) soundType = 'shell';
+    else soundType = 'bullet';
+
     return {
-      key: 'shell',
-      flashRadius: 2.4,
-      flashLife: 0.14,
-      fireballRadius: 2.8,
-      fireballLife: 0.35,
-      smokeCount: this.quality === 'low' ? 3 : (this.quality === 'medium' ? 6 : 9),
-      smokeLife: 2.8,
-      sparkCount: this.quality === 'low' ? 4 : 12,
-      debrisCount: this.quality === 'low' ? 2 : 4,
-      shockwaveRadius: 5.0,
-      shockwaveLife: 0.28,
-      craterRadius: 1.6,
-      trauma: 0.35,
-      soundType: 'shell'
+      key: type,
+      flashRadius,
+      flashLife,
+      fireballRadius,
+      fireballLife,
+      smokeCount,
+      smokeLife,
+      sparkCount,
+      debrisCount,
+      shockwaveRadius,
+      shockwaveLife,
+      craterRadius,
+      trauma,
+      soundType
     };
   }
 
-  /**
-   * Main entry point to trigger a high-fidelity explosion
-   */
   spawnExplosion(opts = {}) {
     return this.triggerExplosion(opts);
   }
 
-  triggerExplosion({ x, y, z, type = 'shell', surface = 'land', isBomb = false, blastRadius = 0, hitUnitId = null } = {}) {
+  triggerExplosion({ x, y, z, type = 'shell', surface = 'land', isBomb = false, blastRadius = 0, hitUnitId = null, warheadWeight = 0, weaponId = null } = {}) {
     const isSea = (surface === 'sea');
-    const p = this._getParamsForType(type, isBomb, blastRadius);
+    const p = this._getParamsForType(type, isBomb, blastRadius, warheadWeight);
 
     // 1. Initial High-Intensity Flash
     this._spawnFlash(x, y, z, p.flashRadius, p.flashLife);

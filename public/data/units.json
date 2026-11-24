@@ -578,7 +578,7 @@
       "id": "tank",
       "name": "Battle Tank",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 2.6,
       "hp": 200,
       "speed": 9,
       "minSpeed": 0,
@@ -1004,11 +1004,11 @@
       "domain": "sea",
       "waterlineOffset": 2.55,
       "hp": 198,
-      "speed": 7.3,
+      "speed": 10.2,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -1289,8 +1289,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -1765,67 +1765,83 @@
       "hardpoints": [
         {
           "id": "launcher_tube_01",
-          "name": "5P85 Tube 1 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.23,
-            "z": -2.025
+          "name": "5P85 Tube 1 (Port Upper)",
+          "localPosition": {
+            "x": -0.42,
+            "y": 2.46,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_02",
-          "name": "5P85 Tube 2 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.23,
-            "z": -2.025
+          "name": "5P85 Tube 2 (Starboard Upper)",
+          "localPosition": {
+            "x": 0.42,
+            "y": 2.46,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_03",
-          "name": "5P85 Tube 3 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.23,
-            "z": -4.725
+          "name": "5P85 Tube 3 (Port Lower)",
+          "localPosition": {
+            "x": -0.42,
+            "y": 0.56,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_04",
-          "name": "5P85 Tube 4 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.23,
-            "z": -4.725
+          "name": "5P85 Tube 4 (Starboard Lower)",
+          "localPosition": {
+            "x": 0.42,
+            "y": 0.56,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         }
       ],
       "loadout": [
@@ -1879,7 +1895,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -1945,7 +1963,8 @@
           ]
         }
       },
-      "modelId": "s-400"
+      "modelId": "s-400",
+      "groundOffset": 3.28
     },
     "sam_medium": {
       "id": "sam_medium",
@@ -1993,67 +2012,83 @@
       "hardpoints": [
         {
           "id": "launcher_tube_01",
-          "name": "M901 Canister 1 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.06,
-            "z": -1.5
+          "name": "M901 Canister 1 (Port Upper)",
+          "localPosition": {
+            "x": -0.55,
+            "y": 2.85,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_02",
-          "name": "M901 Canister 2 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.06,
-            "z": -1.5
+          "name": "M901 Canister 2 (Starboard Upper)",
+          "localPosition": {
+            "x": 0.55,
+            "y": 2.85,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_03",
-          "name": "M901 Canister 3 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.06,
-            "z": -3.5
+          "name": "M901 Canister 3 (Port Lower)",
+          "localPosition": {
+            "x": -0.55,
+            "y": 1.95,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_04",
-          "name": "M901 Canister 4 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.06,
-            "z": -3.5
+          "name": "M901 Canister 4 (Starboard Lower)",
+          "localPosition": {
+            "x": 0.55,
+            "y": 1.95,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         }
       ],
       "loadout": [
@@ -2107,7 +2142,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -2173,7 +2210,8 @@
           ]
         }
       },
-      "modelId": "patriot"
+      "modelId": "patriot",
+      "groundOffset": 2.48
     },
     "bomber": {
       "id": "bomber",
@@ -2211,8 +2249,8 @@
         "land": 1.5,
         "sea": 1.4
       },
-      "flightCeiling": 200,
-      "cruiseAltitude": 110,
+      "flightCeiling": 4000,
+      "cruiseAltitude": 3000,
       "maxG": 3,
       "takeoffDistance": 220,
       "gearMaxSpeed": 22,
@@ -2437,7 +2475,7 @@
         "maxRollRate": 1.15,
         "maxYawRate": 0.6,
         "maxG": 3,
-        "flightCeiling": 200,
+        "flightCeiling": 4000,
         "gearMaxSpeed": 22,
         "gearDragFactor": 0.45,
         "flaresAllowed": true,
@@ -6648,8 +6686,8 @@
         "land": 1.5,
         "sea": 1.4
       },
-      "flightCeiling": 200,
-      "cruiseAltitude": 110,
+      "flightCeiling": 4000,
+      "cruiseAltitude": 3000,
       "maxG": 3,
       "takeoffDistance": 220,
       "gearMaxSpeed": 22,
@@ -6874,7 +6912,7 @@
         "maxRollRate": 1.15,
         "maxYawRate": 0.6,
         "maxG": 3,
-        "flightCeiling": 200,
+        "flightCeiling": 4000,
         "gearMaxSpeed": 22,
         "gearDragFactor": 0.45,
         "flaresAllowed": true,
@@ -7037,8 +7075,8 @@
         "land": 1.5,
         "sea": 1.4
       },
-      "flightCeiling": 200,
-      "cruiseAltitude": 110,
+      "flightCeiling": 4000,
+      "cruiseAltitude": 3000,
       "maxG": 3,
       "takeoffDistance": 220,
       "gearMaxSpeed": 22,
@@ -7231,7 +7269,7 @@
         "maxRollRate": 1.15,
         "maxYawRate": 0.6,
         "maxG": 3,
-        "flightCeiling": 200,
+        "flightCeiling": 4000,
         "gearMaxSpeed": 22,
         "gearDragFactor": 0.45,
         "flaresAllowed": true,
@@ -7394,8 +7432,8 @@
         "land": 1.5,
         "sea": 1.4
       },
-      "flightCeiling": 200,
-      "cruiseAltitude": 110,
+      "flightCeiling": 4000,
+      "cruiseAltitude": 3000,
       "maxG": 3,
       "takeoffDistance": 220,
       "gearMaxSpeed": 22,
@@ -7588,7 +7626,7 @@
         "maxRollRate": 1.15,
         "maxYawRate": 0.6,
         "maxG": 3,
-        "flightCeiling": 200,
+        "flightCeiling": 4000,
         "gearMaxSpeed": 22,
         "gearDragFactor": 0.45,
         "flaresAllowed": true,
@@ -7763,67 +7801,83 @@
       "hardpoints": [
         {
           "id": "launcher_tube_01",
-          "name": "M901 Canister 1 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.06,
-            "z": -1.5
+          "name": "M901 Canister 1 (Port Upper)",
+          "localPosition": {
+            "x": -0.55,
+            "y": 2.85,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_02",
-          "name": "M901 Canister 2 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.06,
-            "z": -1.5
+          "name": "M901 Canister 2 (Starboard Upper)",
+          "localPosition": {
+            "x": 0.55,
+            "y": 2.85,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_03",
-          "name": "M901 Canister 3 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.06,
-            "z": -3.5
+          "name": "M901 Canister 3 (Port Lower)",
+          "localPosition": {
+            "x": -0.55,
+            "y": 1.95,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_04",
-          "name": "M901 Canister 4 (MIM-104)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.06,
-            "z": -3.5
+          "name": "M901 Canister 4 (Starboard Lower)",
+          "localPosition": {
+            "x": 0.55,
+            "y": 1.95,
+            "z": 0.65
           },
-          "rotation": [
+          "localOrientation": [
             -0.65,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         }
       ],
       "loadout": [
@@ -7878,7 +7932,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -7892,7 +7948,7 @@
         "radar_silent",
         "relocation_convoy"
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 2.48,
       "waterlineOffset": 0,
       "targetLength": 10,
       "rcs": 14,
@@ -7959,7 +8015,7 @@
       "id": "t29_heavy_tank",
       "name": "T29 Heavy Tank",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 2.25,
       "hp": 390,
       "speed": 7.6,
       "minSpeed": 0,
@@ -8391,7 +8447,7 @@
       "id": "chieftain_mk-5",
       "name": "Chieftain Mk 5 (NATO)",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 2,
       "hp": 245,
       "speed": 7.8,
       "minSpeed": 0,
@@ -8824,7 +8880,7 @@
       "id": "is-7_heavy_tank",
       "name": "IS-7 Evaluator (Captured)",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 1.9,
       "hp": 420,
       "speed": 8.3,
       "minSpeed": 0,
@@ -9256,13 +9312,13 @@
       "id": "makin-island",
       "name": "USS Makin Island Escort",
       "domain": "sea",
-      "waterlineOffset": 18,
+      "waterlineOffset": 26.98,
       "hp": 820,
-      "speed": 6.9,
+      "speed": 9.7,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -9543,8 +9599,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -9675,7 +9731,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 6.9
+        "maxSpeed": 9.7
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -9979,20 +10035,20 @@
       "length": 257,
       "width": 32,
       "height": 56,
-      "draftRatio": 0.25,
+      "draftRatio": 0.12,
       "selectionRadius": 141.4
     },
     "brandenburg_class_frigate": {
       "id": "brandenburg_class_frigate",
       "name": "Brandenburg Frigate (NATO)",
       "domain": "sea",
-      "waterlineOffset": 1.55,
+      "waterlineOffset": 13.19,
       "hp": 760,
-      "speed": 7.3,
+      "speed": 10.2,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -10273,8 +10329,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -10405,7 +10461,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.3
+        "maxSpeed": 10.2
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -10716,13 +10772,13 @@
       "id": "roose-type-054a_class_frigate",
       "name": "Type 054A Evaluator",
       "domain": "sea",
-      "waterlineOffset": 8.5,
+      "waterlineOffset": 11.87,
       "hp": 740,
-      "speed": 7,
+      "speed": 9.8,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -11003,8 +11059,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -11135,7 +11191,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7
+        "maxSpeed": 9.8
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -11446,13 +11502,13 @@
       "id": "uss_nimitz_cvn-68_aircraft_carrier",
       "name": "USS Nimitz (CVN-68)",
       "domain": "sea",
-      "waterlineOffset": 13.8,
+      "waterlineOffset": 24.34,
       "hp": 1900,
-      "speed": 7,
+      "speed": 9.8,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -11733,8 +11789,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -11865,7 +11921,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7
+        "maxSpeed": 9.8
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -12169,7 +12225,7 @@
       "length": 332.8,
       "width": 76.8,
       "height": 73,
-      "draftRatio": 0.28,
+      "draftRatio": 0.165,
       "selectionRadius": 183
     },
     "su-57": {
@@ -15639,8 +15695,8 @@
         "land": 1.5,
         "sea": 1.4
       },
-      "flightCeiling": 200,
-      "cruiseAltitude": 110,
+      "flightCeiling": 4000,
+      "cruiseAltitude": 3000,
       "maxG": 3,
       "takeoffDistance": 220,
       "gearMaxSpeed": 22,
@@ -15814,7 +15870,7 @@
         "maxRollRate": 1.15,
         "maxYawRate": 0.6,
         "maxG": 3,
-        "flightCeiling": 200,
+        "flightCeiling": 4000,
         "gearMaxSpeed": 22,
         "gearDragFactor": 0.45,
         "flaresAllowed": true,
@@ -15977,8 +16033,8 @@
         "land": 1.5,
         "sea": 1.4
       },
-      "flightCeiling": 200,
-      "cruiseAltitude": 110,
+      "flightCeiling": 4000,
+      "cruiseAltitude": 3000,
       "maxG": 3,
       "takeoffDistance": 220,
       "gearMaxSpeed": 22,
@@ -16168,7 +16224,7 @@
         "maxRollRate": 1.15,
         "maxYawRate": 0.6,
         "maxG": 3,
-        "flightCeiling": 200,
+        "flightCeiling": 4000,
         "gearMaxSpeed": 22,
         "gearDragFactor": 0.45,
         "flaresAllowed": true,
@@ -16331,8 +16387,8 @@
         "land": 1.5,
         "sea": 1.4
       },
-      "flightCeiling": 200,
-      "cruiseAltitude": 110,
+      "flightCeiling": 4000,
+      "cruiseAltitude": 3000,
       "maxG": 3,
       "takeoffDistance": 220,
       "gearMaxSpeed": 22,
@@ -16522,7 +16578,7 @@
         "maxRollRate": 1.15,
         "maxYawRate": 0.6,
         "maxG": 3,
-        "flightCeiling": 200,
+        "flightCeiling": 4000,
         "gearMaxSpeed": 22,
         "gearDragFactor": 0.45,
         "flaresAllowed": true,
@@ -16695,67 +16751,83 @@
       "hardpoints": [
         {
           "id": "launcher_tube_01",
-          "name": "5P85 Tube 1 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.23,
-            "z": -2.025
+          "name": "5P85 Tube 1 (Port Upper)",
+          "localPosition": {
+            "x": -0.42,
+            "y": 2.46,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_02",
-          "name": "5P85 Tube 2 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.23,
-            "z": -2.025
+          "name": "5P85 Tube 2 (Starboard Upper)",
+          "localPosition": {
+            "x": 0.42,
+            "y": 2.46,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_03",
-          "name": "5P85 Tube 3 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": 0.65,
-            "y": 3.23,
-            "z": -4.725
+          "name": "5P85 Tube 3 (Port Lower)",
+          "localPosition": {
+            "x": -0.42,
+            "y": 0.56,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         },
         {
           "id": "launcher_tube_04",
-          "name": "5P85 Tube 4 (48N6E2)",
-          "type": "pylon",
-          "pylonHeight": 0.12,
-          "offset": {
-            "x": -0.65,
-            "y": 3.23,
-            "z": -4.725
+          "name": "5P85 Tube 4 (Starboard Lower)",
+          "localPosition": {
+            "x": 0.42,
+            "y": 0.56,
+            "z": -6.3
           },
-          "rotation": [
-            -0.65,
+          "localOrientation": [
+            0,
             0,
             0
-          ]
+          ],
+          "mountType": "launcher_tube",
+          "allowedCategories": [
+            "sam",
+            "sam_missile"
+          ],
+          "maxWeight": 2000
         }
       ],
       "loadout": [
@@ -16810,7 +16882,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -16824,7 +16898,7 @@
         "radar_silent",
         "relocation_convoy"
       ],
-      "groundOffset": 0.45,
+      "groundOffset": 3.28,
       "waterlineOffset": 0,
       "targetLength": 13.5,
       "rcs": 18,
@@ -16891,7 +16965,7 @@
       "id": "russian_tank_kv-122_prototype",
       "name": "KV-122 Prototype",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 1.65,
       "hp": 245,
       "speed": 8.8,
       "minSpeed": 0,
@@ -17323,7 +17397,7 @@
       "id": "russian_tank_kv-1s",
       "name": "KV-1S Heavy Tank",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 1.35,
       "hp": 330,
       "speed": 9,
       "minSpeed": 0,
@@ -17755,7 +17829,7 @@
       "id": "russian_tank_kv1_up-_armored",
       "name": "KV-1 Ekranami",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 1.4,
       "hp": 420,
       "speed": 7.6,
       "minSpeed": 0,
@@ -18187,13 +18261,13 @@
       "id": "kirov-class_cruiser",
       "name": "Kirov Battlecruiser",
       "domain": "sea",
-      "waterlineOffset": 13,
+      "waterlineOffset": 22.83,
       "hp": 1250,
-      "speed": 7.1,
+      "speed": 9.9,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -18474,8 +18548,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -18606,7 +18680,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.1
+        "maxSpeed": 9.9
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -18912,20 +18986,20 @@
       "length": 252,
       "width": 28.5,
       "height": 59,
-      "draftRatio": 0.2,
+      "draftRatio": 0.15,
       "selectionRadius": 138.6
     },
     "sovremenny-class_destroyer": {
       "id": "sovremenny-class_destroyer",
       "name": "Sovremenny Destroyer",
       "domain": "sea",
-      "waterlineOffset": 2.55,
+      "waterlineOffset": 12.3,
       "hp": 880,
-      "speed": 8.1,
+      "speed": 11.3,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -19206,8 +19280,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -19338,7 +19412,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 8.1
+        "maxSpeed": 11.3
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -19644,20 +19718,20 @@
       "length": 156,
       "width": 17.3,
       "height": 42,
-      "draftRatio": 0.18,
+      "draftRatio": 0.17,
       "selectionRadius": 85.8
     },
     "steregushchiy_class_corvette": {
       "id": "steregushchiy_class_corvette",
       "name": "Steregushchiy Corvette",
       "domain": "sea",
-      "waterlineOffset": 6.5,
+      "waterlineOffset": 12.3,
       "hp": 580,
-      "speed": 8,
+      "speed": 11.2,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -19938,8 +20012,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -20070,7 +20144,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 8
+        "maxSpeed": 11.2
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -20376,20 +20450,20 @@
       "length": 104.5,
       "width": 13,
       "height": 25,
-      "draftRatio": 0.18,
+      "draftRatio": 0.13,
       "selectionRadius": 57.5
     },
     "charles_de_gaulle_aircraft_carrier": {
       "id": "charles_de_gaulle_aircraft_carrier",
       "name": "Fleet Carrier Flagship",
       "domain": "sea",
-      "waterlineOffset": 14.5,
+      "waterlineOffset": 30.31,
       "hp": 1800,
-      "speed": 6.9,
+      "speed": 9.7,
       "minSpeed": 0,
       "turnRate": 0.9,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -20670,8 +20744,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -20802,7 +20876,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 6.9
+        "maxSpeed": 9.7
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -21108,7 +21182,7 @@
       "length": 261.5,
       "width": 64.4,
       "height": 60,
-      "draftRatio": 0.28,
+      "draftRatio": 0.12,
       "selectionRadius": 143.8
     },
     "m1a2_abrams": {
@@ -21949,7 +22023,7 @@
       "id": "leopard_2a7v",
       "name": "Leopard 2A7V Main Battle Tank (Allied NATO)",
       "domain": "land",
-      "groundOffset": 0.45,
+      "groundOffset": 2.6,
       "hp": 260,
       "speed": 9.7,
       "minSpeed": 0,
@@ -22918,11 +22992,11 @@
       "domain": "sea",
       "waterlineOffset": 2.55,
       "hp": 900,
-      "speed": 7.5,
+      "speed": 10.5,
       "minSpeed": 0,
       "turnRate": 0.55,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -23175,8 +23249,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -23307,7 +23381,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.5
+        "maxSpeed": 10.5
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -23778,7 +23852,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -24700,11 +24776,11 @@
       "domain": "sea",
       "waterlineOffset": 1.55,
       "hp": 720,
-      "speed": 7.3,
+      "speed": 10.2,
       "minSpeed": 0,
       "turnRate": 0.6,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -24957,8 +25033,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -25089,7 +25165,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.3
+        "maxSpeed": 10.2
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -25405,11 +25481,11 @@
       "domain": "sea",
       "waterlineOffset": 13,
       "hp": 900,
-      "speed": 7.1,
+      "speed": 9.9,
       "minSpeed": 0,
       "turnRate": 0.48,
-      "acceleration": 0.65,
-      "deceleration": 0.45,
+      "acceleration": 0.91,
+      "deceleration": 0.63,
       "turnAcceleration": 0.8,
       "turnDeceleration": 1.2,
       "shipHeelFactor": 0.15,
@@ -25662,8 +25738,8 @@
         "maxPitchUp": 0.55,
         "maxPitchDown": -0.15,
         "aimPointMaxDistance": 400,
-        "acceleration": 0.7,
-        "deceleration": 0.45,
+        "acceleration": 0.98,
+        "deceleration": 0.63,
         "rudderTurnRate": 0.45,
         "maxRudderAngle": 0.6,
         "telegraphSteps": [
@@ -25794,7 +25870,7 @@
             "detonationChance": 0.28
           }
         ],
-        "maxSpeed": 7.1
+        "maxSpeed": 9.9
       },
       "maxPayloadWeight": 75000,
       "loadoutSlots": [
@@ -26267,7 +26343,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4

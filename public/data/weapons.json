@@ -7,9 +7,9 @@
       "category": "cannon",
       "type": "bullet",
       "damage": 18,
-      "blastRadius": 0,
+      "blastRadius": 0.5,
       "speed": 180,
-      "range": 45,
+      "range": 600,
       "fireRate": 10,
       "magazineSize": 400,
       "reserveAmmo": 0,
@@ -37,7 +37,9 @@
       "sfxKey": "sfx_cannon_fire",
       "magazine": 400,
       "reserve": 0,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 0.12,
+      "spread": 0.002
     },
     "aam_short_heat": {
       "id": "aam_short_heat",
@@ -46,9 +48,9 @@
       "category": "air-to-air missile",
       "type": "missile",
       "damage": 85,
-      "blastRadius": 3.5,
+      "blastRadius": 7.6,
       "speed": 110,
-      "range": 55,
+      "range": 800,
       "fireRate": 1,
       "magazineSize": 2,
       "reserveAmmo": 2,
@@ -61,7 +63,7 @@
       "mountType": "external pylon",
       "weight": 85,
       "ammoCount": 2,
-      "turnRate": 2.4,
+      "turnRate": 3.8,
       "targetDomains": [
         "air"
       ],
@@ -75,7 +77,9 @@
       "sfxKey": "sfx_missile_launch",
       "magazine": 2,
       "reserve": 2,
-      "fuse": "proximity"
+      "fuse": "proximity",
+      "warheadWeight": 9.5,
+      "spread": 0
     },
     "aam_med_radar": {
       "id": "aam_med_radar",
@@ -84,9 +88,9 @@
       "category": "air-to-air missile",
       "type": "missile",
       "damage": 110,
-      "blastRadius": 4.5,
+      "blastRadius": 10.1,
       "speed": 130,
-      "range": 75,
+      "range": 1400,
       "fireRate": 0.5,
       "magazineSize": 2,
       "reserveAmmo": 2,
@@ -99,7 +103,7 @@
       "mountType": "external pylon",
       "weight": 150,
       "ammoCount": 2,
-      "turnRate": 1.5,
+      "turnRate": 3.8,
       "targetDomains": [
         "air"
       ],
@@ -113,7 +117,9 @@
       "sfxKey": "sfx_missile_launch",
       "magazine": 2,
       "reserve": 2,
-      "fuse": "proximity"
+      "fuse": "proximity",
+      "warheadWeight": 22,
+      "spread": 0
     },
     "bomb_guided_gbu": {
       "id": "bomb_guided_gbu",
@@ -122,9 +128,9 @@
       "category": "guided bomb",
       "type": "bomb",
       "damage": 160,
-      "blastRadius": 9,
+      "blastRadius": 16.1,
       "speed": 45,
-      "range": 40,
+      "range": 1600,
       "fireRate": 0.5,
       "magazineSize": 2,
       "reserveAmmo": 2,
@@ -137,7 +143,7 @@
       "mountType": "external pylon",
       "weight": 230,
       "ammoCount": 2,
-      "turnRate": 1.2,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -152,7 +158,10 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 2,
       "reserve": 2,
-      "fuse": "delayed"
+      "fuse": "delayed",
+      "cep": 1.2,
+      "warheadWeight": 89,
+      "spread": 0
     },
     "bomb_500lb": {
       "id": "bomb_500lb",
@@ -161,7 +170,7 @@
       "category": "free-fall bomb",
       "type": "bomb",
       "damage": 120,
-      "blastRadius": 8,
+      "blastRadius": 16.1,
       "speed": 35,
       "range": 35,
       "fireRate": 0.5,
@@ -191,7 +200,9 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 2,
       "reserve": 2,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 89,
+      "spread": 0
     },
     "bomb_2000lb": {
       "id": "bomb_2000lb",
@@ -200,7 +211,7 @@
       "category": "free-fall bomb",
       "type": "bomb",
       "damage": 240,
-      "blastRadius": 16,
+      "blastRadius": 27.2,
       "speed": 30,
       "range": 30,
       "fireRate": 0.2,
@@ -230,7 +241,9 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 1,
       "reserve": 1,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 430,
+      "spread": 0
     },
     "rocket_pod_unguided": {
       "id": "rocket_pod_unguided",
@@ -239,7 +252,7 @@
       "category": "rocket",
       "type": "rocket",
       "damage": 38,
-      "blastRadius": 4,
+      "blastRadius": 5.9,
       "speed": 95,
       "range": 50,
       "fireRate": 2.8,
@@ -269,7 +282,9 @@
       "sfxKey": "sfx_rocket_fire",
       "magazine": 16,
       "reserve": 16,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 4.5,
+      "spread": 0
     },
     "tank_cannon_120mm_ap": {
       "id": "tank_cannon_120mm_ap",
@@ -278,9 +293,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 135,
-      "blastRadius": 1.5,
+      "blastRadius": 0.5,
       "speed": 125,
-      "range": 100,
+      "range": 800,
       "fireRate": 0.24,
       "magazineSize": 1,
       "reserveAmmo": 25,
@@ -309,7 +324,9 @@
       "armorPenetration": 92,
       "magazine": 1,
       "reserve": 25,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 0.12,
+      "spread": 0.002
     },
     "tank_cannon_120mm_heat": {
       "id": "tank_cannon_120mm_heat",
@@ -318,9 +335,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 115,
-      "blastRadius": 4.5,
+      "blastRadius": 0.5,
       "speed": 115,
-      "range": 95,
+      "range": 800,
       "fireRate": 0.24,
       "magazineSize": 1,
       "reserveAmmo": 15,
@@ -348,7 +365,9 @@
       "sfxKey": "sfx_tank_fire",
       "magazine": 1,
       "reserve": 15,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 0.12,
+      "spread": 0.002
     },
     "tank_cannon_120mm_he": {
       "id": "tank_cannon_120mm_he",
@@ -357,9 +376,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 105,
-      "blastRadius": 8.5,
+      "blastRadius": 0.5,
       "speed": 95,
-      "range": 90,
+      "range": 800,
       "fireRate": 0.24,
       "magazineSize": 1,
       "reserveAmmo": 10,
@@ -387,7 +406,9 @@
       "sfxKey": "sfx_tank_fire",
       "magazine": 1,
       "reserve": 10,
-      "fuse": "airburst"
+      "fuse": "airburst",
+      "warheadWeight": 0.12,
+      "spread": 0.002
     },
     "tank_cannon_75mm_ap": {
       "id": "tank_cannon_75mm_ap",
@@ -396,9 +417,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 48,
-      "blastRadius": 2,
+      "blastRadius": 3.5,
       "speed": 65,
-      "range": 50,
+      "range": 600,
       "fireRate": 0.33,
       "magazineSize": 1,
       "reserveAmmo": 20,
@@ -426,7 +447,9 @@
       "sfxKey": "sfx_tank_fire",
       "magazine": 1,
       "reserve": 20,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 3.2,
+      "spread": 0.002
     },
     "tank_cannon_75mm_he": {
       "id": "tank_cannon_75mm_he",
@@ -435,9 +458,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 36,
-      "blastRadius": 6,
+      "blastRadius": 3.5,
       "speed": 55,
-      "range": 45,
+      "range": 600,
       "fireRate": 0.33,
       "magazineSize": 1,
       "reserveAmmo": 12,
@@ -465,7 +488,9 @@
       "sfxKey": "sfx_tank_fire",
       "magazine": 1,
       "reserve": 12,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 3.2,
+      "spread": 0.002
     },
     "tank_cannon_75mm_smoke": {
       "id": "tank_cannon_75mm_smoke",
@@ -474,9 +499,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 5,
-      "blastRadius": 12,
+      "blastRadius": 3.5,
       "speed": 50,
-      "range": 40,
+      "range": 600,
       "fireRate": 0.33,
       "magazineSize": 1,
       "reserveAmmo": 4,
@@ -504,7 +529,9 @@
       "sfxKey": "sfx_tank_fire",
       "magazine": 1,
       "reserve": 4,
-      "fuse": "timed"
+      "fuse": "timed",
+      "warheadWeight": 3.2,
+      "spread": 0.002
     },
     "tank_coax_mg": {
       "id": "tank_coax_mg",
@@ -513,9 +540,9 @@
       "category": "MG",
       "type": "bullet",
       "damage": 6,
-      "blastRadius": 0,
+      "blastRadius": 0.5,
       "speed": 140,
-      "range": 35,
+      "range": 600,
       "fireRate": 12.5,
       "magazineSize": 250,
       "reserveAmmo": 750,
@@ -544,7 +571,9 @@
       "sfxKey": "sfx_mg_fire",
       "magazine": 250,
       "reserve": 750,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 0.05,
+      "spread": 0.005
     },
     "naval_battery_128mm_he": {
       "id": "naval_battery_128mm_he",
@@ -553,9 +582,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 42,
-      "blastRadius": 7,
+      "blastRadius": 8.4,
       "speed": 60,
-      "range": 60,
+      "range": 1000,
       "fireRate": 0.26,
       "magazineSize": 6,
       "reserveAmmo": 60,
@@ -583,7 +612,9 @@
       "sfxKey": "sfx_naval_fire",
       "magazine": 6,
       "reserve": 60,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 14,
+      "spread": 0.002
     },
     "naval_battery_128mm_ap": {
       "id": "naval_battery_128mm_ap",
@@ -592,9 +623,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 58,
-      "blastRadius": 3,
+      "blastRadius": 7,
       "speed": 70,
-      "range": 65,
+      "range": 1000,
       "fireRate": 0.26,
       "magazineSize": 6,
       "reserveAmmo": 40,
@@ -622,7 +653,9 @@
       "sfxKey": "sfx_naval_fire",
       "magazine": 6,
       "reserve": 40,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 8,
+      "spread": 0.002
     },
     "naval_battery_128mm_sap": {
       "id": "naval_battery_128mm_sap",
@@ -631,9 +664,9 @@
       "category": "cannon",
       "type": "shell",
       "damage": 48,
-      "blastRadius": 4.5,
+      "blastRadius": 7,
       "speed": 65,
-      "range": 62,
+      "range": 1000,
       "fireRate": 0.26,
       "magazineSize": 6,
       "reserveAmmo": 20,
@@ -661,7 +694,9 @@
       "sfxKey": "sfx_naval_fire",
       "magazine": 6,
       "reserve": 20,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 8,
+      "spread": 0.002
     },
     "ship_aa_cannon_40mm": {
       "id": "ship_aa_cannon_40mm",
@@ -670,9 +705,9 @@
       "category": "cannon",
       "type": "bullet",
       "damage": 22,
-      "blastRadius": 1.5,
+      "blastRadius": 1.2,
       "speed": 150,
-      "range": 75,
+      "range": 600,
       "fireRate": 6.25,
       "magazineSize": 40,
       "reserveAmmo": 400,
@@ -701,7 +736,9 @@
       "sfxKey": "sfx_aa_fire",
       "magazine": 40,
       "reserve": 400,
-      "fuse": "proximity"
+      "fuse": "proximity",
+      "warheadWeight": 0.45,
+      "spread": 0.002
     },
     "ship_ciws_phalanx": {
       "id": "ship_ciws_phalanx",
@@ -710,7 +747,7 @@
       "category": "CIWS",
       "type": "bullet",
       "damage": 14,
-      "blastRadius": 1,
+      "blastRadius": 0.5,
       "speed": 200,
       "range": 42,
       "fireRate": 50,
@@ -725,7 +762,7 @@
       "mountType": "turret",
       "weight": 6200,
       "ammoCount": 500,
-      "turnRate": 3,
+      "turnRate": 3.8,
       "targetDomains": [
         "air",
         "land",
@@ -741,7 +778,9 @@
       "sfxKey": "sfx_aa_fire",
       "magazine": 500,
       "reserve": 1500,
-      "fuse": "proximity"
+      "fuse": "proximity",
+      "warheadWeight": 0.12,
+      "spread": 0.004
     },
     "ship_cruise_missile": {
       "id": "ship_cruise_missile",
@@ -750,9 +789,9 @@
       "category": "land-attack cruise missile",
       "type": "missile",
       "damage": 180,
-      "blastRadius": 10,
+      "blastRadius": 27.6,
       "speed": 85,
-      "range": 180,
+      "range": 2500,
       "fireRate": 0.5,
       "magazineSize": 4,
       "reserveAmmo": 8,
@@ -765,7 +804,7 @@
       "mountType": "VLS",
       "weight": 1300,
       "ammoCount": 4,
-      "turnRate": 1.4,
+      "turnRate": 3.8,
       "targetDomains": [
         "sea",
         "land"
@@ -780,7 +819,10 @@
       "sfxKey": "sfx_missile_launch",
       "magazine": 4,
       "reserve": 8,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 450,
+      "spread": 0,
+      "cep": 1.5
     },
     "ship_heavy_asm": {
       "id": "ship_heavy_asm",
@@ -789,9 +831,9 @@
       "category": "anti-ship missile",
       "type": "missile",
       "damage": 240,
-      "blastRadius": 12,
+      "blastRadius": 21.7,
       "speed": 95,
-      "range": 90,
+      "range": 2000,
       "fireRate": 0.1,
       "magazineSize": 2,
       "reserveAmmo": 2,
@@ -804,7 +846,7 @@
       "mountType": "external pylon",
       "weight": 680,
       "ammoCount": 2,
-      "turnRate": 1,
+      "turnRate": 3.8,
       "targetDomains": [
         "sea",
         "land"
@@ -819,7 +861,9 @@
       "sfxKey": "sfx_missile_launch",
       "magazine": 2,
       "reserve": 2,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 220,
+      "spread": 0
     },
     "ship_asm_missile": {
       "id": "ship_asm_missile",
@@ -828,9 +872,9 @@
       "category": "anti-ship missile",
       "type": "missile",
       "damage": 160,
-      "blastRadius": 8,
+      "blastRadius": 21.7,
       "speed": 85,
-      "range": 80,
+      "range": 2000,
       "fireRate": 0.12,
       "magazineSize": 4,
       "reserveAmmo": 4,
@@ -843,7 +887,7 @@
       "mountType": "external pylon",
       "weight": 600,
       "ammoCount": 4,
-      "turnRate": 1.2,
+      "turnRate": 3.8,
       "targetDomains": [
         "sea",
         "land"
@@ -858,7 +902,9 @@
       "sfxKey": "sfx_missile_launch",
       "magazine": 4,
       "reserve": 4,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 220,
+      "spread": 0
     },
     "sam_missile_long": {
       "id": "sam_missile_long",
@@ -868,9 +914,9 @@
       "type": "missile",
       "allowSurfaceAttack": true,
       "damage": 220,
-      "blastRadius": 10,
+      "blastRadius": 20.3,
       "speed": 150,
-      "range": 160,
+      "range": 1600,
       "fireRate": 0.15,
       "magazineSize": 4,
       "reserveAmmo": 4,
@@ -883,9 +929,11 @@
       "mountType": "turret",
       "weight": 1800,
       "ammoCount": 4,
-      "turnRate": 2.4,
+      "turnRate": 3.8,
       "targetDomains": [
-        "air"
+        "air",
+        "land",
+        "sea"
       ],
       "effects": {
         "vfx": "vfx_sam_heavy",
@@ -897,7 +945,9 @@
       "sfxKey": "sfx_sam_launch",
       "magazine": 4,
       "reserve": 4,
-      "fuse": "proximity"
+      "fuse": "proximity",
+      "warheadWeight": 180,
+      "spread": 0
     },
     "sam_missile_med": {
       "id": "sam_missile_med",
@@ -907,9 +957,9 @@
       "type": "missile",
       "allowSurfaceAttack": true,
       "damage": 150,
-      "blastRadius": 6.5,
+      "blastRadius": 16.1,
       "speed": 135,
-      "range": 110,
+      "range": 1300,
       "fireRate": 0.3,
       "magazineSize": 8,
       "reserveAmmo": 8,
@@ -922,9 +972,11 @@
       "mountType": "turret",
       "weight": 320,
       "ammoCount": 8,
-      "turnRate": 2.5,
+      "turnRate": 3.8,
       "targetDomains": [
-        "air"
+        "air",
+        "land",
+        "sea"
       ],
       "effects": {
         "vfx": "vfx_sam_medium",
@@ -936,7 +988,9 @@
       "sfxKey": "sfx_sam_launch",
       "magazine": 8,
       "reserve": 8,
-      "fuse": "proximity"
+      "fuse": "proximity",
+      "warheadWeight": 90,
+      "spread": 0
     },
     "bomber_heavy_bomb_freefall": {
       "id": "bomber_heavy_bomb_freefall",
@@ -945,7 +999,7 @@
       "category": "free-fall bomb",
       "type": "bomb",
       "damage": 320,
-      "blastRadius": 22,
+      "blastRadius": 31.6,
       "speed": 32,
       "range": 35,
       "fireRate": 0.5,
@@ -975,7 +1029,9 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 4,
       "reserve": 8,
-      "fuse": "impact"
+      "fuse": "impact",
+      "warheadWeight": 675,
+      "spread": 0
     },
     "bomber_guided_heavy_bomb": {
       "id": "bomber_guided_heavy_bomb",
@@ -984,9 +1040,9 @@
       "category": "guided bomb",
       "type": "bomb",
       "damage": 380,
-      "blastRadius": 18,
+      "blastRadius": 31.6,
       "speed": 38,
-      "range": 45,
+      "range": 1600,
       "fireRate": 0.5,
       "magazineSize": 4,
       "reserveAmmo": 8,
@@ -999,7 +1055,7 @@
       "mountType": "internal bay",
       "weight": 925,
       "ammoCount": 4,
-      "turnRate": 1,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1014,7 +1070,10 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 4,
       "reserve": 8,
-      "fuse": "delayed"
+      "fuse": "delayed",
+      "cep": 1.8,
+      "warheadWeight": 675,
+      "spread": 0
     },
     "bomber_cluster_bomb": {
       "id": "bomber_cluster_bomb",
@@ -1023,9 +1082,9 @@
       "category": "guided bomb",
       "type": "bomb",
       "damage": 260,
-      "blastRadius": 32,
+      "blastRadius": 31.6,
       "speed": 34,
-      "range": 40,
+      "range": 1600,
       "fireRate": 0.5,
       "magazineSize": 6,
       "reserveAmmo": 12,
@@ -1038,7 +1097,7 @@
       "mountType": "internal bay",
       "weight": 430,
       "ammoCount": 6,
-      "turnRate": 0.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1053,7 +1112,10 @@
       "sfxKey": "sfx_bomb_drop",
       "magazine": 6,
       "reserve": 12,
-      "fuse": "airburst"
+      "fuse": "airburst",
+      "cep": 2,
+      "warheadWeight": 675,
+      "spread": 0
     },
     "sam_missile_short": {
       "id": "sam_missile_short",
@@ -1064,11 +1126,13 @@
       "type": "missile",
       "allowSurfaceAttack": true,
       "targetDomains": [
-        "air"
+        "air",
+        "land",
+        "sea"
       ],
       "damage": 125,
       "armorPenetration": 25,
-      "range": 95,
+      "range": 800,
       "minRange": 5,
       "speed": 115,
       "gravity": 0,
@@ -1076,7 +1140,7 @@
       "turnRate": 4,
       "proximityRadius": 7.5,
       "fuseType": "proximity",
-      "blastRadius": 6,
+      "blastRadius": 8.9,
       "seekerCone": 70,
       "boostDuration": 1.5,
       "fireRate": 0.8,
@@ -1092,7 +1156,9 @@
       "reserve": 12,
       "fuse": "proximity",
       "seekerFov": 70,
-      "ammoCount": 4
+      "ammoCount": 4,
+      "warheadWeight": 15,
+      "spread": 0
     },
     "spaag_cannon_30mm": {
       "id": "spaag_cannon_30mm",
@@ -1107,7 +1173,7 @@
       ],
       "damage": 20,
       "armorPenetration": 38,
-      "range": 60,
+      "range": 600,
       "speed": 130,
       "gravity": 9.8,
       "fireRate": 12,
@@ -1115,7 +1181,7 @@
       "magazineSize": 120,
       "reserveMagazines": 4,
       "description": "Rapid-firing twin 30mm autocannon for short-range point defense against aircraft and light armor.",
-      "blastRadius": 0.8,
+      "blastRadius": 1.2,
       "reserveAmmo": 480,
       "guidance": "none",
       "lockTime": 0,
@@ -1127,7 +1193,9 @@
       "reserve": 480,
       "fuse": "impact",
       "seekerFov": 0,
-      "ammoCount": 120
+      "ammoCount": 120,
+      "warheadWeight": 0.38,
+      "spread": 0.002
     },
     "aircraft_gatling_30mm": {
       "id": "aircraft_gatling_30mm",
@@ -1143,7 +1211,7 @@
       ],
       "damage": 28,
       "armorPenetration": 65,
-      "range": 85,
+      "range": 600,
       "speed": 140,
       "gravity": 9.8,
       "fireRate": 15,
@@ -1163,7 +1231,9 @@
       "reserve": 1174,
       "fuse": "impact",
       "seekerFov": 0,
-      "ammoCount": 300
+      "ammoCount": 300,
+      "warheadWeight": 0.38,
+      "spread": 0.002
     },
     "tank_cannon_105mm_ap": {
       "id": "tank_cannon_105mm_ap",
@@ -1178,7 +1248,7 @@
       ],
       "damage": 110,
       "armorPenetration": 75,
-      "range": 90,
+      "range": 800,
       "speed": 115,
       "gravity": 9.8,
       "fireRate": 0.28,
@@ -1186,7 +1256,7 @@
       "magazineSize": 1,
       "reserveMagazines": 24,
       "description": "Lightweight high-velocity kinetic penetrator shell for wheeled mobile gun systems.",
-      "blastRadius": 1.5,
+      "blastRadius": 6.4,
       "reserveAmmo": 18,
       "guidance": "none",
       "lockTime": 0,
@@ -1198,7 +1268,9 @@
       "reserve": 18,
       "fuse": "impact",
       "seekerFov": 0,
-      "ammoCount": 1
+      "ammoCount": 1,
+      "warheadWeight": 6,
+      "spread": 0.002
     },
     "tank_cannon_125mm_ap": {
       "id": "tank_cannon_125mm_ap",
@@ -1213,7 +1285,7 @@
       ],
       "damage": 135,
       "armorPenetration": 92,
-      "range": 100,
+      "range": 800,
       "speed": 125,
       "gravity": 9.8,
       "fireRate": 0.24,
@@ -1221,7 +1293,7 @@
       "magazineSize": 1,
       "reserveMagazines": 28,
       "description": "Modern 125mm smoothbore kinetic penetrator shell equipped with autoloader.",
-      "blastRadius": 1.5,
+      "blastRadius": 5.8,
       "reserveAmmo": 24,
       "guidance": "none",
       "lockTime": 0,
@@ -1233,7 +1305,9 @@
       "reserve": 24,
       "fuse": "impact",
       "seekerFov": 0,
-      "ammoCount": 1
+      "ammoCount": 1,
+      "warheadWeight": 4.5,
+      "spread": 0.002
     },
     "tank_cannon_125mm_he": {
       "id": "tank_cannon_125mm_he",
@@ -1248,10 +1322,10 @@
       ],
       "damage": 115,
       "armorPenetration": 45,
-      "range": 95,
+      "range": 800,
       "speed": 105,
       "gravity": 9.8,
-      "blastRadius": 8,
+      "blastRadius": 7.1,
       "fireRate": 0.24,
       "reloadTime": 4.2,
       "magazineSize": 1,
@@ -1268,7 +1342,9 @@
       "reserve": 18,
       "fuse": "impact",
       "seekerFov": 0,
-      "ammoCount": 1
+      "ammoCount": 1,
+      "warheadWeight": 8.5,
+      "spread": 0.002
     },
     "agm_maverick": {
       "id": "agm_maverick",
@@ -1287,8 +1363,8 @@
       "speed": 85,
       "gravity": 0,
       "guidance": "optical_lead",
-      "turnRate": 2.8,
-      "blastRadius": 7.5,
+      "turnRate": 3.8,
+      "blastRadius": 18.5,
       "fireRate": 0.5,
       "reloadTime": 6,
       "magazineSize": 2,
@@ -1304,7 +1380,9 @@
       "reserve": 4,
       "fuse": "impact",
       "seekerFov": 60,
-      "ammoCount": 2
+      "ammoCount": 2,
+      "warheadWeight": 136,
+      "spread": 0
     },
     "naval_battery_127mm": {
       "id": "naval_battery_127mm",
@@ -1319,10 +1397,10 @@
       ],
       "damage": 95,
       "armorPenetration": 60,
-      "range": 110,
+      "range": 1000,
       "speed": 110,
       "gravity": 9.8,
-      "blastRadius": 6.5,
+      "blastRadius": 7,
       "fireRate": 0.4,
       "reloadTime": 2.5,
       "magazineSize": 20,
@@ -1339,7 +1417,9 @@
       "reserve": 80,
       "fuse": "impact",
       "seekerFov": 0,
-      "ammoCount": 20
+      "ammoCount": 20,
+      "warheadWeight": 8,
+      "spread": 0.002
     },
     "aim_9x": {
       "id": "aim_9x",
@@ -1348,9 +1428,9 @@
       "category": "air-to-air missile",
       "type": "missile",
       "damage": 90,
-      "blastRadius": 4,
+      "blastRadius": 7.6,
       "speed": 115,
-      "range": 55,
+      "range": 800,
       "fireRate": 1,
       "magazine": 2,
       "magazineSize": 2,
@@ -1366,7 +1446,7 @@
       "mountType": "external pylon",
       "weight": 85,
       "ammoCount": 2,
-      "turnRate": 2.6,
+      "turnRate": 3.8,
       "targetDomains": [
         "air"
       ],
@@ -1377,7 +1457,9 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_heat",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 9.5,
+      "spread": 0
     },
     "aim_120": {
       "id": "aim_120",
@@ -1386,9 +1468,9 @@
       "category": "air-to-air missile",
       "type": "missile",
       "damage": 115,
-      "blastRadius": 4.5,
+      "blastRadius": 10.1,
       "speed": 135,
-      "range": 75,
+      "range": 1400,
       "fireRate": 0.5,
       "magazine": 2,
       "magazineSize": 2,
@@ -1404,7 +1486,7 @@
       "mountType": "external pylon",
       "weight": 152,
       "ammoCount": 2,
-      "turnRate": 1.6,
+      "turnRate": 3.8,
       "targetDomains": [
         "air"
       ],
@@ -1415,7 +1497,9 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 22,
+      "spread": 0
     },
     "aim_7": {
       "id": "aim_7",
@@ -1424,9 +1508,9 @@
       "category": "air-to-air missile",
       "type": "missile",
       "damage": 105,
-      "blastRadius": 4.2,
+      "blastRadius": 12.2,
       "speed": 120,
-      "range": 65,
+      "range": 1400,
       "fireRate": 0.5,
       "magazine": 2,
       "magazineSize": 2,
@@ -1442,7 +1526,7 @@
       "mountType": "external pylon",
       "weight": 231,
       "ammoCount": 2,
-      "turnRate": 1.4,
+      "turnRate": 3.8,
       "targetDomains": [
         "air"
       ],
@@ -1453,7 +1537,9 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 39,
+      "spread": 0
     },
     "gbu_12": {
       "id": "gbu_12",
@@ -1462,9 +1548,9 @@
       "category": "guided bomb",
       "type": "bomb",
       "damage": 145,
-      "blastRadius": 8,
+      "blastRadius": 16.1,
       "speed": 55,
-      "range": 45,
+      "range": 1600,
       "fireRate": 0.5,
       "magazine": 2,
       "magazineSize": 2,
@@ -1480,7 +1566,7 @@
       "mountType": "external pylon",
       "weight": 277,
       "ammoCount": 2,
-      "turnRate": 0.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1492,7 +1578,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1.2,
+      "warheadWeight": 89,
+      "spread": 0
     },
     "gbu_31": {
       "id": "gbu_31",
@@ -1501,9 +1590,9 @@
       "category": "guided bomb",
       "type": "bomb",
       "damage": 260,
-      "blastRadius": 16,
+      "blastRadius": 27.2,
       "speed": 55,
-      "range": 50,
+      "range": 1600,
       "fireRate": 0.25,
       "magazine": 2,
       "magazineSize": 2,
@@ -1519,7 +1608,7 @@
       "mountType": "internal bay",
       "weight": 925,
       "ammoCount": 2,
-      "turnRate": 0.7,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1531,7 +1620,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1.8,
+      "warheadWeight": 430,
+      "spread": 0
     },
     "gbu_39": {
       "id": "gbu_39",
@@ -1540,9 +1632,9 @@
       "category": "guided bomb",
       "type": "bomb",
       "damage": 110,
-      "blastRadius": 6,
+      "blastRadius": 16.3,
       "speed": 65,
-      "range": 60,
+      "range": 1600,
       "fireRate": 1,
       "magazine": 4,
       "magazineSize": 4,
@@ -1558,7 +1650,7 @@
       "mountType": "internal bay",
       "weight": 129,
       "ammoCount": 4,
-      "turnRate": 0.9,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1570,7 +1662,10 @@
         "impactVfx": "vfx_explosion_medium"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1,
+      "warheadWeight": 93,
+      "spread": 0
     },
     "agm_88": {
       "id": "agm_88",
@@ -1579,7 +1674,7 @@
       "category": "anti-radiation missile",
       "type": "missile",
       "damage": 155,
-      "blastRadius": 8.5,
+      "blastRadius": 18.5,
       "speed": 145,
       "range": 80,
       "fireRate": 0.5,
@@ -1597,7 +1692,7 @@
       "mountType": "external pylon",
       "weight": 355,
       "ammoCount": 2,
-      "turnRate": 1.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1609,7 +1704,9 @@
         "impactVfx": "vfx_explosion_medium"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 136,
+      "spread": 0
     },
     "agm_158": {
       "id": "agm_158",
@@ -1618,9 +1715,9 @@
       "category": "land-attack cruise missile",
       "type": "missile",
       "damage": 280,
-      "blastRadius": 14,
+      "blastRadius": 27.6,
       "speed": 82,
-      "range": 140,
+      "range": 2500,
       "fireRate": 0.25,
       "magazine": 2,
       "magazineSize": 2,
@@ -1636,7 +1733,7 @@
       "mountType": "internal bay",
       "weight": 1020,
       "ammoCount": 2,
-      "turnRate": 1,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1648,7 +1745,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_smoke",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 450,
+      "spread": 0,
+      "cep": 1.5
     },
     "mk_82": {
       "id": "mk_82",
@@ -1657,7 +1757,7 @@
       "category": "free-fall bomb",
       "type": "bomb",
       "damage": 95,
-      "blastRadius": 9,
+      "blastRadius": 16.1,
       "speed": 50,
       "range": 35,
       "fireRate": 1,
@@ -1687,7 +1787,9 @@
         "impactVfx": "vfx_explosion_medium"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "warheadWeight": 89,
+      "spread": 0
     },
     "mk_84": {
       "id": "mk_84",
@@ -1696,7 +1798,7 @@
       "category": "free-fall bomb",
       "type": "bomb",
       "damage": 250,
-      "blastRadius": 18,
+      "blastRadius": 27.2,
       "speed": 50,
       "range": 35,
       "fireRate": 0.5,
@@ -1726,7 +1828,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "warheadWeight": 430,
+      "spread": 0
     },
     "agm_65": {
       "id": "agm_65",
@@ -1735,7 +1839,7 @@
       "category": "air-to-ground missile",
       "type": "missile",
       "damage": 165,
-      "blastRadius": 7,
+      "blastRadius": 18.5,
       "speed": 95,
       "range": 50,
       "fireRate": 0.5,
@@ -1753,7 +1857,7 @@
       "mountType": "external pylon",
       "weight": 220,
       "ammoCount": 2,
-      "turnRate": 1.2,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1765,7 +1869,9 @@
         "impactVfx": "vfx_explosion_medium"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 136,
+      "spread": 0
     },
     "agm_154": {
       "id": "agm_154",
@@ -1774,9 +1880,9 @@
       "category": "guided bomb",
       "type": "bomb",
       "damage": 180,
-      "blastRadius": 10,
+      "blastRadius": 16.1,
       "speed": 70,
-      "range": 70,
+      "range": 1600,
       "fireRate": 0.5,
       "magazine": 2,
       "magazineSize": 2,
@@ -1792,7 +1898,7 @@
       "mountType": "external pylon",
       "weight": 483,
       "ammoCount": 2,
-      "turnRate": 0.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1804,7 +1910,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1.4,
+      "warheadWeight": 89,
+      "spread": 0
     },
     "tomahawk": {
       "id": "tomahawk",
@@ -1813,9 +1922,9 @@
       "category": "land-attack cruise missile",
       "type": "missile",
       "damage": 250,
-      "blastRadius": 15,
+      "blastRadius": 27.6,
       "speed": 85,
-      "range": 180,
+      "range": 2500,
       "fireRate": 0.2,
       "magazine": 8,
       "magazineSize": 8,
@@ -1831,7 +1940,7 @@
       "mountType": "VLS",
       "weight": 1300,
       "ammoCount": 8,
-      "turnRate": 0.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -1843,7 +1952,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_smoke",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 450,
+      "spread": 0,
+      "cep": 1.5
     },
     "harpoon": {
       "id": "harpoon",
@@ -1852,9 +1964,9 @@
       "category": "anti-ship missile",
       "type": "missile",
       "damage": 210,
-      "blastRadius": 10,
+      "blastRadius": 21.7,
       "speed": 90,
-      "range": 85,
+      "range": 2000,
       "fireRate": 0.25,
       "magazine": 4,
       "magazineSize": 4,
@@ -1870,7 +1982,7 @@
       "mountType": "external pylon",
       "weight": 690,
       "ammoCount": 4,
-      "turnRate": 1.2,
+      "turnRate": 3.8,
       "targetDomains": [
         "sea",
         "land"
@@ -1882,7 +1994,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 220,
+      "spread": 0
     },
     "sm_2": {
       "id": "sm_2",
@@ -1891,9 +2005,9 @@
       "category": "SAM",
       "type": "missile",
       "damage": 160,
-      "blastRadius": 6.5,
+      "blastRadius": 20.3,
       "speed": 145,
-      "range": 100,
+      "range": 1600,
       "fireRate": 0.5,
       "magazine": 16,
       "magazineSize": 16,
@@ -1909,9 +2023,11 @@
       "mountType": "VLS",
       "weight": 707,
       "ammoCount": 16,
-      "turnRate": 1.9,
+      "turnRate": 3.8,
       "targetDomains": [
-        "air"
+        "air",
+        "land",
+        "sea"
       ],
       "effects": {
         "vfx": "vfx_missile_radar",
@@ -1920,7 +2036,10 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 180,
+      "spread": 0,
+      "allowSurfaceAttack": true
     },
     "r_73": {
       "id": "r_73",
@@ -1929,9 +2048,9 @@
       "category": "air-to-air missile",
       "type": "missile",
       "damage": 90,
-      "blastRadius": 4,
+      "blastRadius": 7.6,
       "speed": 115,
-      "range": 50,
+      "range": 800,
       "fireRate": 1,
       "magazine": 2,
       "magazineSize": 2,
@@ -1947,7 +2066,7 @@
       "mountType": "external pylon",
       "weight": 105,
       "ammoCount": 2,
-      "turnRate": 2.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "air"
       ],
@@ -1958,7 +2077,9 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_heat",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 9.5,
+      "spread": 0
     },
     "r_77": {
       "id": "r_77",
@@ -1967,9 +2088,9 @@
       "category": "air-to-air missile",
       "type": "missile",
       "damage": 115,
-      "blastRadius": 4.5,
+      "blastRadius": 10.1,
       "speed": 135,
-      "range": 75,
+      "range": 1400,
       "fireRate": 0.5,
       "magazine": 2,
       "magazineSize": 2,
@@ -1985,7 +2106,7 @@
       "mountType": "external pylon",
       "weight": 175,
       "ammoCount": 2,
-      "turnRate": 1.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "air"
       ],
@@ -1996,7 +2117,9 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 22,
+      "spread": 0
     },
     "r_27": {
       "id": "r_27",
@@ -2005,9 +2128,9 @@
       "category": "air-to-air missile",
       "type": "missile",
       "damage": 110,
-      "blastRadius": 4.2,
+      "blastRadius": 12.2,
       "speed": 125,
-      "range": 68,
+      "range": 1400,
       "fireRate": 0.5,
       "magazine": 2,
       "magazineSize": 2,
@@ -2023,7 +2146,7 @@
       "mountType": "external pylon",
       "weight": 253,
       "ammoCount": 2,
-      "turnRate": 1.3,
+      "turnRate": 3.8,
       "targetDomains": [
         "air"
       ],
@@ -2034,7 +2157,9 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 39,
+      "spread": 0
     },
     "kh_31": {
       "id": "kh_31",
@@ -2043,9 +2168,9 @@
       "category": "anti-radiation missile",
       "type": "missile",
       "damage": 170,
-      "blastRadius": 9,
+      "blastRadius": 21.7,
       "speed": 160,
-      "range": 75,
+      "range": 2000,
       "fireRate": 0.5,
       "magazine": 2,
       "magazineSize": 2,
@@ -2061,7 +2186,7 @@
       "mountType": "external pylon",
       "weight": 600,
       "ammoCount": 2,
-      "turnRate": 1.7,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -2073,7 +2198,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 220,
+      "spread": 0
     },
     "kh_35": {
       "id": "kh_35",
@@ -2082,9 +2209,9 @@
       "category": "anti-ship missile",
       "type": "missile",
       "damage": 195,
-      "blastRadius": 9.5,
+      "blastRadius": 21.7,
       "speed": 88,
-      "range": 75,
+      "range": 2000,
       "fireRate": 0.3,
       "magazine": 4,
       "magazineSize": 4,
@@ -2100,7 +2227,7 @@
       "mountType": "external pylon",
       "weight": 520,
       "ammoCount": 4,
-      "turnRate": 1.1,
+      "turnRate": 3.8,
       "targetDomains": [
         "sea",
         "land"
@@ -2112,7 +2239,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 220,
+      "spread": 0
     },
     "kh_59": {
       "id": "kh_59",
@@ -2121,7 +2250,7 @@
       "category": "air-to-ground missile",
       "type": "missile",
       "damage": 220,
-      "blastRadius": 12,
+      "blastRadius": 18.5,
       "speed": 85,
       "range": 80,
       "fireRate": 0.3,
@@ -2139,7 +2268,7 @@
       "mountType": "external pylon",
       "weight": 930,
       "ammoCount": 2,
-      "turnRate": 1,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -2151,7 +2280,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_smoke",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 136,
+      "spread": 0
     },
     "kh_101": {
       "id": "kh_101",
@@ -2160,9 +2291,9 @@
       "category": "land-attack cruise missile",
       "type": "missile",
       "damage": 300,
-      "blastRadius": 16,
+      "blastRadius": 27.6,
       "speed": 82,
-      "range": 160,
+      "range": 2500,
       "fireRate": 0.2,
       "magazine": 2,
       "magazineSize": 2,
@@ -2178,7 +2309,7 @@
       "mountType": "internal bay",
       "weight": 2300,
       "ammoCount": 2,
-      "turnRate": 0.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -2190,7 +2321,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_smoke",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 450,
+      "spread": 0,
+      "cep": 1.5
     },
     "kab_500": {
       "id": "kab_500",
@@ -2199,9 +2333,9 @@
       "category": "guided bomb",
       "type": "bomb",
       "damage": 160,
-      "blastRadius": 10,
+      "blastRadius": 21.1,
       "speed": 60,
-      "range": 45,
+      "range": 1600,
       "fireRate": 0.5,
       "magazine": 2,
       "magazineSize": 2,
@@ -2217,7 +2351,7 @@
       "mountType": "external pylon",
       "weight": 520,
       "ammoCount": 2,
-      "turnRate": 0.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -2229,7 +2363,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "cep": 1.3,
+      "warheadWeight": 200,
+      "spread": 0
     },
     "fab_500": {
       "id": "fab_500",
@@ -2238,7 +2375,7 @@
       "category": "free-fall bomb",
       "type": "bomb",
       "damage": 140,
-      "blastRadius": 11,
+      "blastRadius": 21.1,
       "speed": 50,
       "range": 35,
       "fireRate": 0.8,
@@ -2268,7 +2405,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "warheadWeight": 200,
+      "spread": 0
     },
     "fab_1500": {
       "id": "fab_1500",
@@ -2277,7 +2416,7 @@
       "category": "free-fall bomb",
       "type": "bomb",
       "damage": 320,
-      "blastRadius": 22,
+      "blastRadius": 31.6,
       "speed": 48,
       "range": 35,
       "fireRate": 0.3,
@@ -2307,7 +2446,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_bomb_fall",
-      "sfxKey": "sfx_bomb_release"
+      "sfxKey": "sfx_bomb_release",
+      "warheadWeight": 675,
+      "spread": 0
     },
     "s8_rocket": {
       "id": "s8_rocket",
@@ -2316,7 +2457,7 @@
       "category": "rocket",
       "type": "rocket",
       "damage": 38,
-      "blastRadius": 3.5,
+      "blastRadius": 5.9,
       "speed": 140,
       "range": 40,
       "fireRate": 6,
@@ -2347,7 +2488,9 @@
         "impactVfx": "vfx_explosion_small"
       },
       "vfxKey": "vfx_tracer_yellow",
-      "sfxKey": "sfx_rocket_fire"
+      "sfxKey": "sfx_rocket_fire",
+      "warheadWeight": 4.5,
+      "spread": 0
     },
     "kalibr": {
       "id": "kalibr",
@@ -2356,9 +2499,9 @@
       "category": "land-attack cruise missile",
       "type": "missile",
       "damage": 260,
-      "blastRadius": 15,
+      "blastRadius": 27.6,
       "speed": 90,
-      "range": 180,
+      "range": 2500,
       "fireRate": 0.2,
       "magazine": 8,
       "magazineSize": 8,
@@ -2374,7 +2517,7 @@
       "mountType": "VLS",
       "weight": 1300,
       "ammoCount": 8,
-      "turnRate": 0.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -2386,7 +2529,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_smoke",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 450,
+      "spread": 0,
+      "cep": 1.5
     },
     "p800_oniks": {
       "id": "p800_oniks",
@@ -2395,9 +2541,9 @@
       "category": "anti-ship missile",
       "type": "missile",
       "damage": 260,
-      "blastRadius": 12,
+      "blastRadius": 24.1,
       "speed": 150,
-      "range": 110,
+      "range": 2000,
       "fireRate": 0.2,
       "magazine": 4,
       "magazineSize": 4,
@@ -2413,7 +2559,7 @@
       "mountType": "VLS",
       "weight": 3000,
       "ammoCount": 4,
-      "turnRate": 1.2,
+      "turnRate": 3.8,
       "targetDomains": [
         "sea",
         "land"
@@ -2425,7 +2571,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 300,
+      "spread": 0
     },
     "tank_ammo_ap": {
       "id": "tank_ammo_ap",
@@ -2434,9 +2582,9 @@
       "category": "cannon",
       "type": "bullet",
       "damage": 125,
-      "blastRadius": 1.2,
+      "blastRadius": 5.8,
       "speed": 240,
-      "range": 90,
+      "range": 800,
       "fireRate": 0.2,
       "magazine": 1,
       "magazineSize": 1,
@@ -2464,7 +2612,9 @@
         "impactVfx": "vfx_impact_bullet"
       },
       "vfxKey": "vfx_tracer_yellow",
-      "sfxKey": "sfx_cannon_fire"
+      "sfxKey": "sfx_cannon_fire",
+      "warheadWeight": 4.5,
+      "spread": 0.002
     },
     "tank_ammo_heat": {
       "id": "tank_ammo_heat",
@@ -2473,9 +2623,9 @@
       "category": "cannon",
       "type": "bullet",
       "damage": 110,
-      "blastRadius": 4.5,
+      "blastRadius": 7.1,
       "speed": 170,
-      "range": 75,
+      "range": 800,
       "fireRate": 0.2,
       "magazine": 1,
       "magazineSize": 1,
@@ -2503,7 +2653,9 @@
         "impactVfx": "vfx_explosion_small"
       },
       "vfxKey": "vfx_tracer_yellow",
-      "sfxKey": "sfx_cannon_fire"
+      "sfxKey": "sfx_cannon_fire",
+      "warheadWeight": 8.5,
+      "spread": 0.002
     },
     "tank_ammo_he": {
       "id": "tank_ammo_he",
@@ -2512,9 +2664,9 @@
       "category": "cannon",
       "type": "bullet",
       "damage": 95,
-      "blastRadius": 8.5,
+      "blastRadius": 7.1,
       "speed": 150,
-      "range": 70,
+      "range": 800,
       "fireRate": 0.2,
       "magazine": 1,
       "magazineSize": 1,
@@ -2542,7 +2694,9 @@
         "impactVfx": "vfx_explosion_medium"
       },
       "vfxKey": "vfx_tracer_yellow",
-      "sfxKey": "sfx_cannon_fire"
+      "sfxKey": "sfx_cannon_fire",
+      "warheadWeight": 8.5,
+      "spread": 0.002
     },
     "tank_ammo_smoke": {
       "id": "tank_ammo_smoke",
@@ -2551,9 +2705,9 @@
       "category": "cannon",
       "type": "smoke",
       "damage": 15,
-      "blastRadius": 14,
+      "blastRadius": 5.8,
       "speed": 140,
-      "range": 65,
+      "range": 800,
       "fireRate": 0.2,
       "magazine": 1,
       "magazineSize": 1,
@@ -2581,7 +2735,9 @@
         "impactVfx": "vfx_smoke_screen"
       },
       "vfxKey": "vfx_smoke_screen",
-      "sfxKey": "sfx_cannon_fire"
+      "sfxKey": "sfx_cannon_fire",
+      "warheadWeight": 4.5,
+      "spread": 0.002
     },
     "tank_ammo_atgm": {
       "id": "tank_ammo_atgm",
@@ -2590,9 +2746,9 @@
       "category": "anti-tank missile",
       "type": "missile",
       "damage": 180,
-      "blastRadius": 6,
+      "blastRadius": 5.9,
       "speed": 110,
-      "range": 85,
+      "range": 800,
       "fireRate": 0.15,
       "magazine": 1,
       "magazineSize": 1,
@@ -2608,7 +2764,7 @@
       "mountType": "turret",
       "weight": 28,
       "ammoCount": 1,
-      "turnRate": 1.5,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea",
@@ -2621,7 +2777,9 @@
         "impactVfx": "vfx_explosion_medium"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 4.5,
+      "spread": 0
     },
     "sam_interceptor_short": {
       "id": "sam_interceptor_short",
@@ -2630,9 +2788,9 @@
       "category": "SAM",
       "type": "missile",
       "damage": 120,
-      "blastRadius": 4.5,
+      "blastRadius": 8.9,
       "speed": 125,
-      "range": 50,
+      "range": 800,
       "fireRate": 1,
       "magazine": 8,
       "magazineSize": 8,
@@ -2648,9 +2806,11 @@
       "mountType": "launcher tube",
       "weight": 110,
       "ammoCount": 8,
-      "turnRate": 2.5,
+      "turnRate": 3.8,
       "targetDomains": [
-        "air"
+        "air",
+        "land",
+        "sea"
       ],
       "effects": {
         "vfx": "vfx_missile_radar",
@@ -2659,7 +2819,10 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_sam_launch"
+      "sfxKey": "sfx_sam_launch",
+      "warheadWeight": 15,
+      "spread": 0,
+      "allowSurfaceAttack": true
     },
     "sam_interceptor_med": {
       "id": "sam_interceptor_med",
@@ -2668,9 +2831,9 @@
       "category": "SAM",
       "type": "missile",
       "damage": 175,
-      "blastRadius": 6,
+      "blastRadius": 16.1,
       "speed": 150,
-      "range": 110,
+      "range": 1300,
       "fireRate": 0.5,
       "magazine": 4,
       "magazineSize": 4,
@@ -2686,9 +2849,11 @@
       "mountType": "launcher tube",
       "weight": 320,
       "ammoCount": 4,
-      "turnRate": 2,
+      "turnRate": 3.8,
       "targetDomains": [
-        "air"
+        "air",
+        "land",
+        "sea"
       ],
       "effects": {
         "vfx": "vfx_missile_radar",
@@ -2697,7 +2862,10 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_sam_launch"
+      "sfxKey": "sfx_sam_launch",
+      "warheadWeight": 90,
+      "spread": 0,
+      "allowSurfaceAttack": true
     },
     "sam_interceptor_long": {
       "id": "sam_interceptor_long",
@@ -2706,9 +2874,9 @@
       "category": "SAM",
       "type": "missile",
       "damage": 240,
-      "blastRadius": 9,
+      "blastRadius": 20.3,
       "speed": 175,
-      "range": 160,
+      "range": 1600,
       "fireRate": 0.3,
       "magazine": 4,
       "magazineSize": 4,
@@ -2724,9 +2892,11 @@
       "mountType": "launcher tube",
       "weight": 1800,
       "ammoCount": 4,
-      "turnRate": 1.6,
+      "turnRate": 3.8,
       "targetDomains": [
-        "air"
+        "air",
+        "land",
+        "sea"
       ],
       "effects": {
         "vfx": "vfx_missile_radar",
@@ -2735,7 +2905,10 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_sam_launch"
+      "sfxKey": "sfx_sam_launch",
+      "warheadWeight": 180,
+      "spread": 0,
+      "allowSurfaceAttack": true
     },
     "ship_anti_ship": {
       "id": "ship_anti_ship",
@@ -2744,9 +2917,9 @@
       "category": "anti-ship missile",
       "type": "missile",
       "damage": 220,
-      "blastRadius": 10,
+      "blastRadius": 21.7,
       "speed": 92,
-      "range": 90,
+      "range": 2000,
       "fireRate": 0.25,
       "magazine": 4,
       "magazineSize": 4,
@@ -2762,7 +2935,7 @@
       "mountType": "VLS",
       "weight": 750,
       "ammoCount": 4,
-      "turnRate": 1.2,
+      "turnRate": 3.8,
       "targetDomains": [
         "sea",
         "land"
@@ -2774,7 +2947,9 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 220,
+      "spread": 0
     },
     "ship_land_attack": {
       "id": "ship_land_attack",
@@ -2783,9 +2958,9 @@
       "category": "land-attack cruise missile",
       "type": "missile",
       "damage": 260,
-      "blastRadius": 15,
+      "blastRadius": 27.6,
       "speed": 85,
-      "range": 180,
+      "range": 2500,
       "fireRate": 0.2,
       "magazine": 8,
       "magazineSize": 8,
@@ -2801,7 +2976,7 @@
       "mountType": "VLS",
       "weight": 1300,
       "ammoCount": 8,
-      "turnRate": 0.8,
+      "turnRate": 3.8,
       "targetDomains": [
         "land",
         "sea"
@@ -2813,7 +2988,10 @@
         "impactVfx": "vfx_explosion_heavy"
       },
       "vfxKey": "vfx_missile_smoke",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 450,
+      "spread": 0,
+      "cep": 1.5
     },
     "ship_sam": {
       "id": "ship_sam",
@@ -2822,9 +3000,9 @@
       "category": "SAM",
       "type": "missile",
       "damage": 160,
-      "blastRadius": 6.5,
+      "blastRadius": 20.3,
       "speed": 145,
-      "range": 100,
+      "range": 800,
       "fireRate": 0.5,
       "magazine": 16,
       "magazineSize": 16,
@@ -2840,9 +3018,11 @@
       "mountType": "VLS",
       "weight": 707,
       "ammoCount": 16,
-      "turnRate": 1.9,
+      "turnRate": 3.8,
       "targetDomains": [
-        "air"
+        "air",
+        "land",
+        "sea"
       ],
       "effects": {
         "vfx": "vfx_missile_radar",
@@ -2851,7 +3031,10 @@
         "impactVfx": "vfx_explosion_airburst"
       },
       "vfxKey": "vfx_missile_radar",
-      "sfxKey": "sfx_missile_launch"
+      "sfxKey": "sfx_missile_launch",
+      "warheadWeight": 180,
+      "spread": 0,
+      "allowSurfaceAttack": true
     },
     "ship_ciws": {
       "id": "ship_ciws",
@@ -2878,7 +3061,7 @@
       "mountType": "turret",
       "weight": 6200,
       "ammoCount": 1500,
-      "turnRate": 3.5,
+      "turnRate": 3.8,
       "targetDomains": [
         "air",
         "sea",
@@ -2891,7 +3074,9 @@
         "impactVfx": "vfx_impact_bullet"
       },
       "vfxKey": "vfx_tracer_yellow",
-      "sfxKey": "sfx_ciws_fire"
+      "sfxKey": "sfx_ciws_fire",
+      "warheadWeight": 0.12,
+      "spread": 0.004
     },
     "ship_gun": {
       "id": "ship_gun",
@@ -2902,7 +3087,7 @@
       "damage": 130,
       "blastRadius": 7,
       "speed": 180,
-      "range": 90,
+      "range": 1000,
       "fireRate": 0.35,
       "magazine": 20,
       "magazineSize": 20,
@@ -2931,7 +3116,95 @@
         "impactVfx": "vfx_explosion_medium"
       },
       "vfxKey": "vfx_tracer_yellow",
-      "sfxKey": "sfx_cannon_fire"
+      "sfxKey": "sfx_cannon_fire",
+      "warheadWeight": 8,
+      "spread": 0.002
+    },
+    "sam_artillery_long": {
+      "id": "sam_artillery_long",
+      "name": "48N6DM Surface-to-Surface Strike Missile",
+      "displayName": "48N6DM Artillery Strike",
+      "category": "SAM",
+      "type": "missile",
+      "allowSurfaceAttack": true,
+      "damage": 380,
+      "blastRadius": 18,
+      "warheadWeight": 180,
+      "speed": 145,
+      "range": 1300,
+      "fireRate": 0.25,
+      "magazineSize": 4,
+      "reserveAmmo": 8,
+      "reloadTime": 7,
+      "guidance": "inertial+terminal",
+      "lockTime": 1.5,
+      "seekerCone": 90,
+      "seekerFov": 90,
+      "fuseType": "impact",
+      "mountType": "turret",
+      "weight": 1800,
+      "ammoCount": 4,
+      "turnRate": 4.2,
+      "targetDomains": [
+        "land",
+        "sea"
+      ],
+      "cep": 1.2,
+      "spread": 0,
+      "effects": {
+        "vfx": "vfx_sam_heavy",
+        "sfx": "sfx_sam_launch",
+        "trail": "trail_sam_heavy",
+        "impactVfx": "vfx_explosion_heavy"
+      },
+      "vfxKey": "vfx_sam_heavy",
+      "sfxKey": "sfx_sam_launch",
+      "magazine": 4,
+      "reserve": 8,
+      "fuse": "impact"
+    },
+    "sam_artillery_med": {
+      "id": "sam_artillery_med",
+      "name": "MIM-104 Surface-to-Surface Strike Missile",
+      "displayName": "PAC-3 Artillery Strike",
+      "category": "SAM",
+      "type": "missile",
+      "allowSurfaceAttack": true,
+      "damage": 300,
+      "blastRadius": 14,
+      "warheadWeight": 90,
+      "speed": 135,
+      "range": 1200,
+      "fireRate": 0.35,
+      "magazineSize": 8,
+      "reserveAmmo": 16,
+      "reloadTime": 5,
+      "guidance": "inertial+terminal",
+      "lockTime": 1.2,
+      "seekerCone": 90,
+      "seekerFov": 90,
+      "fuseType": "impact",
+      "mountType": "turret",
+      "weight": 320,
+      "ammoCount": 8,
+      "turnRate": 4,
+      "targetDomains": [
+        "land",
+        "sea"
+      ],
+      "cep": 1.2,
+      "spread": 0,
+      "effects": {
+        "vfx": "vfx_sam_medium",
+        "sfx": "sfx_sam_launch",
+        "trail": "trail_sam_medium",
+        "impactVfx": "vfx_explosion_heavy"
+      },
+      "vfxKey": "vfx_sam_medium",
+      "sfxKey": "sfx_sam_launch",
+      "magazine": 8,
+      "reserve": 16,
+      "fuse": "impact"
     }
   }
 }

@@ -47,6 +47,9 @@ export class WeaponInstance {
     this.weight = spec.weight || 50;
     this.allowSurfaceAttack = Boolean(spec.allowSurfaceAttack);
     this.targetDomains = Array.isArray(spec.targetDomains) ? [...spec.targetDomains] : ['air', 'land', 'sea'];
+    this.warheadWeight = spec.warheadWeight !== undefined ? spec.warheadWeight : (this.blastRadius ? Math.pow(this.blastRadius / 3.6, 3) : 10);
+    this.spread = spec.spread !== undefined ? spec.spread : 0;
+    this.cep = spec.cep !== undefined ? spec.cep : 0;
     
     // Effects keys
     this.effects = spec.effects || {};

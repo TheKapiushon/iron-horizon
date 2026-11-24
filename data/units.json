@@ -1895,7 +1895,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -2140,7 +2142,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -7928,7 +7932,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -16876,7 +16882,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -23844,7 +23852,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4
@@ -26333,7 +26343,9 @@
             "sam_interceptor_med",
             "sam_missile_med",
             "sam_interceptor_short",
-            "sam_missile_short"
+            "sam_missile_short",
+            "sam_artillery_long",
+            "sam_artillery_med"
           ],
           "defaultWeaponId": "sam_interceptor_med",
           "defaultAmmo": 4

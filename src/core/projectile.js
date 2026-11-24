@@ -60,7 +60,10 @@ export class Projectile {
     isSurfaceAttack = false,
     drag = 0,
     cep = 0,
-    targetStructureId = null
+    targetStructureId = null,
+    warheadWeight = 0,
+    range = 0,
+    weaponId = null
   } = {}) {
     this.id = `proj_${nextProjectileId++}`;
     this.sourceUnitId = sourceUnitId;
@@ -111,6 +114,9 @@ export class Projectile {
     this.turnRate = turnRate || 0;
     this.vfxKey = vfxKey || '';
     this.sfxKey = sfxKey || '';
+    this.weaponId = weaponId;
+    this.warheadWeight = warheadWeight || (this.blastRadius ? Math.pow(this.blastRadius / 3.6, 3) : 10.0);
+    this.range = range || (this.isCruiseMissile ? 2500 : 1200);
 
     // Advanced Missile Mechanics
     this.fuseType = fuseType;
@@ -141,7 +147,10 @@ export class Projectile {
     this.impactUnitId = null;
     this.hitDetails = null;
     this.lifetime = 0;
-    this.maxLifetime = (this.projectileType === 'bomb' || (this.category && this.category.includes('bomb'))) ? 45.0 : (this.isCruiseMissile ? 16.0 : 7.0);
+    const estFlightTime = (this.range && this.speed > 0) ? (this.range / Math.max(15, this.speed)) * 1.6 : 12.0;
+    this.maxLifetime = (this.projectileType === 'bomb' || (this.category && this.category.includes('bomb')))
+      ? 50.0
+      : Math.max(25.0, estFlightTime);
     this.decoyedByFlareId = null;
     this.notchTimer = 0;
   }
@@ -268,7 +277,11 @@ export class Projectile {
           vfxKey: this.vfxKey,
           sfxKey: this.sfxKey,
           isBomb: (this.projectileType === 'bomb'),
-          isSmoke
+          isSmoke,
+          warheadWeight: this.warheadWeight || 0,
+          weaponId: this.weaponId || null,
+          category: this.category || '',
+          projectileType: this.projectileType || ''
         }
       };
       if (gameState.addRecentImpact) {
@@ -349,7 +362,9 @@ export class Projectile {
       }
 
       if (this.cruiseStage === 'cruise') {
-        if (horizDist <= 32.0) {
+        const altAboveTarget = Math.max(0, this.position.y - this.targetPosition.y);
+        const reqDiveDist = Math.max(48.0, altAboveTarget * 2.5);
+        if (horizDist <= reqDiveDist) {
           this.cruiseStage = 'terminal_dive';
         } else {
           // Terrain Following: smooth adjustment to targetCruiseY
@@ -362,7 +377,7 @@ export class Projectile {
           const cruiseSpeed = this.speed || 85;
           const desVx = Math.sin(desAngle) * cruiseSpeed;
           const desVz = Math.cos(desAngle) * cruiseSpeed;
-          const steerRate = 4.0 * dt;
+          const steerRate = 5.5 * dt;
           this.velocity.x += (desVx - this.velocity.x) * steerRate;
           this.velocity.z += (desVz - this.velocity.z) * steerRate;
         }
@@ -372,7 +387,7 @@ export class Projectile {
         // Steep terminal pitch down into ground/target coordinate
         const toTgtY = this.targetPosition.y - this.position.y;
         const totDist = Math.hypot(toTgtX, toTgtY, toTgtZ) || 1;
-        if (totDist <= 2.5) {
+        if (totDist <= 1.8) {
           const tgtUnit = (this.targetUnitId && gameState && gameState.getUnitById) ? gameState.getUnitById(this.targetUnitId) : null;
           this._onImpact(gameState, tgtUnit);
           return;
@@ -381,7 +396,7 @@ export class Projectile {
         const desVx = (toTgtX / totDist) * terminalSpeed;
         const desVy = (toTgtY / totDist) * terminalSpeed;
         const desVz = (toTgtZ / totDist) * terminalSpeed;
-        const diveRate = 5.0 * dt;
+        const diveRate = Math.min(1.0, (totDist < 80 ? 12.0 : 7.5) * dt);
         this.velocity.x += (desVx - this.velocity.x) * diveRate;
         this.velocity.y += (desVy - this.velocity.y) * diveRate;
         this.velocity.z += (desVz - this.velocity.z) * diveRate;
@@ -591,6 +606,11 @@ export class Projectile {
             const desiredDy = tPos.y - this.position.y;
             const desiredDz = tPos.z - this.position.z;
             const desiredDist = Math.hypot(desiredDx, desiredDy, desiredDz);
+            if (desiredDist <= 1.8) {
+              const tgtUnit = (this.targetUnitId && gameState && gameState.getUnitById) ? gameState.getUnitById(this.targetUnitId) : null;
+              this._onImpact(gameState, tgtUnit);
+              return;
+            }
             if (desiredDist > 0.001) {
               const curSpeed = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || this.speed || 100;
               const targetSpeed = this.speed || 120;
@@ -598,7 +618,7 @@ export class Projectile {
               const desiredVx = (desiredDx / desiredDist) * effSpeed;
               const desiredVy = (desiredDy / desiredDist) * effSpeed;
               const desiredVz = (desiredDz / desiredDist) * effSpeed;
-              const effTurnRate = (this.category === 'SAM') ? Math.max(4.5, this.turnRate || 3.5) : (this.turnRate || 2.4);
+              const effTurnRate = (desiredDist < 120) ? 10.0 : ((this.category === 'SAM') ? Math.max(5.5, (this.turnRate || 3.5) * 1.5) : (this.turnRate || 2.4));
               const turnFactor = Math.min(1.0, effTurnRate * dt);
               this.velocity.x += (desiredVx - this.velocity.x) * turnFactor;
               this.velocity.y += (desiredVy - this.velocity.y) * turnFactor;
