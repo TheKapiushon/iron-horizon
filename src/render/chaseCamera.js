@@ -277,11 +277,54 @@ export class ChaseCamera {
       raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);
       const ray = raycaster.ray;
       if (ray.direction.y < -0.001) {
-        const t = -ray.origin.y / ray.direction.y;
-        if (t > 0 && t < 25000) {
-          const hitX = ray.origin.x + ray.direction.x * t;
-          const hitZ = ray.origin.z + ray.direction.z * t;
-          selectedUnit.designatedGroundPos = { x: hitX, y: 0, z: hitZ };
+        let hitX = null;
+        let hitY = 0;
+        let hitZ = null;
+        const maxDist = 25000;
+        if (gameState && typeof gameState.getTerrainHeight === 'function') {
+          // Ray-march against actual 3D terrain height so hills/plateaus designate accurately
+          let prevT = 0;
+          const stepT = 25;
+          for (let t = stepT; t <= maxDist; t += stepT) {
+            const px = ray.origin.x + ray.direction.x * t;
+            const py = ray.origin.y + ray.direction.y * t;
+            const pz = ray.origin.z + ray.direction.z * t;
+            const th = gameState.getTerrainHeight(px, pz);
+            if (py <= th) {
+              // Binary refine intersection
+              let lo = prevT;
+              let hi = t;
+              for (let iter = 0; iter < 10; iter++) {
+                const mid = 0.5 * (lo + hi);
+                const mx = ray.origin.x + ray.direction.x * mid;
+                const my = ray.origin.y + ray.direction.y * mid;
+                const mz = ray.origin.z + ray.direction.z * mid;
+                if (my <= gameState.getTerrainHeight(mx, mz)) {
+                  hi = mid;
+                } else {
+                  lo = mid;
+                }
+              }
+              hitX = ray.origin.x + ray.direction.x * hi;
+              hitZ = ray.origin.z + ray.direction.z * hi;
+              hitY = gameState.getTerrainHeight(hitX, hitZ);
+              break;
+            }
+            prevT = t;
+          }
+        }
+        if (hitX === null) {
+          const t = -ray.origin.y / ray.direction.y;
+          if (t > 0 && t < maxDist) {
+            hitX = ray.origin.x + ray.direction.x * t;
+            hitZ = ray.origin.z + ray.direction.z * t;
+            hitY = (gameState && typeof gameState.getTerrainHeight === 'function')
+              ? gameState.getTerrainHeight(hitX, hitZ)
+              : 0;
+          }
+        }
+        if (hitX !== null) {
+          selectedUnit.designatedGroundPos = { x: hitX, y: hitY, z: hitZ };
           selectedUnit.designatedGroundTargetId = null;
           selectedUnit.selectedGroundTargets = [];
           this.podLockedPos = { ...selectedUnit.designatedGroundPos };
@@ -821,8 +864,8 @@ export class ChaseCamera {
     }
 
     // 1. FLIR / TARGETING POD MODE (Fighter & Bomber)
-    if (this.isPodView && (unit.type === 'fighter' || unit.type === 'bomber')) {
-      const isBomber = (unit.type === 'bomber');
+    if (this.isPodView && (unit.domain === 'air' || unit.type === 'fighter' || unit.type === 'bomber')) {
+      const isBomber = (unit.type === 'bomber' || Boolean(unit.isBomber));
       const podOffset = isBomber ? { x: 0, y: -0.90, z: 4.2 } : { x: 0, y: -0.22, z: 1.85 };
 
       // Compute aircraft basis vectors & quaternion

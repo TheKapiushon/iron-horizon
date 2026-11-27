@@ -50,6 +50,7 @@ export class WeaponInstance {
     this.warheadWeight = spec.warheadWeight !== undefined ? spec.warheadWeight : (this.blastRadius ? Math.pow(this.blastRadius / 3.6, 3) : 10);
     this.spread = spec.spread !== undefined ? spec.spread : 0;
     this.cep = spec.cep !== undefined ? spec.cep : 0;
+    this.glideRatio = spec.glideRatio !== undefined ? spec.glideRatio : 0;
     
     // Effects keys
     this.effects = spec.effects || {};

@@ -220,7 +220,8 @@ async function runHeadlessTestSuites() {
     { name: '23. Stage 104 Geometry Purge, Rigid Hulls & Ship Pitch Suite', script: 'scripts/test_stage104_geometry_cleanup_and_rigid_bodies.js' },
     { name: '24. Stage 105 Tab Fixes (FLIR Cursor, CEP Bombs, Map Zoom) Suite', script: 'scripts/test_stage105_tab_fixes.js' },
     { name: '25. Stage 106 Weapon Accuracy, Range, SAM Artillery & CCIP Suite', script: 'scripts/test_stage106_weapon_accuracy_range_sam.js' },
-    { name: '26. Stage 107 Modal Dialog Layering & HUD Isolation Suite', script: 'scripts/test_modal_layering_and_backdrop.js' }
+    { name: '26. Stage 107 Modal Dialog Layering & HUD Isolation Suite', script: 'scripts/test_modal_layering_and_backdrop.js' },
+    { name: '27. Stage 108 FLIR Guided Bomb Pinpoint Accuracy Suite', script: 'scripts/test_stage108_flir_guided_bombs.js' }
   ];
 
   const results = [];

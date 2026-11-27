@@ -63,7 +63,8 @@ export class Projectile {
     targetStructureId = null,
     warheadWeight = 0,
     range = 0,
-    weaponId = null
+    weaponId = null,
+    glideRatio = 0
   } = {}) {
     this.id = `proj_${nextProjectileId++}`;
     this.sourceUnitId = sourceUnitId;
@@ -82,7 +83,10 @@ export class Projectile {
 
     // Circular Error Probable (CEP) for precision guided bombs
     const isBombMunition = (this.projectileType === 'bomb' || (this.category && this.category.includes('bomb')));
-    this.cep = (cep !== undefined && cep > 0) ? cep : (isBombMunition && guidance !== 'none' ? 1.5 : 0);
+    this.cep = (cep !== undefined && cep > 0) ? cep : (isBombMunition && guidance !== 'none' ? 0.5 : 0);
+    this.glideRatio = glideRatio || (isBombMunition && guidance !== 'none' ? 4.5 : 0);
+    this.lastGuidanceCmd = { x: 0, y: 0, z: 0 };
+    this.lastGlideAuthority = 0;
     if (this.cep > 0) {
       const angle = Math.random() * Math.PI * 2;
       const radius = Math.random() * (this.cep * 0.7);
@@ -149,7 +153,7 @@ export class Projectile {
     this.lifetime = 0;
     const estFlightTime = (this.range && this.speed > 0) ? (this.range / Math.max(15, this.speed)) * 1.6 : 12.0;
     this.maxLifetime = (this.projectileType === 'bomb' || (this.category && this.category.includes('bomb')))
-      ? 50.0
+      ? 300.0
       : Math.max(25.0, estFlightTime);
     this.decoyedByFlareId = null;
     this.notchTimer = 0;
@@ -411,6 +415,7 @@ export class Projectile {
       
       if (isHoming && !this.lossOfLock && !this.isCruiseMissile && gameState) {
         let tPos = null;
+        let tVel = null;
 
         // 1. IR Flare Countermeasure Seduction
         if (this.guidance === 'IR' || this.guidance === 'heat') {
@@ -495,8 +500,11 @@ export class Projectile {
               this.lossOfLock = true;
             }
 
-            const isInitialPitchover = (this.category === 'SAM' || this.isVls || this.initialVelocitySet || this.projectileType === 'bomb' || this.category === 'guided bomb') && this.lifetime < 1.5;
-            if (angle > halfConeRad && !isInitialPitchover) {
+            const isBombMunition = (this.category === 'guided bomb' || (this.projectileType === 'bomb' && this.guidance !== 'none'));
+            const isGpsInertial = (gLower.includes('gps') || gLower.includes('inertial'));
+            const pitchoverGrace = isBombMunition ? 4.0 : 1.5;
+            const isInitialPitchover = (this.category === 'SAM' || this.isVls || this.initialVelocitySet || isBombMunition) && this.lifetime < pitchoverGrace;
+            if (angle > halfConeRad && !isInitialPitchover && !isGpsInertial) {
               // Target maneuvered outside seeker cone -> Loss of Lock
               this.guidance = 'none';
               this.lossOfLock = true;
@@ -524,20 +532,37 @@ export class Projectile {
               }
 
               if (!this.lossOfLock) {
-                let leadX = 0;
-                let leadZ = 0;
-                if (target.speed && target.heading !== undefined) {
-                  const pSpd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || this.speed || 100;
-                  const rawDist = Math.hypot(target.position.x - this.position.x, target.position.y - this.position.y, target.position.z - this.position.z);
-                  const timeToHit = Math.min(1.5, rawDist / pSpd);
-                  leadX = Math.sin(target.heading) * target.speed * timeToHit;
-                  leadZ = Math.cos(target.heading) * target.speed * timeToHit;
-                }
-                tPos = {
-                  x: target.position.x + leadX,
-                  y: target.position.y + (target.domain === 'air' ? 0.2 : 1.0),
-                  z: target.position.z + leadZ
+                const tHead = target.heading || 0;
+                const tSpd = target.speed || 0;
+                tVel = {
+                  x: Math.sin(tHead) * tSpd,
+                  y: 0,
+                  z: Math.cos(tHead) * tSpd
                 };
+                if (isBombMunition) {
+                  // Track real target 3D position every frame; PN handles lead & wind dynamically
+                  tPos = {
+                    x: target.position.x,
+                    y: target.position.y,
+                    z: target.position.z
+                  };
+                  this.targetPosition = { ...tPos };
+                } else {
+                  let leadX = 0;
+                  let leadZ = 0;
+                  if (tSpd && target.heading !== undefined) {
+                    const pSpd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || this.speed || 100;
+                    const rawDist = Math.hypot(target.position.x - this.position.x, target.position.y - this.position.y, target.position.z - this.position.z);
+                    const timeToHit = Math.min(1.5, rawDist / pSpd);
+                    leadX = tVel.x * timeToHit;
+                    leadZ = tVel.z * timeToHit;
+                  }
+                  tPos = {
+                    x: target.position.x + leadX,
+                    y: target.position.y + (target.domain === 'air' ? 0.2 : 1.0),
+                    z: target.position.z + leadZ
+                  };
+                }
               }
             }
           }
@@ -569,38 +594,75 @@ export class Projectile {
         if (tPos) {
           const isGuidedBomb = (this.category === 'guided bomb' || (this.projectileType === 'bomb' && this.guidance !== 'none'));
           if (isGuidedBomb) {
-            // Precision Guided Bomb Trajectory: closed-loop gravity compensation & CEP targeting
+            // Precision Guided Bomb: 3D Proportional Navigation with Gravity Compensation & Glide Lift
             const aimX = tPos.x + (this.cepOffset ? this.cepOffset.x : 0);
             const aimY = tPos.y || 0;
             const aimZ = tPos.z + (this.cepOffset ? this.cepOffset.z : 0);
 
-            const dy = aimY - this.position.y;
-            const distHoriz = Math.hypot(aimX - this.position.x, aimZ - this.position.z);
-            const g = this.gravity || 9.8;
+            const rx = aimX - this.position.x;
+            const ry = aimY - this.position.y;
+            const rz = aimZ - this.position.z;
+            const R = Math.hypot(rx, ry, rz) || 0.001;
+            const g = this.gravity || 14.0;
 
-            // Calculate precise time-to-impact (tGo) under gravity
-            const vy = this.velocity.y;
-            const disc = vy * vy - 2 * g * dy;
-            let tGo = (disc > 0 && g > 0) ? (vy + Math.sqrt(disc)) / g : (distHoriz / Math.max(20, Math.hypot(this.velocity.x, this.velocity.z)));
-            if (!Number.isFinite(tGo) || tGo <= 0.05) tGo = 0.05;
+            const ux = rx / R;
+            const uy = ry / R;
+            const uz = rz / R;
 
-            // Required horizontal velocity to reach aim point at impact (compensates crosswinds dynamically)
-            const reqVx = (aimX - this.position.x) / tGo;
-            const reqVz = (aimZ - this.position.z) / tGo;
+            const tvx = tVel ? tVel.x : 0;
+            const tvy = tVel ? tVel.y : 0;
+            const tvz = tVel ? tVel.z : 0;
 
-            // Terminal guidance & steering authority
-            const effTurnRate = (tGo < 2.5 || distHoriz < 80) ? 6.5 : Math.max(3.5, (this.turnRate || 1.2) * 2.5);
-            const turnFactor = Math.min(1.0, effTurnRate * dt);
+            // Relative closing rate dR/dt = V_t - V
+            const drx = tvx - this.velocity.x;
+            const dry = tvy - this.velocity.y;
+            const drz = tvz - this.velocity.z;
 
-            this.velocity.x += (reqVx - this.velocity.x) * turnFactor;
-            this.velocity.z += (reqVz - this.velocity.z) * turnFactor;
+            // LOS angular velocity: Omega = (R x dR/dt) / R^2
+            const invR2 = 1.0 / (R * R);
+            const ox = (ry * drz - rz * dry) * invR2;
+            const oy = (rz * drx - rx * drz) * invR2;
+            const oz = (rx * dry - ry * drx) * invR2;
 
-            // Glide slope pitch correction if falling too fast or flat
-            if (dy < -4 && tGo > 0.4) {
-              const reqVy = (dy / tGo) + 0.5 * g * tGo;
-              const yTurnFactor = Math.min(1.0, (effTurnRate * 0.45) * dt);
-              this.velocity.y += (reqVy - this.velocity.y) * yTurnFactor;
+            // True Proportional Navigation (N = 4.5, 5.5 terminal): a_PN = N * (Omega x V_rel)
+            const vrx = -drx, vry = -dry, vrz = -drz;
+            const N = (R < 120) ? 5.5 : 4.5;
+            let ax = N * (oy * vrz - oz * vry);
+            let ay = N * (oz * vrx - ox * vrz);
+            let az = N * (ox * vry - oy * vrx);
+
+            // Gravity compensation perpendicular to LOS: cancels gravity sag along glide path
+            const gDotU = g * uy;
+            ax += -gDotU * ux;
+            ay += g - gDotU * uy;
+            az += -gDotU * uz;
+
+            // Aerodynamic glide authority & velocity alignment along LOS
+            const glideRatio = this.glideRatio || 4.5;
+            const curSpd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || 1;
+            const minGlideSpd = Math.max(95, this.speed || 95);
+            const targetSpd = Math.max(curSpd, minGlideSpd);
+
+            const alignGain = (this.lifetime < 2.0) ? 3.2 : (R < 80 ? 5.0 : (R < 200 ? 3.5 : 2.2));
+            ax += (ux * targetSpd - this.velocity.x) * alignGain;
+            ay += (uy * targetSpd - this.velocity.y) * alignGain;
+            az += (uz * targetSpd - this.velocity.z) * alignGain;
+
+            const maxAccel = Math.max(55.0, glideRatio * g * 1.35);
+            const aMag = Math.hypot(ax, ay, az);
+            if (aMag > maxAccel) {
+              const scale = maxAccel / aMag;
+              ax *= scale;
+              ay *= scale;
+              az *= scale;
             }
+
+            this.lastGuidanceCmd = { x: ax, y: ay, z: az };
+            this.lastGlideAuthority = Math.min(1.0, aMag / maxAccel);
+
+            this.velocity.x += ax * dt;
+            this.velocity.y += ay * dt;
+            this.velocity.z += az * dt;
           } else {
             const desiredDx = tPos.x - this.position.x;
             const desiredDy = tPos.y - this.position.y;
@@ -628,13 +690,25 @@ export class Projectile {
         }
       }
 
-      // Ballistic aerodynamic drag
+      const prevX = this.position.x;
+      const prevY = this.position.y;
+      const prevZ = this.position.z;
+
+      // Ballistic aerodynamic drag (air-relative if wind is active)
       if (this.drag > 0) {
-        const curSpd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z);
-        const dragAcc = this.drag * curSpd * dt;
-        this.velocity.x -= this.velocity.x * dragAcc;
-        this.velocity.y -= this.velocity.y * dragAcc;
-        this.velocity.z -= this.velocity.z * dragAcc;
+        const wind = (gameState && typeof gameState.getWind === 'function')
+          ? gameState.getWind()
+          : (gameState && gameState.wind ? gameState.wind : null);
+        const wx = wind ? (wind.x || 0) : 0;
+        const wz = wind ? (wind.z || 0) : 0;
+        const relVx = this.velocity.x - wx;
+        const relVy = this.velocity.y;
+        const relVz = this.velocity.z - wz;
+        const relSpd = Math.hypot(relVx, relVy, relVz);
+        const dragAcc = this.drag * relSpd * dt;
+        this.velocity.x -= relVx * dragAcc;
+        this.velocity.y -= relVy * dragAcc;
+        this.velocity.z -= relVz * dragAcc;
       }
 
       this.velocity.y -= this.gravity * dt;
@@ -649,13 +723,27 @@ export class Projectile {
         return;
       }
 
-      // 1. Unit collision check
+      // 1. Unit collision check (with swept segment check for high-speed impacts)
+      const segDx = this.position.x - prevX;
+      const segDy = this.position.y - prevY;
+      const segDz = this.position.z - prevZ;
+      const segLen2 = segDx * segDx + segDy * segDy + segDz * segDz;
+
       if (this.alive && gameState && gameState.getUnits) {
         for (const unit of gameState.getUnits()) {
           if (unit.id !== this.sourceUnitId && unit.team !== this.team && unit.health > 0) {
-            const dx = unit.position.x - this.position.x;
-            const dy = unit.position.y - this.position.y;
-            const dz = unit.position.z - this.position.z;
+            let cx = this.position.x;
+            let cy = this.position.y;
+            let cz = this.position.z;
+            if (segLen2 > 1e-6) {
+              const tSeg = Math.max(0, Math.min(1, ((unit.position.x - prevX) * segDx + (unit.position.y - prevY) * segDy + (unit.position.z - prevZ) * segDz) / segLen2));
+              cx = prevX + segDx * tSeg;
+              cy = prevY + segDy * tSeg;
+              cz = prevZ + segDz * tSeg;
+            }
+            const dx = unit.position.x - cx;
+            const dy = unit.position.y - cy;
+            const dz = unit.position.z - cz;
 
             let isHit = false;
             if (unit.type === 'ship') {
@@ -668,13 +756,18 @@ export class Projectile {
                 isHit = true;
               }
             } else {
-              const hitRadius = unit.domain === 'air' ? 2.5 : 2.0;
-              if (Math.hypot(dx, dz) < hitRadius && Math.abs(dy) < 3.0) {
+              const isGuidedDesignated = (this.targetUnitId && this.targetUnitId === unit.id && (this.category === 'guided bomb' || this.projectileType === 'bomb'));
+              const hitRadius = unit.domain === 'air' ? 2.5 : (isGuidedDesignated ? 0.95 : 2.0);
+              const hitDy = isGuidedDesignated ? 1.5 : 3.5;
+              if (Math.hypot(dx, dz) < hitRadius && Math.abs(dy) < hitDy) {
                 isHit = true;
               }
             }
 
             if (isHit) {
+              this.position.x = cx;
+              this.position.y = cy;
+              this.position.z = cz;
               this._onImpact(gameState, unit);
               return;
             }
@@ -688,7 +781,17 @@ export class Projectile {
         if (terrain && this.position.y <= terrain.height) {
           this.position.y = terrain.height;
           this.impactSurface = terrain.type;
-          this._onImpact(gameState, null);
+          // If this is a guided munition impacting directly on its designated target's footprint, register direct hit
+          let directTgt = null;
+          if (this.targetUnitId && gameState.getUnitById) {
+            const tgt = gameState.getUnitById(this.targetUnitId);
+            if (tgt && tgt.health > 0) {
+              const dHoriz = Math.hypot(tgt.position.x - this.position.x, tgt.position.z - this.position.z);
+              const directTol = (tgt.type === 'ship') ? 20.0 : 3.5;
+              if (dHoriz <= directTol) directTgt = tgt;
+            }
+          }
+          this._onImpact(gameState, directTgt);
           return;
         }
       }

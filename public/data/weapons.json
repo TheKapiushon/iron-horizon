@@ -137,13 +137,13 @@
       "reloadTime": 3,
       "guidance": "laser",
       "lockTime": 1.5,
-      "seekerCone": 50,
-      "seekerFov": 50,
+      "seekerCone": 120,
+      "seekerFov": 120,
       "fuseType": "delayed",
       "mountType": "external pylon",
       "weight": 230,
       "ammoCount": 2,
-      "turnRate": 3.8,
+      "turnRate": 6.5,
       "targetDomains": [
         "land",
         "sea"
@@ -159,9 +159,10 @@
       "magazine": 2,
       "reserve": 2,
       "fuse": "delayed",
-      "cep": 1.2,
+      "cep": 0.4,
       "warheadWeight": 89,
-      "spread": 0
+      "spread": 0,
+      "glideRatio": 4.5
     },
     "bomb_500lb": {
       "id": "bomb_500lb",
@@ -1049,13 +1050,13 @@
       "reloadTime": 4,
       "guidance": "GPS",
       "lockTime": 1.2,
-      "seekerCone": 60,
-      "seekerFov": 60,
+      "seekerCone": 120,
+      "seekerFov": 120,
       "fuseType": "delayed",
       "mountType": "internal bay",
       "weight": 925,
       "ammoCount": 4,
-      "turnRate": 3.8,
+      "turnRate": 5.5,
       "targetDomains": [
         "land",
         "sea"
@@ -1071,9 +1072,10 @@
       "magazine": 4,
       "reserve": 8,
       "fuse": "delayed",
-      "cep": 1.8,
+      "cep": 0.5,
       "warheadWeight": 675,
-      "spread": 0
+      "spread": 0,
+      "glideRatio": 4
     },
     "bomber_cluster_bomb": {
       "id": "bomber_cluster_bomb",
@@ -1091,13 +1093,13 @@
       "reloadTime": 5,
       "guidance": "GPS",
       "lockTime": 1.5,
-      "seekerCone": 60,
-      "seekerFov": 60,
+      "seekerCone": 120,
+      "seekerFov": 120,
       "fuseType": "airburst",
       "mountType": "internal bay",
       "weight": 430,
       "ammoCount": 6,
-      "turnRate": 3.8,
+      "turnRate": 5,
       "targetDomains": [
         "land",
         "sea"
@@ -1113,9 +1115,10 @@
       "magazine": 6,
       "reserve": 12,
       "fuse": "airburst",
-      "cep": 2,
+      "cep": 0.8,
       "warheadWeight": 675,
-      "spread": 0
+      "spread": 0,
+      "glideRatio": 3.8
     },
     "sam_missile_short": {
       "id": "sam_missile_short",
@@ -1559,14 +1562,14 @@
       "reloadTime": 4,
       "guidance": "laser",
       "lockTime": 1.5,
-      "seekerCone": 35,
-      "seekerFov": 35,
+      "seekerCone": 120,
+      "seekerFov": 120,
       "fuse": "delayed",
       "fuseType": "delayed",
       "mountType": "external pylon",
       "weight": 277,
       "ammoCount": 2,
-      "turnRate": 3.8,
+      "turnRate": 6.5,
       "targetDomains": [
         "land",
         "sea"
@@ -1579,9 +1582,10 @@
       },
       "vfxKey": "vfx_bomb_fall",
       "sfxKey": "sfx_bomb_release",
-      "cep": 1.2,
+      "cep": 0.4,
       "warheadWeight": 89,
-      "spread": 0
+      "spread": 0,
+      "glideRatio": 4.5
     },
     "gbu_31": {
       "id": "gbu_31",
@@ -1601,14 +1605,14 @@
       "reloadTime": 5,
       "guidance": "GPS",
       "lockTime": 1.8,
-      "seekerCone": 35,
-      "seekerFov": 35,
+      "seekerCone": 120,
+      "seekerFov": 120,
       "fuse": "delayed",
       "fuseType": "delayed",
       "mountType": "internal bay",
       "weight": 925,
       "ammoCount": 2,
-      "turnRate": 3.8,
+      "turnRate": 5.5,
       "targetDomains": [
         "land",
         "sea"
@@ -1621,9 +1625,10 @@
       },
       "vfxKey": "vfx_bomb_fall",
       "sfxKey": "sfx_bomb_release",
-      "cep": 1.8,
+      "cep": 0.5,
       "warheadWeight": 430,
-      "spread": 0
+      "spread": 0,
+      "glideRatio": 4
     },
     "gbu_39": {
       "id": "gbu_39",
@@ -1643,14 +1648,14 @@
       "reloadTime": 3.5,
       "guidance": "GPS",
       "lockTime": 1.2,
-      "seekerCone": 40,
-      "seekerFov": 40,
+      "seekerCone": 120,
+      "seekerFov": 120,
       "fuse": "delayed",
       "fuseType": "delayed",
       "mountType": "internal bay",
       "weight": 129,
       "ammoCount": 4,
-      "turnRate": 3.8,
+      "turnRate": 7,
       "targetDomains": [
         "land",
         "sea"
@@ -1663,9 +1668,10 @@
       },
       "vfxKey": "vfx_bomb_fall",
       "sfxKey": "sfx_bomb_release",
-      "cep": 1,
+      "cep": 0.3,
       "warheadWeight": 93,
-      "spread": 0
+      "spread": 0,
+      "glideRatio": 10
     },
     "agm_88": {
       "id": "agm_88",
@@ -1891,14 +1897,14 @@
       "reloadTime": 4.5,
       "guidance": "GPS",
       "lockTime": 1.5,
-      "seekerCone": 45,
-      "seekerFov": 45,
+      "seekerCone": 120,
+      "seekerFov": 120,
       "fuse": "delayed",
       "fuseType": "delayed",
       "mountType": "external pylon",
       "weight": 483,
       "ammoCount": 2,
-      "turnRate": 3.8,
+      "turnRate": 6.5,
       "targetDomains": [
         "land",
         "sea"
@@ -1911,9 +1917,10 @@
       },
       "vfxKey": "vfx_bomb_fall",
       "sfxKey": "sfx_bomb_release",
-      "cep": 1.4,
+      "cep": 0.4,
       "warheadWeight": 89,
-      "spread": 0
+      "spread": 0,
+      "glideRatio": 8.5
     },
     "tomahawk": {
       "id": "tomahawk",
@@ -2344,14 +2351,14 @@
       "reloadTime": 4,
       "guidance": "laser",
       "lockTime": 1.4,
-      "seekerCone": 35,
-      "seekerFov": 35,
+      "seekerCone": 120,
+      "seekerFov": 120,
       "fuse": "delayed",
       "fuseType": "delayed",
       "mountType": "external pylon",
       "weight": 520,
       "ammoCount": 2,
-      "turnRate": 3.8,
+      "turnRate": 6,
       "targetDomains": [
         "land",
         "sea"
@@ -2364,9 +2371,10 @@
       },
       "vfxKey": "vfx_bomb_fall",
       "sfxKey": "sfx_bomb_release",
-      "cep": 1.3,
+      "cep": 0.4,
       "warheadWeight": 200,
-      "spread": 0
+      "spread": 0,
+      "glideRatio": 4.5
     },
     "fab_500": {
       "id": "fab_500",

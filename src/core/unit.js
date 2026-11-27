@@ -709,37 +709,69 @@ export class Unit {
     const targetIds = (this.selectedGroundTargets && this.selectedGroundTargets.length > 0)
       ? this.selectedGroundTargets
       : (this.designatedGroundTargetId ? [this.designatedGroundTargetId] : []);
+    const hasGroundPos = Boolean(this.designatedGroundPos && Number.isFinite(this.designatedGroundPos.x));
 
-    if (targetIds.length === 0) {
+    if (targetIds.length === 0 && !hasGroundPos) {
       return { status: 'NO_TARGET', isValid: false, message: 'SELECT GROUND TARGET [CLICK]', bomb, targetCount: 0 };
     }
 
-    // Aerodynamic glide release envelope: R_glide = H * 3.8 + V_ac * 1.2 (in sim units)
-    const maxGlideSim = Math.max(bomb.range || 40.0, this.position.y * 3.8 + (this.speed || 0) * 1.2);
-    const maxGlideMeters = maxGlideSim * 10.0;
+    // Real aerodynamic glide release envelope: R_glide = H * (L/D) + V_ac * sqrt(2*H/g)
+    const glideRatio = bomb.glideRatio || 4.5;
+    const g = 14.0;
+    const calcMaxGlide = (tgtY) => {
+      const H = Math.max(1.0, (this.position.y > (tgtY || 0)) ? (this.position.y - (tgtY || 0)) : (this.position.y || 0));
+      const tFall = Math.sqrt((2.0 * H) / g);
+      return H * glideRatio + (this.speed || 0) * tFall;
+    };
     const inRangeTargets = [];
 
     for (const tid of targetIds) {
       const tgt = gameState?.getUnitById ? gameState.getUnitById(tid) : null;
       if (tgt && tgt.health > 0) {
         const dHoriz = Math.hypot(tgt.position.x - this.position.x, tgt.position.z - this.position.z);
+        const maxGlideSim = calcMaxGlide(tgt.position.y);
         if (dHoriz <= maxGlideSim) {
-          inRangeTargets.push({ id: tid, distSim: dHoriz, distMeters: Math.round(dHoriz * 10) });
+          inRangeTargets.push({ id: tid, distSim: dHoriz, distMeters: Math.round(dHoriz) });
         }
       }
     }
 
-    if (inRangeTargets.length === 0) {
-      const firstTgt = gameState?.getUnitById ? gameState.getUnitById(targetIds[0]) : null;
-      const d = firstTgt ? Math.round(Math.hypot(firstTgt.position.x - this.position.x, firstTgt.position.z - this.position.z) * 10) : 0;
+    if (targetIds.length === 0 && hasGroundPos) {
+      const dHoriz = Math.hypot(this.designatedGroundPos.x - this.position.x, this.designatedGroundPos.z - this.position.z);
+      const maxGlideSim = calcMaxGlide(this.designatedGroundPos.y || 0);
+      if (dHoriz <= maxGlideSim) {
+        return {
+          status: 'VALID',
+          isValid: true,
+          message: `IN RANGE [FIRE GUIDED BOMB] (${Math.round(dHoriz)}m)`,
+          bomb,
+          targetCount: 1,
+          inRangeTargets: [{ id: null, distSim: dHoriz, distMeters: Math.round(dHoriz) }]
+        };
+      }
       return {
         status: 'OUT_OF_RANGE',
         isValid: false,
-        message: `INVALID: OUT OF RANGE (${d}m > ${Math.round(maxGlideMeters)}m)`,
+        message: `OUT OF RANGE (${Math.round(dHoriz)}m > ${Math.round(maxGlideSim)}m)`,
+        bomb,
+        targetCount: 1,
+        distMeters: Math.round(dHoriz),
+        maxRangeMeters: Math.round(maxGlideSim)
+      };
+    }
+
+    if (inRangeTargets.length === 0) {
+      const firstTgt = gameState?.getUnitById ? gameState.getUnitById(targetIds[0]) : null;
+      const d = firstTgt ? Math.round(Math.hypot(firstTgt.position.x - this.position.x, firstTgt.position.z - this.position.z)) : 0;
+      const maxGlideSim = calcMaxGlide(firstTgt ? firstTgt.position.y : 0);
+      return {
+        status: 'OUT_OF_RANGE',
+        isValid: false,
+        message: `OUT OF RANGE (${d}m > ${Math.round(maxGlideSim)}m)`,
         bomb,
         targetCount: targetIds.length,
         distMeters: d,
-        maxRangeMeters: Math.round(maxGlideMeters)
+        maxRangeMeters: Math.round(maxGlideSim)
       };
     }
 
@@ -4130,6 +4162,9 @@ export class Unit {
           isSecTriggered = true;
           this.bayDoorTimer = 1.4;
           this.bayDoorOpen = true;
+        } else if (gStatus.status === 'OUT_OF_RANGE') {
+          this.guidedBombFeedback = gStatus.message;
+          isSecTriggered = false;
         } else {
           this.guidedBombFeedback = gStatus.message;
           // Fallback to unguided if no valid guided designation
@@ -4280,7 +4315,8 @@ export class Unit {
           blastRadius: blastRadius,
           guidance: guidance,
           turnRate: turnRate,
-          cep: secWeapon.cep !== undefined ? secWeapon.cep : (pType === 'bomb' && guidance !== 'none' ? 1.5 : 0),
+          cep: secWeapon.cep !== undefined ? secWeapon.cep : (pType === 'bomb' && guidance !== 'none' ? 0.5 : 0),
+          glideRatio: secWeapon.glideRatio || 0,
           vfxKey: vfxKey,
           sfxKey: sfxKey
         });

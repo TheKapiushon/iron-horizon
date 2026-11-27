@@ -7,6 +7,7 @@ cd /d "%~dp0"
 
 echo ================================================================
 echo           IRON HORIZON - VEHICLE COMBAT SIMULATION ENGINE       
+echo      Supports: Start.bat  /  Start.bat test (27 Suites)  /  clean
 echo ================================================================
 echo.
 
