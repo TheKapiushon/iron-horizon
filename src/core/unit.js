@@ -338,7 +338,7 @@ export class Unit {
       this.selectedAamIndex = isBomber ? -1 : 1; // AIM-9 heat seeker (slot 2)
       this.selectedAgIndex = isBomber ? 0 : 5;  // 2000lb heavy bomb (slot 6)
       this.airCruisingAltitude = spec.cruiseAltitude || phys.cruiseAltitude || (isBomber ? 3000.0 : 55.0);
-      this.flightCeiling = spec.flightCeiling || phys.ceiling || (isBomber ? 4000.0 : 120.0);
+      this.flightCeiling = spec.flightCeiling || phys.ceiling || (isBomber ? 4000.0 : 450.0);
       this.maxG = spec.maxG || phys.maxG || (isBomber ? 3.0 : 9.0);
       this.speed = (cfg.cruiseSpeed || (this.maxSpeed * 0.75) || (isBomber ? 24.0 : 32.0));
       this.flaresAllowed = spec.flaresAllowed !== undefined ? spec.flaresAllowed : (phys.flaresAllowed !== undefined ? phys.flaresAllowed : true);
@@ -1037,7 +1037,9 @@ export class Unit {
       const terrain = getTerrainAt(x, z);
       const surfaceH = terrain ? terrain.height : 0;
       const activeMap = getActiveTerrainMap() || {};
-      const ceiling = Math.max(activeMap.playableBounds?.flightCeiling || 0, this.flightCeiling || 140.0);
+      const isBomberUnit = (this.type === 'bomber' || this.baseClass === 'bomber');
+      const fallbackCeiling = isBomberUnit ? 4000.0 : 450.0;
+      const ceiling = Math.max(activeMap.playableBounds?.flightCeiling || 0, this.flightCeiling || fallbackCeiling);
 
       // If aircraft is on ground with landing gear down on runway
       if (this.gearState === 'DOWN' && this.isTakeoffPhase) {
@@ -1046,9 +1048,11 @@ export class Unit {
         return { y: this.isDirectControlled ? this.position.y : targetY, pitch: this.pitch || 0, roll: this.roll || 0 };
       }
 
-      const defaultCruise = (this.type === 'bomber' || this.baseClass === 'bomber') ? (this.airCruisingAltitude || 3000.0) : 55.0;
-      const targetAltitude = this.airCruisingAltitude || (surfaceH + defaultCruise);
-      const minClearance = (this.type === 'bomber' || this.baseClass === 'bomber') ? 45.0 : 25.0;
+      const defaultCruise = isBomberUnit ? (this.airCruisingAltitude || 3000.0) : 55.0;
+      const targetAltitude = (this.target && this.target.domain === 'air' && this.target.position)
+        ? this.target.position.y
+        : (this.airCruisingAltitude || (surfaceH + defaultCruise));
+      const minClearance = isBomberUnit ? 45.0 : 25.0;
       const cruiseY = Math.min(ceiling - 5.0, Math.max(surfaceH + minClearance, targetAltitude));
       return { y: this.isDirectControlled ? this.position.y : cruiseY, pitch: this.pitch || 0, roll: this.roll || 0 };
     }
@@ -3873,8 +3877,34 @@ export class Unit {
       this.velocity = { x: updatedFwd.x * this.speed, y: updatedFwd.y * this.speed, z: updatedFwd.z * this.speed };
     }
     const targetVx = updatedFwd.x * this.speed;
-    const targetVy = updatedFwd.y * this.speed;
+    let targetVy = updatedFwd.y * this.speed;
     const targetVz = updatedFwd.z * this.speed;
+
+    const rawCeiling = this.flightCeiling || phys.ceiling || (isBomberAirframe ? 4000.0 : 450.0);
+    // Normalize if specified in display meters for fighters (e.g. 4500m -> 450.0)
+    const flightCeiling = (!isBomberAirframe && rawCeiling > 1000) ? rawCeiling / 10.0 : rawCeiling;
+
+    // Soft ceiling mechanics for fighters:
+    // Smooth fade of climb rate and vertical thrust as aircraft nears 4500m (450.0 sim units)
+    if (!isBomberAirframe) {
+      const softMargin = 25.0; // 250m soft fade zone (425.0 to 450.0 sim units = 4250m to 4500m)
+      const softFloor = flightCeiling - softMargin;
+      if (this.position.y > softFloor) {
+        const proximity = Math.min(1.0, Math.max(0.0, (this.position.y - softFloor) / softMargin));
+        if (targetVy > 0) {
+          // Vertical climb authority decays smoothly to zero at the ceiling
+          targetVy *= (1.0 - proximity);
+        }
+        if (updatedFwd.y > 0 && this.position.y >= flightCeiling - 4.0) {
+          // Gentle aerodynamic restorative pitch-down moment easing into level cruise at ceiling
+          const qLevel = quatFromAxisAngle(1, 0, 0, (proximity * 0.6) * dt);
+          this.quaternion = quatNormalize(quatMultiply(this.quaternion, qLevel));
+        }
+        if (this.position.y >= flightCeiling && this.velocity.y > 0) {
+          this.velocity.y *= Math.max(0.0, 1.0 - 6.0 * dt);
+        }
+      }
+    }
 
     const followRate = hasArrowPitch ? 3.5 : 8.5;
     const followFactor = 1.0 - Math.exp(-followRate * dt);
@@ -3886,13 +3916,20 @@ export class Unit {
     this.position.y += this.velocity.y * dt;
     this.position.z += this.velocity.z * dt;
 
-    // 7. Flight ceiling enforcement (from data/physics.json)
-    const flightCeiling = this.flightCeiling || phys.ceiling || 120.0;
-    if (this.position.y > flightCeiling) {
-      this.position.y = flightCeiling;
-      if (updatedFwd.y > 0) {
-        const qLevel = quatFromAxisAngle(1, 0, 0, 1.2 * dt);
-        this.quaternion = quatNormalize(quatMultiply(this.quaternion, qLevel));
+    // 7. Flight ceiling enforcement
+    if (isBomberAirframe) {
+      if (this.position.y > flightCeiling) {
+        this.position.y = flightCeiling;
+        if (updatedFwd.y > 0) {
+          const qLevel = quatFromAxisAngle(1, 0, 0, 1.2 * dt);
+          this.quaternion = quatNormalize(quatMultiply(this.quaternion, qLevel));
+        }
+      }
+    } else {
+      // Soft cushion buffer: strictly prevents aircraft from exceeding ceiling meaningfully
+      if (this.position.y > flightCeiling + 0.5) {
+        this.position.y = flightCeiling + 0.5;
+        if (this.velocity.y > 0) this.velocity.y = 0;
       }
     }
 

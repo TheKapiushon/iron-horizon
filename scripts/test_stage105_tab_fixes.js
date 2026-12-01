@@ -103,7 +103,8 @@ for (let i = 1; i <= 20; i++) {
     category: 'guided bomb',
     guidance: 'laser',
     gravity: 9.8,
-    turnRate: 1.2,
+    turnRate: weaponsData[bSpec.id]?.turnRate || 5.0,
+    glideRatio: weaponsData[bSpec.id]?.glideRatio || 6.0,
     cep: bSpec.cep,
     velocity: initialVelocity
   });

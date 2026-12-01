@@ -14,7 +14,7 @@
     "drag": 5.5,
     "climbRate": 16.0,
     "diveAccel": 14.0,
-    "ceiling": 120.0,
+    "ceiling": 450.0,
     "cruiseAltitude": 55.0,
     "maxG": 9.0,
     "gLimits": {

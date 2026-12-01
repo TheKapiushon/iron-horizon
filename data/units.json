@@ -41,7 +41,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -2630,7 +2630,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -3211,7 +3211,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -3792,7 +3792,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -4371,7 +4371,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -4950,7 +4950,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -5529,7 +5529,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -6108,7 +6108,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -12264,7 +12264,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -12851,7 +12851,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -13420,7 +13420,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -13989,7 +13989,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -14558,7 +14558,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -15127,7 +15127,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
@@ -22472,7 +22472,7 @@
         "land": 1.025,
         "sea": 0.975
       },
-      "flightCeiling": 120,
+      "flightCeiling": 450,
       "cruiseAltitude": 55,
       "maxG": 9,
       "gearMaxSpeed": 28,
