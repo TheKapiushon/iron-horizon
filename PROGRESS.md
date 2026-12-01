@@ -6159,3 +6159,51 @@ Tested across varied release altitudes (350m up to 3000m) and aircraft airspeeds
   - [stage108_bomb_released.png](file:///D:/IronHorizon/stage108_bomb_released.png)
   - [stage108_bomb_impact.png](file:///D:/IronHorizon/stage108_bomb_impact.png) (`CRITICAL HIT • BOMB STRIKE! (-380 HP)`)
 - **Launcher (`start.bat`):** Updated banner for 27 test suites, fixed unescaped pipe character in `echo`, and verified both `cmd /c start.bat test` and double-click launch (`[SERVER READY] Dev server responded with HTTP 200 OK!`).
+
+
+---
+
+
+## 27. Repository Onboarding & Durable Stage System (2026-12-01)
+
+### 1. Purpose
+The project was built across eight parallel per-area conversations plus many later rounds in a tool that is no longer used. All of that history lived in this file plus a tool-side structure. This section records the onboarding that rebuilt the structure **inside the repository**: `AGENTS.md` at the root plus a `stages/` folder with an index and one living file per stage/round. From now on, this file is the historical record and `stages/` is the working record.
+
+### 2. Verified inventory (measured from the code and data on 2026-12-01, not copied)
+| Item | Measured value |
+|---|---|
+| Source size | 43,618 lines of JS across 61 files in `src/` (15 core, 26 render, 11 ui, 6 ai, 1 net, plus `main.js` and `buildStamp.js`) |
+| Weapons | 78 in `data/weapons.json` (14 categories; cannon 22, AAM 8, guided bomb 8, free-fall 7, cruise 6, ASM 6, SAM 10) |
+| Units | 52 (air 22, land 18, sea 12; USA 29 / Russia 23) |
+| Maps | 7 registry entries — 6 playable GLB theaters + `procedural_island` (`debugOnly`) |
+| Per-map data | 6 bases and 16 structures per map; playable radius 3000–3500; `flightCeiling: 1500` |
+| Sensors | 8 entries (7 radar/optic sets + targeting pod) |
+| AI | 6 personalities, **10** match plans |
+| Models | 46 catalog entries, 37 runtime GLBs (20 USA / 17 Russia) |
+| Calibration data | `engines.json` 58, `hardpoints.json` 53 sets, `weapon_dimensions.json` 31, `real_dimensions.json` 75 |
+| Test suites | 28, all present, run by `start.bat test` via `scripts/launcher_prep.js` |
+| Environment | Windows, Node v20.10.0, npm 10.2.3, Vite 5.4.21; port 5173–5190; no Playwright/Puppeteer installed |
+
+### 3. Mismatches found between this document and the code
+1. **`Start_Clean.bat` does not exist** (§10 documents it). Clean mode is `Start.bat clean`.
+2. **Weapon counts contradict each other** (§Stage 3 V2 "27 weapons", Combat Upgrade "17", Weapon & Loadout Expansion "76"); the file defines **78** and `validate_data.js` reports 78.
+3. **Test-suite count is stale**: the Stage 108 section says "ALL 27 TEST SUITES"; `scripts/launcher_prep.js` and `Start.bat` now run **28**.
+4. **Stage 109 has no record here** although it is implemented (fighter soft ceiling 4500 m, `unit.js` soft-fade, `data/physics.json` ceiling 450, suite `test_stage109_fighter_altitude_4500.js`, three screenshots). It was also **uncommitted** in git — now checkpoint-committed.
+5. **Room codes are not `IH-XXXX`** (§7): `networkManager._generateRoomCode()` returns 5 bare characters from `A–Z2–9`; the peer id is prefixed `iron-hz-`, not the code.
+6. **Sensor count** "7 sensors" → **8** entries in `data/sensors.json`.
+7. **Match-plan count** "5 Match Plans" (this document and the on-screen build stamp) → **10** in `data/ai_personalities.json`.
+8. **Fighter framing claims conflict**: Stability C says the fighter fills 18.9 % of screen width at a 62.5 % anchor; Screen-Space C says 70 % at 64 %. The code uses **70 % / 0.64**, so the Stability C numbers are historical only.
+9. **Launcher depended on a non-existent npm script**: step 4 ran `npm run build:map` when the optimized map was missing, but `package.json` has no such script. Now calls `node scripts/build_maps.js` and checks `public/models/maps/desert_map.glb`.
+10. **Balance matrix misses its own targets** (§4): fighter vs tank 1 % (target 60–70 %), SAM vs fighter 0 % (target 70–85 %), ship vs fighter 100 % draws. Recorded as an open issue in `stages/16-redesign-7-hud-balance.md`.
+11. **`playableBounds.flightCeiling = 1500` silently overrides every per-unit ceiling** in `unit.js` (`Math.max(map, unit)`), so Stage 109's fighter ceiling only applies on the debug island.
+12. **§2 "Current Features" is pre-redesign language** (selection, move orders, commander view); the game has no RTS layer.
+13. `PROGRESS.md` §3 still says players "switch Tab 2 to Direct Control (`C`)"; direct control is the only mode now and `KeyC` is free-look/recenter.
+
+### 4. Stage system created
+`stages/INDEX.md` (27 rows: stages 00–08, combat upgrades/sensors, redesign 1–7, stability A–E, screen-space A–C, map rebuild, carrier rebuild, plus a cross-reference table for the numbered V2/60–109 stages) and one file per row containing *what exists in the code*, *known issues for that area* and a *running log*. `AGENTS.md` states the standing rules: read-and-verify before acting, reproduce and name the root cause, failing-before/passing-after tests, real-browser verification with real input for controls/camera/Tab/FLIR/radar, git checkpoints before and after, scope guard proven with `git diff --stat`, and updating `Start.bat`/`PROGRESS.md`/`stages/` at the end of every task.
+
+### 5. Launcher verification in this environment
+`cmd.exe /c '.\Start.bat'` completed all six steps: dependencies up to date (Node v20.10.0), data validation passed (78 weapons, all loadouts/hardpoints resolved), height grid cache current, theater maps present, build stamp regenerated, port 5173 allocated, Vite ready in 370 ms, `[SERVER READY]` HTTP 200, browser opened. In the real Chromium session the game reached the main menu with the `v0.1.0` stamp, the map loaded in 772 ms and the console showed no errors (only two FreezeBlackBox long-task notes during INIT). Note: from Git Bash the batch must be invoked as `cmd.exe /c '.\Start.bat'`; a bare `Start.bat` is not resolved by cmd from that shell. No `Start.bat` content changes were needed — the banner already reports 28 suites correctly.
+
+### 6. Scope of this task
+Documentation/system work plus one launcher fix. No gameplay, physics, balance, model, map or HUD file was modified; all existing uncommitted Stage 109 work was preserved and checkpoint-committed rather than reverted.

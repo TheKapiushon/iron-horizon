@@ -125,12 +125,13 @@ async function main() {
 
     // 4. Optimized Model Check
     console.log('[STEP 4/6] Verifying 3D Assets & Draco Optimization...');
-    const optimizedMapPath = path.join(ROOT, 'public', 'models', 'desert_map.glb');
-    if (!fs.existsSync(optimizedMapPath)) {
-      console.log('  Notice: Optimized desert_map.glb not found in public/models, building...');
-      execSync('npm run build:map', { cwd: ROOT, stdio: 'inherit' });
+    const optimizedMapPath = path.join(ROOT, 'public', 'models', 'maps', 'desert_map.glb');
+    const legacyMapPath = path.join(ROOT, 'public', 'models', 'desert_map.glb');
+    if (!fs.existsSync(optimizedMapPath) && !fs.existsSync(legacyMapPath)) {
+      console.log('  Notice: Optimized desert_map.glb not found, rebuilding theater maps...');
+      execSync('node scripts/build_maps.js', { cwd: ROOT, stdio: 'inherit' });
     }
-    console.log('  [OK] Sinai Gulf GLB model ready (2.33 MB Draco compressed).\n');
+    console.log('  [OK] Theater GLB maps ready (6 Draco-compressed maps + Sinai Gulf).\n');
 
     // 5. Build Stamp Generation
     console.log('[STEP 5/6] Generating Build Stamp...');
@@ -221,7 +222,8 @@ async function runHeadlessTestSuites() {
     { name: '24. Stage 105 Tab Fixes (FLIR Cursor, CEP Bombs, Map Zoom) Suite', script: 'scripts/test_stage105_tab_fixes.js' },
     { name: '25. Stage 106 Weapon Accuracy, Range, SAM Artillery & CCIP Suite', script: 'scripts/test_stage106_weapon_accuracy_range_sam.js' },
     { name: '26. Stage 107 Modal Dialog Layering & HUD Isolation Suite', script: 'scripts/test_modal_layering_and_backdrop.js' },
-    { name: '27. Stage 108 FLIR Guided Bomb Pinpoint Accuracy Suite', script: 'scripts/test_stage108_flir_guided_bombs.js' }
+    { name: '27. Stage 108 FLIR Guided Bomb Pinpoint Accuracy Suite', script: 'scripts/test_stage108_flir_guided_bombs.js' },
+    { name: '28. Stage 109 Fighter Max Altitude (1200m -> 4500m) Suite', script: 'scripts/test_stage109_fighter_altitude_4500.js' }
   ];
 
   const results = [];
