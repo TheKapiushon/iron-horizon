@@ -25,3 +25,12 @@
 ## Running log
 
 - **2026-12-01 — Onboarding.** Verified catalog sizes (46 models / 37 runtime GLBs / 58 engine sets / 53 hardpoint sets / 31 weapon dimension entries / 75 real dimension entries), the Draco/Meshopt loader wiring, and that the map + models load without console errors in the real browser. No visual work performed.
+
+## Aircraft QA — afterburners & weapons (added 2026-12-01)
+
+- Shared validator: `src/render/aircraftQA.mjs` (used by both the CLI and the lab panel). Headless report: `node scripts/aircraft_qa_validator.mjs` (`--json` writes `scripts/aircraft_qa_report.json`, non-zero exit on any failure).
+- In the lab: `?lab=1` → **🧪 Aircraft QA** → PASS/MANUAL table for all 20 aircraft, the Placement Wizard queue, and per-aircraft **Grid** (side / rear / top × full loadout × AB off / AB WEP) captured with the real lab renderer through `gl.readPixels` (a second WebGLRenderer is blocked by Chromium in this environment).
+- Checks (measured against what the renderer builds, not against loadout text): `nose-forward` (`forwardAxis '+Z'`), `axes-up-mirror`, `loadout-hp-exist`, `loadout-w-exist`, `weapon-dimensions` (real size present for the mounted store), `pylon-height`, `mirrored-pairs` (N/A for bay-only bombers), `flame-anchors` (nozzle `z < 0` with real radius), `nozzle-count`, `non-ab-no-flame` (A-10/B-2/B-52). Warnings only: `slot-category`, `bay-concealed`.
+- **2026-12-01 audit:** checkpoint `78fdc30` before the work. Root causes fixed: (1) `data/models.json` `a-10` lacked `forwardAxis`/`upAxis`/`mirror`; (2) store selection ignored the chosen loadout — `weaponVisuals.js` picked AIM-9/AIM-120/Mk-84 from the station id only, so an A-10 or F-16 showed an AIM-120 on a station loaded with bombs/rockets. Now `buildLoadoutMap(unitSpec)` + `STORE_MAP` mount the selected store at its real radius (classification kept as fallback). The old validator compared long loadout ids against short `weapon_dimensions` keys and used a `_l$` mirror regex, so its 21 FAILs were bogus.
+- Result: 20 aircraft / 240 checks / **20 PASS, 0 FAIL**; `npx vite build` passes. Evidence: `evidence/aircraft_qa_grid_f16.png` (AB flames anchored on the nozzle exit planes, stores under the wings).
+- Still open: the **A-10 GLB does not exist in the repo** (`isPlaceholder: true`, `404 NOT FOUND: File missing from disk`), so its QA grid reports `a-10: not placed in the lab`; a real asset is needed before the A-10 can be captured.

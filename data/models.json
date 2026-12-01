@@ -6280,6 +6280,13 @@
       "category": "fighter",
       "runtimePath": "/models/runtime/USA/USA-Fighters/a-10.glb",
       "scale": 1,
+      "forwardAxis": "+Z",
+      "upAxis": "+Y",
+      "mirror": [
+        1,
+        1,
+        1
+      ],
       "rotation": [
         0,
         -1.5707963267948966,

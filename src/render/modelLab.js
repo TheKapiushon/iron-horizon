@@ -5,6 +5,7 @@ import { MODEL_CONFIG, MODEL_CATALOG } from './modelConfig.js';
 import { createUnitMesh, attachFailedModelLabel, createFailedModelLabel, createPlaceholderVisual } from './unitMesh.js';
 import { HardpointEditor } from './hardpointEditor.js';
 import { OrientationEditor } from './orientationEditor.js';
+import { AircraftQAPanel } from './aircraftQAPanel.js';
 
 /**
  * Model Lab for Iron Horizon (?lab=1).
@@ -101,6 +102,9 @@ export class ModelLab {
     // 8b. Initialize Hardpoint Editor & Orientation Editor
     this.hardpointEditor = new HardpointEditor(this);
     this.orientationEditor = new OrientationEditor(this);
+    this.aircraftQA = new AircraftQAPanel(this);
+    const qaButtonHost = document.getElementById('qa-button-host');
+    if (qaButtonHost) qaButtonHost.appendChild(this.aircraftQA.buildButton());
     window.modelLab = this;
 
     // 9. Populate Models
@@ -674,6 +678,7 @@ export class ModelLab {
           <button class="lab-nav-btn" data-cat="scale_trio" style="cursor: pointer; background: #6d28d9; color: #ffffff; border: 1px solid #8b5cf6; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px;">⚖️ True Scale Trio</button>
           <button id="btn-open-orientation-editor" style="cursor: pointer; background: #0d9488; color: #ffffff; border: 1px solid #14b8a6; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">🧭 Orientation Fixer</button>
           <button id="btn-open-hardpoint-editor" style="cursor: pointer; background: #0284c7; color: #ffffff; border: 1px solid #0369a1; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">🎯 Hardpoint Editor</button>
+          <span id="qa-button-host" style="display:inline-flex;"></span>
           <a href="/" style="text-decoration: none; background: #dc2626; color: #ffffff; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 4px;">⬅ Return to Battle</a>
         </div>
       </div>

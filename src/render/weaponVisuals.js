@@ -10,6 +10,7 @@
 
 import * as THREE from 'three';
 import { metersToLocal, weaponDimensionsCatalog } from './modelConfig.js';
+import { STORE_MAP, buildLoadoutMap } from './aircraftQA.mjs';
 
 const weaponsData = weaponDimensionsCatalog?.weapons || {
   aim9: { length: 2.9, diameter: 0.127, span: 0.45 },
@@ -544,6 +545,39 @@ export function createSamMissileMesh(modelScale = 1.0) {
 }
 
 /**
+ * Store family -> concrete mesh factory. Every family is built at its real size
+ * (metersToLocal(1.0, modelScale)) so the mounted store is always life-size.
+ */
+const STORE_VISUALS = {
+  aam_short: (modelScale, isRussian) => (isRussian ? createR73Mesh(modelScale) : createAim9Mesh(modelScale)),
+  aam_medium: (modelScale, isRussian) => (isRussian ? createR77Mesh(modelScale) : createAim120Mesh(modelScale)),
+  rocket_pod: (modelScale) => createRocketPodMesh(modelScale),
+  bomb_500: (modelScale) => createBomb500Mesh(modelScale),
+  bomb_2000: (modelScale) => createBomb2000Mesh(modelScale),
+  cruise: (modelScale) => createTomahawkMesh(modelScale),
+  anti_ship: (modelScale) => createHarpoonMesh(modelScale)
+};
+
+/**
+ * Builds the mesh for the store id selected in the loadout (data/weapons.json),
+ * with the real radius taken from weapon_dimensions.json so the store rests on
+ * its pylon instead of floating or sinking into it.
+ * Returns null when the store family has no visual (AA gun, ECM pod, or unknown id)
+ * so the caller can fall back to the station classification.
+ */
+function createStoreVisual(weaponId, modelScale, isRussian) {
+  if (!weaponId) return null;
+  const entry = STORE_MAP[weaponId];
+  const factory = entry && STORE_VISUALS[entry.store];
+  if (!factory) return null;
+  const mesh = factory(modelScale, isRussian);
+  if (!mesh) return null;
+  const dims = entry.dims ? weaponDimensionsCatalog?.weapons?.[entry.dims] : null;
+  const radius = dims && dims.diameter ? dims.diameter * 0.5 : 0.09;
+  return { mesh, radius, store: entry.store };
+}
+
+/**
  * Creates visual pylons, internal bays, and mounted weapons for aircraft, ships, tanks, and SAMs.
  * 
  * INVARIANT RULES:
@@ -570,7 +604,10 @@ export function createFighterHardpointsVisual(unitSpec = null, modelScale = 1.0,
   if (hardpoints.length === 0) return hpGroup;
 
   const loadoutMode = options.loadoutMode || 'full'; // 'full', 'partial', 'empty'
-  const loadoutMap = options.loadoutMap || null;
+  // The loadout the player selected decides WHICH store sits on each station.
+  const loadoutMap = options.loadoutMap || (options.loadoutMode ? null : buildLoadoutMap(unitSpec));
+  const isRussianAirframe = Boolean(unitSpec && (unitSpec.country === 'Russia' || unitSpec.faction === 'russia' ||
+    (unitSpec.id && (unitSpec.id.includes('su-') || unitSpec.id.includes('mig-') || unitSpec.id.includes('tu-')))));
   const isBomber = (unitSpec && (unitSpec.category === 'bomber' || unitSpec.type === 'bomber' || (unitSpec.id && unitSpec.id.includes('b-')) || (unitSpec.id && unitSpec.id.includes('tu-'))));
   const isStealth = (unitSpec && (unitSpec.id === 'f-22' || unitSpec.id === 'f-35' || unitSpec.id === 'su-57' || unitSpec.id === 'b-2'));
 
@@ -706,16 +743,18 @@ export function createFighterHardpointsVisual(unitSpec = null, modelScale = 1.0,
         // The missile appears only when it emerges from the canister tube mouth upon launch.
         weaponVisual = null;
       } else {
-        // External Pylon Stations
-        if (isOutboard) {
+        // External Pylon Stations — mount the store the loadout selected.
+        const store = createStoreVisual(assignedWeaponType, modelScale, isRussianAirframe);
+        if (store) {
+          weaponVisual = store.mesh;
+          weaponRadius = store.radius;
+        } else if (isOutboard) {
           // Outboard rail: AIM-9 or R-73
-          const isRussian = unitSpec && (unitSpec.country === 'Russia' || unitSpec.faction === 'russia' || (unitSpec.id && unitSpec.id.includes('su-')) || (unitSpec.id && unitSpec.id.includes('mig-')));
-          weaponVisual = isRussian ? createR73Mesh(modelScale) : createAim9Mesh(modelScale);
+          weaponVisual = isRussianAirframe ? createR73Mesh(modelScale) : createAim9Mesh(modelScale);
           weaponRadius = 0.0635;
         } else if (isInboard) {
           // Inboard pylon: AIM-120 or R-77
-          const isRussian = unitSpec && (unitSpec.country === 'Russia' || unitSpec.faction === 'russia' || (unitSpec.id && unitSpec.id.includes('su-')) || (unitSpec.id && unitSpec.id.includes('mig-')));
-          weaponVisual = isRussian ? createR77Mesh(modelScale) : createAim120Mesh(modelScale);
+          weaponVisual = isRussianAirframe ? createR77Mesh(modelScale) : createAim120Mesh(modelScale);
           weaponRadius = 0.089;
         } else if (isCenterline) {
           const bellyGroup = new THREE.Group();
