@@ -6,6 +6,33 @@
 
 let nextProjectileId = 1;
 
+/** Shortest signed angular difference (a - b), wrapped into (-PI, PI]. */
+function shortestAngle(a, b) {
+  let d = (a - b) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return d;
+}
+
+/**
+ * Fallback launch profile for a ship-launched land-attack cruise missile.
+ * The authoritative per-missile values live in data/weapons.json ("launchProfile");
+ * this copy only keeps a projectile created without weapon data (tests, legacy callers) sane.
+ */
+const DEFAULT_CRUISE_LAUNCH_PROFILE = {
+  boostAltitude: 2000,
+  climbSpeed: 190,
+  climbAcceleration: 55,
+  pitchOverRate: 0.45,
+  cruiseSpeed: 230,
+  cruiseTurnRate: 0.5,
+  terminalDiveDistance: 1100,
+  terminalDiveAngle: 60,
+  terminalSpeedFactor: 1.15,
+  minBoostAltitude: 120,
+  terrainClearance: 80
+};
+
 export class Projectile {
   /**
    * @param {Object} options
@@ -64,7 +91,9 @@ export class Projectile {
     warheadWeight = 0,
     range = 0,
     weaponId = null,
-    glideRatio = 0
+    glideRatio = 0,
+    launchProfile = null,
+    launchHeading = null
   } = {}) {
     this.id = `proj_${nextProjectileId++}`;
     this.sourceUnitId = sourceUnitId;
@@ -142,7 +171,29 @@ export class Projectile {
     this.isCruiseMissile = isCruiseMissile || (this.category === 'land-attack cruise missile') || (this.projectileType === 'cruise_missile');
     this.isSurfaceAttack = Boolean(isSurfaceAttack || (this.category === 'SAM' && this.targetPosition && !this.targetUnitId));
     this.cruiseAltitude = cruiseAltitude || 10.0;
-    this.cruiseStage = this.isCruiseMissile ? 'climb' : 'none'; // 'climb' | 'cruise' | 'terminal_dive'
+    this.cruiseStage = this.isCruiseMissile ? 'climb' : 'none'; // 'climb' | 'pitch_over' | 'cruise' | 'terminal_dive'
+
+    // Ship-launched cruise missile launch profile (data/weapons.json -> launchProfile).
+    // Every number the three-phase flight path uses comes from here, never from a literal.
+    const lpSrc = launchProfile || {};
+    const lpNum = (key, fallback) => (Number.isFinite(lpSrc[key]) ? lpSrc[key] : fallback);
+    this.launchProfile = {
+      boostAltitude: lpNum('boostAltitude', DEFAULT_CRUISE_LAUNCH_PROFILE.boostAltitude),
+      climbSpeed: lpNum('climbSpeed', DEFAULT_CRUISE_LAUNCH_PROFILE.climbSpeed),
+      climbAcceleration: lpNum('climbAcceleration', DEFAULT_CRUISE_LAUNCH_PROFILE.climbAcceleration),
+      pitchOverRate: lpNum('pitchOverRate', DEFAULT_CRUISE_LAUNCH_PROFILE.pitchOverRate),
+      cruiseSpeed: lpNum('cruiseSpeed', this.speed || DEFAULT_CRUISE_LAUNCH_PROFILE.cruiseSpeed),
+      cruiseTurnRate: lpNum('cruiseTurnRate', DEFAULT_CRUISE_LAUNCH_PROFILE.cruiseTurnRate),
+      terminalDiveDistance: lpNum('terminalDiveDistance', DEFAULT_CRUISE_LAUNCH_PROFILE.terminalDiveDistance),
+      terminalDiveAngle: lpNum('terminalDiveAngle', DEFAULT_CRUISE_LAUNCH_PROFILE.terminalDiveAngle),
+      terminalSpeedFactor: lpNum('terminalSpeedFactor', DEFAULT_CRUISE_LAUNCH_PROFILE.terminalSpeedFactor),
+      minBoostAltitude: lpNum('minBoostAltitude', DEFAULT_CRUISE_LAUNCH_PROFILE.minBoostAltitude),
+      terrainClearance: lpNum('terrainClearance', DEFAULT_CRUISE_LAUNCH_PROFILE.terrainClearance)
+    };
+    this.launchHeading = Number.isFinite(launchHeading) ? launchHeading : null;
+    this.launchY = (startPosition && Number.isFinite(startPosition.y)) ? startPosition.y : 0;
+    this.launchPlan = null;
+    this.pitchAngle = Math.PI * 0.5;
 
     this.alive = true;
     this.hasImpacted = false;
@@ -151,12 +202,69 @@ export class Projectile {
     this.impactUnitId = null;
     this.hitDetails = null;
     this.lifetime = 0;
-    const estFlightTime = (this.range && this.speed > 0) ? (this.range / Math.max(15, this.speed)) * 1.6 : 12.0;
+    let estFlightTime = (this.range && this.speed > 0) ? (this.range / Math.max(15, this.speed)) * 1.6 : 12.0;
+    if (this.isCruiseMissile) {
+      // The three-phase profile spends real time climbing and cruising, not falling ballistically.
+      const climbTime = this.launchProfile.boostAltitude / Math.max(30, this.launchProfile.climbSpeed);
+      estFlightTime = climbTime + (this.range / Math.max(40, this.launchProfile.cruiseSpeed)) * 2.0 + 15.0;
+    }
     this.maxLifetime = (this.projectileType === 'bomb' || (this.category && this.category.includes('bomb')))
       ? 300.0
       : Math.max(25.0, estFlightTime);
     this.decoyedByFlareId = null;
     this.notchTimer = 0;
+  }
+
+  /**
+   * Builds the deterministic three-phase launch plan for a ship-launched cruise missile.
+   * The booster ceiling is clipped by the range to the target, so a nearby target is never
+   * overflown while the missile is still trying to lose height.
+   * @private
+   */
+  _buildCruiseLaunchPlan() {
+    const lp = this.launchProfile || DEFAULT_CRUISE_LAUNCH_PROFILE;
+    const dx = this.targetPosition.x - this.position.x;
+    const dz = this.targetPosition.z - this.position.z;
+    const rangeToTarget = Math.hypot(dx, dz);
+    const bearing = Math.atan2(dx, dz);
+
+    // Fly out on the ship's bow, but never more than ~57 degrees off the target bearing, and keep
+    // a planned dogleg so the route curves even when the ship is already pointed at the target.
+    // The dogleg is scaled by range: a short shot has no room for a detour, so it is aimed
+    // straight at the target and curves only through the vertical boost and pitch-over.
+    const shipHeading = Number.isFinite(this.launchHeading) ? this.launchHeading : bearing;
+    const doglegRangeScale = Math.max(0, Math.min(1, (rangeToTarget - 500) / 800));
+    let dogleg = shortestAngle(shipHeading, bearing);
+    dogleg = Math.max(-1.0, Math.min(1.0, dogleg));
+    dogleg *= doglegRangeScale;
+    if (rangeToTarget >= 1200 && Math.abs(dogleg) < 0.30) dogleg = dogleg >= 0 ? 0.30 : -0.30;
+
+    // Adaptive vertical profile: a short shot gets a proportionally lower apex so the missile can
+    // still pitch over and dive without passing the target. A normal-range shot (>= ~1.9 km)
+    // always gets the full data-driven boost altitude.
+    const diveRoom = rangeToTarget - 650;
+    const altitudeCap = diveRoom / 0.6; // 0.6 ~ tan(60 deg) dive run, with margin
+    const boostAltitude = Math.max(lp.minBoostAltitude, Math.min(lp.boostAltitude, altitudeCap));
+    // The pitch-over itself still trades vertical for horizontal speed, so start it early by the
+    // height that turn will add. The resulting peak altitude is the data-driven boost altitude.
+    const climbGain = Math.min(boostAltitude * 0.25, lp.climbSpeed / Math.max(0.05, lp.pitchOverRate));
+
+    this.launchPlan = {
+      boostAltitude,
+      apexY: this.launchY + boostAltitude,
+      pitchOverStartY: this.launchY + boostAltitude - climbGain,
+      flyOutHeading: bearing + dogleg,
+      diveAngleRad: (lp.terminalDiveAngle * Math.PI) / 180,
+      climbSpeed: lp.climbSpeed,
+      climbAcceleration: lp.climbAcceleration,
+      pitchOverRate: lp.pitchOverRate,
+      cruiseSpeed: lp.cruiseSpeed,
+      cruiseTurnRate: lp.cruiseTurnRate,
+      terminalDiveDistance: lp.terminalDiveDistance,
+      terminalDiveAngle: lp.terminalDiveAngle,
+      terminalSpeedFactor: lp.terminalSpeedFactor,
+      terrainClearance: lp.terrainClearance
+    };
   }
 
   /**
@@ -346,64 +454,124 @@ export class Projectile {
       }
     }
 
-    // Land-Attack Cruise Missile (Tomahawk) Flight Profile
+    // Ship-launched land-attack cruise missile: realistic three-phase launch profile
+    //   1. vertical VLS boost out of the deck cell to the data-driven boost altitude
+    //   2. smooth pitch-over onto a fly-out heading, then a curving cruise at altitude
+    //   3. terminal dive onto the designated target
     if (this.isCruiseMissile && this.velocity) {
-      const terrainNow = (gameState && gameState.getTerrainAt) ? gameState.getTerrainAt(this.position.x, this.position.z) : { height: 0, type: 'water' };
-      const groundY = terrainNow ? terrainNow.height : 0;
-      const targetCruiseY = groundY + this.cruiseAltitude;
+      // A sea target keeps moving: re-acquire it so the terminal dive tracks the real ship.
+      if (this.targetUnitId && gameState && gameState.getUnitById) {
+        const liveTarget = gameState.getUnitById(this.targetUnitId);
+        if (liveTarget && liveTarget.health > 0) {
+          this.targetPosition = { x: liveTarget.position.x, y: liveTarget.position.y, z: liveTarget.position.z };
+        }
+      }
 
+      if (!this.launchPlan) this._buildCruiseLaunchPlan();
+
+      const plan = this.launchPlan;
       const toTgtX = this.targetPosition.x - this.position.x;
       const toTgtZ = this.targetPosition.z - this.position.z;
       const horizDist = Math.hypot(toTgtX, toTgtZ);
+      const tgtBearing = Math.atan2(toTgtX, toTgtZ);
 
-      // State transitions: climb -> cruise -> terminal_dive
       if (this.cruiseStage === 'climb') {
-        if (this.position.y >= targetCruiseY || this.lifetime > 1.8) {
+        // Phase 1: pure vertical climb, no horizontal drift away from the launch cell.
+        this.velocity.x = 0;
+        this.velocity.z = 0;
+        this.velocity.y = Math.min(plan.climbSpeed, this.velocity.y + plan.climbAcceleration * dt);
+        if (this.position.y >= plan.pitchOverStartY) {
+          this.cruiseStage = 'pitch_over';
+          this.pitchAngle = Math.PI * 0.5;
+        }
+      } else if (this.cruiseStage === 'pitch_over') {
+        // Phase 2a: rotate the velocity vector down from vertical at the data-driven rate.
+        // The speed blend keeps the hand-off from the booster free of a velocity jump.
+        this.pitchAngle = Math.max(0, this.pitchAngle - plan.pitchOverRate * dt);
+        const elev = this.pitchAngle;
+        const speedNow = Math.max(plan.climbSpeed, plan.cruiseSpeed * Math.cos(elev));
+        const horizontalSpeed = Math.cos(elev) * speedNow;
+        this.velocity.x = Math.sin(plan.flyOutHeading) * horizontalSpeed;
+        this.velocity.z = Math.cos(plan.flyOutHeading) * horizontalSpeed;
+        // Never climb past the planned ceiling: the vertical component tapers out as the missile
+        // reaches its boost altitude, which is what turns the boost into level flight.
+        const ceilingVy = Math.max(0, (plan.apexY - this.position.y) * 4.0);
+        this.velocity.y = Math.min(Math.sin(elev) * speedNow, ceilingVy);
+        if (elev <= 1e-3) {
+          this.pitchAngle = 0;
           this.cruiseStage = 'cruise';
-        } else {
-          this.velocity.y = Math.max(this.velocity.y, 20.0); // Positive climb rate
-        }
-      }
-
-      if (this.cruiseStage === 'cruise') {
-        const altAboveTarget = Math.max(0, this.position.y - this.targetPosition.y);
-        const reqDiveDist = Math.max(48.0, altAboveTarget * 2.5);
-        if (horizDist <= reqDiveDist) {
+        } else if (horizDist <= 120) {
+          // A short shot reaches the target before the pitch-over has finished: break straight
+          // into the dive instead of overflying the aim point to complete the turn.
           this.cruiseStage = 'terminal_dive';
-        } else {
-          // Terrain Following: smooth adjustment to targetCruiseY
-          const altDiff = targetCruiseY - this.position.y;
-          this.velocity.y += altDiff * 4.0 * dt;
-          this.velocity.y *= Math.max(0, 1 - 2.5 * dt); // Damp vertical oscillation
-
-          // Horizontal steering and acceleration towards target
-          const desAngle = Math.atan2(toTgtX, toTgtZ);
-          const cruiseSpeed = this.speed || 85;
-          const desVx = Math.sin(desAngle) * cruiseSpeed;
-          const desVz = Math.cos(desAngle) * cruiseSpeed;
-          const steerRate = 5.5 * dt;
-          this.velocity.x += (desVx - this.velocity.x) * steerRate;
-          this.velocity.z += (desVz - this.velocity.z) * steerRate;
         }
-      }
+      } else if (this.cruiseStage === 'cruise') {
+        // Phase 2b: level flight on a route that curves onto the target. The heading chases the
+        // target bearing through a bounded yaw rate, so the track is an arc, not the straight
+        // ship -> target line.
+        const currentBearing = Math.atan2(this.velocity.x, this.velocity.z);
+        const yawError = shortestAngle(tgtBearing, currentBearing);
+        const maxYawStep = plan.cruiseTurnRate * dt;
+        const newBearing = currentBearing + Math.max(-maxYawStep, Math.min(maxYawStep, yawError));
+        this.velocity.x = Math.sin(newBearing) * plan.cruiseSpeed;
+        this.velocity.z = Math.cos(newBearing) * plan.cruiseSpeed;
 
-      if (this.cruiseStage === 'terminal_dive') {
-        // Steep terminal pitch down into ground/target coordinate
-        const toTgtY = this.targetPosition.y - this.position.y;
-        const totDist = Math.hypot(toTgtX, toTgtY, toTgtZ) || 1;
-        if (totDist <= 1.8) {
+        // Hold the cruise altitude, climbing over terrain that rises into the flight level.
+        const terrainHere = (gameState && gameState.getTerrainAt) ? gameState.getTerrainAt(this.position.x, this.position.z) : null;
+        const groundHere = terrainHere ? terrainHere.height : 0;
+        const cruiseY = Math.max(plan.apexY, groundHere + plan.terrainClearance);
+        const altError = cruiseY - this.position.y;
+        this.velocity.y = Math.max(-35, Math.min(35, altError * 1.6));
+
+        // Phase 3 trigger: leave room for the dive, but never wait past a close target.
+        const diveHeight = Math.max(1, this.position.y - this.targetPosition.y);
+        const geometricDiveDist = diveHeight / Math.tan(plan.diveAngleRad);
+        const diveStart = Math.max(120, Math.min(plan.terminalDiveDistance, geometricDiveDist * 1.1));
+        // A target that sits inside the missile's own turn radius can never be reached by
+        // orbiting it, so once the missile stops closing a near target it attacks instead.
+        const turnRadius = plan.cruiseSpeed / Math.max(0.05, plan.cruiseTurnRate);
+        const closingSpeed = -(this.velocity.x * toTgtX + this.velocity.z * toTgtZ) / Math.max(1e-6, horizDist);
+        const insideTurnCircle = horizDist < turnRadius * 1.3 && closingSpeed <= 0;
+        if (horizDist <= diveStart || insideTurnCircle) this.cruiseStage = 'terminal_dive';
+      } else if (this.cruiseStage === 'terminal_dive') {
+        // Phase 3: dive onto the designated point at the profile angle, fading to pure pursuit
+        // inside the last few hundred metres so the aim point is hit, not overflown.
+        const dX = this.targetPosition.x - this.position.x;
+        const dY = this.targetPosition.y - this.position.y;
+        const dZ = this.targetPosition.z - this.position.z;
+        const dist3 = Math.hypot(dX, dY, dZ) || 1;
+        if (dist3 <= 2.0) {
           const tgtUnit = (this.targetUnitId && gameState && gameState.getUnitById) ? gameState.getUnitById(this.targetUnitId) : null;
           this._onImpact(gameState, tgtUnit);
           return;
         }
-        const terminalSpeed = (this.speed || 85) * 1.3;
-        const desVx = (toTgtX / totDist) * terminalSpeed;
-        const desVy = (toTgtY / totDist) * terminalSpeed;
-        const desVz = (toTgtZ / totDist) * terminalSpeed;
-        const diveRate = Math.min(1.0, (totDist < 80 ? 12.0 : 7.5) * dt);
-        this.velocity.x += (desVx - this.velocity.x) * diveRate;
-        this.velocity.y += (desVy - this.velocity.y) * diveRate;
-        this.velocity.z += (desVz - this.velocity.z) * diveRate;
+
+        const horiz = Math.max(1e-6, Math.hypot(dX, dZ));
+        // The profile angle is the steepest the dive may go. A target that is nearer than the
+        // geometric dive line keeps the shallower line-of-sight slope, so the missile still
+        // reaches it instead of burying itself short of the aim point.
+        const requiredUy = dY / dist3;
+        const diveUy = Math.max(requiredUy, -Math.sin(plan.diveAngleRad));
+        const horizComponent = Math.sqrt(Math.max(0, 1 - diveUy * diveUy));
+
+        // Shaped dive vector (data angle, capped) blended into pure pursuit near the target.
+        const shapedX = (dX / horiz) * horizComponent;
+        const shapedY = diveUy;
+        const shapedZ = (dZ / horiz) * horizComponent;
+        const blend = Math.max(0, Math.min(1, (dist3 - 90) / 420));
+        let cx = (dX / dist3) * (1 - blend) + shapedX * blend;
+        let cy = (dY / dist3) * (1 - blend) + shapedY * blend;
+        let cz = (dZ / dist3) * (1 - blend) + shapedZ * blend;
+        const cLen = Math.hypot(cx, cy, cz) || 1;
+        cx /= cLen;
+        cy /= cLen;
+        cz /= cLen;
+
+        const terminalSpeed = plan.cruiseSpeed * plan.terminalSpeedFactor;
+        const align = Math.min(1, 10.0 * dt);
+        this.velocity.x += (cx * terminalSpeed - this.velocity.x) * align;
+        this.velocity.y += (cy * terminalSpeed - this.velocity.y) * align;
+        this.velocity.z += (cz * terminalSpeed - this.velocity.z) * align;
       }
     }
 

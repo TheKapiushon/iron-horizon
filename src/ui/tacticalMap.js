@@ -1309,7 +1309,9 @@ export class TacticalMap {
           guidance: guidance,
           turnRate: isBomb ? 2.5 : 1.4,
           vfxKey: vfx,
-          sfxKey: sfx
+          sfxKey: sfx,
+          launchProfile: wpn.launchProfile || null,
+          launchHeading: this.playerUnit.heading
         });
 
         this.gameState.addProjectile(proj);

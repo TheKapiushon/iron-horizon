@@ -268,38 +268,49 @@ assert(!samMissile.alive && samMissile.hasImpacted, 'Proximity fuse detonated wi
 // --------------------------------------------------------------------------
 console.log('\n--- SUITE 5: Land-Attack Cruise Missile (Tomahawk) Profile ---');
 // Launch over open sea from naval destroyer
+const cruiseProfile = allWeapons.ship_cruise_missile.launchProfile;
 const cruiseMissile = new Projectile({
   sourceUnitId: 'destroyer_1',
   sourceType: 'ship',
   targetUnitId: null,
   team: 'player',
-  startPosition: { x: -85, y: 2, z: -40 },
-  targetPosition: { x: -85, y: 0, z: 60 },
+  startPosition: { x: 0, y: 12, z: 0 },
+  targetPosition: { x: 0, y: 0, z: 3000 },
   speed: 85,
   damage: 180,
   projectileType: 'missile',
   category: 'land-attack cruise missile',
   fuseType: 'impact',
-  cruiseAltitude: 10.0,
   isCruiseMissile: true,
-  velocity: { x: 0, y: 18, z: 45 }
+  velocity: { x: 0, y: 32, z: 0 },
+  launchProfile: cruiseProfile,
+  launchHeading: 0
 });
 
-assert(cruiseMissile.cruiseStage === 'climb', 'Cruise missile starts in [climb] phase');
+assert(cruiseMissile.cruiseStage === 'climb', 'Cruise missile starts in [climb] vertical boost phase');
 
-// Step through climb until cruise altitude reached
-for (let step = 0; step < 60; step++) {
+// Phase 1 vertical boost -> Phase 2 pitch-over/cruise -> Phase 3 terminal dive.
+// Stage 111 replaced the old 10 m terrain-following contour with a 2000 m VLS launch profile.
+let peakAltitude = cruiseMissile.position.y;
+let cruiseAltitude = 0;
+let reachedCruise = false;
+const seenStages = new Set();
+for (let step = 0; step < 60 * 45; step++) {
   cruiseMissile.update(0.016, gameState);
-  if (cruiseMissile.cruiseStage === 'cruise') break;
-}
-assert(cruiseMissile.cruiseStage === 'cruise', 'Cruise missile transitions to [cruise] terrain-following stage');
-assert(Math.abs(cruiseMissile.position.y - 10.0) < 5.0, `Cruise missile maintains low-altitude contour (alt: ${cruiseMissile.position.y.toFixed(1)}m)`);
-
-// Step until terminal dive triggers (distance <= 32m)
-for (let step = 0; step < 150; step++) {
-  cruiseMissile.update(0.016, gameState);
+  peakAltitude = Math.max(peakAltitude, cruiseMissile.position.y);
+  seenStages.add(cruiseMissile.cruiseStage);
+  if (cruiseMissile.cruiseStage === 'cruise') {
+    reachedCruise = true;
+    cruiseAltitude = cruiseMissile.position.y;
+  }
   if (cruiseMissile.cruiseStage === 'terminal_dive' || cruiseMissile.hasImpacted) break;
 }
+
+assert(seenStages.has('pitch_over'), 'Cruise missile pitches over smoothly from the vertical boost');
+assert(reachedCruise, 'Cruise missile transitions to [cruise] stage');
+assert(peakAltitude - 12 >= cruiseProfile.boostAltitude - 100,
+  `Cruise missile reaches its boost altitude (peak ${(peakAltitude - 12).toFixed(0)} m AGL)`);
+assert(cruiseAltitude > 1500, `Cruise missile cruises at altitude, not a low contour (alt: ${cruiseAltitude.toFixed(0)} m)`);
 assert(cruiseMissile.cruiseStage === 'terminal_dive' || cruiseMissile.hasImpacted, 'Cruise missile transitions to [terminal_dive] near target');
 
 // --------------------------------------------------------------------------

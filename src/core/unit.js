@@ -2123,7 +2123,9 @@ export class Unit {
         turnRate: turnRate,
         velocity: initialVelocity,
         vfxKey: vfxKey,
-        sfxKey: sfxKey
+        sfxKey: sfxKey,
+        launchProfile: weapon ? weapon.launchProfile : null,
+        launchHeading: this.heading
       });
       gameState.addProjectile(proj);
       this.breakSpawnProtection();
@@ -3499,7 +3501,9 @@ export class Unit {
           guidance: activeMissileWpn.guidance || 'radar',
           turnRate: activeMissileWpn.turnRate || 1.4,
           vfxKey: activeMissileWpn.vfxKey || 'vfx_missile_cruise',
-          sfxKey: activeMissileWpn.sfxKey || 'sfx_missile_launch'
+          sfxKey: activeMissileWpn.sfxKey || 'sfx_missile_launch',
+          launchProfile: activeMissileWpn.launchProfile || null,
+          launchHeading: this.heading
         });
         proj.climbTimer = 0.65;
         gameState.addProjectile(proj);

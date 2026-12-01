@@ -51,6 +51,8 @@ export class WeaponInstance {
     this.spread = spec.spread !== undefined ? spec.spread : 0;
     this.cep = spec.cep !== undefined ? spec.cep : 0;
     this.glideRatio = spec.glideRatio !== undefined ? spec.glideRatio : 0;
+    // Ship-launched cruise missile launch profile (data/weapons.json -> launchProfile)
+    this.launchProfile = spec.launchProfile ? { ...spec.launchProfile } : null;
     
     // Effects keys
     this.effects = spec.effects || {};

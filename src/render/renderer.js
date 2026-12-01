@@ -184,6 +184,12 @@ export class GameRenderer {
     this.projectileGroup.name = 'projectiles';
     this.scene.add(this.projectileGroup);
 
+    // 10b. Cruise missile smoke ribbons (the full boost -> cruise -> dive trajectory)
+    this.cruiseTrails = new Map(); // projectile id -> { line, positions, count, last, puffTimer }
+    this.cruiseTrailGroup = new THREE.Group();
+    this.cruiseTrailGroup.name = 'cruiseTrails';
+    this.scene.add(this.cruiseTrailGroup);
+
     // 11. Explosions Group
     this.explosions = [];
     this.explosionGroup = new THREE.Group();
@@ -1916,9 +1922,13 @@ export class GameRenderer {
           pMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
         }
 
-        // Smoke trail behind cruise, SAM, air-to-air & rocket munitions in flight
+        // Smoke trail behind cruise, SAM, air-to-air & rocket munitions in flight.
+        // A cruise missile lays a persistent ribbon so its whole boost -> cruise -> dive path stays
+        // readable from the deck to the target; everything else keeps the short puff trail.
         const isRocketOrMissile = (p.projectileType === 'missile' || p.projectileType === 'sam' || p.projectileType === 'rocket' || p.isMissile || p.isRocket || (p.sourceType === 'ship' && p.projectileType === 'missile'));
-        if (isRocketOrMissile) {
+        if (p.isCruiseMissile) {
+          this._updateCruiseMissileTrail(p, simDt);
+        } else if (isRocketOrMissile) {
           p._smokeTimer = (p._smokeTimer || 0) + simDt;
           if (p._smokeTimer >= 0.035) {
             p._smokeTimer = 0;
@@ -1935,6 +1945,7 @@ export class GameRenderer {
           this.projectileGroup.remove(pMesh);
           this.projectileMeshes.delete(id);
           this._recycleProjectileMesh(pMesh);
+          this._removeCruiseMissileTrail(id);
         }
       }
 
@@ -3308,6 +3319,79 @@ export class GameRenderer {
     }
   }
 
+  /**
+   * Appends the cruise missile's live position to its smoke ribbon and puffs volume smoke.
+   * The ribbon keeps the last ~400 sample points, so the vertical boost, the pitch-over, the
+   * curving cruise and the terminal dive all stay visible in one continuous trail.
+   * @param {Object} p - Projectile instance
+   * @param {number} dt
+   */
+  _updateCruiseMissileTrail(p, dt) {
+    const MAX_POINTS = 420;
+    const SAMPLE_STEP = 8.0; // metres between ribbon points
+
+    let trail = this.cruiseTrails.get(p.id);
+    if (!trail) {
+      const positions = new Float32Array(MAX_POINTS * 3);
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setDrawRange(0, 0);
+      const material = new THREE.LineBasicMaterial({
+        color: 0xe6e9ec,
+        transparent: true,
+        opacity: 0.55,
+        depthWrite: false
+      });
+      const line = new THREE.Line(geometry, material);
+      line.frustumCulled = false;
+      this.cruiseTrailGroup.add(line);
+      trail = { line, positions, count: 0, last: null, puffTimer: 0 };
+      this.cruiseTrails.set(p.id, trail);
+    }
+
+    const { x, y, z } = p.position;
+    const moved = !trail.last
+      ? Infinity
+      : Math.hypot(x - trail.last.x, y - trail.last.y, z - trail.last.z);
+
+    if (moved >= SAMPLE_STEP) {
+      if (trail.count >= MAX_POINTS) {
+        // Drop the oldest point and shift the ring buffer down by one sample.
+        trail.positions.copyWithin(0, 3);
+        trail.count = MAX_POINTS - 1;
+      }
+      const i = trail.count * 3;
+      trail.positions[i] = x;
+      trail.positions[i + 1] = y;
+      trail.positions[i + 2] = z;
+      trail.count += 1;
+      trail.last = { x, y, z };
+
+      const attr = trail.line.geometry.attributes.position;
+      attr.needsUpdate = true;
+      trail.line.geometry.setDrawRange(0, trail.count);
+    }
+
+    trail.puffTimer += dt;
+    if (trail.puffTimer >= 0.18 && this._spawnSingleDamagePuff) {
+      trail.puffTimer = 0;
+      this._spawnSingleDamagePuff(x, y, z, 'cruise_trail');
+    }
+  }
+
+  /**
+   * Releases the smoke ribbon that belonged to a projectile.
+   * @param {string} id
+   */
+  _removeCruiseMissileTrail(id) {
+    const trail = this.cruiseTrails.get(id);
+    if (!trail) return;
+    this.cruiseTrailGroup.remove(trail.line);
+    if (trail.line.geometry) trail.line.geometry.dispose();
+    if (trail.line.material) trail.line.material.dispose();
+    this.cruiseTrails.delete(id);
+  }
+
   _spawnSingleDamagePuff(x, y, z, type = 'smoke') {
     if (this.damagePuffs.length >= 60) {
       const old = this.damagePuffs.shift();
@@ -3319,6 +3403,7 @@ export class GameRenderer {
 
     const isFire = (type === 'fire');
     const isWreck = (type === 'wreck_smoke');
+    const isCruiseTrail = (type === 'cruise_trail');
 
     let mesh = this._meshPools.damagePuff.pop();
     if (!mesh) {
@@ -3334,6 +3419,10 @@ export class GameRenderer {
       mesh.geometry = this._sharedGeos.damagePuffWreck;
       mesh.material.color.setHex(0x222222);
       mesh.material.opacity = 0.75;
+    } else if (isCruiseTrail) {
+      mesh.geometry = this._sharedGeos.smokePuffGeo;
+      mesh.material.color.setHex(0xcfd4d8);
+      mesh.material.opacity = 0.55;
     } else {
       mesh.geometry = this._sharedGeos.smokePuffGeo;
       mesh.material.color.setHex(0x555555);
@@ -3348,8 +3437,8 @@ export class GameRenderer {
       vy: isFire ? (1.5 + Math.random() * 1.5) : (1.0 + Math.random() * 1.2),
       vz: (Math.random() - 0.5) * 0.4,
       life: 0,
-      maxLife: isFire ? 0.6 : (isWreck ? 1.6 : 1.2),
-      growth: isFire ? 1.2 : 2.0
+      maxLife: isCruiseTrail ? 3.5 : (isFire ? 0.6 : (isWreck ? 1.6 : 1.2)),
+      growth: isCruiseTrail ? 3.0 : (isFire ? 1.2 : 2.0)
     });
   }
 

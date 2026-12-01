@@ -6256,3 +6256,37 @@ No source change was needed this round: `HEAD` already carries the Stage 110 fix
 - Added: `src/render/aircraftQA.mjs` (shared 12-check validator), `scripts/aircraft_qa_validator.mjs` (headless report), `src/render/aircraftQAPanel.js` + **🧪 Aircraft QA** button in the Model Lab (`?lab=1`) with the PASS/MANUAL table, the Placement Wizard queue and a 6-tile AB off/WEP capture grid (side/rear/top, full loadout) rendered through the real lab renderer.
 - Result: validator 20 aircraft / 240 checks / 20 PASS / 0 FAIL (exit 0); `npx vite build` OK. Evidence: `evidence/aircraft_qa_grid_f16.png`.
 - Known gap: the A-10 GLB is absent from the repo (placeholder), so the A-10 grid cannot be captured until a real asset exists. Details in `stages/07-visual-polish.md`.
+
+## 2026-12-01 — Stage 111: realistic launch profile for ship-launched cruise missiles
+
+- **Scope:** the flight path of land-attack cruise missiles fired from a ship at a land target (weapon slot 2 / the Tab map). Nothing else: no other weapon, no Tab-map UI, no controls, no map.
+- **Checkpoint before:** `dd8ebc7`.
+- **Failing-before proof.** The suite was run against the pristine files (`git show HEAD:src/core/projectile.js`, `HEAD:src/core/unit.js`, `HEAD:src/ui/tacticalMap.js`) and reported **6 PASSED / 12 FAILED**: `peakAlt 27.6 m` instead of 2000 m, `lateral 0 m` (a dead-straight line from ship to target), land `miss 2498 m` (the shot never had the energy to reach the objective) and a `237 m` miss on a moving sea target.
+- **Root cause:** the cruise branch of `Projectile` had no launch profile at all. It was a flat straight line between the ship and the target at one fixed speed, started at deck height with a purely horizontal velocity: no booster, no pitch-over, no altitude hold and no terminal dive, so a hull-cell shot skimmed the water and fell short of anything inland.
+- **Fix (data-driven, per missile).**
+  - `data/weapons.json` + `public/data/weapons.json`: every `land-attack cruise missile` now carries a `launchProfile` — `boostAltitude: 2000`, `climbSpeed: 190`, `climbAcceleration: 55`, `pitchOverRate: 0.45`, `cruiseSpeed: 230`, `cruiseTurnRate: 0.5`, `terminalDiveDistance: 1100`, `terminalDiveAngle: 60`, `terminalSpeedFactor: 1.15`, `minBoostAltitude: 120`, `terrainClearance: 80`. `validate_data.js` re-syncs the public copy.
+  - `src/core/projectile.js`: `_buildCruiseLaunchPlan()` builds a four-phase plan `climb → pitch_over → cruise → terminal_dive` from the launch cell, the ship heading and the target. The apex is clamped to `boostAltitude`; for short shots the boost height is reduced adaptively so the missile cannot overshoot (`altitudeCap`), with `minBoostAltitude` as the floor. The cruise leg is a dogleg whose offset scales with range and is limited by `cruiseTurnRate`, so the route is curved, never the straight ship→target line. The terminal phase starts `terminalDiveDistance` out, or immediately when the target is already inside the turn circle, and dives with a commanded slope of at least `terminalDiveAngle`.
+  - `src/core/weapon.js`, `src/core/unit.js`, `src/ui/tacticalMap.js`: carry `launchProfile` + `launchHeading` into every cruise-missile spawn (the normal weapon path and the Tab-map salvo path).
+  - `src/render/renderer.js`: a pooled smoke ribbon (`cruiseTrails`, one point every 8 m) plus long-lived `cruise_trail` puffs draws the whole trajectory, and both are released on impact or detonation.
+- **Test:** `scripts/test_cruise_launch_profile.js` (suite 30, `18 PASSED / 0 FAILED`), registered in `scripts/launcher_prep.js`; `Start.bat` now advertises **30 Suites**.
+- **10-launch matrix (different ranges and bearings):**
+
+| # | range (m) | bearing (°) | peak alt (m) | miss (m) | path/LOS | lateral (m) | overshoot (m) | dive (°) | ToF (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 4000 | 0 | 2000 | 0.45 | 1.76 | 185 | 0 | 74 | 32.4 |
+| 2 | 3500 | 45 | 2000 | 0.48 | 1.86 | 156 | 0 | 74 | 30.2 |
+| 3 | 3000 | 90 | 2000 | 0.46 | 2.08 | 488 | 0 | 74 | 28.9 |
+| 4 | 2600 | 135 | 2000 | 0.45 | 2.29 | 597 | 0 | 74 | 27.8 |
+| 5 | 2400 | 180 | 2000 | 0.38 | 2.26 | 156 | 0 | 74 | 25.4 |
+| 6 | 2000 | 225 | 2000 | 0.50 | 2.70 | 597 | 0 | 74 | 25.4 |
+| 7 | 1600 | 270 | 1584 | 0.79 | 2.72 | 597 | 1 | 58 | 20.7 |
+| 8 | 1200 | 315 | 915 | 0.03 | 2.49 | 516 | 0 | 57 | 15.1 |
+| 9 | 700 | 20 | 120 | 0.00 | 1.24 | 116 | 0 | 20 | 6.0 |
+| 10 | 350 | 200 | 120 | 0.13 | 1.41 | 0 | 0 | 37 | 4.4 |
+
+  `path/LOS` is the flown path length divided by the straight-line distance (always > 1, i.e. curved). Every shot hit; no shot overshot the target; every range ≥ 2000 m reached the 2000 m ceiling; the 350 m and 700 m shots adapted down to a 120 m apex instead of climbing to 2000 m and falling back.
+- **Sea target:** a 12 m/s crossing ship is hit within 8 m (the missile re-plans its terminal point while cruising).
+- **Real-browser proof (real Chromium, real Tab map, this machine).** After clearing a stale PWA service-worker cache that was serving the pre-fix modules, a match was started on *Sinai Gulf / desert_outpost*, the Arleigh Burke fired at the `Hostile EW Radar Array` 1965 m inland through `tacticalMap.selectTarget()` + `launchSalvo()` — the projectiles carried the data profile (`boostAltitude 2000`) and the ship heading. The simulation was then stepped frame by frame in the page: at t = 5 s the missile was at 724 m with **zero horizontal drift** (vertical booster climb), at t = 13 s it was in the `cruise` phase at **1999 m above the deck**, and the terminal missile impacted at (466, 70, −885) against the target point (465, 72, −885) — **miss 1.65 m**, peak **2000 m** above launch, trail released afterwards. Screenshots: `evidence/cruise_phase1_climb.png`, `cruise_phase2_cruise.png`, `cruise_phase3_terminal.png`.
+- **Honest limitation:** the preview tab reports `document.hidden === true`, so the real-time loop never runs on its own; the captures come from the real page and the real game objects but the frames were advanced by calling `gameState.update(1/60)` + `renderer.render(gameState)` explicitly, with the camera placed by hand. The real Tab-map click/salvo, the real projectile, the real terrain and the real HUD are all in the shots.
+- **Regression:** `validate_data.js` PASS; `test_stage110_flir_lock_accuracy` 8/8; `test_stage105_tab_fixes` 47/47; `test_stage106_weapon_accuracy_range_sam` 10/10; `test_stage99_*` 5/5; `test_ship_tabmap_sam` 14/14; `test_stage108`/109 unchanged; `test_weapons_reload` 53/54 (the single failure is the pre-existing ship default-loadout weight assertion, 21390/75000 kg, untouched by this change). Full launcher: **28/30**, the two failures being the long-standing Stage 4 (retired 120 m ceiling) and Stage 107 (needs a browser driver) suites.
+- **Known gaps:** the guidance-law constants (dogleg scale, the 0.6 dive-room factor) are still literals in `src/core/projectile.js` while the tunable values live in `weapons.json`; the trail is a 1 px `THREE.Line` ribbon (WebGL cannot widen it) so it reads thin at long range, which is why the puffs exist.

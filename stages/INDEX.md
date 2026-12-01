@@ -56,7 +56,7 @@ Legend for the status column: 🟢 done · 🟡 partial · 🔴 broken.
 | Menu & HUD Redesign; Stage 107 modal layering; pause/defeat | 05 |
 | Input & Controls Fix; Movement & Ground Snapping; Stage 82/98/103/104/109 controls & ceilings | 02, 08, 12 |
 | Model Lab & Loader Pipeline; real scale; Stage 70 engines; Stage 75/102 mounting & nozzles | 07, 13 |
-| Weapons & Afterburners; fire-rate/reload fix; weapon & loadout expansion | 03, 09 |
+| Weapons & Afterburners; fire-rate/reload fix; weapon & loadout expansion; Stage 111 cruise launch profile | 03, 09 |
 | Units, Bomber HUD & Layout fix | 05 |
 | Stage 91 performance/DRS; Runtime Hardening; Screen-Space B pools | 23 |
 | Stage 99/101 ship & tank grounding, carrier | 02, 26 |
