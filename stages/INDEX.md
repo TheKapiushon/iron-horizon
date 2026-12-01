@@ -42,7 +42,7 @@ Legend for the status column: 🟢 done · 🟡 partial · 🔴 broken.
 | 25 | Map rebuild | 6 GLB theaters at 5–7 km real scale, 7-map registry, bases/16 targets, real spawns, shoreline skirt, chunked LOD, Map Lab, 6 height grids | 🟢 done | [25-map-rebuild.md](25-map-rebuild.md) |
 | 26 | Carrier rebuild | Real USS Nimitz GLB optimized to 13.13 MB, merged hull/deck LODs, 9-point hull grounding, real deck launch points | 🟢 done | [26-carrier-rebuild.md](26-carrier-rebuild.md) |
 
-## Where the numbered stages (V2 1–7, 60s–109, fix rounds) are recorded
+## Where the numbered stages (V2 1–7, 60s–110, fix rounds) are recorded
 
 `PROGRESS.md` also contains many numbered/one-off stages. To keep the index honest without 50 stub files, each is owned by the stage file that contains its area:
 
@@ -50,7 +50,7 @@ Legend for the status column: 🟢 done · 🟡 partial · 🔴 broken.
 |---|---|
 | Stage 1–7 (V2): ship deck launch points, pause/defeat, weapon/reload/abilities, asset audit, import/normalization, bombers & gear, two factions | 05, 06, 07, 11, 14 |
 | Bases & Spawn Selection; Stage 73 map selection & tactical spawn | 25 |
-| Targeting & Weapon Cam; Stage 96/97/100/105/108 FLIR, radar lock, guided bombs | 08, 15 |
+| Targeting & Weapon Cam; Stage 96/97/100/105/108/110 FLIR, radar lock, guided bombs | 08, 15 |
 | Graphics & Explosions; Stage 83 lighting/IBL; weather variety | 07, 20 |
 | Maps & Models Integration; Stage 74/81 map audit, placement, shoreline | 01, 25 |
 | Menu & HUD Redesign; Stage 107 modal layering; pause/defeat | 05 |

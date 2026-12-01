@@ -6181,7 +6181,7 @@ The project was built across eight parallel per-area conversations plus many lat
 | AI | 6 personalities, **10** match plans |
 | Models | 46 catalog entries, 37 runtime GLBs (20 USA / 17 Russia) |
 | Calibration data | `engines.json` 58, `hardpoints.json` 53 sets, `weapon_dimensions.json` 31, `real_dimensions.json` 75 |
-| Test suites | 28, all present, run by `start.bat test` via `scripts/launcher_prep.js` |
+| Test suites | 29, all present, run by `start.bat test` via `scripts/launcher_prep.js` |
 | Environment | Windows, Node v20.10.0, npm 10.2.3, Vite 5.4.21; port 5173–5190; no Playwright/Puppeteer installed |
 
 ### 3. Mismatches found between this document and the code
@@ -6207,3 +6207,32 @@ The project was built across eight parallel per-area conversations plus many lat
 
 ### 6. Scope of this task
 Documentation/system work plus one launcher fix. No gameplay, physics, balance, model, map or HUD file was modified; all existing uncommitted Stage 109 work was preserved and checkpoint-committed rather than reverted.
+
+---
+
+## Stage 110 — FLIR / Lock Guided-Bomb Accuracy (GBU family)
+
+**Scope guard:** only the guided-bomb path of the FLIR/lock workflow changed. No flight model, controls, maps, models, lighting, HUD layout or unguided bomb was touched.
+
+### Bugs reproduced first
+1. **Designating a base objective never produced a direct hit.** The 16 static map targets (hangar/radar/fuel/SAM/HQ/depot/pier, `baseManager.structures`) could not be designated at all: `getGuidedBombStatus()` rejected the structure target and the release gate printed `OUT OF RANGE (0m > 6805m)` because the range came out as 0 m. Reproduced with `scripts/probe_gbu_real_path.js` (21 release geometries with the real `Unit`/`Projectile` classes): every *unit* target hit within 1.7 m, every *structure* target failed.
+2. **Guided bombs had free acceleration.** The guidance model clamped speed to a floor of 95 m/s, so a bomb released at 45 m/s accelerated to 95 m/s without any energy source — non-physical and the reason accuracy looked "fine" in the old matrix.
+3. **Impact point on terrain was clamped, not interpolated.** Ground impacts snapped to the last simulated position, adding up to one step (≈4 m at 230 m/s) of error at exactly the moment accuracy matters.
+4. **Crossing targets were trailed.** The LOS-align term is pure pursuit, so a 15 m/s tank was missed by 4.5 m at high closure speed (Stage 108 Drop #24), because there was no intercept lead and no terminal authority.
+5. **The pod designated bare terrain next to a base objective.** `handlePodClick`/`lockPodTarget` only ever raycast terrain, so even a perfect drop registered as a ground-point hit, never a direct structure hit.
+
+### Root causes and fixes
+- `src/core/unit.js`: new `_resolveGroundDesignation()` resolves a designation to unit → structure → ground point; `getGuidedBombStatus()` is structure-aware (range/heading from the structure's position, never 0 m); the release path now carries `targetStructureId` / `designatedStructureId`.
+- `src/core/projectile.js`: guided bomb tracks its unit **or** structure every frame; the conical loss-of-lock check is skipped for guided bombs (they are released far outside the seeker cone by design); 3D PN + gravity compensation + wind feed-forward; lateral authority is `glideRatio · g` (sustained glide) with a 2.8× terminal pull inside 150 m; the along-path command is only kept when it *accelerates* (a dive), never to brake; drag-limited terminal velocity `√(g/drag)` instead of a 95 m/s floor; intercept lead `t_go = R / max(30, |v|)`; ground impact point is interpolated between the last two positions.
+- `src/render/chaseCamera.js`: new `findDesignatedStructure()` and a snap in both `handlePodClick()` and `lockPodTarget()`, so clicking/centering on a base objective designates the structure itself (30 m footprint, hostile, not destroyed). `lockPodTarget()` gained a `gameState` parameter, passed from `src/main.js`.
+
+### Verification
+- **New suite** `scripts/test_gbu_flir_lock_accuracy.js` (Stage 110, suite 29): 8 assertions, including a 32-drop matrix at 500/1500/3000/4500 m, 45–80 m/s, static and 12–18 m/s moving targets with 6–23 m/s wind: **32/32 direct hits, max static miss 0.322 m (≤1 m), max moving 0.949 m (≤3 m), max 3D 1.085 m**. The suite seeds `Math.random` (the kit's CEP offset) so the matrix is reproducible run to run.
+- **Failing-before proof:** with the two `src/` files stashed the same suite reports `2 PASSED / 5 FAILED` (`OUT OF RANGE (0m > 6805m)`); with the fix, `8 PASSED / 0 FAILED`.
+- **Regression gate:** the untouched Stage 108 suite `test_stage108_flir_guided_bombs.js` went from `2 PASSED / 1 FAILED` (Drop #24, 4.47 m, no hit) to **32/32 direct hits, max static 0.736 m, max moving 0.935 m, 3 PASSED / 0 FAILED**.
+- **Other gates:** `test_fighter_radar_flir`, `test_stage100_aircraft_flir_bomber_marker`, `test_stage105_tab_fixes`, `test_stage106_weapon_accuracy_range_sam` pass; `vite build` succeeds; `launcher_prep.js test` runs 29 suites with only the two **pre-existing** failures (`test_stage4_physics.js` still asserts the retired 120 m ceiling → 450 m, 36/2 identical before and after this change; `test_modal_layering_and_backdrop.js` needs a browser driver this machine does not have).
+
+### Real-browser status (honest)
+Real Chromium input was used for the FLIR workflow: `V` opens the pod, a real canvas click designates, and the pod HUD showed a designated ground target with `status=VALID`. The **live** release→impact chain could not be watched in this session: the preview tab reports `document.hidden === true`, so `requestAnimationFrame` never fires (measured `delta ticks = 0` over 2 s), and the pod click queue is only drained inside the game loop. The impact evidence therefore comes from the deterministic suites above, which drive the real `Unit`/`Projectile` classes.
+
+**Manual checklist (2 minutes, in a visible window):** 1) start a match with the F-35 and pick `GBU-31 JDAM` on the centerline station; 2) press `V`, aim at a hangar/radar of a hostile base, click once → HUD must read `GROUND TGT #struct_… DESIGNATED`, status `VALID`; 3) hold altitude 400–450 m and press `B` inside the release ring; 4) the bomb must glide onto the objective, register a direct hit and subtract full warhead damage from that structure's HP.

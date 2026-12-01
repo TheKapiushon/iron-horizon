@@ -642,7 +642,7 @@ function gameLoop(currentTime) {
           renderer.chaseCamera.cyclePodZoom();
         }
         if (activeCommand.lockPodTarget && renderer.chaseCamera.isPodView) {
-          renderer.chaseCamera.lockPodTarget(selectedUnit, [renderer.activeTerrainObject || renderer.terrainMesh, renderer.sea.mesh, renderer.unitGroup]);
+          renderer.chaseCamera.lockPodTarget(selectedUnit, [renderer.activeTerrainObject || renderer.terrainMesh, renderer.sea.mesh, renderer.unitGroup], gameState);
         }
         if (activeCommand.tacticalMap) {
           const isAircraft = selectedUnit && (

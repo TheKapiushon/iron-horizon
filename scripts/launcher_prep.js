@@ -223,7 +223,8 @@ async function runHeadlessTestSuites() {
     { name: '25. Stage 106 Weapon Accuracy, Range, SAM Artillery & CCIP Suite', script: 'scripts/test_stage106_weapon_accuracy_range_sam.js' },
     { name: '26. Stage 107 Modal Dialog Layering & HUD Isolation Suite', script: 'scripts/test_modal_layering_and_backdrop.js' },
     { name: '27. Stage 108 FLIR Guided Bomb Pinpoint Accuracy Suite', script: 'scripts/test_stage108_flir_guided_bombs.js' },
-    { name: '28. Stage 109 Fighter Max Altitude (1200m -> 4500m) Suite', script: 'scripts/test_stage109_fighter_altitude_4500.js' }
+    { name: '28. Stage 109 Fighter Max Altitude (1200m -> 4500m) Suite', script: 'scripts/test_stage109_fighter_altitude_4500.js' },
+    { name: '29. Stage 110 FLIR Lock Guided Bomb Accuracy (structure/unit/point) Suite', script: 'scripts/test_gbu_flir_lock_accuracy.js' }
   ];
 
   const results = [];

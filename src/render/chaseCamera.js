@@ -236,6 +236,32 @@ export class ChaseCamera {
     selectedUnit._hoveredPodTargetId = tgt ? tgt.id : null;
   }
 
+    /**
+   * Snaps a ground designation onto a hostile base structure (the 16 static map objectives).
+   * Without this the pod designates bare terrain next to a hangar/radar and the guided bomb
+   * can never register a direct hit on the target itself.
+   * @param {Object} gameState
+   * @param {{x:number,y:number,z:number}} point
+   * @param {string} playerTeam
+   * @param {number} [radius=30]
+   * @returns {Object|null}
+   */
+  findDesignatedStructure(gameState, point, playerTeam = 'player', radius = 30) {
+    if (!gameState || !gameState.baseManager || !gameState.baseManager.structures || !point) return null;
+    let best = null;
+    let bestDist = radius;
+    for (const s of gameState.baseManager.structures) {
+      if (!s || s.isDestroyed) continue;
+      if (s.team === playerTeam) continue;
+      const d = Math.hypot(s.position.x - point.x, s.position.z - point.z);
+      if (d < bestDist && Math.abs((s.position.y || 0) - (point.y || 0)) < 40) {
+        bestDist = d;
+        best = s;
+      }
+    }
+    return best;
+  }
+
   handlePodClick(clientX, clientY, isMulti, gameState, selectedUnit) {
     if (!this.isPodView || !selectedUnit) return null;
     const tgt = this.findGroundTargetAtScreen(clientX, clientY, gameState, selectedUnit);
@@ -324,6 +350,17 @@ export class ChaseCamera {
           }
         }
         if (hitX !== null) {
+          // Snap onto a hostile base structure under the crosshair so the designated target is
+          // the objective itself (direct hit + destruction), not the dirt beside it.
+          const structure = this.findDesignatedStructure(gameState, { x: hitX, y: hitY, z: hitZ }, selectedUnit.team);
+          if (structure) {
+            selectedUnit.selectedGroundTargets = [structure.id];
+            selectedUnit.designatedGroundTargetId = structure.id;
+            selectedUnit.designatedGroundPos = { ...structure.position };
+            this.podLockedPos = { ...structure.position };
+            this.podLockedTargetId = structure.id;
+            return { id: structure.id, type: 'structure', position: selectedUnit.designatedGroundPos };
+          }
           selectedUnit.designatedGroundPos = { x: hitX, y: hitY, z: hitZ };
           selectedUnit.designatedGroundTargetId = null;
           selectedUnit.selectedGroundTargets = [];
@@ -426,7 +463,7 @@ export class ChaseCamera {
     }
   }
 
-  lockPodTarget(unit, raycastTargets = []) {
+  lockPodTarget(unit, raycastTargets = [], gameState = null) {
     if (!this.isPodView || !unit) return null;
 
     this.raycaster.setFromCamera(this.screenCenter, this.camera);
@@ -466,6 +503,19 @@ export class ChaseCamera {
 
     this.podLockedPos = { x: hitPoint.x, y: hitPoint.y, z: hitPoint.z };
     this.podLockedTargetId = hitUnitId;
+
+    // Screen-centre lock that lands on terrain over a base objective snaps to that structure
+    if (!hitUnitId) {
+      const structure = this.findDesignatedStructure(gameState, this.podLockedPos, unit.team);
+      if (structure) {
+        this.podLockedPos = { ...structure.position };
+        this.podLockedTargetId = structure.id;
+        unit.designatedGroundPos = { ...structure.position };
+        unit.designatedGroundTargetId = structure.id;
+        unit.selectedGroundTargets = [structure.id];
+        return { point: this.podLockedPos, targetId: structure.id };
+      }
+    }
 
     unit.designatedGroundPos = { ...this.podLockedPos };
     unit.designatedGroundTargetId = hitUnitId;

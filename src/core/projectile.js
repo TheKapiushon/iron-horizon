@@ -479,6 +479,15 @@ export class Projectile {
           }
         }
 
+        // 2b. Designated base structure tracking (FLIR pod / tactical map structure designation)
+        if (!tPos && this.targetStructureId && gameState && gameState.baseManager && gameState.baseManager.structures) {
+          const st = gameState.baseManager.structures.find(s => s.id === this.targetStructureId);
+          if (st && !st.isDestroyed) {
+            tPos = { x: st.position.x, y: st.position.y, z: st.position.z };
+            this.targetPosition = { ...tPos };
+          }
+        }
+
         // 3. Normal Target Tracking & Seeker Cone Check
         if (!tPos && this.targetUnitId && gameState.getUnitById && !this.lossOfLock) {
           const target = gameState.getUnitById(this.targetUnitId);
@@ -504,7 +513,9 @@ export class Projectile {
             const isGpsInertial = (gLower.includes('gps') || gLower.includes('inertial'));
             const pitchoverGrace = isBombMunition ? 4.0 : 1.5;
             const isInitialPitchover = (this.category === 'SAM' || this.isVls || this.initialVelocitySet || isBombMunition) && this.lifetime < pitchoverGrace;
-            if (angle > halfConeRad && !isInitialPitchover && !isGpsInertial) {
+            // Guided kits (GPS/INS + laser) fly a stored designation: a wide gimbal angle after
+            // release must never dump guidance, or the bomb goes ballistic and never arrives.
+            if (angle > halfConeRad && !isInitialPitchover && !isGpsInertial && !isBombMunition) {
               // Target maneuvered outside seeker cone -> Loss of Lock
               this.guidance = 'none';
               this.lossOfLock = true;
@@ -594,10 +605,23 @@ export class Projectile {
         if (tPos) {
           const isGuidedBomb = (this.category === 'guided bomb' || (this.projectileType === 'bomb' && this.guidance !== 'none'));
           if (isGuidedBomb) {
-            // Precision Guided Bomb: 3D Proportional Navigation with Gravity Compensation & Glide Lift
-            const aimX = tPos.x + (this.cepOffset ? this.cepOffset.x : 0);
+            // Precision Guided Bomb: true 3D proportional navigation toward the designated point,
+            // gravity compensation, and glide authority limited by the kit's real lift-to-drag ratio.
+            // Intercept lead: aim where the moving target will be at time-to-go, otherwise the
+            // LOS-align term is pure pursuit and trails a crossing target by speed x lag.
+            let leadX = 0;
+            let leadZ = 0;
+            if (tVel && (Math.abs(tVel.x) > 0.01 || Math.abs(tVel.z) > 0.01)) {
+              const projSpd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || 60;
+              const R0 = Math.hypot(tPos.x - this.position.x, tPos.y - this.position.y, tPos.z - this.position.z) || 1;
+              const tGo = Math.min(30, R0 / Math.max(30, projSpd));
+              leadX = tVel.x * tGo;
+              leadZ = tVel.z * tGo;
+            }
+
+            const aimX = tPos.x + leadX + (this.cepOffset ? this.cepOffset.x : 0);
             const aimY = tPos.y || 0;
-            const aimZ = tPos.z + (this.cepOffset ? this.cepOffset.z : 0);
+            const aimZ = tPos.z + leadZ + (this.cepOffset ? this.cepOffset.z : 0);
 
             const rx = aimX - this.position.x;
             const ry = aimY - this.position.y;
@@ -624,31 +648,60 @@ export class Projectile {
             const oy = (rz * drx - rx * drz) * invR2;
             const oz = (rx * dry - ry * drx) * invR2;
 
-            // True Proportional Navigation (N = 4.5, 5.5 terminal): a_PN = N * (Omega x V_rel)
+            // True Proportional Navigation (N = 4.0, 5.0 in the terminal phase): a_PN = N * (Omega x V_rel)
             const vrx = -drx, vry = -dry, vrz = -drz;
-            const N = (R < 120) ? 5.5 : 4.5;
+            const N = (R < 120) ? 5.0 : 4.0;
             let ax = N * (oy * vrz - oz * vry);
             let ay = N * (oz * vrx - ox * vrz);
             let az = N * (ox * vry - oy * vrx);
 
-            // Gravity compensation perpendicular to LOS: cancels gravity sag along glide path
+            // Gravity compensation perpendicular to the LOS (cancels the sag that makes bombs fall short)
             const gDotU = g * uy;
             ax += -gDotU * ux;
             ay += g - gDotU * uy;
             az += -gDotU * uz;
 
-            // Aerodynamic glide authority & velocity alignment along LOS
+            // Energy-honest glide speed: the kit never accelerates the bomb for free.
+            // It holds the airframe's reference speed (data glideRatio/speed) and gains speed diving.
             const glideRatio = this.glideRatio || 4.5;
             const curSpd = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || 1;
-            const minGlideSpd = Math.max(95, this.speed || 95);
-            const targetSpd = Math.max(curSpd, minGlideSpd);
+            // Drag-limited terminal velocity: a bomb never accelerates past the speed where drag balances weight.
+            const vTerminal = Math.sqrt(g / Math.max(this.drag || 0.0008, 1e-4));
+            const targetSpd = Math.min(Math.max(curSpd, this.speed || 55), vTerminal);
 
-            const alignGain = (this.lifetime < 2.0) ? 3.2 : (R < 80 ? 5.0 : (R < 200 ? 3.5 : 2.2));
-            ax += (ux * targetSpd - this.velocity.x) * alignGain;
+            // Wind feed-forward: the seeker steers a ground track, so the air-relative velocity
+            // must be commanded as (desired ground velocity - wind) or the kit settles upwind of the aim point.
+            const windNow = (gameState && typeof gameState.getWind === 'function')
+              ? gameState.getWind()
+              : (gameState && gameState.wind ? gameState.wind : null);
+            const windX = windNow ? (windNow.x || 0) : 0;
+            const windZ = windNow ? (windNow.z || 0) : 0;
+
+            const alignGain = (this.lifetime < 2.0) ? 3.2 : (R < 60 ? 9.0 : (R < 200 ? 3.5 : 2.2));
+            ax += ((ux * targetSpd) - windX - this.velocity.x) * alignGain;
             ay += (uy * targetSpd - this.velocity.y) * alignGain;
-            az += (uz * targetSpd - this.velocity.z) * alignGain;
+            az += ((uz * targetSpd) - windZ - this.velocity.z) * alignGain;
 
-            const maxAccel = Math.max(55.0, glideRatio * g * 1.35);
+            // A guided kit pushes only across the flight path (fins/lift = normal force).
+            // Speed along the path comes from gravity and drag alone, so the along-track command is
+            // dropped when it would brake the bomb (that only wastes energy and stalls the glide).
+            const vMag = Math.hypot(this.velocity.x, this.velocity.y, this.velocity.z) || 1;
+            const vhx = this.velocity.x / vMag;
+            const vhy = this.velocity.y / vMag;
+            const vhz = this.velocity.z / vMag;
+            const alongAccel = ax * vhx + ay * vhy + az * vhz;
+            // Keep only the accelerating part of the along-path command (a dive onto the aim point);
+            // braking along the path is not available to a pure glider and wastes energy.
+            if (alongAccel < 0) {
+              ax -= alongAccel * vhx;
+              ay -= alongAccel * vhy;
+              az -= alongAccel * vhz;
+            }
+
+            // Authority: the kit's lift-to-drag ratio sustains the glide (L/D * g); close in, the fins
+            // can pull harder for the terminal correction, which is what nulls the last few metres.
+            const terminalBoost = (R < 150) ? 2.8 : 1.0;
+            const maxAccel = Math.max(glideRatio * g * terminalBoost, 20.0);
             const aMag = Math.hypot(ax, ay, az);
             if (aMag > maxAccel) {
               const scale = maxAccel / aMag;
@@ -779,6 +832,13 @@ export class Projectile {
       if (gameState && gameState.getTerrainAt) {
         const terrain = gameState.getTerrainAt(this.position.x, this.position.z);
         if (terrain && this.position.y <= terrain.height) {
+          // Interpolate back along this step to the exact ground crossing, otherwise
+          // the impact point (and the measured miss distance) is biased by up to v*dt.
+          if (Number.isFinite(prevY) && prevY > terrain.height && prevY !== this.position.y) {
+            const tCross = Math.max(0, Math.min(1, (prevY - terrain.height) / (prevY - this.position.y)));
+            this.position.x = prevX + segDx * tCross;
+            this.position.z = prevZ + segDz * tCross;
+          }
           this.position.y = terrain.height;
           this.impactSurface = terrain.type;
           // If this is a guided munition impacting directly on its designated target's footprint, register direct hit

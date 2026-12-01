@@ -700,6 +700,34 @@ export class Unit {
     return this.weapons.find(w => w.category === 'guided bomb' || w.guidance === 'laser' || w.guidance === 'gps' || w.guidance === 'GPS' || w.guidance === 'flir-tv') || null;
   }
 
+  /**
+   * Resolves a FLIR pod / tactical map ground designation into a real world target.
+   * A designation can point at a mobile unit, a destructible base structure (the static
+   * map objectives) or a bare ground point picked from the terrain raycast.
+   * @param {Object} gameState
+   * @param {string|null} targetId
+   * @returns {{kind: 'unit'|'structure'|'point', id: string|null, position: {x:number,y:number,z:number}}|null}
+   */
+  _resolveGroundDesignation(gameState, targetId) {
+    if (targetId) {
+      const unit = (gameState && gameState.getUnitById) ? gameState.getUnitById(targetId) : null;
+      if (unit && unit.health > 0) {
+        return { kind: 'unit', id: targetId, position: unit.position };
+      }
+      const structures = (gameState && gameState.baseManager) ? gameState.baseManager.structures : null;
+      if (structures) {
+        const structure = structures.find(s => s.id === targetId);
+        if (structure && !structure.isDestroyed) {
+          return { kind: 'structure', id: targetId, position: structure.position };
+        }
+      }
+    }
+    if (this.designatedGroundPos && Number.isFinite(this.designatedGroundPos.x)) {
+      return { kind: 'point', id: null, position: this.designatedGroundPos };
+    }
+    return null;
+  }
+
   getGuidedBombStatus(gameState) {
     const bomb = this.getEquippedGuidedBomb();
     if (!bomb || bomb.currentAmmo <= 0) {
@@ -726,12 +754,12 @@ export class Unit {
     const inRangeTargets = [];
 
     for (const tid of targetIds) {
-      const tgt = gameState?.getUnitById ? gameState.getUnitById(tid) : null;
-      if (tgt && tgt.health > 0) {
-        const dHoriz = Math.hypot(tgt.position.x - this.position.x, tgt.position.z - this.position.z);
-        const maxGlideSim = calcMaxGlide(tgt.position.y);
+      const resolved = this._resolveGroundDesignation(gameState, tid);
+      if (resolved && resolved.kind !== 'point') {
+        const dHoriz = Math.hypot(resolved.position.x - this.position.x, resolved.position.z - this.position.z);
+        const maxGlideSim = calcMaxGlide(resolved.position.y);
         if (dHoriz <= maxGlideSim) {
-          inRangeTargets.push({ id: tid, distSim: dHoriz, distMeters: Math.round(dHoriz) });
+          inRangeTargets.push({ id: tid, kind: resolved.kind, distSim: dHoriz, distMeters: Math.round(dHoriz) });
         }
       }
     }
@@ -761,9 +789,9 @@ export class Unit {
     }
 
     if (inRangeTargets.length === 0) {
-      const firstTgt = gameState?.getUnitById ? gameState.getUnitById(targetIds[0]) : null;
-      const d = firstTgt ? Math.round(Math.hypot(firstTgt.position.x - this.position.x, firstTgt.position.z - this.position.z)) : 0;
-      const maxGlideSim = calcMaxGlide(firstTgt ? firstTgt.position.y : 0);
+      const firstResolved = this._resolveGroundDesignation(gameState, targetIds[0]);
+      const d = firstResolved ? Math.round(Math.hypot(firstResolved.position.x - this.position.x, firstResolved.position.z - this.position.z)) : 0;
+      const maxGlideSim = calcMaxGlide(firstResolved ? firstResolved.position.y : 0);
       return {
         status: 'OUT_OF_RANGE',
         isValid: false,
@@ -4318,12 +4346,17 @@ export class Unit {
           tgtId = secWeapon.lockedTargetId || this.designatedGroundTargetId || this.lockedTargetId || this.targetEnemyId || this.radarTargetId;
         }
 
-        if (tgtId && gameState.getUnitById) {
-          const tgtUnit = gameState.getUnitById(tgtId);
-          if (tgtUnit) tgtPos = { ...tgtUnit.position };
-        } else if (this.designatedGroundPos) {
-          tgtPos = { ...this.designatedGroundPos };
+        // Resolve the FLIR / tactical designation to a unit, a base structure or a ground point
+        const resolvedDesignation = this._resolveGroundDesignation(gameState, tgtId);
+        let targetStructureId = null;
+        if (resolvedDesignation) {
+          tgtPos = { ...resolvedDesignation.position };
+          if (resolvedDesignation.kind === 'structure') {
+            targetStructureId = resolvedDesignation.id;
+            tgtId = resolvedDesignation.id;
+          }
         }
+        this.designatedStructureId = targetStructureId;
         if (!tgtPos) {
           tgtPos = { x: startPos.x + dirX * 300, y: startPos.y + dirY * 300, z: startPos.z + dirZ * 300 };
         }
@@ -4331,7 +4364,8 @@ export class Unit {
         const proj = new Projectile({
           sourceUnitId: this.id,
           sourceType: this.type,
-          targetUnitId: tgtId || null,
+          targetUnitId: targetStructureId ? null : (tgtId || null),
+          targetStructureId: targetStructureId || this.designatedStructureId || null,
           team: this.team,
           startPosition: startPos,
           targetPosition: tgtPos,
