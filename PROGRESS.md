@@ -6290,3 +6290,24 @@ No source change was needed this round: `HEAD` already carries the Stage 110 fix
 - **Honest limitation:** the preview tab reports `document.hidden === true`, so the real-time loop never runs on its own; the captures come from the real page and the real game objects but the frames were advanced by calling `gameState.update(1/60)` + `renderer.render(gameState)` explicitly, with the camera placed by hand. The real Tab-map click/salvo, the real projectile, the real terrain and the real HUD are all in the shots.
 - **Regression:** `validate_data.js` PASS; `test_stage110_flir_lock_accuracy` 8/8; `test_stage105_tab_fixes` 47/47; `test_stage106_weapon_accuracy_range_sam` 10/10; `test_stage99_*` 5/5; `test_ship_tabmap_sam` 14/14; `test_stage108`/109 unchanged; `test_weapons_reload` 53/54 (the single failure is the pre-existing ship default-loadout weight assertion, 21390/75000 kg, untouched by this change). Full launcher: **28/30**, the two failures being the long-standing Stage 4 (retired 120 m ceiling) and Stage 107 (needs a browser driver) suites.
 - **Known gaps:** the guidance-law constants (dogleg scale, the 0.6 dive-room factor) are still literals in `src/core/projectile.js` while the tunable values live in `weapons.json`; the trail is a 1 px `THREE.Line` ribbon (WebGL cannot widen it) so it reads thin at long range, which is why the puffs exist.
+
+## Stage 26: Carrier Rebuild — Real Nimitz (COMPLETE 2026-12-02)
+
+### Summary
+- Rebuilt USS Nimitz from the downloaded Sketchfab GLB via repeatable pipeline.
+- GLB: 13.99 MB, LOD0 391,597 / LOD1 28,072 / LOD2 9,229 tris, 3 double-sided materials.
+- Origin at waterline, bow +Z, mid-length, centreline; draft 11.34 m; deck 20.06 m; 24 parking slots (12 m min sep).
+- Asset config: scale 1, rotation/pivot/offset 0, waterlineOffset 0.
+- Carrier Lab (?carrierlab=1) added: top/side/bow views, waterline line, deck grid, slot crosses, instanced deck fighters.
+- Tests: Stage 88 45/45, waterline tank contact 140/140, grounding penetration 34/34 — all PASS.
+- In-browser: Carrier Lab + real game (Nimitz deployable as player vehicle, FPS 60).
+- Evidence: evidence/carrier_{pipeline,lab,game}_*.png
+
+### Files changed
+- scripts/rebuild_carrier.mjs, scripts/apply_carrier_rebuild_data.mjs, scripts/lib/{glb,draco,png}.mjs
+- scripts/audit_carrier_{glb,source}.mjs, scripts/render_carrier_source_views.mjs
+- src/render/{carrierOptimizer,carrierLab,modelLoader,unitMesh,renderer}.js
+- src/core/unit.js, src/main.js
+- data/{models,units,model_overrides,carrier_build,carrier_hull,deck_slots}.json
+- scripts/test_carrier_{deck_and_waterline,waterline_tank_contact,ingame_spawn}.js
+- scripts/test_ship_grounding_and_tank_penetration.js

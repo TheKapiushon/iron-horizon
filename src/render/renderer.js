@@ -5,6 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+import { updateCarrierLodVisibility } from './carrierOptimizer.js';
 import { createPhysicalSky } from './sky.js';
 import { setupAtmosphericHeightFog } from './atmosphericFog.js';
 import { createTerrainMesh } from './terrainMesh.js';
@@ -1652,33 +1653,10 @@ export class GameRenderer {
         if (unit.type === 'ship' || unit.domain === 'sea') {
           this._updateShipWake(unit, mesh);
 
-          // Carrier Distance LOD & Parked Deck Aircraft Destruction Sync
+          // Carrier real LOD switching and parked deck aircraft destruction sync
           if (unit.type === 'uss_nimitz_cvn-68_aircraft_carrier' || unit.modelId === 'uss_nimitz_cvn-68_aircraft_carrier') {
-            const deckAircraft = mesh.userData.deckAircraft || mesh.getObjectByName('carrier_deck_aircraft_instanced');
-            const lodMesh = mesh.getObjectByName('carrier_distance_lod');
-            const modelMesh = mesh.getObjectByName('unitModelMesh');
-            const detailsMesh = mesh.getObjectByName('carrier_merged_details');
             const distSq = mesh.position.distanceToSquared(this.camera.position);
-
-            if (unit.health <= 0) {
-              if (deckAircraft) deckAircraft.visible = false;
-            } else {
-              if (distSq > 240 * 240) {
-                // Medium/Long range (> 240m): switch to streamlined LOD mesh (450 triangles)
-                if (modelMesh) modelMesh.visible = false;
-                if (deckAircraft) deckAircraft.visible = false;
-                if (lodMesh) lodMesh.visible = true;
-              } else {
-                // Close range (<= 240m): show optimized carrier hull + deck
-                if (modelMesh) modelMesh.visible = true;
-                if (deckAircraft) deckAircraft.visible = true;
-                if (lodMesh) lodMesh.visible = false;
-                // Micro-details (railings, ladders, antennas: 98k tris) only drawn up-close (<= 80m)
-                if (detailsMesh) {
-                  detailsMesh.visible = (distSq <= 80 * 80);
-                }
-              }
-            }
+            updateCarrierLodVisibility(mesh, distSq, unit.health <= 0);
           }
         } else if (unit.type === 'tank' && Math.abs(unit.speed || 0) > 0.5 && unit.domain === 'land') {
           this._spawnTankTrackDust(unit);

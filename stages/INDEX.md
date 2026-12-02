@@ -40,7 +40,7 @@ Legend for the status column: 🟢 done · 🟡 partial · 🔴 broken.
 | 23 | Screen-space B — freezes & pooling | O(1) `normalizeAngle`, freeze black box (Worker heartbeat + IndexedDB), shared geometry/material pools, soak test | 🟢 done | [23-screen-space-b-pools.md](23-screen-space-b-pools.md) |
 | 24 | Screen-space C — fighter framing & mounting | Closed-form 70% screen-width framing (current values), 64% anchor, hardpoints as scene-graph children, F4 nudge | 🟢 done | [24-screen-space-c-fighter-framing.md](24-screen-space-c-fighter-framing.md) |
 | 25 | Map rebuild | 6 GLB theaters at 5–7 km real scale, 7-map registry, bases/16 targets, real spawns, shoreline skirt, chunked LOD, Map Lab, 6 height grids | 🟢 done | [25-map-rebuild.md](25-map-rebuild.md) |
-| 26 | Carrier rebuild | Real USS Nimitz GLB optimized to 13.13 MB, merged hull/deck LODs, 9-point hull grounding, real deck launch points | 🟢 done | [26-carrier-rebuild.md](26-carrier-rebuild.md) |
+| 26 | Carrier rebuild | Real USS Nimitz GLB rebuilt (13.99 MB, LOD0 391,597/LOD1 28,072/LOD2 9,229), doubleSided deck, 24 verified parking slots, waterline at origin, draft 11.34m | 🟢 done | [26-carrier-rebuild.md](26-carrier-rebuild.md) |
 
 ## Where the numbered stages (V2 1–7, 60s–110, fix rounds) are recorded
 

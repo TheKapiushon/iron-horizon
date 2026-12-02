@@ -1,0 +1,79 @@
+{
+  "carrierId": "uss_nimitz_cvn-68_aircraft_carrier",
+  "generatedAt": "2026-12-02T06:59:06.942Z",
+  "pipeline": "scripts/rebuild_carrier.mjs",
+  "source": "assets/models/USA/USA-Navy/Aircraft Carrier/uss_nimitz_cvn-68_aircraft_carrier.glb",
+  "sourceSizeMB": 15.72,
+  "output": "public/models/runtime/USA/USA-Navy/Aircraft Carrier/uss_nimitz_cvn-68_aircraft_carrier.glb",
+  "outputSizeMB": 13.99,
+  "deckFighterProxy": "public/models/runtime/USA/USA-Navy/Aircraft Carrier/carrier_deck_fighter.glb",
+  "deckFighterTriangles": 2740,
+  "frame": {
+    "units": "meters",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "waterline, mid-length, centreline"
+  },
+  "scale": 1,
+  "rotation": [
+    0,
+    0,
+    0
+  ],
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "waterlineOffset": 0,
+  "realDimensions": {
+    "length": 332.8,
+    "width": 89.95,
+    "height": 72.7,
+    "draft": 11.34,
+    "waterlineBeam": 40.12,
+    "deckHeight": 20.06
+  },
+  "bounds": {
+    "min": [
+      -43.62,
+      -11.34,
+      -161.32
+    ],
+    "max": [
+      46.33,
+      61.36,
+      171.48
+    ]
+  },
+  "meshes": {
+    "solid": 22,
+    "linesDropped": 21,
+    "mergedRoles": 3
+  },
+  "triangles": {
+    "source": 391597,
+    "lod0": 391597,
+    "lod1": 28072,
+    "lod2": 9229,
+    "byRole": {
+      "hull": 264077,
+      "deck": 36745,
+      "details": 90775
+    },
+    "lod0ByRole": {
+      "hull": 264077,
+      "deck": 36745,
+      "details": 90775
+    }
+  },
+  "collision": {
+    "hullData": "data/carrier_hull.json",
+    "outlinePoints": 21
+  },
+  "parking": {
+    "slots": 24,
+    "minSeparation": 12,
+    "file": "data/deck_slots.json"
+  }
+}

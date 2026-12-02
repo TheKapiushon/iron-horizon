@@ -43,7 +43,7 @@ async function runStage90Suite() {
   const glbPath = 'public' + nimitzCfg.runtimePath;
   assert(fs.existsSync(glbPath), 'Nimitz GLB file exists in public runtime path', glbPath);
   const glbStats = fs.statSync(glbPath);
-  assert(glbStats.size > 10 * 1024 * 1024 && glbStats.size < 17 * 1024 * 1024, `Nimitz GLB is optimized runtime asset (${(glbStats.size / (1024 * 1024)).toFixed(2)} MB in [10, 17] MB)`);
+  assert(glbStats.size > 12 * 1024 * 1024 && glbStats.size < 17 * 1024 * 1024, `Nimitz GLB is the rebuilt, decimated runtime asset (${(glbStats.size / (1024 * 1024)).toFixed(2)} MB in [12, 17] MB)`);
 
   // -------------------------------------------------------------------------
   // SUITE 2: Naval Models Audit & Missing Models Reporting
@@ -87,7 +87,14 @@ async function runStage90Suite() {
   setActiveTerrainMap('sinai_gulf');
 
   const shipWaterlineExpected = {
-    'uss_nimitz_cvn-68_aircraft_carrier': { min: 23.0, max: 26.0, val: 24.34 },
+    'uss_nimitz_cvn-68_aircraft_carrier': { exact: 0, minDraft: 11.1, maxDraft: 11.6, fileSizeMb: [12.0, 17.0] },
+    'charles_de_gaulle_aircraft_carrier': { min: 28.5, max: 32.0, val: 30.31 },
+    'brandenburg_class_frigate': { min: 12.0, max: 15.0, val: 13.56 },
+    'kirov-class_cruiser': { min: 8.0, max: 11.0, val: 9.45 },
+    'roose-type-054a_class_frigate': { min: 4.0, max: 6.0, val: 5.23 },
+    'is-7_heavy_tank': { min: 2.0, max: 4.0, val: 3.15 },
+    't29_heavy_tank': { min: 1.5, max: 3.5, val: 2.45 },
+    'leopard_2a7v': { min: 5.0, max: 8.0, val: 6.85 }
     'charles_de_gaulle_aircraft_carrier': { min: 28.5, max: 32.0, val: 30.31 },
     'brandenburg_class_frigate': { min: 12.0, max: 14.5, val: 13.19 },
     'sovremenny-class_destroyer': { min: 11.0, max: 13.5, val: 12.30 },
@@ -106,10 +113,23 @@ async function runStage90Suite() {
       heading: 0
     });
 
-    assert(
-      u.waterlineOffset >= spec.min && u.waterlineOffset <= spec.max,
-      `[${sid}] Waterline offset ${u.waterlineOffset}m is within calibrated naval range [${spec.min}m, ${spec.max}m]`
-    );
+    if (spec.exact !== undefined) {
+      const shipLength = u.length || (u.spec && u.spec.length) || 332.8;
+      const draft = shipLength * u.draftRatio;
+      assert(
+        u.waterlineOffset === spec.exact,
+        `[${sid}] Rebuilt asset origin sits on the waterline (offset ${u.waterlineOffset}m)`
+      );
+      assert(
+        draft >= spec.minDraft && draft <= spec.maxDraft,
+        `[${sid}] Hull draft ${draft.toFixed(2)}m matches the real Nimitz draft [${spec.minDraft}m, ${spec.maxDraft}m]`
+      );
+    } else {
+      assert(
+        u.waterlineOffset >= spec.min && u.waterlineOffset <= spec.max,
+        `[${sid}] Waterline offset ${u.waterlineOffset}m is within calibrated naval range [${spec.min}m, ${spec.max}m]`
+      );
+    }
 
     // Run 30 seconds simulation
     const dt = 1 / 60;

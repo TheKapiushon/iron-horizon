@@ -11502,7 +11502,7 @@
       "id": "uss_nimitz_cvn-68_aircraft_carrier",
       "name": "USS Nimitz (CVN-68)",
       "domain": "sea",
-      "waterlineOffset": 24.34,
+      "waterlineOffset": 0,
       "hp": 1900,
       "speed": 9.8,
       "minSpeed": 0,
@@ -12223,10 +12223,12 @@
         }
       },
       "length": 332.8,
-      "width": 76.8,
-      "height": 73,
-      "draftRatio": 0.165,
-      "selectionRadius": 183
+      "width": 40.8,
+      "height": 72.7,
+      "draftRatio": 0.03407451923076923,
+      "selectionRadius": 183,
+      "deckHeight": 20.06,
+      "parkingSlots": 24
     },
     "su-57": {
       "id": "su-57",

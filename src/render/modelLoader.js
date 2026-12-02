@@ -6,7 +6,7 @@ import { MODEL_CONFIG, getModelConfig, metersToLocal } from './modelConfig.js';
 import { ModelAnimationManager } from './modelAnimationManager.js';
 import { createFighterHardpointsVisual } from './weaponVisuals.js';
 import { createEngineNozzleVisual, updateEngineNozzleVisual, createAfterburnerEffect, updateAfterburner } from './engineVisuals.js';
-import { optimizeCarrierModel } from './carrierOptimizer.js';
+import { prepareCarrierModel } from './carrierOptimizer.js';
 
 export { createEngineNozzleVisual, updateEngineNozzleVisual, createAfterburnerEffect, updateAfterburner };
 
@@ -294,8 +294,8 @@ class ModelLoader {
           triangles: config.triangles || 0
         });
 
-        const finalModel = (key === 'uss_nimitz_cvn-68_aircraft_carrier')
-          ? optimizeCarrierModel(root)
+        const finalModel = (config.category === 'carrier')
+          ? prepareCarrierModel(root)
           : root;
 
         this.modelsCache.set(key, finalModel);

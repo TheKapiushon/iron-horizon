@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { modelLoader } from './modelLoader.js';
 import { MODEL_CONFIG } from './modelConfig.js';
 import { createFighterHardpointsVisual } from './weaponVisuals.js';
-import { createCarrierDeckAircraft, createCarrierDistanceLodMesh } from './carrierOptimizer.js';
+import { createCarrierDeckAircraft, DECK_FIGHTER_URL } from './carrierOptimizer.js';
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 
 export { createFighterHardpointsVisual };
@@ -646,11 +646,6 @@ export function createUnitMesh(unit) {
   }
 
   const isCarrier = (modelKey === 'uss_nimitz_cvn-68_aircraft_carrier' || unit.type === 'uss_nimitz_cvn-68_aircraft_carrier');
-  if (isCarrier) {
-    const lod = createCarrierDistanceLodMesh();
-    lod.visible = false;
-    group.add(lod);
-  }
 
   // 5. Asynchronously load the 3D model with fallback guarantee
   modelLoader.loadModel(modelKey).then((modelTemplate) => {
@@ -666,9 +661,15 @@ export function createUnitMesh(unit) {
         group.add(modelInstance);
 
         if (isCarrier) {
-          const deckAircraft = createCarrierDeckAircraft();
-          modelInstance.add(deckAircraft);
-          group.userData.deckAircraft = deckAircraft;
+          modelLoader.loadGLB(DECK_FIGHTER_URL).then((fighterGltf) => {
+            if (group.userData.isDisposed) return;
+            const deckAircraft = createCarrierDeckAircraft(fighterGltf.scene);
+            if (!deckAircraft) return;
+            modelInstance.add(deckAircraft);
+            group.userData.deckAircraft = deckAircraft;
+          }).catch((err) => {
+            console.warn('[unitMesh] carrier deck fighter proxy failed to load:', err);
+          });
         }
 
         return;

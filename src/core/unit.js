@@ -5,6 +5,7 @@
 
 import unitsConfig from '../../data/units.json' assert { type: 'json' };
 import modelsCatalog from '../../data/models.json' assert { type: 'json' };
+import carrierHullData from '../../data/carrier_hull.json' assert { type: 'json' };
 import hardpointsCatalog from '../../data/hardpoints.json' assert { type: 'json' };
 import { getPhysicsConfig } from './physicsConfig.js';
 import { getTerrainAt, getTerrainHeight, getWaterHeight, getActiveTerrainMap, MAP_SIZE, HALF_MAP, SEA_LEVEL } from './terrain.js';
@@ -223,7 +224,7 @@ export class Unit {
     };
 
     const SHIP_MODEL_WATERLINE_OFFSETS = {
-      'uss_nimitz_cvn-68_aircraft_carrier': 24.34,
+      'uss_nimitz_cvn-68_aircraft_carrier': 0,
       'charles_de_gaulle_aircraft_carrier': 30.31,
       'brandenburg_class_frigate': 13.19,
       'sovremenny-class_destroyer': 12.30,
@@ -234,9 +235,11 @@ export class Unit {
     };
 
     const calibratedWaterline = SHIP_MODEL_WATERLINE_OFFSETS[modelKey];
-    this.waterlineOffset = (spec.waterlineOffset !== undefined && spec.waterlineOffset >= 10.0)
+    // The rebuilt carrier asset puts its origin on the waterline, so a legitimate
+    // waterline offset of 0 must win over the per-ship calibration table.
+    this.waterlineOffset = (spec.waterlineOffset !== undefined && spec.waterlineOffset >= 0.0)
       ? spec.waterlineOffset
-      : (catModel?.waterlineOffset !== undefined && catModel.waterlineOffset >= 10.0
+      : (catModel?.waterlineOffset !== undefined && catModel.waterlineOffset >= 0.0
           ? catModel.waterlineOffset
           : (calibratedWaterline || (catModel?.waterlineOffset !== undefined ? catModel.waterlineOffset : (spec.waterlineOffset || 0))));
     this.draftRatio = spec.draftRatio !== undefined ? spec.draftRatio : (catModel?.draftRatio !== undefined ? catModel.draftRatio : 0.20);
@@ -1003,6 +1006,12 @@ export class Unit {
   isShipFootprintValid(candX, candZ, candHeading = this.heading) {
     if (this.domain !== 'sea') return true;
 
+    // The carrier uses the real hull outline (data/carrier_hull.json) instead of
+    // a coarse rectangle, so it cannot clip piers with its flight-deck overhang.
+    if (this.type === 'uss_nimitz_cvn-68_aircraft_carrier' || this.modelId === 'uss_nimitz_cvn-68_aircraft_carrier') {
+      if (!this._isCarrierHullValid(candX, candZ, candHeading)) return false;
+    }
+
     const activeMap = getActiveTerrainMap() || {};
     const bounds = activeMap.playableBounds;
     if (bounds) {
@@ -1058,6 +1067,43 @@ export class Unit {
     }
 
     return true;
+  }
+
+  /**
+   * Samples the real hull outline at the waterline against terrain and depth,
+   * including the draft margin that the rectangle footprint cannot express.
+   */
+  _isCarrierHullValid(candX, candZ, candHeading) {
+    const outline = carrierHullData && carrierHullData.outline;
+    const activeMap = getActiveTerrainMap() || {};
+    const hasWater = activeMap.hasWater !== false && activeMap.seaLevel !== null && activeMap.seaLevel !== undefined;
+    const seaLevel = hasWater ? activeMap.seaLevel : 0.0;
+    const shipLength = this.length || (this.spec && this.spec.length) || 332.8;
+    const draft = this.draftRatio ? shipLength * this.draftRatio : (carrierHullData.draft || 11.3);
+    const pointValid = (x, z) => {
+      const terr = getTerrainAt(x, z);
+      if (!terr || terr.type === 'land' || !terr.isNavigable) return false;
+      if (terr.rawHeight >= (seaLevel - 0.25)) return false;
+      // Never let the hull enter water shallower than its draft.
+      if (terr.rawHeight > (seaLevel - draft)) return false;
+      return true;
+    };
+    if (!outline || outline.length < 3) return pointValid(candX, candZ);
+    const sinH = Math.sin(candHeading);
+    const cosH = Math.cos(candHeading);
+    const toWorld = (ox, oz) => [
+      candX + sinH * oz + cosH * ox,
+      candZ + cosH * oz - sinH * ox
+    ];
+    for (let i = 0; i < outline.length; i++) {
+      const a = outline[i];
+      const b = outline[(i + 1) % outline.length];
+      const [ax, az] = toWorld(a[0], a[1]);
+      const [bx, bz] = toWorld(b[0], b[1]);
+      if (!pointValid(ax, az)) return false;
+      if (!pointValid((ax + bx) * 0.5, (az + bz) * 0.5)) return false;
+    }
+    return pointValid(candX, candZ);
   }
 
   _calculateHeightAndAttitude(x, z, time = 0, dt = 0.016) {

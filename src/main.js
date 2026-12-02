@@ -25,6 +25,7 @@ freezeBlackBox.init();
 const urlParams = new URLSearchParams(window.location.search);
 const isModelLab = urlParams.get('lab') === '1' || urlParams.has('lab');
 const isMapLab = urlParams.get('maplab') === '1' || urlParams.has('maplab');
+const isCarrierLab = urlParams.get('carrierlab') === '1' || urlParams.has('carrierlab');
 
 if (isModelLab) {
   const container = document.getElementById('game-container');
@@ -52,6 +53,18 @@ if (isModelLab) {
     window.__ironHorizon = {
       THREE,
       mapLab: lab
+    };
+  });
+} else if (isCarrierLab) {
+  const container = document.getElementById('game-container');
+  const uiContainer = document.getElementById('ui-container');
+  if (uiContainer) uiContainer.style.display = 'none';
+
+  import('./render/carrierLab.js').then(({ initCarrierLab }) => {
+    const lab = initCarrierLab(container);
+    window.__ironHorizon = {
+      THREE,
+      carrierLab: lab
     };
   });
 } else {

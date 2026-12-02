@@ -4825,31 +4825,32 @@
       "force": "sea",
       "category": "carrier",
       "runtimePath": "/models/runtime/USA/USA-Navy/Aircraft Carrier/uss_nimitz_cvn-68_aircraft_carrier.glb",
-      "triangles": 502356,
-      "fileSizeOriginal": 16480788,
-      "fileSizeCompressed": 17351192,
-      "scale": 0.024958,
+      "triangles": 391597,
+      "fileSizeOriginal": 16483614.72,
+      "fileSizeCompressed": 14669578,
+      "scale": 1,
       "rotation": [
         0,
-        -1.5707963267948966,
+        0,
         0
       ],
       "pivot": [
-        -6361.251,
-        -1002.114,
-        469.103
+        0,
+        0,
+        0
       ],
       "groundOffset": 0,
-      "waterlineOffset": 24.34,
+      "waterlineOffset": 0,
       "targetLength": 332.8,
       "realDimensions": {
         "length": 332.8,
         "width": 76.8,
-        "height": 73
+        "height": 73,
+        "draft": 11.34
       },
       "modelDimensions": {
-        "dx": 90.18,
-        "dy": 73,
+        "dx": 89.95,
+        "dy": 72.7,
         "dz": 332.8
       },
       "nodeMap": {
@@ -4999,7 +5000,51 @@
         1,
         1
       ],
-      "draftRatio": 0.165
+      "draftRatio": 0.03407451923076923,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "trianglesByLod": {
+        "lod0": 391597,
+        "lod1": 28072,
+        "lod2": 9229,
+        "source": 391597
+      },
+      "lods": {
+        "lod0": {
+          "node": "carrier_lod0",
+          "triangles": 391597,
+          "castShadow": true
+        },
+        "lod1": {
+          "node": "carrier_lod1",
+          "triangles": 28072,
+          "castShadow": true
+        },
+        "lod2": {
+          "node": "carrier_lod2",
+          "triangles": 9229,
+          "castShadow": false
+        },
+        "distances": {
+          "near": 240,
+          "detail": 80,
+          "far": 900
+        }
+      },
+      "collision": {
+        "hullFile": "data/carrier_hull.json",
+        "outlinePoints": 21
+      },
+      "parking": {
+        "slotCount": 24,
+        "file": "data/deck_slots.json",
+        "minSeparation": 12
+      },
+      "deckFighterProxy": "public/models/runtime/USA/USA-Navy/Aircraft Carrier/carrier_deck_fighter.glb",
+      "nodesRebuiltAt": "2026-12-02T06:59:06.942Z"
     },
     "brandenburg_class_frigate": {
       "id": "brandenburg_class_frigate",

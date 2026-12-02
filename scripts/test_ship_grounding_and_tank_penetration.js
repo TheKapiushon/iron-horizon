@@ -40,7 +40,7 @@ assert(fs.existsSync(carrierPath), `Carrier GLB exists at ${carrierPath}`);
 
 const stats = fs.statSync(carrierPath);
 const fileSizeMb = stats.size / (1024 * 1024);
-assert(fileSizeMb > 10.0 && fileSizeMb < 15.0, `Carrier file size is optimized runtime copy (${fileSizeMb.toFixed(2)} MB in [10.0, 15.0] MB)`);
+assert(fileSizeMb > 12.0 && fileSizeMb < 17.0, `Carrier file size is the rebuilt, decimated runtime copy (${fileSizeMb.toFixed(2)} MB in [12.0, 17.0] MB)`);
 
 // Check magic GLB header (0x46546C67)
 const fd = fs.openSync(carrierPath, 'r');
